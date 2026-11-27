@@ -62,6 +62,8 @@ export default function CreateEdit({
     defaultValues: {
       flag: country?.flag ?? "",
       code: country?.code ?? "",
+      // Number(): the API may send decimals as strings
+      vat_rate: country?.vat_rate == null ? NaN : Number(country.vat_rate),
       name: country?.name ?? { en: "", ar: "" },
       // A new country waits for its launch; an unknown API status must
       // be picked again
@@ -177,21 +179,51 @@ export default function CreateEdit({
             </LabeledField>
           </div>
 
-          <LabeledField
-            required
-            id="code"
-            label={t("Fields.Code.label")}
-            error={errors.code}
-          >
-            <Input
-              {...register("code")}
-              {...fieldA11yProps("code", errors.code)}
-              type="text"
-              dir="ltr"
-              placeholder={t("Fields.Code.placeholder")}
-              className="h-10 bg-background uppercase"
-            />
-          </LabeledField>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <LabeledField
+              required
+              id="code"
+              label={t("Fields.Code.label")}
+              error={errors.code}
+            >
+              <Input
+                {...register("code")}
+                {...fieldA11yProps("code", errors.code)}
+                type="text"
+                dir="ltr"
+                placeholder={t("Fields.Code.placeholder")}
+                className="h-10 bg-background uppercase"
+              />
+            </LabeledField>
+
+            <LabeledField
+              required
+              id="vat-rate"
+              label={t("Fields.Vat.label")}
+              error={errors.vat_rate}
+            >
+              <div className="relative">
+                <Input
+                  {...register("vat_rate", { valueAsNumber: true })}
+                  {...fieldA11yProps("vat-rate", errors.vat_rate)}
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  max={100}
+                  step="any"
+                  dir="ltr"
+                  placeholder={t("Fields.Vat.placeholder")}
+                  className="h-10 bg-background pe-8 tabular-nums"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted-foreground"
+                >
+                  %
+                </span>
+              </div>
+            </LabeledField>
+          </div>
 
           <NormalFormSelect<CountrySettingsFormValues>
             name="status"

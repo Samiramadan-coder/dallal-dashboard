@@ -46,6 +46,11 @@ export const countrySettingsSchema = (t: T) =>
     .omit({ is_active: true })
     .extend({
       status: z.enum(COUNTRY_STATUSES, { error: t("Fields.Status.required") }),
+      // A percent, e.g. 5. An empty input comes through as NaN
+      vat_rate: z
+        .number({ error: t("Fields.Vat.required") })
+        .min(0, t("Fields.Vat.invalid"))
+        .max(100, t("Fields.Vat.invalid")),
     });
 
 export type CountrySettingsFormValues = z.infer<

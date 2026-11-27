@@ -246,6 +246,12 @@
         "label": "Status",
         "placeholder": "Choose a status",
         "required": "Status is required"
+      },
+      "Vat": {
+        "label": "VAT",
+        "placeholder": "e.g. 5",
+        "required": "VAT is required (0 if none)",
+        "invalid": "VAT must be between 0 and 100"
       }
     },
     "EditCountry": "Edit Country",
@@ -1070,8 +1076,6 @@
       "title": "Countries",
       "description": "Status and market rules for each GCC country. Only Live countries are visible to buyers and sellers.",
       "notSet": "Not set",
-      "vatLabel": "VAT for {country}",
-      "vatInvalid": "VAT must be between 0 and 100",
       "Table": {
         "country": "Country",
         "status": "Status",
@@ -1131,6 +1135,14 @@
           "status": "Status"
         },
         "available": "Available"
+      },
+      "activate": "Activate",
+      "Activate": {
+        "title": "Activate {country}?",
+        "description": "It goes Live and becomes visible to buyers and sellers.",
+        "confirm": "Activate",
+        "waitlist": "{count, plural, =0 {No one is on the waitlist.} one {# person is on the waitlist.} other {# people are on the waitlist.}}",
+        "activated": "{country} is now Live."
       }
     }
   }

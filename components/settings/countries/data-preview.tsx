@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, useTransition } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -9,22 +9,23 @@ import {
   IdCard,
   MapPinIcon,
   PencilIcon,
+  Rocket,
   Trash2Icon,
   UsersIcon,
 } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
-import { deleteCountry, updateCountryVat } from "@/lib/actions/countries";
+import { deleteCountry } from "@/lib/actions/countries";
 import type { Country } from "@/types/countries";
 import type { Can } from "@/types/roles";
 import type { Locale, Pagination } from "@/types/shared";
-import { Input } from "@/components/ui/input";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
+import ActivateDialog from "./activate-dialog";
 import CreateEdit from "./create-edit";
 
 // Columns the screenshot leaves out; still a click away in the ⚙ menu
@@ -54,6 +55,20 @@ export default function DataPreview({
   }>();
   const [editOpen, setEditOpen] = useState(false);
   const [deleting, setDeleting] = useState<Country>();
+  // A fresh checklist per opening, so it rechecks the ID types
+  const [activating, setActivating] = useState<{
+    country: Country;
+    opening: number;
+  }>();
+  const [activateOpen, setActivateOpen] = useState(false);
+
+  const openActivate = useCallback((country: Country) => {
+    setActivating((current) => ({
+      country,
+      opening: (current?.opening ?? 0) + 1,
+    }));
+    setActivateOpen(true);
+  }, []);
 
   const openEdit = useCallback((country: Country) => {
     setEditing((current) => ({
@@ -104,16 +119,12 @@ export default function DataPreview({
       {
         accessorKey: "vat_rate",
         header: t("Table.vat"),
+        meta: { className: "tabular-nums" },
+        // Number(): the API may send decimals as strings
         cell: ({ row }) =>
-          can.edit ? (
-            <VatInput country={row.original} />
-          ) : row.original.vat_rate == null ? (
-            notSet
-          ) : (
-            <span className="tabular-nums">
-              {Number(row.original.vat_rate)}%
-            </span>
-          ),
+          row.original.vat_rate == null
+            ? notSet
+            : `${format.number(Number(row.original.vat_rate))}%`,
       },
       {
         accessorKey: "rounding_step",
@@ -193,7 +204,7 @@ export default function DataPreview({
         cell: ({ row }) => row.original.cities_count ?? "—",
       },
     ];
-  }, [t, locale, format, can.edit]);
+  }, [t, locale, format]);
 
   const rowActions = useMemo(() => {
     const actions: DataTableRowAction<Country>[] = [
@@ -217,6 +228,13 @@ export default function DataPreview({
       },
     ];
     if (can.edit) {
+      actions.push({
+        label: t("activate"),
+        icon: Rocket,
+        onSelect: openActivate,
+        hidden: (country) => country.status === "live",
+        separatorBefore: true,
+      });
       // Editing includes turning the country on or off
       actions.push({
         label: tCommon("Edit"),
@@ -234,7 +252,16 @@ export default function DataPreview({
       });
     }
     return actions;
-  }, [can.edit, can.delete, t, tCountries, tCommon, openEdit, router]);
+  }, [
+    can.edit,
+    can.delete,
+    t,
+    tCountries,
+    tCommon,
+    openEdit,
+    openActivate,
+    router,
+  ]);
 
   async function remove(reason: string) {
     if (!deleting) return false;
@@ -286,6 +313,15 @@ export default function DataPreview({
         />
       )}
 
+      {activating && (
+        <ActivateDialog
+          key={`${activating.country.id}-${activating.opening}`}
+          country={activating.country}
+          open={activateOpen}
+          onOpenChange={setActivateOpen}
+        />
+      )}
+
       <ConfirmDialog
         open={deleting !== undefined}
         onOpenChange={(open) => !open && setDeleting(undefined)}
@@ -303,70 +339,5 @@ export default function DataPreview({
         onConfirm={remove}
       />
     </>
-  );
-}
-
-// Saves when it loses focus or on Enter, if the value changed. A refused
-// save puts the saved value back
-function VatInput({ country }: { country: Country }) {
-  const locale = useLocale() as Locale;
-  const t = useTranslations("Settings.Countries");
-  const tCommon = useTranslations("Common");
-  const saved =
-    country.vat_rate == null ? "" : String(Number(country.vat_rate));
-  const [value, setValue] = useState(saved);
-  const [pending, startTransition] = useTransition();
-
-  // The table re-rendered with a new saved value (after this or another save)
-  const [lastSaved, setLastSaved] = useState(saved);
-  if (lastSaved !== saved) {
-    setLastSaved(saved);
-    setValue(saved);
-  }
-
-  function save() {
-    if (value === saved) return;
-    const vat = Number(value);
-
-    if (value.trim() === "" || !Number.isFinite(vat) || vat < 0 || vat > 100) {
-      toast.error(t("vatInvalid"));
-      setValue(saved);
-      return;
-    }
-
-    startTransition(async () => {
-      const result = await updateCountryVat(country.id, vat);
-
-      if (!result.ok) {
-        toast.error(result.message || tCommon("UpdateFailed"));
-        setValue(saved);
-        return;
-      }
-      toast.success(result.data.message || tCommon("UpdatedSuccessfully"));
-    });
-  }
-
-  return (
-    <span className="flex items-center gap-2">
-      <Input
-        type="number"
-        inputMode="decimal"
-        min={0}
-        max={100}
-        step="any"
-        dir="ltr"
-        value={value}
-        disabled={pending}
-        aria-label={t("vatLabel", { country: country.name[locale] })}
-        onChange={(event) => setValue(event.target.value)}
-        onBlur={save}
-        onKeyDown={(event) => {
-          if (event.key === "Enter") event.currentTarget.blur();
-          if (event.key === "Escape") setValue(saved);
-        }}
-        className="h-9 w-20 text-center tabular-nums"
-      />
-      <span className="text-muted-foreground">%</span>
-    </span>
   );
 }
