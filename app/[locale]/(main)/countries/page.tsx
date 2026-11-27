@@ -2,11 +2,12 @@ import type { SearchParams } from "nuqs/server";
 
 import { getCountries } from "@/lib/countries";
 import { requirePageAccess } from "@/lib/permissions";
-import DataPreview from "@/components/countries/data-preview";
+import CreateEdit from "@/components/countries/countries/create-edit";
+import DataPreview from "@/components/countries/countries/data-preview";
 import {
   countriesApiQuery,
   loadCountriesSearchParams,
-} from "@/components/countries/search-params";
+} from "@/components/countries/countries/search-params";
 
 export default async function Page({
   searchParams,
@@ -21,5 +22,15 @@ export default async function Page({
     getCountries(countriesApiQuery(params)),
   ]);
 
-  return <DataPreview countries={countries} meta={pagination} can={can} />;
+  return (
+    <div className="flex flex-col gap-3">
+      {can.create && (
+        <div className="flex justify-end">
+          <CreateEdit />
+        </div>
+      )}
+
+      <DataPreview countries={countries} meta={pagination} can={can} />
+    </div>
+  );
 }

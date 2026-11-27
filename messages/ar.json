@@ -215,6 +215,11 @@
     }
   },
   "Countries": {
+    "switcher": {
+      "label": "صفحات الدول",
+      "countries": "الدول",
+      "waitlist": "قائمة الانتظار"
+    },
     "errorOccurred": "حدث خطأ. يرجى المحاولة مرة أخرى.",
     "Table": {
       "name": "الاسم",

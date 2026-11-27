@@ -215,6 +215,11 @@
     }
   },
   "Countries": {
+    "switcher": {
+      "label": "Countries pages",
+      "countries": "Countries",
+      "waitlist": "Waitlist"
+    },
     "AddCountry": "Add Country",
     "AddCountryDescription": "Fill in the details to add a new country.",
     "errorOccurred": "An error occurred. Please try again.",

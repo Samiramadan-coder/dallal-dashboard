@@ -3,18 +3,18 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { MapPinIcon, RotateCw } from "lucide-react";
-import EmptyState from "../reusable/empty-state";
+import EmptyState from "@/components/reusable/empty-state";
 import { useLocale, useTranslations } from "next-intl";
 import { City } from "@/types/countries";
 import { Locale } from "@/types/shared";
 import { getCountryCities, updateCity } from "@/lib/actions/cities";
 import CreateEditCity from "./create-edit-city";
-import type { LocationValue } from "../form/location-picker";
-import EditBtn from "../reusable/edit-btn";
-import StatusBadge from "../reusable/status-badge";
-import { Button } from "../ui/button";
-import { Switch } from "../ui/switch";
-import { Skeleton } from "../ui/skeleton";
+import type { LocationValue } from "@/components/form/location-picker";
+import EditBtn from "@/components/reusable/edit-btn";
+import StatusBadge from "@/components/reusable/status-badge";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -22,7 +22,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../ui/table";
+} from "@/components/ui/table";
 
 type State =
   | { status: "loading" }

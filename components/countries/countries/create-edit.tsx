@@ -13,7 +13,7 @@ import AddButton from "@/components/form/add-button";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm, SubmitHandler } from "react-hook-form";
-import SingleFormImageUploader from "../form/single-image-uploader";
+import SingleFormImageUploader from "@/components/form/single-image-uploader";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Country, CountryFormValues, countrySchema } from "@/types/countries";
 
