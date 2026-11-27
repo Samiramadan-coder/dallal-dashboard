@@ -7,7 +7,6 @@ import {
   DollarSign,
   FileText,
   Flag,
-  Globe,
   HandCoins,
   Handshake,
   LayoutDashboard,
@@ -105,7 +104,6 @@ export const navigation = (): DashboardNavigationItem[] => [
   }),
   link("cms", "/cms", FileText),
   link("site", "/site", Megaphone, { permission: "marketing.view" }),
-  link("countries", "/countries", Globe, { permission: "countries.view" }),
   link("roles", "/roles", ShieldAlert, { permission: "roles.view" }),
   link("settings", "/settings", Settings, { permission: "settings.view" }),
   link("auditLog", "/audit-log", ScrollText, {

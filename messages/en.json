@@ -203,7 +203,6 @@
           "notifications": "Notifications",
           "cms": "CMS",
           "site": "Site & Marketing",
-          "countries": "Countries",
           "roles": "Roles",
           "settings": "Settings",
           "auditLog": "Audit Log"
@@ -219,14 +218,6 @@
     "AddCountry": "Add Country",
     "AddCountryDescription": "Fill in the details to add a new country.",
     "errorOccurred": "An error occurred. Please try again.",
-    "Table": {
-      "name": "Name",
-      "code": "Code",
-      "dialCode": "Dial Code",
-      "cities": "Cities",
-      "actions": "Actions",
-      "status": "Status"
-    },
     "Fields": {
       "Name": {
         "label": "Name",
@@ -250,9 +241,6 @@
         "fileSize": "Flag must be less than 1MB",
         "required": "Flag is required",
         "hint": "PNG or SVG, up to 1MB"
-      },
-      "IsActive": {
-        "label": "Active"
       },
       "Status": {
         "label": "Status",
@@ -395,10 +383,6 @@
       "site": {
         "title": "Site and marketing",
         "subtitle": "Homepage, banners, SEO, contact details and message templates"
-      },
-      "countries": {
-        "title": "Countries",
-        "subtitle": "The markets the platform runs in, with their flags and dial codes"
       },
       "roles": {
         "title": "Roles & Permissions",

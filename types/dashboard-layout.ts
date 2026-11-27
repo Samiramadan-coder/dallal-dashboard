@@ -26,7 +26,6 @@ export type NavigationKey =
   | "notifications"
   | "cms"
   | "site"
-  | "countries"
   | "roles"
   | "settings"
   | "auditLog";

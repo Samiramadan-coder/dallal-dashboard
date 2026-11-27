@@ -5,7 +5,7 @@ import type { City, Country, IdType, WaitlistEntry } from "@/types/countries";
 import type { ApiResponse, Pagination } from "@/types/shared";
 
 // One page of countries for the countries table; `query` is its page and
-// sort (see components/countries/search-params). Mutations in
+// sort (see components/settings/countries/search-params). Mutations in
 // lib/actions/countries.ts and lib/actions/cities.ts refresh the tag
 export async function getCountries(query: QueryParams) {
   const response = await api.get<
