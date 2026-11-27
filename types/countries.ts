@@ -113,3 +113,16 @@ export type WaitlistEntry = {
   notified_at?: string | null;
   created_at: string;
 };
+
+// One way to prove identity in a country (GET /countries/{id}/id-types)
+export type IdType = {
+  // e.g. "emirates_id"
+  key: string;
+  // `names` in the request's language
+  name: string;
+  names: { en: string; ar: string };
+  // The platform supports it in this country; only these can be enabled
+  available: boolean;
+  // Offered to users
+  enabled: boolean;
+};

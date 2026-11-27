@@ -62,3 +62,21 @@ export async function deleteCountry(
     return { message: response?.message ?? undefined };
   });
 }
+
+// Sets which of a country's ID types are enabled: the keys sent are on,
+// every other type is off, e.g. { id_types: ["national_id", "iqama"] }
+export async function updateCountryIdTypes(
+  id: number,
+  enabledKeys: string[],
+): Promise<ActionResult<{ message?: string }>> {
+  return runAction(async () => {
+    const response = await api.put<ApiResponse<unknown>>(
+      `/api/v1/admin/countries/${id}/id-types`,
+      { id_types: enabledKeys },
+    );
+
+    updateTag("id-types");
+
+    return { message: response.message ?? undefined };
+  });
+}

@@ -1124,6 +1124,22 @@
           "phone": "هاتف",
           "email": "بريد"
         }
+      },
+      "idTypesAction": "أنواع الهوية",
+      "IdTypes": {
+        "heading": "أنواع الهوية في {country}",
+        "empty": "لا توجد أنواع هوية لهذه الدولة.",
+        "notAvailable": "غير متاح بعد",
+        "enabled": "مفعّل",
+        "disabled": "معطّل",
+        "toggleLabel": "{name}: {state}",
+        "Table": {
+          "name": "نوع الهوية",
+          "key": "المفتاح",
+          "availability": "الإتاحة",
+          "status": "الحالة"
+        },
+        "available": "متاح"
       }
     }
   }

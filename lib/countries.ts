@@ -1,7 +1,7 @@
 import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
-import type { City, Country, WaitlistEntry } from "@/types/countries";
+import type { City, Country, IdType, WaitlistEntry } from "@/types/countries";
 import type { ApiResponse, Pagination } from "@/types/shared";
 
 // One page of countries for the countries table; `query` is its page and
@@ -50,4 +50,16 @@ export async function getCountryWaitlist(countryId: number) {
   );
 
   return [first, ...rest].flatMap((response) => response.data.data);
+}
+
+// The ID types of a country for /settings/countries/[country]/id-types.
+// Mutations in lib/actions/countries.ts refresh the tag
+export async function getCountryIdTypes(countryId: number) {
+  const response = await api.get<
+    ApiResponse<{ country: string; id_types: IdType[] }>
+  >(`/api/v1/admin/countries/${countryId}/id-types`, {
+    next: { tags: ["id-types"] },
+  });
+
+  return response.data.id_types;
 }

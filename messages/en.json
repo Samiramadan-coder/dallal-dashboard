@@ -1124,6 +1124,22 @@
           "phone": "phone",
           "email": "email"
         }
+      },
+      "idTypesAction": "ID types",
+      "IdTypes": {
+        "heading": "ID types for {country}",
+        "empty": "This country has no ID types.",
+        "notAvailable": "Not available yet",
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "toggleLabel": "{name}: {state}",
+        "Table": {
+          "name": "ID type",
+          "key": "Key",
+          "availability": "Availability",
+          "status": "Status"
+        },
+        "available": "Available"
       }
     }
   }

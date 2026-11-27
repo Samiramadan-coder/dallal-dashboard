@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
   GlobeIcon,
+  IdCard,
   MapPinIcon,
   PencilIcon,
   Trash2Icon,
@@ -194,6 +195,12 @@ export default function DataPreview({
         icon: UsersIcon,
         onSelect: (country) =>
           router.push(`/settings/countries/${country.id}/waitlist`),
+      },
+      {
+        label: t("idTypesAction"),
+        icon: IdCard,
+        onSelect: (country) =>
+          router.push(`/settings/countries/${country.id}/id-types`),
       },
     ];
     if (can.edit) {
