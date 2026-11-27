@@ -29,17 +29,25 @@ export async function getCountryCities(countryId: number) {
   return response.data;
 }
 
-// One page of a country's waitlist for /settings/countries/[country]/waitlist
-export async function getCountryWaitlist(
-  countryId: number,
-  query: QueryParams,
-) {
-  const response = await api.get<
-    ApiResponse<{ data: WaitlistEntry[]; meta: Pagination }>
-  >(`/api/v1/admin/countries/${countryId}/waitlist`, {
-    query,
-    next: { tags: ["waitlist"] },
-  });
+// The API's per_page cap
+const WAITLIST_PAGE_SIZE = 100;
 
-  return { entries: response.data.data, pagination: response.data.meta };
+// A country's whole waitlist, for its numbers and chart: the API has no
+// stats endpoint, so every page is fetched (page 1, then the rest at once)
+export async function getCountryWaitlist(countryId: number) {
+  const path = `/api/v1/admin/countries/${countryId}/waitlist`;
+  const fetchPage = (page: number) =>
+    api.get<ApiResponse<{ data: WaitlistEntry[]; meta: Pagination }>>(path, {
+      query: { page, per_page: WAITLIST_PAGE_SIZE },
+      next: { tags: ["waitlist"] },
+    });
+
+  const first = await fetchPage(1);
+  const rest = await Promise.all(
+    Array.from({ length: first.data.meta.last_page - 1 }, (_, i) =>
+      fetchPage(i + 2),
+    ),
+  );
+
+  return [first, ...rest].flatMap((response) => response.data.data);
 }

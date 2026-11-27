@@ -1098,19 +1098,31 @@
       },
       "waitlistAction": "قائمة الانتظار",
       "Waitlist": {
-        "heading": "قائمة انتظار {country}",
-        "title": "قائمة الانتظار",
+        "title": "قائمة انتظار {country}",
+        "description": "من طلبوا أن نبلغهم عند إطلاق هذه الدولة.",
+        "exportCsv": "تصدير CSV",
         "empty": "لا يوجد أحد في قائمة انتظار هذه الدولة بعد.",
-        "Table": {
-          "name": "الاسم",
-          "type": "النوع",
-          "email": "البريد الإلكتروني",
-          "phone": "الهاتف",
-          "joined": "تاريخ التسجيل"
+        "Stats": {
+          "total": "في قائمة الانتظار",
+          "lastWeek": "انضموا آخر 7 أيام",
+          "stores": "متاجر"
         },
-        "Types": {
-          "user": "مستخدم",
-          "merchant": "تاجر"
+        "Chart": {
+          "title": "التسجيلات، آخر 30 يومًا",
+          "totalTitle": "إجمالي قائمة الانتظار، آخر 30 يومًا",
+          "signups": "{count, plural, zero {لا تسجيلات} one {تسجيل واحد} two {تسجيلان} few {# تسجيلات} many {# تسجيلًا} other {# تسجيل}}",
+          "total": "{count} في القائمة",
+          "date": "التاريخ",
+          "count": "التسجيلات",
+          "runningTotal": "الإجمالي"
+        },
+        "Table": {
+          "contact": "التواصل",
+          "signedUp": "تاريخ التسجيل",
+          "accountType": "نوع الحساب",
+          "city": "المدينة",
+          "phone": "هاتف",
+          "email": "بريد"
         }
       }
     }

@@ -1,32 +1,35 @@
 import { notFound } from "next/navigation";
-import type { SearchParams } from "nuqs/server";
 
+import { getAllCountries } from "@/lib/admin";
 import { getCountryWaitlist } from "@/lib/countries";
 import { requirePageAccess } from "@/lib/permissions";
-import WaitlistTable from "@/components/settings/countries/waitlist-table";
-import {
-  loadPaginationSearchParams,
-  paginationQuery,
-} from "@/components/common/data-table/search-params";
+import { MARKET_TIME_ZONES } from "@/constants/metal-prices";
+import WaitlistView from "@/components/settings/countries/waitlist/waitlist-view";
+import { summarizeWaitlist } from "@/components/settings/countries/waitlist/summarize";
 
 export default async function Page({
   params,
-  searchParams,
 }: PageProps<"/[locale]/settings/countries/[country]/waitlist">) {
-  const { country } = await params;
-  const countryId = Number(country);
+  const { country: id } = await params;
+  const countryId = Number(id);
   if (!Number.isInteger(countryId) || countryId <= 0) notFound();
 
-  const [, query] = await Promise.all([
-    // 403 without countries.view (the settings layout only checks settings.view)
-    requirePageAccess("countries"),
-    loadPaginationSearchParams(searchParams as Promise<SearchParams>),
+  // 403 without countries.view (the settings layout only checks settings.view)
+  await requirePageAccess("countries");
+
+  const [countries, entries] = await Promise.all([
+    getAllCountries(),
+    getCountryWaitlist(countryId),
   ]);
 
-  const { entries, pagination } = await getCountryWaitlist(
-    countryId,
-    paginationQuery(query),
+  const country = countries.find((c) => c.id === countryId);
+  if (!country) notFound();
+
+  // Days are counted in the country's own time zone
+  const summary = summarizeWaitlist(
+    entries,
+    MARKET_TIME_ZONES[country.code] ?? "UTC",
   );
 
-  return <WaitlistTable entries={entries} meta={pagination} />;
+  return <WaitlistView country={country} entries={entries} summary={summary} />;
 }

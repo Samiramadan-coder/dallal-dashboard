@@ -1098,19 +1098,31 @@
       },
       "waitlistAction": "Waitlist",
       "Waitlist": {
-        "heading": "Waitlist for {country}",
-        "title": "Waitlist",
+        "title": "{country} waitlist",
+        "description": "People who asked to be told when this country launches.",
+        "exportCsv": "Export CSV",
         "empty": "No one is waiting for this country yet.",
-        "Table": {
-          "name": "Name",
-          "type": "Type",
-          "email": "Email",
-          "phone": "Phone",
-          "joined": "Joined"
+        "Stats": {
+          "total": "On the waitlist",
+          "lastWeek": "Joined in the last 7 days",
+          "stores": "Stores"
         },
-        "Types": {
-          "user": "User",
-          "merchant": "Merchant"
+        "Chart": {
+          "title": "Sign-ups, last 30 days",
+          "totalTitle": "Total on the waitlist, last 30 days",
+          "signups": "{count, plural, one {# sign-up} other {# sign-ups}}",
+          "total": "{count} on the list",
+          "date": "Date",
+          "count": "Sign-ups",
+          "runningTotal": "Total"
+        },
+        "Table": {
+          "contact": "Contact",
+          "signedUp": "Signed up",
+          "accountType": "Account type",
+          "city": "City",
+          "phone": "phone",
+          "email": "email"
         }
       }
     }

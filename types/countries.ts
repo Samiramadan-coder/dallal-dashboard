@@ -95,14 +95,21 @@ export type City = {
   sort: number;
 };
 
-// One person on a country's waitlist (GET /countries/{id}/waitlist).
-// Not confirmed: the API had no entries to sample when this was written
+// One person on a country's waitlist (GET /countries/{id}/waitlist)
 export type WaitlistEntry = {
   id: number;
+  // "user"; stores have another value (not seen from the API yet)
+  type: string;
+  // `type` in the request's language
+  type_label?: string | null;
   name?: string | null;
-  email?: string | null;
+  shop_name?: string | null;
+  // Always null so far; a name or a city object
+  city?: string | { name: { en: string; ar: string } } | null;
   phone?: string | null;
-  // "user" | "merchant"
-  type?: string | null;
-  created_at?: string | null;
+  email?: string | null;
+  locale?: string | null;
+  // When they were told the country launched
+  notified_at?: string | null;
+  created_at: string;
 };
