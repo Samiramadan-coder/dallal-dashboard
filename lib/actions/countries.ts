@@ -13,15 +13,14 @@ export async function saveCountry(
   id?: number,
 ): Promise<ActionResult<{ message?: string }>> {
   return runAction(async () => {
-    const response = id
-      ? await api.put<ApiResponse<unknown>>(
-          `/api/v1/admin/countries/${id}`,
-          formData,
-        )
-      : await api.post<ApiResponse<unknown>>(
-          "/api/v1/admin/countries",
-          formData,
-        );
+    // PHP only parses multipart bodies on POST, so a real PUT would arrive
+    // empty ("name is required"). Laravel reads `_method` and routes it as PUT
+    if (id) formData.set("_method", "PUT");
+
+    const response = await api.post<ApiResponse<unknown>>(
+      id ? `/api/v1/admin/countries/${id}` : "/api/v1/admin/countries",
+      formData,
+    );
 
     updateTag("countries");
 
