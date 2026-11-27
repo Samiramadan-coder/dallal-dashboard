@@ -41,7 +41,10 @@ export default function RolesSkeleton() {
             <Skeleton className="h-2.5 w-20 shrink-0 bg-muted-foreground/15" />
             <div className="flex flex-1 justify-around gap-4">
               {Array.from({ length: ACTION_COLUMNS }, (_, i) => (
-                <Skeleton key={i} className="h-2.5 w-10 bg-muted-foreground/15" />
+                <Skeleton
+                  key={i}
+                  className="h-2.5 w-10 bg-muted-foreground/15"
+                />
               ))}
             </div>
           </div>
@@ -56,7 +59,7 @@ export default function RolesSkeleton() {
                 {Array.from({ length: ACTION_COLUMNS }, (_, col) => (
                   <Skeleton
                     key={col}
-                    className="size-4 rounded-[4px] bg-muted-foreground/10"
+                    className="size-4 rounded-lg bg-muted-foreground/10"
                   />
                 ))}
               </div>

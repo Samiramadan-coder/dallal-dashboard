@@ -52,7 +52,7 @@ export default function DashboardHeader({
               <img
                 src={country.flag}
                 alt=""
-                className="h-2.5 w-3.5 rounded-[2px] object-cover"
+                className="h-2.5 w-3.5 rounded-xs object-cover"
               />
               {country.code}
             </li>

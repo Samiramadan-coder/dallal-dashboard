@@ -231,7 +231,7 @@ export default function CreateEdit({
                 />
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted-foreground"
+                  className="pointer-events-none absolute inset-y-0 inset-e-3 flex items-center text-sm text-muted-foreground"
                 >
                   %
                 </span>
