@@ -116,6 +116,19 @@ export default function DataPreview({
           ),
       },
       {
+        accessorKey: "rounding_step",
+        header: t("Table.rounding"),
+        meta: { className: "tabular-nums" },
+        // Prices round to the nearest step, e.g. 0.05 AED
+        cell: ({ row }) => {
+          const { rounding_step: step, currency } = row.original;
+          if (step == null) return notSet;
+          return [format.number(Number(step)), currency]
+            .filter(Boolean)
+            .join(" ");
+        },
+      },
+      {
         accessorKey: "timezone",
         header: t("Table.timezone"),
         cell: ({ row }) =>

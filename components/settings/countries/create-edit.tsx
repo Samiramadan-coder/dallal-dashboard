@@ -4,18 +4,24 @@ import { toast } from "sonner";
 import { useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
-import Switch from "@/components/form/switch";
+import NormalFormSelect from "@/components/form/select";
 import Footer from "@/components/form/footer";
 import Header from "@/components/form/header";
 import { saveCountry } from "@/lib/actions/countries";
 import { toFormData } from "@/lib/api/form-data";
 import AddButton from "@/components/form/add-button";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useForm, SubmitHandler } from "react-hook-form";
 import SingleFormImageUploader from "@/components/form/single-image-uploader";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Country, CountryFormValues, countrySchema } from "@/types/countries";
+import {
+  COUNTRY_STATUSES,
+  type Country,
+  type CountrySettingsFormValues,
+  countrySettingsSchema,
+  isCountryStatus,
+} from "@/types/countries";
 
 type CreateEditProps = {
   country?: Country;
@@ -32,6 +38,7 @@ export default function CreateEdit({
   open: controlledOpen,
   onOpenChange,
 }: CreateEditProps) {
+  const locale = useLocale();
   const t = useTranslations("Countries");
   const tCommon = useTranslations("Common");
   const form = useRef<HTMLFormElement>(null);
@@ -50,24 +57,43 @@ export default function CreateEdit({
     setError,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<CountryFormValues>({
-    resolver: zodResolver(countrySchema((key) => t(key as never))),
+  } = useForm<CountrySettingsFormValues>({
+    resolver: zodResolver(countrySettingsSchema((key) => t(key as never))),
     defaultValues: {
       flag: country?.flag ?? "",
       code: country?.code ?? "",
       name: country?.name ?? { en: "", ar: "" },
-      is_active: country?.is_active ?? true,
+      // A new country waits for its launch; an unknown API status must
+      // be picked again
+      status: country
+        ? isCountryStatus(country.status)
+          ? country.status
+          : undefined
+        : "coming_soon",
     },
   });
 
-  const onSubmit: SubmitHandler<CountryFormValues> = async (data) => {
-    // name → name[en] / name[ar], is_active → 1 / 0
-    const result = await saveCountry(toFormData(data), country?.id);
+  const onSubmit: SubmitHandler<CountrySettingsFormValues> = async ({
+    flag,
+    ...data
+  }) => {
+    // name → name[en] / name[ar], is_active → 1 / 0. is_active still goes
+    // along, following the status, for an API that reads it
+    const result = await saveCountry(
+      toFormData({
+        ...data,
+        is_active: data.status !== "disabled",
+        // Only a newly picked file is uploaded; the current flag (its URL)
+        // stays as it is
+        ...(flag instanceof Blob ? { flag } : {}),
+      }),
+      country?.id,
+    );
 
     if (!result.ok) {
       // Laravel keys like "name.en" are what setError expects
       Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof CountryFormValues, {
+        setError(field as keyof CountrySettingsFormValues, {
           type: "server",
           message,
         });
@@ -167,10 +193,17 @@ export default function CreateEdit({
             />
           </LabeledField>
 
-          <Switch<CountryFormValues>
-            name="is_active"
+          <NormalFormSelect<CountrySettingsFormValues>
+            name="status"
             control={control}
-            label={t("Fields.IsActive.label")}
+            required
+            label={t("Fields.Status.label")}
+            placeholder={t("Fields.Status.placeholder")}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+            options={COUNTRY_STATUSES.map((status) => ({
+              value: status,
+              label: tCommon(`status.${status}`),
+            }))}
           />
         </form>
 

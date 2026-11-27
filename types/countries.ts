@@ -31,6 +31,27 @@ export const countrySchema = (t: T) =>
 
 export type CountryFormValues = z.infer<ReturnType<typeof countrySchema>>;
 
+// Only "live" and "coming_soon" seen from the API so far; "disabled" is
+// the task's third status
+export const COUNTRY_STATUSES = ["live", "coming_soon", "disabled"] as const;
+export type CountryStatus = (typeof COUNTRY_STATUSES)[number];
+
+export function isCountryStatus(value: unknown): value is CountryStatus {
+  return (COUNTRY_STATUSES as readonly unknown[]).includes(value);
+}
+
+// The settings form: the country form with a status in place of is_active
+export const countrySettingsSchema = (t: T) =>
+  countrySchema(t)
+    .omit({ is_active: true })
+    .extend({
+      status: z.enum(COUNTRY_STATUSES, { error: t("Fields.Status.required") }),
+    });
+
+export type CountrySettingsFormValues = z.infer<
+  ReturnType<typeof countrySettingsSchema>
+>;
+
 export type Country = {
   code: string;
   dial_code: string;

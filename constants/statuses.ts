@@ -14,6 +14,7 @@ export const STATUS_TONES = {
   // Countries (status)
   live: "success",
   coming_soon: "warning",
+  disabled: "neutral",
   // Metal prices
   published: "success",
   pending: "warning",

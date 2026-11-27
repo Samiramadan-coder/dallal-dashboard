@@ -56,7 +56,8 @@
       "superseded": "مستبدل",
       "open": "مفتوح",
       "closed": "مغلق",
-      "delayed": "متأخر"
+      "delayed": "متأخر",
+      "disabled": "معطّلة"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -250,6 +251,11 @@
       },
       "IsActive": {
         "label": "نشط"
+      },
+      "Status": {
+        "label": "الحالة",
+        "placeholder": "اختر الحالة",
+        "required": "الحالة مطلوبة"
       }
     },
     "EditCountry": "تعديل الدولة",
@@ -1087,6 +1093,7 @@
         "status": "الحالة",
         "currency": "العملة",
         "vat": "الضريبة %",
+        "rounding": "التقريب",
         "timezone": "المنطقة الزمنية",
         "metalPriceSource": "مصدر سعر المعادن",
         "kycProvider": "مزود التحقق",

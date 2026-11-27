@@ -56,7 +56,8 @@
       "superseded": "Superseded",
       "open": "Open",
       "closed": "Closed",
-      "delayed": "Delayed"
+      "delayed": "Delayed",
+      "disabled": "Disabled"
     },
     "moreInfo": "More info",
     "empty": {
@@ -252,6 +253,11 @@
       },
       "IsActive": {
         "label": "Active"
+      },
+      "Status": {
+        "label": "Status",
+        "placeholder": "Choose a status",
+        "required": "Status is required"
       }
     },
     "EditCountry": "Edit Country",
@@ -1087,6 +1093,7 @@
         "status": "Status",
         "currency": "Currency",
         "vat": "VAT %",
+        "rounding": "Rounding",
         "timezone": "Timezone",
         "metalPriceSource": "Metal price source",
         "kycProvider": "KYC provider",
