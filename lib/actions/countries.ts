@@ -29,6 +29,23 @@ export async function saveCountry(
   });
 }
 
+// Sets one country's VAT from the settings table's inline input
+export async function updateCountryVat(
+  id: number,
+  vatRate: number,
+): Promise<ActionResult<{ message?: string }>> {
+  return runAction(async () => {
+    const response = await api.put<ApiResponse<unknown>>(
+      `/api/v1/admin/countries/${id}`,
+      { vat_rate: vatRate },
+    );
+
+    updateTag("countries");
+
+    return { message: response.message ?? undefined };
+  });
+}
+
 export async function deleteCountry(
   id: number,
   // Why it was deleted, for the audit log

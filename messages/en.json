@@ -1065,5 +1065,54 @@
       "next7": "Next 7 days",
       "next30": "Next 30 days"
     }
+  },
+  "Settings": {
+    "switcher": {
+      "label": "Settings pages",
+      "countries": "Countries",
+      "plansPricing": "Plans & pricing",
+      "durationsLimits": "Durations & limits",
+      "reviewRules": "Review rules",
+      "penalties": "Penalties",
+      "safetyCompliance": "Safety & compliance"
+    },
+    "Countries": {
+      "title": "Countries",
+      "description": "Status and market rules for each GCC country. Only Live countries are visible to buyers and sellers.",
+      "notSet": "Not set",
+      "vatLabel": "VAT for {country}",
+      "vatInvalid": "VAT must be between 0 and 100",
+      "Table": {
+        "country": "Country",
+        "status": "Status",
+        "currency": "Currency",
+        "vat": "VAT %",
+        "timezone": "Timezone",
+        "metalPriceSource": "Metal price source",
+        "kycProvider": "KYC provider",
+        "launchDate": "Launch date",
+        "waitlist": "Waitlist",
+        "code": "Code",
+        "dialCode": "Dial code",
+        "cities": "Cities"
+      },
+      "waitlistAction": "Waitlist",
+      "Waitlist": {
+        "heading": "Waitlist for {country}",
+        "title": "Waitlist",
+        "empty": "No one is waiting for this country yet.",
+        "Table": {
+          "name": "Name",
+          "type": "Type",
+          "email": "Email",
+          "phone": "Phone",
+          "joined": "Joined"
+        },
+        "Types": {
+          "user": "User",
+          "merchant": "Merchant"
+        }
+      }
+    }
   }
 }

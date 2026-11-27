@@ -42,6 +42,20 @@ export type Country = {
   // ISO 4217, e.g. "AED"
   currency?: string;
   cities_count?: number;
+  // VAT percent, e.g. 5
+  vat_rate?: number | string | null;
+  rounding_step?: number | null;
+  gold_price_source_id?: number | null;
+  terms_page_id?: number | null;
+  // People waiting for a "Coming soon" country
+  waitlist_count?: number | null;
+  // Settings → Countries columns the API doesn't send yet
+  // IANA, e.g. "Asia/Dubai"
+  timezone?: string | null;
+  metal_price_source?: string | null;
+  kyc_provider?: string | null;
+  // ISO date
+  launch_date?: string | null;
   name: {
     en: string;
     ar: string;
@@ -79,4 +93,16 @@ export type City = {
   lng: number;
   is_active: boolean;
   sort: number;
+};
+
+// One person on a country's waitlist (GET /countries/{id}/waitlist).
+// Not confirmed: the API had no entries to sample when this was written
+export type WaitlistEntry = {
+  id: number;
+  name?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  // "user" | "merchant"
+  type?: string | null;
+  created_at?: string | null;
 };

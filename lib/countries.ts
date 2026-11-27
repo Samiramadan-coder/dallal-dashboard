@@ -1,7 +1,7 @@
 import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
-import type { City, Country } from "@/types/countries";
+import type { City, Country, WaitlistEntry } from "@/types/countries";
 import type { ApiResponse, Pagination } from "@/types/shared";
 
 // One page of countries for the countries table; `query` is its page and
@@ -27,4 +27,19 @@ export async function getCountryCities(countryId: number) {
   );
 
   return response.data;
+}
+
+// One page of a country's waitlist for /settings/countries/[country]/waitlist
+export async function getCountryWaitlist(
+  countryId: number,
+  query: QueryParams,
+) {
+  const response = await api.get<
+    ApiResponse<{ data: WaitlistEntry[]; meta: Pagination }>
+  >(`/api/v1/admin/countries/${countryId}/waitlist`, {
+    query,
+    next: { tags: ["waitlist"] },
+  });
+
+  return { entries: response.data.data, pagination: response.data.meta };
 }

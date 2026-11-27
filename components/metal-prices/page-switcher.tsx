@@ -44,7 +44,7 @@ export default function PageSwitcher() {
             key={href}
             value={href}
             asChild
-            className="h-11 flex-none gap-2 px-4 text-muted-foreground after:bg-secondary group-data-horizontal/tabs:after:bottom-0 data-active:font-semibold data-active:text-secondary dark:data-active:text-secondary"
+            className="h-11 flex-none gap-2 px-4 text-muted-foreground after:bg-secondary group-data-horizontal/tabs:after:-bottom-px data-active:font-semibold data-active:text-secondary dark:data-active:text-secondary"
           >
             <Link href={href}>{t(label)}</Link>
           </TabsTrigger>
