@@ -15,11 +15,6 @@ import StatusBadge from "@/components/reusable/status-badge";
 import type { WaitlistSummary } from "./summarize";
 import WaitlistChart from "./waitlist-chart";
 
-function cityName(city: WaitlistEntry["city"], locale: Locale) {
-  if (!city) return null;
-  return typeof city === "string" ? city : city.name[locale];
-}
-
 // A country's waitlist: its numbers, the last 30 days of sign-ups and
 // everyone on it (the table pages on its own, since the page has them all)
 export default function WaitlistView({
@@ -44,9 +39,28 @@ export default function WaitlistView({
   const columns = useMemo<ColumnDef<WaitlistEntry>[]>(
     () => [
       {
+        id: "name",
+        header: t("Table.name"),
+        enableHiding: false,
+        // A merchant's shop leads, with the person under it
+        cell: ({ row }) => {
+          const { name, shop_name: shop } = row.original;
+          if (!shop && !name) return "—";
+          return (
+            <span className="flex flex-col">
+              <span className="font-semibold text-foreground">
+                {shop || name}
+              </span>
+              {shop && name && (
+                <span className="text-xs text-muted-foreground">{name}</span>
+              )}
+            </span>
+          );
+        },
+      },
+      {
         id: "contact",
         header: t("Table.contact"),
-        enableHiding: false,
         cell: ({ row }) => {
           const { phone, email } = row.original;
           const [value, kind] = phone
@@ -88,10 +102,10 @@ export default function WaitlistView({
       {
         id: "city",
         header: t("Table.city"),
-        cell: ({ row }) => cityName(row.original.city, locale) ?? "—",
+        cell: ({ row }) => row.original.city || "—",
       },
     ],
-    [t, format, locale],
+    [t, format],
   );
 
   const countryName = country.name[locale];

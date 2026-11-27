@@ -149,16 +149,6 @@ export default function DataPreview({
         },
       },
       {
-        accessorKey: "timezone",
-        header: t("Table.timezone"),
-        cell: ({ row }) =>
-          row.original.timezone ? (
-            <span dir="ltr">{row.original.timezone}</span>
-          ) : (
-            notSet
-          ),
-      },
-      {
         id: "price_source",
         accessorFn: (country) =>
           country.gold_price_source_id == null
@@ -166,24 +156,6 @@ export default function DataPreview({
             : sourceNames.get(country.gold_price_source_id),
         header: t("Table.metalPriceSource"),
         cell: ({ getValue }) => getValue<string | undefined>() || notSet,
-      },
-      {
-        accessorKey: "kyc_provider",
-        header: t("Table.kycProvider"),
-        cell: ({ row }) => row.original.kyc_provider || notSet,
-      },
-      {
-        accessorKey: "launch_date",
-        header: t("Table.launchDate"),
-        meta: { className: "tabular-nums" },
-        cell: ({ row }) =>
-          row.original.launch_date
-            ? format.dateTime(new Date(row.original.launch_date), {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })
-            : "—",
       },
       {
         accessorKey: "waitlist_count",

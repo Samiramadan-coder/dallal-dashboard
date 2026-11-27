@@ -1105,10 +1105,7 @@
         "currency": "العملة",
         "vat": "الضريبة %",
         "rounding": "التقريب",
-        "timezone": "المنطقة الزمنية",
         "metalPriceSource": "مصدر سعر المعادن",
-        "kycProvider": "مزود التحقق",
-        "launchDate": "تاريخ الإطلاق",
         "waitlist": "قائمة الانتظار",
         "code": "الرمز",
         "dialCode": "رمز الاتصال",
@@ -1135,6 +1132,7 @@
           "runningTotal": "الإجمالي"
         },
         "Table": {
+          "name": "الاسم",
           "contact": "التواصل",
           "signedUp": "تاريخ التسجيل",
           "accountType": "نوع الحساب",

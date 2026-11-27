@@ -93,12 +93,6 @@ export type Country = {
   terms_page_id?: number | null;
   // People waiting for a "Coming soon" country
   waitlist_count?: number | null;
-  // Settings → Countries columns the API doesn't send yet
-  // IANA, e.g. "Asia/Dubai"
-  timezone?: string | null;
-  kyc_provider?: string | null;
-  // ISO date
-  launch_date?: string | null;
   name: {
     en: string;
     ar: string;
@@ -141,14 +135,14 @@ export type City = {
 // One person on a country's waitlist (GET /countries/{id}/waitlist)
 export type WaitlistEntry = {
   id: number;
-  // "user"; stores have another value (not seen from the API yet)
+  // "user" | "merchant"
   type: string;
   // `type` in the request's language
   type_label?: string | null;
   name?: string | null;
+  // Merchants only
   shop_name?: string | null;
-  // Always null so far; a name or a city object
-  city?: string | { name: { en: string; ar: string } } | null;
+  city?: string | null;
   phone?: string | null;
   email?: string | null;
   locale?: string | null;

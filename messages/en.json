@@ -1105,10 +1105,7 @@
         "currency": "Currency",
         "vat": "VAT %",
         "rounding": "Rounding",
-        "timezone": "Timezone",
         "metalPriceSource": "Metal price source",
-        "kycProvider": "KYC provider",
-        "launchDate": "Launch date",
         "waitlist": "Waitlist",
         "code": "Code",
         "dialCode": "Dial code",
@@ -1135,6 +1132,7 @@
           "runningTotal": "Total"
         },
         "Table": {
+          "name": "Name",
           "contact": "Contact",
           "signedUp": "Signed up",
           "accountType": "Account type",

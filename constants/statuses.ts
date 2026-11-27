@@ -24,10 +24,9 @@ export const STATUS_TONES = {
   open: "success",
   closed: "neutral",
   delayed: "warning",
-  // Waitlist account type. Only "user" seen from the API so far
+  // Waitlist account type
   user: "neutral",
   merchant: "warning",
-  store: "warning",
 } as const satisfies Record<string, StatusTone>;
 
 export type KnownStatus = keyof typeof STATUS_TONES;

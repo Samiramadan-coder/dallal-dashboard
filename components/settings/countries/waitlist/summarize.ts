@@ -45,7 +45,7 @@ export function summarizeWaitlist(
 
   for (const entry of entries) {
     const joined = Date.parse(entry.created_at);
-    if (entry.type !== "user") stores++;
+    if (entry.type === "merchant") stores++;
     if (now - joined <= 7 * DAY_MS) lastWeek++;
 
     const key = dayOf.format(joined);
