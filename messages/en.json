@@ -215,11 +215,6 @@
     }
   },
   "Countries": {
-    "switcher": {
-      "label": "Countries pages",
-      "countries": "Countries",
-      "waitlist": "Waitlist"
-    },
     "AddCountry": "Add Country",
     "AddCountryDescription": "Fill in the details to add a new country.",
     "errorOccurred": "An error occurred. Please try again.",
@@ -262,17 +257,15 @@
     "EditCountry": "Edit Country",
     "EditCountryDescription": "Update the country details.",
     "Cities": {
-      "show": "Show cities",
-      "hide": "Hide cities",
+      "view": "Cities",
+      "subtitle": "Cities of {country}",
       "empty": "No cities in this country yet.",
       "inactive": "Inactive",
-      "loadFailed": "Couldn't load cities.",
       "active": "Active",
       "Table": {
         "name": "City",
         "coordinates": "Coordinates",
-        "status": "Status",
-        "actions": "Actions"
+        "status": "Status"
       },
       "add": "Add city",
       "addDescription": "Add a city to this country and set its location.",

@@ -4,26 +4,19 @@ import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
-import {
-  ChevronDown,
-  GlobeIcon,
-  PencilIcon,
-  Trash2Icon,
-} from "lucide-react";
+import { GlobeIcon, MapPinIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { cn } from "@/lib/utils";
+import { useRouter } from "@/i18n/navigation";
 import { deleteCountry } from "@/lib/actions/countries";
 import type { Country } from "@/types/countries";
 import type { Can } from "@/types/roles";
 import type { Locale, Pagination } from "@/types/shared";
-import { Button } from "@/components/ui/button";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
-import CitiesPanel from "./cities-panel";
 import CreateEdit from "./create-edit";
 
 export default function DataPreview({
@@ -39,10 +32,14 @@ export default function DataPreview({
   const locale = useLocale() as Locale;
   const t = useTranslations("Countries");
   const tCommon = useTranslations("Common");
+  const router = useRouter();
 
   // Same pattern as the admins table: a fresh form per opening, kept
   // mounted while it closes
-  const [editing, setEditing] = useState<{ country: Country; opening: number }>();
+  const [editing, setEditing] = useState<{
+    country: Country;
+    opening: number;
+  }>();
   const [editOpen, setEditOpen] = useState(false);
   const [deleting, setDeleting] = useState<Country>();
 
@@ -63,41 +60,20 @@ export default function DataPreview({
         enableSorting: true,
         enableHiding: false,
         meta: { className: "min-w-48" },
-        cell: ({ row, table }) => {
-          const expanded = row.getIsExpanded();
-          return (
-            <span className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                aria-expanded={expanded}
-                aria-controls={table.options.meta?.expandedPanelId?.(row.id)}
-                aria-label={expanded ? t("Cities.hide") : t("Cities.show")}
-                onClick={row.getToggleExpandedHandler()}
-                className="-ms-1.5 text-muted-foreground hover:text-foreground"
-              >
-                <ChevronDown
-                  className={cn(
-                    "transition-transform",
-                    // Points toward the text when closed, down when open
-                    !expanded && "-rotate-90 rtl:rotate-90",
-                  )}
-                />
-              </Button>
-              <Image
-                src={row.original.flag}
-                alt=""
-                width={20}
-                height={14}
-                className="h-3.5 w-5 rounded-xs object-cover"
-              />
-              <span className="font-semibold text-foreground">
-                {row.original.name[locale]}
-              </span>
+        cell: ({ row }) => (
+          <span className="flex items-center gap-2">
+            <Image
+              src={row.original.flag}
+              alt=""
+              width={20}
+              height={14}
+              className="h-3.5 w-5 rounded-xs object-cover"
+            />
+            <span className="font-semibold text-foreground">
+              {row.original.name[locale]}
             </span>
-          );
-        },
+          </span>
+        ),
       },
       {
         accessorKey: "code",
@@ -132,7 +108,13 @@ export default function DataPreview({
   );
 
   const rowActions = useMemo(() => {
-    const actions: DataTableRowAction<Country>[] = [];
+    const actions: DataTableRowAction<Country>[] = [
+      {
+        label: t("Cities.view"),
+        icon: MapPinIcon,
+        onSelect: (country) => router.push(`/countries/${country.id}/cities`),
+      },
+    ];
     if (can.edit) {
       // Editing includes turning the country on or off
       actions.push({
@@ -151,7 +133,7 @@ export default function DataPreview({
       });
     }
     return actions;
-  }, [can.edit, can.delete, tCommon, openEdit]);
+  }, [can.edit, can.delete, t, tCommon, openEdit, router]);
 
   async function remove(reason: string) {
     if (!deleting) return false;
@@ -173,15 +155,6 @@ export default function DataPreview({
         columns={columns}
         getRowId={(country) => String(country.id)}
         rowActions={rowActions}
-        renderExpanded={(country) => (
-          <div className="ps-8">
-            <CitiesPanel
-              countryId={country.id}
-              expectedCount={country.cities_count}
-              canEdit={can.edit}
-            />
-          </div>
-        )}
         emptyState={
           <EmptyState
             icon={GlobeIcon}

@@ -2,23 +2,21 @@
 
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
 import Switch from "@/components/form/switch";
+import AddButton from "@/components/form/add-button";
 import LocationPicker, {
   type LocationValue,
 } from "@/components/form/location-picker";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import { createCity, updateCity } from "@/lib/actions/cities";
 import { City, CityFormValues, citySchema } from "@/types/countries";
-
 
 const EMPTY = {
   name: { en: "", ar: "" },
@@ -47,13 +45,13 @@ type CreateEditCityProps = {
   countryId: number;
   // Edit mode when given
   city?: City;
-  // Replaces the default "Add city" button
-  trigger?: React.ReactNode;
+  // Defaults to the "Add city" button; null for a dialog opened only
+  // through `open` (e.g. from the cities table's row menu)
+  trigger?: React.ReactNode | null;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   // Where the map opens before a point is picked, e.g. an existing city
   mapCenter: LocationValue;
-  // The saved city, when known. Adding without one means the list should
-  // reload, since the new city's id is unknown
-  onSaved: (city?: City) => void;
 };
 
 export default function CreateEditCity({
@@ -61,13 +59,20 @@ export default function CreateEditCity({
   city,
   trigger,
   mapCenter,
-  onSaved,
+  open: controlledOpen,
+  onOpenChange,
 }: CreateEditCityProps) {
   const t = useTranslations("Countries.Cities");
   const tCountries = useTranslations("Countries");
   const tCommon = useTranslations("Common");
   const form = useRef<HTMLFormElement>(null);
-  const [open, setOpen] = useState(false);
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const open = controlledOpen ?? uncontrolledOpen;
+
+  function setOpen(next: boolean) {
+    setUncontrolledOpen(next);
+    onOpenChange?.(next);
+  }
   const isEdit = Boolean(city);
 
   const {
@@ -107,8 +112,7 @@ export default function CreateEditCity({
       result.data.message ||
         tCommon(isEdit ? "UpdatedSuccessfully" : "CreatedSuccessfully"),
     );
-    // Edit: what was sent is what's saved, even if the API returns nothing
-    onSaved(result.data.city ?? (city && { ...city, ...values }));
+    // The action's updateTag re-renders the cities page with the saved city
     setOpen(false);
   };
 
@@ -122,15 +126,10 @@ export default function CreateEditCity({
         if (value) reset(toFormValues(city));
       }}
     >
-      {trigger ? (
+      {trigger === null ? null : trigger ? (
         <DialogTrigger asChild>{trigger}</DialogTrigger>
       ) : (
-        <DialogTrigger asChild>
-          <Button variant="outline" size="sm" className="text-xs">
-            <Plus className="size-3" />
-            {t("add")}
-          </Button>
-        </DialogTrigger>
+        <AddButton label={t("add")} />
       )}
 
       <DialogContent

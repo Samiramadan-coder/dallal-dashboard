@@ -215,11 +215,6 @@
     }
   },
   "Countries": {
-    "switcher": {
-      "label": "صفحات الدول",
-      "countries": "الدول",
-      "waitlist": "قائمة الانتظار"
-    },
     "errorOccurred": "حدث خطأ. يرجى المحاولة مرة أخرى.",
     "Table": {
       "name": "الاسم",
@@ -260,17 +255,15 @@
     "EditCountry": "تعديل الدولة",
     "EditCountryDescription": "حدّث بيانات الدولة.",
     "Cities": {
-      "show": "عرض المدن",
-      "hide": "إخفاء المدن",
+      "view": "المدن",
+      "subtitle": "مدن {country}",
       "empty": "لا توجد مدن في هذه الدولة بعد.",
       "inactive": "غير نشطة",
-      "loadFailed": "تعذر تحميل المدن.",
       "active": "نشطة",
       "Table": {
         "name": "المدينة",
         "coordinates": "الإحداثيات",
-        "status": "الحالة",
-        "actions": "الإجراءات"
+        "status": "الحالة"
       },
       "add": "إضافة مدينة",
       "addDescription": "أضف مدينة لهذه الدولة وحدد موقعها.",

@@ -1,11 +1,11 @@
 import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
-import type { Country } from "@/types/countries";
+import type { City, Country } from "@/types/countries";
 import type { ApiResponse, Pagination } from "@/types/shared";
 
 // One page of countries for the countries table; `query` is its page and
-// sort (see components/countries/countries/search-params). Mutations in
+// sort (see components/countries/search-params). Mutations in
 // lib/actions/countries.ts and lib/actions/cities.ts refresh the tag
 export async function getCountries(query: QueryParams) {
   const response = await api.get<
@@ -16,4 +16,15 @@ export async function getCountries(query: QueryParams) {
   });
 
   return { countries: response.data.data, pagination: response.data.meta };
+}
+
+// Every city of a country for /countries/[country]/cities; the API doesn't
+// paginate them. Mutations in lib/actions/cities.ts refresh the tag
+export async function getCountryCities(countryId: number) {
+  const response = await api.get<ApiResponse<City[]>>(
+    `/api/v1/admin/countries/${countryId}/cities`,
+    { next: { tags: ["cities"] } },
+  );
+
+  return response.data;
 }
