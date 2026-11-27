@@ -78,7 +78,6 @@ export type Country = {
   // Settings → Countries columns the API doesn't send yet
   // IANA, e.g. "Asia/Dubai"
   timezone?: string | null;
-  metal_price_source?: string | null;
   kyc_provider?: string | null;
   // ISO date
   launch_date?: string | null;

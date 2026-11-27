@@ -1,7 +1,8 @@
 import type { SearchParams } from "nuqs/server";
 
 import { getCountries } from "@/lib/countries";
-import { requirePageAccess } from "@/lib/permissions";
+import { getMetalSources } from "@/lib/metal-prices";
+import { hasPermission, requirePageAccess } from "@/lib/permissions";
 import CreateEdit from "@/components/settings/countries/create-edit";
 import DataPreview from "@/components/settings/countries/data-preview";
 import {
@@ -17,10 +18,24 @@ export default async function Page({
   const params = await loadCountriesSearchParams(searchParams);
 
   // 403 without countries.view (the layout only checks settings.view)
-  const [{ can }, { countries, pagination }] = await Promise.all([
+  const [{ admin, can }, { countries, pagination }] = await Promise.all([
     requirePageAccess("countries"),
     getCountries(countriesApiQuery(params)),
   ]);
+
+  // Names for the countries' gold_price_source_id. The sources endpoint
+  // needs metal_prices.view; without it the column shows "Not set"
+  const priceSources: Record<number, string> = hasPermission(
+    admin.permissions,
+    "metal_prices.view",
+  )
+    ? Object.fromEntries(
+        (await getMetalSources()).sources.map((source) => [
+          source.id,
+          source.reference_name || source.type_label,
+        ]),
+      )
+    : {};
 
   return (
     <div className="flex flex-col gap-3">
@@ -30,7 +45,12 @@ export default async function Page({
         </div>
       )}
 
-      <DataPreview countries={countries} meta={pagination} can={can} />
+      <DataPreview
+        countries={countries}
+        meta={pagination}
+        can={can}
+        priceSources={priceSources}
+      />
     </div>
   );
 }

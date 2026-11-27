@@ -35,9 +35,12 @@ export default function DataPreview({
   countries,
   meta,
   can,
+  priceSources,
 }: {
   countries: Country[];
   meta: Pagination;
+  // Gold price source names by id (GET /metal-sources)
+  priceSources: Record<number, string>;
   // Hides actions the admin may not use; the API rejects them anyway
   can: Can<"countries">;
 }) {
@@ -150,9 +153,13 @@ export default function DataPreview({
           ),
       },
       {
-        accessorKey: "metal_price_source",
+        id: "price_source",
+        accessorFn: (country) =>
+          country.gold_price_source_id == null
+            ? undefined
+            : priceSources[country.gold_price_source_id],
         header: t("Table.metalPriceSource"),
-        cell: ({ row }) => row.original.metal_price_source || notSet,
+        cell: ({ getValue }) => getValue<string | undefined>() || notSet,
       },
       {
         accessorKey: "kyc_provider",
@@ -204,7 +211,7 @@ export default function DataPreview({
         cell: ({ row }) => row.original.cities_count ?? "—",
       },
     ];
-  }, [t, locale, format]);
+  }, [t, locale, format, priceSources]);
 
   const rowActions = useMemo(() => {
     const actions: DataTableRowAction<Country>[] = [
