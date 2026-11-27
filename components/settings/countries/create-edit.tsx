@@ -21,10 +21,14 @@ import {
   type CountrySettingsFormValues,
   countrySettingsSchema,
   isCountryStatus,
+  type PriceSourceOption,
 } from "@/types/countries";
 
 type CreateEditProps = {
   country?: Country;
+  // Choices for the gold price source; the field is hidden when empty
+  // (the admin can't read GET /metal-sources)
+  priceSources?: PriceSourceOption[];
   // Defaults to the "Add country" button; null for a dialog opened only
   // through `open` (e.g. from the countries table's row menu)
   trigger?: React.ReactNode | null;
@@ -34,6 +38,7 @@ type CreateEditProps = {
 
 export default function CreateEdit({
   country,
+  priceSources = [],
   trigger,
   open: controlledOpen,
   onOpenChange,
@@ -64,6 +69,11 @@ export default function CreateEdit({
       code: country?.code ?? "",
       // Number(): the API may send decimals as strings
       vat_rate: country?.vat_rate == null ? NaN : Number(country.vat_rate),
+      currency: country?.currency ?? "",
+      rounding_step:
+        country?.rounding_step == null ? NaN : Number(country.rounding_step),
+      gold_price_source_id: country?.gold_price_source_id ?? null,
+      sort: country?.sort ?? NaN,
       name: country?.name ?? { en: "", ar: "" },
       // A new country waits for its launch; an unknown API status must
       // be picked again
@@ -84,6 +94,7 @@ export default function CreateEdit({
     const result = await saveCountry(
       toFormData({
         ...data,
+        currency: data.currency.toUpperCase(),
         is_active: data.status !== "disabled",
         // Only a newly picked file is uploaded; the current flag (its URL)
         // stays as it is
@@ -186,13 +197,16 @@ export default function CreateEdit({
               label={t("Fields.Code.label")}
               error={errors.code}
             >
+              {/* Fixed once the country exists: its dial code and
+                  everything keyed on it come from the code */}
               <Input
                 {...register("code")}
                 {...fieldA11yProps("code", errors.code)}
                 type="text"
                 dir="ltr"
+                readOnly={isEdit}
                 placeholder={t("Fields.Code.placeholder")}
-                className="h-10 bg-background uppercase"
+                className="h-10 bg-background uppercase read-only:cursor-not-allowed read-only:bg-muted read-only:text-muted-foreground"
               />
             </LabeledField>
 
@@ -222,6 +236,80 @@ export default function CreateEdit({
                   %
                 </span>
               </div>
+            </LabeledField>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <LabeledField
+              required
+              id="currency"
+              label={t("Fields.Currency.label")}
+              error={errors.currency}
+            >
+              <Input
+                {...register("currency")}
+                {...fieldA11yProps("currency", errors.currency)}
+                type="text"
+                dir="ltr"
+                maxLength={3}
+                placeholder={t("Fields.Currency.placeholder")}
+                className="h-10 bg-background uppercase"
+              />
+            </LabeledField>
+
+            <LabeledField
+              required
+              id="rounding-step"
+              label={t("Fields.Rounding.label")}
+              tip={t("Fields.Rounding.hint")}
+              error={errors.rounding_step}
+            >
+              <Input
+                {...register("rounding_step", { valueAsNumber: true })}
+                {...fieldA11yProps("rounding-step", errors.rounding_step)}
+                type="number"
+                inputMode="decimal"
+                min={0}
+                step="any"
+                dir="ltr"
+                placeholder={t("Fields.Rounding.placeholder")}
+                className="h-10 bg-background tabular-nums"
+              />
+            </LabeledField>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            {priceSources.length > 0 && (
+              <NormalFormSelect<CountrySettingsFormValues>
+                name="gold_price_source_id"
+                control={control}
+                label={t("Fields.PriceSource.label")}
+                placeholder={t("Fields.PriceSource.placeholder")}
+                dir={locale === "ar" ? "rtl" : "ltr"}
+                options={priceSources.map((source) => ({
+                  value: source.id,
+                  label: `${source.country} · ${source.name}`,
+                }))}
+              />
+            )}
+
+            <LabeledField
+              required
+              id="sort"
+              label={t("Fields.Sort.label")}
+              error={errors.sort}
+            >
+              <Input
+                {...register("sort", { valueAsNumber: true })}
+                {...fieldA11yProps("sort", errors.sort)}
+                type="number"
+                inputMode="numeric"
+                min={0}
+                step={1}
+                dir="ltr"
+                placeholder={t("Fields.Sort.placeholder")}
+                className="h-10 bg-background tabular-nums"
+              />
             </LabeledField>
           </div>
 

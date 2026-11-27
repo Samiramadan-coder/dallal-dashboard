@@ -252,6 +252,29 @@
         "placeholder": "e.g. 5",
         "required": "VAT is required (0 if none)",
         "invalid": "VAT must be between 0 and 100"
+      },
+      "Currency": {
+        "label": "Currency",
+        "placeholder": "e.g. AED",
+        "required": "Currency is required",
+        "invalid": "Use the 3-letter currency code, e.g. AED"
+      },
+      "Rounding": {
+        "label": "Rounding step",
+        "placeholder": "e.g. 5",
+        "hint": "Prices round to the nearest multiple of this, e.g. 5 for AED, 1 for KWD.",
+        "required": "Rounding step is required",
+        "invalid": "Rounding step must be more than 0"
+      },
+      "PriceSource": {
+        "label": "Gold price source",
+        "placeholder": "Choose a source"
+      },
+      "Sort": {
+        "label": "Order",
+        "placeholder": "e.g. 1",
+        "required": "Order is required",
+        "invalid": "Order must be a whole number, 0 or more"
       }
     },
     "EditCountry": "Edit Country",

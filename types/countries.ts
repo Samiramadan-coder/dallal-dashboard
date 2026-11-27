@@ -51,6 +51,22 @@ export const countrySettingsSchema = (t: T) =>
         .number({ error: t("Fields.Vat.required") })
         .min(0, t("Fields.Vat.invalid"))
         .max(100, t("Fields.Vat.invalid")),
+      // ISO 4217, e.g. "AED"
+      currency: z
+        .string()
+        .trim()
+        .min(1, t("Fields.Currency.required"))
+        .regex(/^[A-Za-z]{3}$/, t("Fields.Currency.invalid")),
+      // Prices round to the nearest step, e.g. 5 AED or 1 KWD
+      rounding_step: z
+        .number({ error: t("Fields.Rounding.required") })
+        .positive(t("Fields.Rounding.invalid")),
+      // An id from GET /metal-sources; optional for a new country
+      gold_price_source_id: z.number().int().nullish(),
+      sort: z
+        .number({ error: t("Fields.Sort.required") })
+        .int(t("Fields.Sort.invalid"))
+        .min(0, t("Fields.Sort.invalid")),
     });
 
 export type CountrySettingsFormValues = z.infer<
@@ -71,6 +87,8 @@ export type Country = {
   // VAT percent, e.g. 5
   vat_rate?: number | string | null;
   rounding_step?: number | null;
+  // Order in lists
+  sort?: number;
   gold_price_source_id?: number | null;
   terms_page_id?: number | null;
   // People waiting for a "Coming soon" country
@@ -150,4 +168,13 @@ export type IdType = {
   available: boolean;
   // Offered to users
   enabled: boolean;
+};
+
+// A gold price source to pick for a country (from GET /metal-sources)
+export type PriceSourceOption = {
+  id: number;
+  // reference_name, or type_label when there's none
+  name: string;
+  // The country the source was set up for
+  country: string;
 };

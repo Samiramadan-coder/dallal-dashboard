@@ -17,7 +17,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
 import { deleteCountry } from "@/lib/actions/countries";
-import type { Country } from "@/types/countries";
+import type { Country, PriceSourceOption } from "@/types/countries";
 import type { Can } from "@/types/roles";
 import type { Locale, Pagination } from "@/types/shared";
 import DataTable from "@/components/common/data-table/data-table";
@@ -39,8 +39,9 @@ export default function DataPreview({
 }: {
   countries: Country[];
   meta: Pagination;
-  // Gold price source names by id (GET /metal-sources)
-  priceSources: Record<number, string>;
+  // Gold price sources (GET /metal-sources); empty without
+  // metal_prices.view
+  priceSources: PriceSourceOption[];
   // Hides actions the admin may not use; the API rejects them anyway
   can: Can<"countries">;
 }) {
@@ -80,6 +81,11 @@ export default function DataPreview({
     }));
     setEditOpen(true);
   }, []);
+
+  const sourceNames = useMemo(
+    () => new Map(priceSources.map((source) => [source.id, source.name])),
+    [priceSources],
+  );
 
   const columns = useMemo<ColumnDef<Country>[]>(() => {
     const notSet = <span className="text-muted-foreground">{t("notSet")}</span>;
@@ -157,7 +163,7 @@ export default function DataPreview({
         accessorFn: (country) =>
           country.gold_price_source_id == null
             ? undefined
-            : priceSources[country.gold_price_source_id],
+            : sourceNames.get(country.gold_price_source_id),
         header: t("Table.metalPriceSource"),
         cell: ({ getValue }) => getValue<string | undefined>() || notSet,
       },
@@ -211,7 +217,7 @@ export default function DataPreview({
         cell: ({ row }) => row.original.cities_count ?? "—",
       },
     ];
-  }, [t, locale, format, priceSources]);
+  }, [t, locale, format, sourceNames]);
 
   const rowActions = useMemo(() => {
     const actions: DataTableRowAction<Country>[] = [
@@ -312,6 +318,7 @@ export default function DataPreview({
 
       {editing && (
         <CreateEdit
+          priceSources={priceSources}
           key={`${editing.country.id}-${editing.opening}`}
           country={editing.country}
           trigger={null}
