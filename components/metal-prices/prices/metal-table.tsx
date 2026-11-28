@@ -2,8 +2,9 @@
 
 import { useMemo } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 
+import { dynamicMessages } from "@/lib/dynamic-messages";
 import DataTable from "@/components/common/data-table/data-table";
 import type { GradePrice, Metal } from "@/types/metal-prices";
 import type { PriceUnit } from "@/constants/metal-prices";
@@ -28,7 +29,12 @@ export default function MetalTable({
   action?: React.ReactNode;
 }) {
   const t = useTranslations("MetalPrices.prices");
+  // Keyed by the API's `source`, which isn't known at build time
+  const tSources = dynamicMessages(useTranslations("MetalPrices.prices.sources"));
   const format = useFormatter();
+  // relativeTime needs a reference time; ticks every minute so
+  // "5 minutes ago" stays right
+  const now = useNow({ updateInterval: 60_000 });
 
   const money = (amount: number, currency: string) =>
     format.number(amount, { style: "currency", currency });
@@ -80,8 +86,37 @@ export default function MetalTable({
           </span>
         ),
       },
+      {
+        id: "updated",
+        header: t("table.updated"),
+        cell: ({ row }) => {
+          const pricedAt = new Date(row.original.pricedAt);
+          return (
+            // "5 minutes ago" can tick over between server and browser render
+            <time
+              dateTime={row.original.pricedAt}
+              title={format.dateTime(pricedAt, {
+                dateStyle: "medium",
+                timeStyle: "short",
+              })}
+              suppressHydrationWarning
+            >
+              {format.relativeTime(pricedAt, now)}
+            </time>
+          );
+        },
+      },
+      {
+        id: "source",
+        header: t("table.source"),
+        // The API's own value when it sends one the dashboard doesn't know
+        cell: ({ row }) =>
+          tSources.has(row.original.source)
+            ? tSources(row.original.source)
+            : row.original.source,
+      },
     ];
-  }, [t, format, unit]);
+  }, [t, tSources, format, unit, now]);
 
   // "Feed price (pure)" is the base price of the purest grade (24K, 999):
   // it has no alloy, so it is the metal's own price. The API only gives the

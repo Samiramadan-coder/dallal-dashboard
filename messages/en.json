@@ -736,11 +736,24 @@
       "prices": "Prices",
       "heldForReview": "Held for review",
       "marginHours": "Margins and hours",
-      "historyLogs": "History and log"
+      "historyLogs": "History and log",
+      "heldCount": "{count, plural, one {# price waiting} other {# prices waiting}}"
     },
     "heldForReview": {
       "note": "When the feed moves a price by more than {percent}% at once, it is not published. The site keeps the previous price until you approve or reject the move.",
       "empty": "Nothing is held. Every price from the feed is live.",
+      "confirm": {
+        "button": "Confirm",
+        "title": "Publish this price?",
+        "description": "{label} in {market} goes live at {price} per gram and replaces the current price.",
+        "success": "Price published"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Reject this price?",
+        "description": "{label} in {market} at {price} per gram won't be published. The site keeps the current price.",
+        "success": "Price rejected"
+      },
       "table": {
         "metal": "Metal",
         "market": "Market",
@@ -765,13 +778,17 @@
         "marketClosed": "Market closed",
         "delayed": "Delayed",
         "delayedHint": "The feed has not updated within its refresh interval",
-        "delayedNote": "The site shows “Prices may be delayed” until the feed updates."
+        "delayedNote": "The site shows “Prices may be delayed” until the feed updates.",
+        "source": "Price source:",
+        "lastError": "Last feed error: {error}"
       },
       "table": {
         "grade": "Grade",
         "basePrice": "Base price",
         "margin": "Margin",
-        "sitePrice": "Site price {unit}"
+        "sitePrice": "Site price {unit}",
+        "updated": "Last update",
+        "source": "Source"
       },
       "units": {
         "gram": "per gram",
@@ -813,7 +830,22 @@
           }
         }
       },
-      "noSources": "No country has a price source yet."
+      "noSources": "No country has a price source yet.",
+      "sources": {
+        "provider": "Feed",
+        "manual": "Manual"
+      },
+      "history": {
+        "title": "Last 30 days",
+        "subtitle": "{grade}, {unit}",
+        "grade": "Grade",
+        "change": "Change",
+        "high": "High",
+        "low": "Low",
+        "empty": "No price history for this grade yet.",
+        "date": "Date",
+        "price": "Price"
+      }
     }
   },
   "Cms": {

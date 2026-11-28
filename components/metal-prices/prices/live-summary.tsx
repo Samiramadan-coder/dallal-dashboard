@@ -5,7 +5,7 @@ import EmptyState from "@/components/reusable/empty-state";
 import InfoTip from "@/components/reusable/info-tip";
 import StatusBadge from "@/components/reusable/status-badge";
 
-import type { GradePrice } from "@/types/metal-prices";
+import type { GradePrice, MetalSource } from "@/types/metal-prices";
 import { HEADLINE_GOLD_KARATS, type PriceUnit } from "@/constants/metal-prices";
 
 // The prices a visitor sees first (gold 24K and 22K), and whether the
@@ -17,12 +17,15 @@ export default function LiveSummary({
   prices,
   marketOpen,
   delayed,
+  source,
 }: {
   countryName: string;
   unit: PriceUnit;
   prices: GradePrice[];
   marketOpen: boolean;
   delayed: boolean;
+  // Where the country's prices come from (GET /metal-sources)
+  source: Pick<MetalSource, "type_label" | "reference_name" | "last_error">;
 }) {
   const t = useTranslations("MetalPrices.prices");
   const format = useFormatter();
@@ -43,6 +46,14 @@ export default function LiveSummary({
             country: countryName,
             unit: t(`units.${unit}`),
           })}
+        </p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {t("summary.source")}{" "}
+          <span className="font-semibold text-foreground">
+            {source.type_label}
+          </span>
+          {/* Local reference sources name the market they follow */}
+          {source.reference_name && ` · ${source.reference_name}`}
         </p>
       </div>
 
@@ -92,6 +103,16 @@ export default function LiveSummary({
 
       {delayed && (
         <p className="text-xs text-primary">{t("summary.delayedNote")}</p>
+      )}
+
+      {/* The feed's last failure, as the API reported it */}
+      {source.last_error && (
+        <p
+          role="alert"
+          className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive"
+        >
+          {t("summary.lastError", { error: source.last_error })}
+        </p>
       )}
     </section>
   );

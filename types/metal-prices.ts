@@ -4,9 +4,13 @@ import type { ApiResponse, Pagination, T } from "./shared";
 
 export type Metal = "gold" | "silver" | "platinum";
 
-// The only values GET /prices accepts in ?status=. There is no "held" one
-// yet, see fetchHeldPrices in lib/metal-prices
-export type PriceStatus = "published" | "rejected" | "superseded";
+// GET /prices ?status=. "pending_confirmation": a feed move above the guard
+// percent, held until an admin confirms or rejects it
+export type PriceStatus =
+  | "published"
+  | "pending_confirmation"
+  | "rejected"
+  | "superseded";
 
 // One price per gram for a market, as returned by GET /api/v1/admin/prices.
 // The endpoint keeps every price ever fetched, newest first
@@ -30,7 +34,7 @@ export type MetalPrice = {
   change_pct: number | null;
   // World price in USD per troy ounce the row was computed from
   spot_usd_oz: number;
-  // "provider" for the feed
+  // "provider" for the feed, "manual" for an admin override
   source: string;
   status: PriceStatus;
   status_label: string;
@@ -96,6 +100,10 @@ export type GradePrice = {
   margin: number;
   // What the site shows
   siteAmount: number;
+  // When the live price was set (ISO 8601) and by what: "provider" for
+  // the feed, "manual" for an override
+  pricedAt: string;
+  source: string;
 };
 
 // "Set manual price" form: replaces the feed price of one grade until it
@@ -129,3 +137,23 @@ export type ManualPricePayload = {
   // ISO 8601; left out for no expiry
   expires_at?: string;
 };
+
+// One grade's price over time, from GET /api/v1/prices/history. Amounts are
+// per gram; the API sends one point per day (the day's last price)
+export type PriceHistory = {
+  country: string;
+  currency: string;
+  metal: Metal;
+  karat: string;
+  // Localized by Accept-Language, e.g. "Gold 21K"
+  label: string;
+  // Move from the first point to the last, in percent; null without points
+  change_pct: number | null;
+  // Both null without points
+  high: { amount: number; currency: string } | null;
+  low: { amount: number; currency: string } | null;
+  // Oldest first; `at` is ISO 8601
+  points: { at: string; price: number }[];
+};
+
+export type PriceHistoryResponse = ApiResponse<PriceHistory>;

@@ -3,10 +3,13 @@ import "server-only";
 import type {
   GradePrice,
   HeldPriceRow,
+  Metal,
   MetalPrice,
   MetalPricesResponse,
   MetalSource,
   MetalSourcesResponse,
+  PriceHistory,
+  PriceHistoryResponse,
 } from "@/types/metal-prices";
 
 import { cache } from "react";
@@ -24,12 +27,19 @@ export const getMetalSources = cache(async () => {
   return response.data;
 });
 
-// Feed moves above the guard percent, waiting for an admin to approve or
-// reject them.
-// TODO: the API has no listing for held prices yet: /prices only accepts
-// status published | rejected | superseded. Fetch them here once it does
-async function fetchHeldPrices(): Promise<MetalPrice[]> {
-  return [];
+// Feed moves above the guard percent, waiting for an admin to confirm or
+// reject them. Only a few at a time, so one page of 100 holds them all.
+// Cached per request: the layout counts them for the tab badge
+const fetchHeldPrices = cache(async (): Promise<MetalPrice[]> => {
+  const response = await api.get<MetalPricesResponse>("/api/v1/admin/prices", {
+    query: { status: "pending_confirmation", per_page: 100 },
+    next: { tags: ["metal-prices"] },
+  });
+  return response.data.data;
+});
+
+export async function getHeldCount(): Promise<number> {
+  return (await fetchHeldPrices()).length;
 }
 
 export async function getHeldPrices(): Promise<HeldPriceRow[]> {
@@ -83,6 +93,8 @@ export async function getCountryPrices(
         baseAmount: siteAmount / (1 + margin / 100),
         margin,
         siteAmount,
+        pricedAt: price.priced_at,
+        source: price.source,
       };
     })
     .sort(
@@ -114,4 +126,40 @@ export function isSourceDelayed(
   if (!source.last_fetched_at) return true;
   const age = Date.now() - new Date(source.last_fetched_at).getTime();
   return age > refreshMinutes * 60_000;
+}
+
+// One grade's daily prices over the last month, per gram, for the chart
+export async function getPriceHistory(
+  countryCode: string,
+  metal: Metal,
+  karat: string,
+): Promise<PriceHistory> {
+  const response = await api.get<PriceHistoryResponse>(
+    "/api/v1/prices/history",
+    {
+      query: { country: countryCode, metal, karat, range: "1m" },
+      next: { tags: ["metal-prices"] },
+    },
+  );
+  return response.data;
+}
+
+// The same history in another weight unit
+export function historyToUnit(
+  history: PriceHistory,
+  unit: PriceUnit,
+): PriceHistory {
+  const grams = PRICE_UNITS[unit];
+  const scale = (money: PriceHistory["high"]) =>
+    money && { ...money, amount: money.amount * grams };
+
+  return {
+    ...history,
+    high: scale(history.high),
+    low: scale(history.low),
+    points: history.points.map((point) => ({
+      ...point,
+      price: point.price * grams,
+    })),
+  };
 }
