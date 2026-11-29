@@ -35,7 +35,7 @@ export default function AuditLogDetailsDrawer({
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const t = useTranslations("AuditLog.details");
-  const { actionLabel, subjectLabel, fieldLabel } = useAuditLabels();
+  const { actionLabel, logSubjectLabel, fieldLabel } = useAuditLabels();
   const [showUnchanged, setShowUnchanged] = useState(false);
 
   const fields = diffSnapshots(log.before, log.after);
@@ -179,7 +179,7 @@ export default function AuditLogDetailsDrawer({
         <Detail label={t("subject")}>
           <span className="flex flex-col">
             <span className="font-mono text-xs text-secondary">
-              {subjectLabel(log.subject_type)}
+              {logSubjectLabel(log)}
               {log.subject_id !== null && ` #${log.subject_id}`}
             </span>
             {name && (
@@ -200,6 +200,9 @@ export default function AuditLogDetailsDrawer({
               />
               {log.country.name[locale]}
             </span>
+          ) : log.country_id !== null ? (
+            // A role that can't list countries can't name it
+            <span className="font-mono text-xs">#{log.country_id}</span>
           ) : (
             t("allCountries")
           )}

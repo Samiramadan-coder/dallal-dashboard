@@ -11,8 +11,9 @@ export type AuditLog = {
   } | null;
   // "<subject>.<verb>", e.g. "admin.created", "role.updated"
   action: string;
-  // "admin" | "role" | …
-  subject_type: string;
+  // "admin" | "role" | …; null when the change isn't tied to one record
+  // (settings.updated, the global settings)
+  subject_type: string | null;
   subject_id: number | null;
   // Snapshots of the record around the change; null when it didn't exist
   before: Record<string, unknown> | null;

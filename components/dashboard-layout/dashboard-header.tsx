@@ -33,31 +33,36 @@ export default function DashboardHeader({
           title={t("sidebar.toggleExpand")}
         />
 
-        <Earth
-          className="hidden size-3.5 shrink-0 text-muted-foreground sm:block"
-          aria-hidden
-        />
-        <span className="hidden text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:inline">
-          {t("header.yourCountries")}
-        </span>
+        {/* Empty when the role can't list countries: no chip at all */}
+        {countries.length > 0 && (
+          <>
+            <Earth
+              className="hidden size-3.5 shrink-0 text-muted-foreground sm:block"
+              aria-hidden
+            />
+            <span className="hidden text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:inline">
+              {t("header.yourCountries")}
+            </span>
 
-        <ul className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
-          {countries.map((country) => (
-            <li
-              key={country.id}
-              title={locale === "ar" ? country.name.ar : country.name.en}
-              className="flex shrink-0 items-center gap-1 rounded-full bg-secondary/10 px-2 py-0.5 text-[11px] font-semibold text-secondary"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- tiny API-hosted flag */}
-              <img
-                src={country.flag}
-                alt=""
-                className="h-2.5 w-3.5 rounded-xs object-cover"
-              />
-              {country.code}
-            </li>
-          ))}
-        </ul>
+            <ul className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
+              {countries.map((country) => (
+                <li
+                  key={country.id}
+                  title={locale === "ar" ? country.name.ar : country.name.en}
+                  className="flex shrink-0 items-center gap-1 rounded-full bg-secondary/10 px-2 py-0.5 text-[11px] font-semibold text-secondary"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny API-hosted flag */}
+                  <img
+                    src={country.flag}
+                    alt=""
+                    className="h-2.5 w-3.5 rounded-xs object-cover"
+                  />
+                  {country.code}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
 
       <div className="flex shrink-0 items-center gap-1">

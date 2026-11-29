@@ -75,15 +75,23 @@ export function hasAuditLogFilters(filters: AuditLogFilters): boolean {
   return Object.values(filters).some((value) => value !== undefined);
 }
 
-// URL state → GET /api/v1/admin/audit-logs query
-export function auditLogApiQuery(params: AuditLogSearchParams) {
+// URL state → GET /api/v1/admin/audit-logs/export query: the filters and
+// sort, every matching entry rather than one page
+export function auditLogExportQuery(params: AuditLogSearchParams) {
   const filters = auditLogFilters(params);
   return {
     ...filters,
     // The API reads a bare date as midnight, which would leave the chosen
     // day out
     to: filters.to && `${filters.to} 23:59:59`,
-    ...paginationQuery(params),
     ...sortQuery(params),
+  };
+}
+
+// URL state → GET /api/v1/admin/audit-logs query
+export function auditLogApiQuery(params: AuditLogSearchParams) {
+  return {
+    ...auditLogExportQuery(params),
+    ...paginationQuery(params),
   };
 }

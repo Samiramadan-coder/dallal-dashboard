@@ -617,7 +617,8 @@
       "category_field": "حقل فئة",
       "market_rule": "قاعدة سوق",
       "metal_price": "سعر معدن",
-      "metal_price_override": "سعر يدوي"
+      "metal_price_override": "سعر يدوي",
+      "settings": "إعدادات عامة"
     },
     "actions": {
       "admin": {

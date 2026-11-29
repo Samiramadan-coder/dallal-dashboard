@@ -617,7 +617,8 @@
       "category_field": "Category field",
       "market_rule": "Market rule",
       "metal_price": "Metal price",
-      "metal_price_override": "Manual price"
+      "metal_price_override": "Manual price",
+      "settings": "General settings"
     },
     "actions": {
       "admin": {

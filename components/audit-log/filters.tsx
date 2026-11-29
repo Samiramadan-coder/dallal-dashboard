@@ -148,24 +148,30 @@ export default function AuditLogFilters({
         </SelectContent>
       </Select>
 
-      <Select
-        value={filters.country_id?.toString() ?? ALL}
-        onValueChange={(v) =>
-          void setParams({ country_id: idFromSelect(v), ...RESET_PAGE })
-        }
-      >
-        <SelectTrigger aria-label={t("country")} className={`${TRIGGER} w-40`}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
-          {countries.map((country) => (
-            <SelectItem key={country.id} value={country.id.toString()}>
-              {country.name[locale]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      {/* Empty when the role can't list countries: nothing to pick from */}
+      {countries.length > 0 && (
+        <Select
+          value={filters.country_id?.toString() ?? ALL}
+          onValueChange={(v) =>
+            void setParams({ country_id: idFromSelect(v), ...RESET_PAGE })
+          }
+        >
+          <SelectTrigger
+            aria-label={t("country")}
+            className={`${TRIGGER} w-40`}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
+            {countries.map((country) => (
+              <SelectItem key={country.id} value={country.id.toString()}>
+                {country.name[locale]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
 
       <DateRangeFilter
         label={t("dates")}

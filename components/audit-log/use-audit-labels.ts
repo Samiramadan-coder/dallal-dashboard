@@ -50,6 +50,12 @@ export function useAuditLabels() {
   return {
     actionLabel: (action: string) => label("actions", action),
     subjectLabel: (type: string) => label("subjects", type),
+    // A log's subject. Without a subject_type the action names it:
+    // "settings.updated" → "settings" ("General settings")
+    logSubjectLabel: (log: Pick<AuditLogRow, "subject_type" | "action">) => {
+      const type = log.subject_type ?? log.action.split(".")[0];
+      return type ? label("subjects", type) : "—";
+    },
     fieldLabel,
   };
 }

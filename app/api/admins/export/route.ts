@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { api } from "@/lib/api/client";
-import { toErrorResponse } from "@/lib/api/route";
+import { contentDisposition, toErrorResponse } from "@/lib/api/route";
 import {
   adminsApiQuery,
   loadAdminsSearchParams,
@@ -10,13 +10,6 @@ import {
 // TODO(backend): placeholder path until the export endpoint is agreed
 const BACKEND_EXPORT_PATH = "/api/v1/admin/admins/export";
 const FALLBACK_FILENAME = "admins.csv";
-
-// Both forms, so every browser keeps non-ASCII (Arabic) names:
-// filename="…" for old ones, filename*=UTF-8''… (RFC 6266) for the rest
-function contentDisposition(filename: string): string {
-  const ascii = filename.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
-  return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
-}
 
 // GET /admin/api/admins/export?status=…&search=…&sort=…
 // Reads the table's URL params the same way the page does, sends them to

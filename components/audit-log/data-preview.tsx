@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import type { ColumnDef } from "@tanstack/react-table";
 import { EyeIcon, ScrollTextIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -31,7 +32,8 @@ export default function DataPreview({
   const format = useFormatter();
   const t = useTranslations("AuditLog");
   const tCommon = useTranslations("Common");
-  const { actionLabel, subjectLabel } = useAuditLabels();
+  const { actionLabel, logSubjectLabel } = useAuditLabels();
+  const exportQuery = useSearchParams().toString();
 
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<AuditLogRow>();
@@ -99,7 +101,7 @@ export default function DataPreview({
           return (
             <span className="flex flex-col gap-0.5">
               <span className="font-mono text-xs text-secondary">
-                {subjectLabel(log.subject_type)}
+                {logSubjectLabel(log)}
                 {log.subject_id !== null && ` #${log.subject_id}`}
               </span>
               {name && (
@@ -129,6 +131,11 @@ export default function DataPreview({
               />
               {row.original.country.code}
             </span>
+          ) : row.original.country_id !== null ? (
+            // A role that can't list countries can't name it
+            <span className="font-mono text-xs">
+              #{row.original.country_id}
+            </span>
           ) : (
             t("allCountries")
           ),
@@ -143,7 +150,7 @@ export default function DataPreview({
         ),
       },
     ],
-    [t, format, locale, actionLabel, subjectLabel],
+    [t, format, locale, actionLabel, logSubjectLabel],
   );
 
   const open = (log: AuditLogRow) => {
@@ -173,6 +180,8 @@ export default function DataPreview({
         columns={columns}
         getRowId={(log) => String(log.id)}
         toolbar={toolbar}
+        // The same filters and sort as the table; the route drops the page
+        exportUrl={`/api/audit-logs/export${exportQuery ? `?${exportQuery}` : ""}`}
         rowActions={rowActions}
         onRowClick={open}
         emptyState={
