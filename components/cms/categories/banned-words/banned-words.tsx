@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
-import type { BannedWord } from "@/types/categories";
+import type { BannedWord, Category } from "@/types/categories";
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import { X } from "lucide-react";
@@ -24,7 +24,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-// "all" stands for words with no country, which apply everywhere
+// "all" stands for words with no country / no category, which apply to
+// every one
 type Scope = "all" | `${number}`;
 
 const ARABIC = /\p{Script=Arabic}/u;
@@ -32,25 +33,37 @@ const ARABIC = /\p{Script=Arabic}/u;
 // The API doesn't say which language a word is in; Arabic letters decide it
 const isArabic = (word: string) => ARABIC.test(word);
 
-// Words that send a listing to review, everywhere or in one country, split
-// into English and Arabic, and a box to test a title against them
+const toId = (scope: Scope) => (scope === "all" ? null : Number(scope));
+
+// Words that send a listing to review, everywhere or in one country and/or
+// one category, split into English and Arabic, and a box to test a title
 export default function BannedWords({
   words,
   countries: allCountries,
+  categories: allCategories,
 }: {
   words: BannedWord[];
   countries: Country[];
+  categories: Category[];
 }) {
   const t = useTranslations("Cms.categories.bannedWords");
   const locale = useLocale() as Locale;
   const id = useId();
-  const [scope, setScope] = useState<Scope>("all");
+  const [countryScope, setCountryScope] = useState<Scope>("all");
+  const [categoryScope, setCategoryScope] = useState<Scope>("all");
 
-  // Only live countries take listings
+  // Only live countries take listings, and only market listings are checked
   const countries = allCountries.filter((country) => country.status === "live");
-  const countryId = scope === "all" ? null : Number(scope);
+  const categories = [...allCategories]
+    .filter((category) => category.audience === "individual_market")
+    .sort((a, b) => a.sort - b.sort);
+  const countryId = toId(countryScope);
+  const categoryId = toId(categoryScope);
+  const scopeKey = `${countryScope}-${categoryScope}`;
 
-  const scoped = words.filter((word) => word.country_id === countryId);
+  const scoped = words.filter(
+    (word) => word.country_id === countryId && word.category_id === categoryId,
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -69,52 +82,84 @@ export default function BannedWords({
             <p className="text-sm text-muted-foreground">{t("description")}</p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <label
-              htmlFor={`${id}-scope`}
-              className="text-xs font-medium text-muted-foreground"
-            >
-              {t("scope")}
-            </label>
-            <Select
-              value={scope}
-              onValueChange={(value) => setScope(value as Scope)}
-            >
-              <SelectTrigger id={`${id}-scope`} className="h-9 w-48">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("allCountries")}</SelectItem>
-                {countries.map((country) => (
-                  <SelectItem key={country.id} value={String(country.id)}>
-                    <Image
-                      src={country.flag}
-                      alt=""
-                      width={16}
-                      height={12}
-                      className="h-3 w-4 rounded-xs object-cover"
-                    />
-                    {country.name[locale]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor={`${id}-scope`}
+                className="text-xs font-medium text-muted-foreground"
+              >
+                {t("scope")}
+              </label>
+              <Select
+                value={countryScope}
+                onValueChange={(value) => setCountryScope(value as Scope)}
+              >
+                <SelectTrigger id={`${id}-scope`} className="h-9 w-48">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("allCountries")}</SelectItem>
+                  {countries.map((country) => (
+                    <SelectItem key={country.id} value={String(country.id)}>
+                      <Image
+                        src={country.flag}
+                        alt=""
+                        width={16}
+                        height={12}
+                        className="h-3 w-4 rounded-xs object-cover"
+                      />
+                      {country.name[locale]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor={`${id}-category`}
+                className="text-xs font-medium text-muted-foreground"
+              >
+                {t("categoryScope")}
+              </label>
+              <Select
+                value={categoryScope}
+                onValueChange={(value) => setCategoryScope(value as Scope)}
+              >
+                <SelectTrigger id={`${id}-category`} className="h-9 w-48">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("allCategories")}</SelectItem>
+                  {categories.map((category) => (
+                    <SelectItem key={category.id} value={String(category.id)}>
+                      {category.name[locale]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </header>
 
-        {scope !== "all" && (
+        {scopeKey !== "all-all" && (
           <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
-            {t("scopeNote")}
+            {countryScope !== "all" && categoryScope !== "all"
+              ? t("scopeNoteBoth")
+              : countryScope !== "all"
+                ? t("scopeNote")
+                : t("scopeNoteCategory")}
           </p>
         )}
 
         <div className="grid gap-6 md:grid-cols-2">
           {(["en", "ar"] as const).map((lang) => (
             <WordList
-              // A fresh input per country, so a half-typed word doesn't move
-              key={`${scope}-${lang}`}
+              // A fresh input per scope, so a half-typed word doesn't move
+              key={`${scopeKey}-${lang}`}
               lang={lang}
               countryId={countryId}
+              categoryId={categoryId}
               words={scoped.filter((w) => isArabic(w.word) === (lang === "ar"))}
               taken={scoped.map((w) => w.word.toLowerCase())}
             />
@@ -131,11 +176,13 @@ export default function BannedWords({
 function WordList({
   lang,
   countryId,
+  categoryId,
   words,
   taken,
 }: {
   lang: "en" | "ar";
   countryId: number | null;
+  categoryId: number | null;
   words: BannedWord[];
   // Every word already in this scope, lowercased, to skip duplicates
   taken: string[];
@@ -159,7 +206,11 @@ function WordList({
 
     setSaving(true);
     setError(null);
-    const result = await createBannedWord({ word, country_id: countryId });
+    const result = await createBannedWord({
+      word,
+      country_id: countryId,
+      category_id: categoryId,
+    });
     setSaving(false);
 
     if (!result.ok) {

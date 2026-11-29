@@ -1036,7 +1036,9 @@
           "number": "Number",
           "unit_number": "Number with unit",
           "select": "Pick from a list",
+          "multiselect": "Pick several from a list",
           "bool": "Yes / No",
+          "date": "Date",
           "file": "File"
         },
         "fieldTypeHints": {
@@ -1044,7 +1046,9 @@
           "number": "The seller enters a number.",
           "unit_number": "The seller enters a number and picks a unit, e.g. grams or tola.",
           "select": "The seller picks one of the options you add below.",
+          "multiselect": "The seller picks one or more of the options you add below.",
           "bool": "The seller answers yes or no.",
+          "date": "The seller picks a date, e.g. the purchase date.",
           "file": "The seller uploads a file, e.g. a certificate."
         },
         "options": "Options",
@@ -1138,6 +1142,10 @@
         "scope": "Applies in",
         "allCountries": "All countries",
         "scopeNote": "These words apply in this country only. Words for all countries apply here too.",
+        "categoryScope": "Category",
+        "allCategories": "All categories",
+        "scopeNoteCategory": "These words apply in this category only. Words for all categories apply here too.",
+        "scopeNoteBoth": "These words apply in this category in this country only. Wider words apply here too.",
         "none": "No words yet.",
         "duplicate": "This word is already in the list.",
         "remove": "Remove {word}"

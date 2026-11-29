@@ -6,11 +6,12 @@ import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { ApiResponse } from "@/types/shared";
 
-// Bans a word in one country, or everywhere when countryId is null. The
-// list refreshes through its tag
+// Bans a word in one country and/or one category; null means every country
+// or every category. The list refreshes through its tag
 export async function createBannedWord(payload: {
   word: string;
   country_id: number | null;
+  category_id: number | null;
 }): Promise<ActionResult<{ message?: string }>> {
   return runAction(async () => {
     const response = await api.post<ApiResponse<unknown>>(

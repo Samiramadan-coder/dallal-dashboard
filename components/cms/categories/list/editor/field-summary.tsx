@@ -2,7 +2,7 @@
 
 import { EyeOff, Filter, Asterisk } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import type { CategoryField } from "@/types/categories";
+import { hasOptions, type CategoryField } from "@/types/categories";
 import type { Locale } from "@/types/shared";
 
 // How many choices to show before "+N"
@@ -28,9 +28,8 @@ export default function FieldSummary({
   const t = useTranslations("Cms.categories.form");
   const locale = useLocale() as Locale;
 
-  const choices =
-    field.type === "select"
-      ? field.options
+  const choices = hasOptions(field.type)
+    ? field.options
       : field.type === "unit_number"
         ? field.units
         : null;
@@ -80,7 +79,7 @@ export default function FieldSummary({
       {choices && choices.length > 0 && (
         <div className="flex flex-col gap-1">
           <p className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-            {field.type === "select" ? t("options") : t("units")}
+            {hasOptions(field.type) ? t("options") : t("units")}
           </p>
           <ul className="flex flex-wrap gap-1.5 text-xs">
             {choices.slice(0, CHOICES_SHOWN).map((choice) => (

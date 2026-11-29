@@ -59,7 +59,11 @@ export default function SectionsSwitcher({
       </TabsContent>
 
       <TabsContent value="bannedKeywords">
-        <BannedWords words={bannedWords} countries={countries} />
+        <BannedWords
+          words={bannedWords}
+          countries={countries}
+          categories={categories}
+        />
       </TabsContent>
 
       <TabsContent value="luxuryWatchBrands">4</TabsContent>

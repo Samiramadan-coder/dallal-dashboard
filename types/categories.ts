@@ -70,11 +70,17 @@ export const FIELD_TYPES = [
   "number",
   "unit_number",
   "select",
+  "multiselect",
   "bool",
+  "date",
   "file",
 ] as const;
 
 export type FieldType = (typeof FIELD_TYPES)[number];
+
+// Types whose answer is picked from the field's options
+export const hasOptions = (type: FieldType) =>
+  type === "select" || type === "multiselect";
 
 export type FieldOption = {
   value: string;
@@ -106,7 +112,7 @@ export type CategoryField = {
   key: string;
   label: Translated;
   type: FieldType;
-  // Only for "select"
+  // Only for "select" and "multiselect"
   options: FieldOption[] | null;
   // Only for "unit_number"
   units: FieldUnit[] | null;
