@@ -3,18 +3,23 @@ import "server-only";
 import type {
   GradePrice,
   HeldPriceRow,
+  ManualPriceLog,
   Metal,
   MetalPrice,
   MetalPricesResponse,
   MetalSource,
+  MetalSourceRow,
   MetalSourcesResponse,
+  PriceLogView,
   PriceHistory,
   PriceHistoryResponse,
 } from "@/types/metal-prices";
 
 import { cache } from "react";
-import { api } from "@/lib/api/client";
+import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
+import { getAuditLogs } from "@/lib/audit-log";
+import { PRICE_LOG_SUBJECTS } from "@/types/metal-prices";
 import { METALS, PRICE_UNITS, type PriceUnit } from "@/constants/metal-prices";
 
 // Feed settings and one source per priced country. Cached per request:
@@ -26,6 +31,70 @@ export const getMetalSources = cache(async () => {
   );
   return response.data;
 });
+
+// Every source with its country's flag and whether the feed is late, for
+// the margins table
+export async function getSourceRows(): Promise<MetalSourceRow[]> {
+  const [{ sources, refresh_minutes }, countries] = await Promise.all([
+    getMetalSources(),
+    getAllCountries(),
+  ]);
+
+  const byId = new Map(countries.map((country) => [country.id, country]));
+
+  return sources.map((source) => ({
+    ...source,
+    flag: byId.get(source.country.id)?.flag ?? null,
+    delayed: isSourceDelayed(source, refresh_minutes),
+  }));
+}
+
+// The keys of every grade any source has a margin for ("gold_24", …),
+// purest first within each metal
+export function marginGrades(sources: MetalSource[]): string[] {
+  const keys = new Set(sources.flatMap((source) => Object.keys(source.margins)));
+  const parse = (key: string) => {
+    const [metal, karat] = key.split("_");
+    return { metal: metal as Metal, karat: Number(karat) };
+  };
+
+  return [...keys].sort((a, b) => {
+    const x = parse(a);
+    const y = parse(b);
+    return (
+      METALS.indexOf(x.metal) - METALS.indexOf(y.metal) || y.karat - x.karat
+    );
+  });
+}
+
+const numberOrNull = (value: unknown) =>
+  typeof value === "number"
+    ? value
+    : typeof value === "string" && value.trim() !== "" && !isNaN(+value)
+      ? Number(value)
+      : null;
+
+// One page of the price history, newest first, from the audit log.
+// `pagination` comes from paginationQuery
+export async function getPriceLogs(
+  view: PriceLogView,
+  pagination: QueryParams,
+) {
+  return getAuditLogs({ subject_type: PRICE_LOG_SUBJECTS[view], ...pagination });
+}
+
+// Manual prices with their snapshot fields pulled out
+export function toManualPriceLogs(
+  logs: Awaited<ReturnType<typeof getPriceLogs>>["logs"],
+): ManualPriceLog[] {
+  return logs.map((log) => ({
+    ...log,
+    previousPrice: numberOrNull(log.before?.price_per_gram),
+    price: numberOrNull(log.after?.price_per_gram),
+    expiresAt:
+      typeof log.after?.expires_at === "string" ? log.after.expires_at : null,
+  }));
+}
 
 // Feed moves above the guard percent, waiting for an admin to confirm or
 // reject them. Only a few at a time, so one page of 100 holds them all.

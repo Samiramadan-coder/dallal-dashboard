@@ -616,7 +616,8 @@
       "category_type": "Category type",
       "category_field": "Category field",
       "market_rule": "Market rule",
-      "metal_price": "Metal price"
+      "metal_price": "Metal price",
+      "metal_price_override": "Manual price"
     },
     "actions": {
       "admin": {
@@ -666,7 +667,9 @@
         "deleted": "Deleted market rule"
       },
       "metal_price": {
-        "overridden": "Set manual price"
+        "overridden": "Set manual price",
+        "confirmed": "Confirm held price",
+        "rejected": "Reject held price"
       }
     },
     "filters": {
@@ -846,6 +849,63 @@
         "date": "Date",
         "price": "Price"
       }
+    },
+    "marginHours": {
+      "settings": {
+        "title": "Feed settings",
+        "market": "Market",
+        "marketOpen": "Market open",
+        "marketClosed": "Market closed",
+        "marketHint": "One status for every market.",
+        "refresh": "Refresh",
+        "refreshValue": "{minutes, plural, one {Every minute} other {Every # minutes}}",
+        "refreshHint": "How often prices are fetched from the feed.",
+        "guard": "Hold threshold",
+        "guardHint": "A bigger move than this is held for review."
+      },
+      "grade": "{metal, select, gold {Gold {karat}K} silver {Silver {karat}} platinum {Platinum {karat}} other {{metal} {karat}}}",
+      "table": {
+        "country": "Country",
+        "source": "Price source",
+        "marginTip": "What the site adds on top of the feed price for this grade.",
+        "lastFetched": "Last fetched",
+        "lastError": "Last error"
+      },
+      "neverFetched": "Never fetched",
+      "delayed": "Delayed",
+      "empty": "No country has a price source yet."
+    },
+    "historyLogs": {
+      "views": {
+        "overrides": "Manual prices",
+        "reviews": "Confirmed and rejected"
+      },
+      "note": {
+        "overrides": "Every manual price set: who set it and when, the price, the reason and when it ends.",
+        "reviews": "Every decision on a held price: who confirmed or rejected it, when, and why."
+      },
+      "empty": {
+        "overrides": "No manual price has been set yet.",
+        "reviews": "No held price has been confirmed or rejected yet."
+      },
+      "table": {
+        "when": "When",
+        "admin": "Admin",
+        "country": "Country",
+        "price": "Price per gram",
+        "priceTip": "The audit log doesn't record the grade, so only the price shows.",
+        "reason": "Reason",
+        "expires": "Ends",
+        "decision": "Decision"
+      },
+      "previous": "Was {price}",
+      "noExpiry": "Until replaced",
+      "active": "Active",
+      "expired": "Ended",
+      "confirmed": "Confirmed",
+      "rejected": "Rejected",
+      "openInAuditLog": "View in audit log",
+      "noAccess": "This history is read from the audit log, which you don't have access to."
     }
   },
   "Cms": {

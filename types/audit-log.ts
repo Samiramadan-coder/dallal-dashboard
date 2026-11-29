@@ -39,7 +39,8 @@ export type AuditLogRow = AuditLog & {
 // them from the URL (?admin_id=1&action=role.updated&from=2026-11-01)
 export type AuditLogFilters = {
   admin_id?: number;
-  // A full action ("role.updated"); the API matches it partially
+  // A full action ("role.updated"); the API matches it exactly and ignores
+  // a partial one ("role")
   action?: string;
   subject_type?: string;
   subject_id?: number;

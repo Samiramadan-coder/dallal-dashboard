@@ -616,7 +616,8 @@
       "category_type": "نوع فئة",
       "category_field": "حقل فئة",
       "market_rule": "قاعدة سوق",
-      "metal_price": "سعر معدن"
+      "metal_price": "سعر معدن",
+      "metal_price_override": "سعر يدوي"
     },
     "actions": {
       "admin": {
@@ -666,7 +667,9 @@
         "deleted": "حذف قاعدة سوق"
       },
       "metal_price": {
-        "overridden": "تحديد سعر يدوي"
+        "overridden": "تحديد سعر يدوي",
+        "confirmed": "تأكيد سعر معلّق",
+        "rejected": "رفض سعر معلّق"
       }
     },
     "filters": {
@@ -846,6 +849,63 @@
         "date": "التاريخ",
         "price": "السعر"
       }
+    },
+    "marginHours": {
+      "settings": {
+        "title": "إعدادات المصدر",
+        "market": "حالة السوق",
+        "marketOpen": "السوق مفتوح",
+        "marketClosed": "السوق مغلق",
+        "marketHint": "حالة واحدة لكل الأسواق.",
+        "refresh": "التحديث",
+        "refreshValue": "{minutes, plural, one {كل دقيقة} two {كل دقيقتين} few {كل # دقائق} other {كل # دقيقة}}",
+        "refreshHint": "كم مرة تُجلب الأسعار من المصدر.",
+        "guard": "حد التعليق",
+        "guardHint": "أي تغيّر أكبر من هذا يُعلَّق للمراجعة."
+      },
+      "grade": "{metal, select, gold {ذهب {karat}} silver {فضة {karat}} platinum {بلاتين {karat}} other {{metal} {karat}}}",
+      "table": {
+        "country": "الدولة",
+        "source": "مصدر السعر",
+        "marginTip": "النسبة التي يضيفها الموقع فوق سعر المصدر لهذا العيار.",
+        "lastFetched": "آخر جلب",
+        "lastError": "آخر خطأ"
+      },
+      "neverFetched": "لم يُجلب بعد",
+      "delayed": "متأخر",
+      "empty": "لا توجد دولة لها مصدر أسعار بعد."
+    },
+    "historyLogs": {
+      "views": {
+        "overrides": "الأسعار اليدوية",
+        "reviews": "التأكيد والرفض"
+      },
+      "note": {
+        "overrides": "كل سعر يدوي حُدد: من حدده ومتى، والسعر، والسبب، وتاريخ الانتهاء.",
+        "reviews": "كل قرار على سعر معلّق: من أكّده أو رفضه، ومتى، والسبب."
+      },
+      "empty": {
+        "overrides": "لم يُحدَّد أي سعر يدوي بعد.",
+        "reviews": "لم يُؤكَّد أو يُرفض أي سعر معلّق بعد."
+      },
+      "table": {
+        "when": "الوقت",
+        "admin": "المشرف",
+        "country": "الدولة",
+        "price": "السعر للجرام",
+        "priceTip": "سجل التدقيق لا يحفظ العيار، فيظهر السعر وحده.",
+        "reason": "السبب",
+        "expires": "ينتهي في",
+        "decision": "القرار"
+      },
+      "previous": "كان {price}",
+      "noExpiry": "حتى يُستبدل",
+      "active": "ساري",
+      "expired": "انتهى",
+      "confirmed": "تم التأكيد",
+      "rejected": "مرفوض",
+      "openInAuditLog": "عرض في سجل التدقيق",
+      "noAccess": "السجل يُقرأ من سجل التدقيق، وتحتاج صلاحية عرضه."
     }
   },
   "Cms": {

@@ -20,7 +20,7 @@ export const AUDIT_ACTIONS = {
   category_field: ["created", "updated", "deleted"],
   banned_word: ["created", "updated", "deleted"],
   market_rule: ["created", "updated", "deleted"],
-  metal_price: ["overridden"],
+  metal_price: ["overridden", "confirmed", "rejected"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type AuditSubject = keyof typeof AUDIT_ACTIONS;

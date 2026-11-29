@@ -1,5 +1,6 @@
 import z from "zod";
 import type { Country } from "./countries";
+import type { AuditLogRow } from "./audit-log";
 import type { ApiResponse, Pagination, T } from "./shared";
 
 export type Metal = "gold" | "silver" | "platinum";
@@ -32,16 +33,18 @@ export type MetalPrice = {
   };
   // Move from the price it replaced, in percent; null for the first one
   change_pct: number | null;
-  // World price in USD per troy ounce the row was computed from
-  spot_usd_oz: number;
+  // World price in USD per troy ounce the row was computed from; null for
+  // a manual price
+  spot_usd_oz: number | null;
   // "provider" for the feed, "manual" for an admin override
   source: string;
   status: PriceStatus;
   status_label: string;
   // ISO 8601
   priced_at: string;
-  // Admin id and time, once someone approved or rejected the price
-  reviewed_by: number | null;
+  // Who approved or rejected the price, and when; a manual price is
+  // "reviewed" by the admin who set it
+  reviewed_by: { id: number; name: string } | null;
   reviewed_at: string | null;
 };
 
@@ -74,6 +77,13 @@ export type MetalSource = {
   last_error: string | null;
   // Manual prices in force; shape unknown until one is set
   overrides: unknown[];
+};
+
+// A source ready for the margins table: the flag and both names come from
+// the countries list; `delayed` is worked out on the server
+export type MetalSourceRow = MetalSource & {
+  flag: string | null;
+  delayed: boolean;
 };
 
 export type MetalSourcesResponse = ApiResponse<{
@@ -157,3 +167,24 @@ export type PriceHistory = {
 };
 
 export type PriceHistoryResponse = ApiResponse<PriceHistory>;
+
+// The two lists of the "History and log" tab, both read from the audit
+// log: manual prices (subject metal_price_override, its id is the
+// override's) and held-price decisions (subject metal_price)
+export const PRICE_LOG_VIEWS = ["overrides", "reviews"] as const;
+export type PriceLogView = (typeof PRICE_LOG_VIEWS)[number];
+
+export const PRICE_LOG_SUBJECTS: Record<PriceLogView, string> = {
+  overrides: "metal_price_override",
+  reviews: "metal_price",
+};
+
+// A manual price as the audit log records it. The entry has no metal or
+// grade: the API leaves them out of the snapshot
+export type ManualPriceLog = AuditLogRow & {
+  // Price per gram before and after, in the country's currency
+  previousPrice: number | null;
+  price: number | null;
+  // ISO 8601; null: stays until replaced
+  expiresAt: string | null;
+};
