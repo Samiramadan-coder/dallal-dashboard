@@ -2,7 +2,7 @@ import type { SearchParams } from "nuqs/server";
 import { getLocale } from "next-intl/server";
 
 import { getAllCountries } from "@/lib/admin";
-import { getAdmins, getRoles } from "@/lib/roles";
+import { getAdmin, getAdmins, getRoles } from "@/lib/roles";
 import { requirePageAccess } from "@/lib/permissions";
 import CreateAdmin from "@/components/roles/admins/create-admin";
 import AdminsTable from "@/components/roles/admins/admins-table";
@@ -33,6 +33,14 @@ export default async function Page({
     getAllCountries(),
   ]);
 
+  // ?id= from an audit log link: that admin, from this page or fetched
+  const focused =
+    params.id === null
+      ? undefined
+      : (admins.find((admin) => admin.id === params.id) ??
+        (await getAdmin(params.id, locale)) ??
+        undefined);
+
   return (
     <div className="flex flex-col gap-3">
       {can.create && (
@@ -48,6 +56,7 @@ export default async function Page({
         roles={roles}
         countries={countries}
         can={can}
+        focused={focused}
       />
     </div>
   );

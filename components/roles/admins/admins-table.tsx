@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { useQueryState } from "nuqs";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import { CopyIcon, PencilIcon, Trash2Icon, UsersIcon } from "lucide-react";
@@ -19,11 +20,12 @@ import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { AdminsSearch, AdminsStatusTabs } from "./admins-filters";
+import { adminsSearchParams } from "./search-params";
 import { EditAdminDialog } from "./edit-admin-dialog";
 
 // Params the export keeps: the filters and sort, not the page, so the file
-// has every matching admin
-const EXPORT_SKIPS = new Set(["page", "per_page"]);
+// has every matching admin (nor ?id=, which only opens a dialog)
+const EXPORT_SKIPS = new Set(["page", "per_page", "id"]);
 
 export default function AdminsTable({
   admins,
@@ -32,6 +34,7 @@ export default function AdminsTable({
   roles,
   countries,
   can,
+  focused,
 }: {
   admins: AdminRow[];
   meta: Pagination;
@@ -42,6 +45,8 @@ export default function AdminsTable({
   countries: Country[];
   // Hides actions the admin may not use; the API rejects them anyway
   can: Can<"admins">;
+  // The admin in ?id= (an audit log link): their edit dialog starts open
+  focused?: AdminRow;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -52,8 +57,14 @@ export default function AdminsTable({
   // The row whose dialog is open. `opening` bumps on every open, so each
   // one mounts a fresh form (no leftovers from a cancelled edit), while
   // closing keeps it mounted for the close animation
-  const [editing, setEditing] = useState<{ admin: AdminRow; opening: number }>();
-  const [editOpen, setEditOpen] = useState(false);
+  const openFirst =
+    focused && can.edit && focused.id !== currentAdminId ? focused : undefined;
+  const [editing, setEditing] = useState<
+    { admin: AdminRow; opening: number } | undefined
+  >(openFirst && { admin: openFirst, opening: 1 });
+  const [editOpen, setEditOpen] = useState(openFirst !== undefined);
+  // Cleared when the dialog closes, so a refresh doesn't reopen it
+  const [focusedId, setFocusedId] = useQueryState("id", adminsSearchParams.id);
   const [deleting, setDeleting] = useState<AdminRow>();
 
   const openEdit = useCallback((admin: AdminRow) => {
@@ -126,7 +137,9 @@ export default function AdminsTable({
         header: t("table.status"),
         enableSorting: true,
         cell: ({ row }) => (
-          <StatusBadge status={row.original.is_active ? "active" : "inactive"} />
+          <StatusBadge
+            status={row.original.is_active ? "active" : "inactive"}
+          />
         ),
       },
       {
@@ -153,7 +166,9 @@ export default function AdminsTable({
         accessorKey: "two_factor_enabled",
         header: t("table.twoFactor"),
         cell: ({ row }) =>
-          row.original.two_factor_enabled ? t("twoFactorOn") : t("twoFactorOff"),
+          row.original.two_factor_enabled
+            ? t("twoFactorOn")
+            : t("twoFactorOff"),
       },
     ],
     [t, locale, format, currentAdminId],
@@ -265,7 +280,10 @@ export default function AdminsTable({
           roles={roles}
           countries={countries}
           open={editOpen}
-          onOpenChange={setEditOpen}
+          onOpenChange={(open) => {
+            setEditOpen(open);
+            if (!open && focusedId !== null) void setFocusedId(null);
+          }}
         />
       )}
 

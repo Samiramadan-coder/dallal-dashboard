@@ -12,14 +12,17 @@ export default function DataPreview({
   roles,
   matrix,
   can,
+  initialRoleId,
 }: {
   roles: Role[];
   matrix: PermissionModule[];
   can: Can<"roles">;
+  // Picked first (the page's ?role=); the first role otherwise
+  initialRoleId?: number;
 }) {
   const locale = useLocale();
   const t = useTranslations("Roles.roles");
-  const [selectedId, setSelectedId] = useState(roles[0]?.id);
+  const [selectedId, setSelectedId] = useState(initialRoleId ?? roles[0]?.id);
   const selected = roles.find((role) => role.id === selectedId) ?? roles[0];
 
   if (!selected) {

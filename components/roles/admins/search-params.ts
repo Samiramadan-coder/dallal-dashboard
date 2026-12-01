@@ -1,5 +1,6 @@
 import {
   createLoader,
+  parseAsInteger,
   parseAsString,
   parseAsStringLiteral,
   type inferParserType,
@@ -13,6 +14,8 @@ import {
 } from "@/components/common/data-table/search-params";
 
 // The admins table's URL: ?status=active&search=sara&page=2&sort=name&dir=desc.
+// ?id=3 (from an audit log link) opens that admin's edit dialog; it isn't
+// sent to the API.
 // Shared by the server page (loader), the client filters (useQueryStates)
 // and the export route, so all three read the URL the same way
 
@@ -22,6 +25,7 @@ export type AdminStatusTab = (typeof ADMIN_STATUS_TABS)[number];
 export const adminsSearchParams = {
   status: parseAsStringLiteral(ADMIN_STATUS_TABS).withDefault("all"),
   search: parseAsString.withDefault(""),
+  id: parseAsInteger,
   ...paginationSearchParams,
   ...sortSearchParams,
 };

@@ -6,6 +6,7 @@ import { dynamicMessages } from "@/lib/dynamic-messages";
 import { ChevronDown, Repeat } from "lucide-react";
 
 import { logout } from "@/lib/actions/auth";
+import { humanizeRole } from "@/lib/utils";
 import type { CurrentAdmin } from "@/types/admin";
 import { Spinner } from "../ui/spinner";
 import {
@@ -14,14 +15,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-
-// "super_admin" → "Super Admin", for roles without a translation
-function humanize(slug: string): string {
-  return slug
-    .split(/[_-]/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
 
 export default function AccountMenu({ admin }: { admin: CurrentAdmin }) {
   const t = useTranslations("layout.header");
@@ -33,7 +26,7 @@ export default function AccountMenu({ admin }: { admin: CurrentAdmin }) {
   const roleLabel = role
     ? tRoles.has(role)
       ? tRoles(role)
-      : humanize(role)
+      : humanizeRole(role)
     : null;
 
   return (

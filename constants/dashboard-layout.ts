@@ -57,8 +57,12 @@ const link = (
   ...options,
 });
 
-// Every page in the sidebar. Pages without `permission` are open to every
-// admin: the API has no permission for them yet
+// Every page in the sidebar. Each is hidden without its permission, and
+// requirePage closes the page too. Only the landing pages (Overview,
+// Analytics) are open to every admin. Pages the API has no section for yet
+// use the closest one: sell requests, market and deals → listings,
+// conversations → support, reviews → users, boosts → subscriptions,
+// CMS → catalog
 export const navigation = (): DashboardNavigationItem[] => [
   section("main"),
   link("overview", "/", LayoutDashboard),
@@ -66,12 +70,20 @@ export const navigation = (): DashboardNavigationItem[] => [
 
   section("marketplace"),
   link("listings", "/listings", ListFilter, { permission: "listings.view" }),
-  link("sellRequests", "/sell-requests", HandCoins, { alert: true }),
-  link("market", "/market", ShoppingBag, { alert: true }),
+  link("sellRequests", "/sell-requests", HandCoins, {
+    permission: "listings.view",
+    alert: true,
+  }),
+  link("market", "/market", ShoppingBag, {
+    permission: "listings.view",
+    alert: true,
+  }),
   link("stores", "/stores", Store, { permission: "stores.view" }),
-  link("deals", "/deals", Handshake),
-  link("conversations", "/conversations", MessagesSquare),
-  link("reviews", "/reviews", Star),
+  link("deals", "/deals", Handshake, { permission: "listings.view" }),
+  link("conversations", "/conversations", MessagesSquare, {
+    permission: "support.view",
+  }),
+  link("reviews", "/reviews", Star, { permission: "users.view" }),
 
   section("people"),
   link("users", "/users", Users, { permission: "users.view" }),
@@ -93,7 +105,7 @@ export const navigation = (): DashboardNavigationItem[] => [
   link("subscriptions", "/subscriptions", CreditCard, {
     permission: "subscriptions.view",
   }),
-  link("boosts", "/boosts", Zap),
+  link("boosts", "/boosts", Zap, { permission: "subscriptions.view" }),
 
   section("system"),
   link("metalPrices", "/metal-prices", Coins, {
@@ -102,7 +114,7 @@ export const navigation = (): DashboardNavigationItem[] => [
   link("notifications", "/notifications", Bell, {
     permission: "notifications.view",
   }),
-  link("cms", "/cms", FileText),
+  link("cms", "/cms", FileText, { permission: "catalog.view" }),
   link("site", "/site", Megaphone, { permission: "marketing.view" }),
   link("roles", "/roles", ShieldAlert, { permission: "roles.view" }),
   link("settings", "/settings", Settings, { permission: "settings.view" }),

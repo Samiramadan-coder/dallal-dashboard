@@ -8,11 +8,14 @@ import { EyeIcon, ScrollTextIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import type { AuditLogRow } from "@/types/audit-log";
+import type { Country } from "@/types/countries";
+import type { Permission } from "@/types/roles";
 import type { Locale, Pagination } from "@/types/shared";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import AuditLogDetailsDrawer from "./details-drawer";
+import AuditSubject from "./subject";
 import { subjectName, useAuditLabels } from "./use-audit-labels";
 
 export default function DataPreview({
@@ -20,6 +23,9 @@ export default function DataPreview({
   meta,
   filtered,
   toolbar,
+  permissions,
+  countries,
+  roleLabels,
 }: {
   logs: AuditLogRow[];
   meta: Pagination;
@@ -27,12 +33,17 @@ export default function DataPreview({
   filtered: boolean;
   // The filters (built on the server, which knows the admin's permissions)
   toolbar: React.ReactNode;
+  // The signed-in admin's: which subjects link to their page
+  permissions: Permission[];
+  // Name the country ids and role slugs in the drawer's snapshots
+  countries: Country[];
+  roleLabels: Record<string, string>;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const t = useTranslations("AuditLog");
   const tCommon = useTranslations("Common");
-  const { actionLabel, logSubjectLabel } = useAuditLabels();
+  const { actionLabel } = useAuditLabels();
   const exportQuery = useSearchParams().toString();
 
   // Kept after closing, so the drawer can animate out with its content
@@ -100,10 +111,7 @@ export default function DataPreview({
           const name = subjectName(log, locale);
           return (
             <span className="flex flex-col gap-0.5">
-              <span className="font-mono text-xs text-secondary">
-                {logSubjectLabel(log)}
-                {log.subject_id !== null && ` #${log.subject_id}`}
-              </span>
+              <AuditSubject log={log} permissions={permissions} />
               {name && (
                 <span className="text-[11px] text-muted-foreground">
                   {name}
@@ -150,7 +158,7 @@ export default function DataPreview({
         ),
       },
     ],
-    [t, format, locale, actionLabel, logSubjectLabel],
+    [t, format, locale, actionLabel, permissions],
   );
 
   const open = (log: AuditLogRow) => {
@@ -199,6 +207,9 @@ export default function DataPreview({
           log={viewing}
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
+          permissions={permissions}
+          countries={countries}
+          roleLabels={roleLabels}
         />
       )}
     </>

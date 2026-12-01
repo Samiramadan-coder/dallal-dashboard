@@ -27,3 +27,12 @@ export function toKey(text: string): string {
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^[^a-z]+|_+$/g, "");
 }
+
+// "verification_officer" → "Verification Officer", for a role with no label
+// from the API or messages
+export function humanizeRole(slug: string): string {
+  return slug
+    .split(/[_-]/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
