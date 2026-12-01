@@ -2,12 +2,11 @@
 
 import { useMemo } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { useFormatter, useNow, useTranslations } from "next-intl";
-
 import { dynamicMessages } from "@/lib/dynamic-messages";
-import DataTable from "@/components/common/data-table/data-table";
-import type { GradePrice, Metal } from "@/types/metal-prices";
 import type { PriceUnit } from "@/constants/metal-prices";
+import type { GradePrice, Metal } from "@/types/metal-prices";
+import { useFormatter, useNow, useTranslations } from "next-intl";
+import DataTable from "@/components/common/data-table/data-table";
 
 // "24" → "24K" for gold; silver and platinum grades are fineness, e.g. "999"
 function gradeName(metal: Metal, karat: string) {
@@ -30,7 +29,9 @@ export default function MetalTable({
 }) {
   const t = useTranslations("MetalPrices.prices");
   // Keyed by the API's `source`, which isn't known at build time
-  const tSources = dynamicMessages(useTranslations("MetalPrices.prices.sources"));
+  const tSources = dynamicMessages(
+    useTranslations("MetalPrices.prices.sources"),
+  );
   const format = useFormatter();
   // relativeTime needs a reference time; ticks every minute so
   // "5 minutes ago" stays right

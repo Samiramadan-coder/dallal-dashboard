@@ -9,8 +9,8 @@ import {
 
 import { CoinsIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import EmptyState from "@/components/reusable/empty-state";
 import { requirePageAccess } from "@/lib/permissions";
+import EmptyState from "@/components/reusable/empty-state";
 import { METALS, isPriceUnit } from "@/constants/metal-prices";
 import MetalTable from "@/components/metal-prices/prices/metal-table";
 import LiveSummary from "@/components/metal-prices/prices/live-summary";
@@ -47,9 +47,13 @@ export default async function Page({
     getTranslations("MetalPrices.prices"),
   ]);
 
+  // console.log(sources);
+
   const source =
     sources.find((s) => s.country.code === country?.toUpperCase()) ??
     sources[0];
+
+  console.log("Source:", source);
 
   // No country has a price source yet
   if (!source) {
@@ -58,10 +62,14 @@ export default async function Page({
 
   const unit = isPriceUnit(unitParam) ? unitParam : "gram";
 
+  console.log("Unit:", unit);
+
   // The manual price form works per gram (what the API takes); everything
   // shown on the page is in the chosen unit
   const perGram = await getCountryPrices(source);
   const prices = toUnit(perGram, unit);
+
+  console.log("Prices:", prices);
 
   // Only grades the market prices: the history endpoint rejects others
   const grades = perGram.map((price) => ({
@@ -70,8 +78,10 @@ export default async function Page({
     metal: price.metal,
     karat: price.karat,
   }));
+
   const chartGrade =
     grades.find((grade) => grade.key === gradeParam) ?? grades[0];
+
   const history =
     chartGrade &&
     historyToUnit(
