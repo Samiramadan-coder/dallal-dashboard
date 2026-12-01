@@ -314,7 +314,8 @@
         }
       },
       "edit": "تعديل المدينة",
-      "editDescription": "حدّث بيانات المدينة وموقعها."
+      "editDescription": "حدّث بيانات المدينة وموقعها.",
+      "meetingPlacesAction": "أماكن اللقاء"
     },
     "empty": {
       "title": "لا توجد دول بعد",
@@ -322,7 +323,47 @@
     },
     "deleteDescription": "ستُحذف {name} ومدنها من المنصة. لا يمكن التراجع عن هذا الإجراء.",
     "AddCountry": "إضافة دولة",
-    "AddCountryDescription": "أدخل بيانات الدولة الجديدة."
+    "AddCountryDescription": "أدخل بيانات الدولة الجديدة.",
+    "MeetingPlaces": {
+      "subtitle": "أماكن اللقاء في {city}",
+      "back": "العودة إلى المدن",
+      "empty": "لا توجد أماكن لقاء في هذه المدينة بعد.",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "Table": {
+        "name": "مكان اللقاء",
+        "type": "النوع",
+        "coordinates": "الإحداثيات",
+        "status": "الحالة"
+      },
+      "Types": {
+        "gold_souk": "سوق ذهب",
+        "mall": "مول",
+        "bank_branch": "فرع بنك"
+      },
+      "add": "إضافة مكان لقاء",
+      "addDescription": "أضف مكانًا في هذه المدينة يلتقي فيه البائعون والمشترون.",
+      "edit": "تعديل مكان اللقاء",
+      "editDescription": "حدّث بيانات مكان اللقاء وموقعه.",
+      "deleteDescription": "سيتم حذف \"{name}\" من أماكن اللقاء في هذه المدينة.",
+      "Fields": {
+        "Type": {
+          "label": "النوع",
+          "placeholder": "اختر النوع",
+          "required": "النوع مطلوب"
+        },
+        "Name": {
+          "labelEn": "الاسم (بالإنجليزية)",
+          "labelAr": "الاسم (بالعربية)",
+          "placeholderEn": "e.g. Deira Gold Souk",
+          "placeholderAr": "مثال: سوق ذهب ديرة",
+          "required": "اسم مكان اللقاء مطلوب"
+        },
+        "IsActive": {
+          "label": "نشط"
+        }
+      }
+    }
   },
   "pageHeaders": {
     "filters": {

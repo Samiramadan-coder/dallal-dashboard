@@ -1,7 +1,13 @@
 import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
-import type { City, Country, IdType, WaitlistEntry } from "@/types/countries";
+import type {
+  City,
+  Country,
+  IdType,
+  MeetingPlace,
+  WaitlistEntry,
+} from "@/types/countries";
 import type { ApiResponse, Pagination } from "@/types/shared";
 
 // One page of countries for the countries table; `query` is its page and
@@ -24,6 +30,18 @@ export async function getCountryCities(countryId: number) {
   const response = await api.get<ApiResponse<City[]>>(
     `/api/v1/admin/countries/${countryId}/cities`,
     { next: { tags: ["cities"] } },
+  );
+
+  return response.data;
+}
+
+// Every meeting place of a city for
+// /countries/[country]/cities/[city]/meeting-places; the API doesn't
+// paginate them. Mutations in lib/actions/meeting-places.ts refresh the tag
+export async function getCityMeetingPlaces(cityId: number) {
+  const response = await api.get<ApiResponse<MeetingPlace[]>>(
+    `/api/v1/admin/cities/${cityId}/meeting-places`,
+    { next: { tags: ["meeting-places"] } },
   );
 
   return response.data;

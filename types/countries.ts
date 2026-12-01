@@ -172,3 +172,60 @@ export type PriceSourceOption = {
   // The country the source was set up for
   country: string;
 };
+
+// The types the API accepts so far (found by trying values; there's no
+// list endpoint). An unknown type from the API still shows, as its label
+export const MEETING_PLACE_TYPES = [
+  "gold_souk",
+  "mall",
+  "bank_branch",
+] as const;
+export type MeetingPlaceType = (typeof MEETING_PLACE_TYPES)[number];
+
+export function isMeetingPlaceType(value: unknown): value is MeetingPlaceType {
+  return (MEETING_PLACE_TYPES as readonly unknown[]).includes(value);
+}
+
+// The API checks `type` against its own list, so any non-empty string
+// passes here; a wrong one comes back as a field error
+export const meetingPlaceSchema = (t: T) =>
+  z.object({
+    type: z.string().min(1, t("MeetingPlaces.Fields.Type.required")),
+    name: z.object({
+      en: z.string().trim().min(1, t("MeetingPlaces.Fields.Name.required")),
+      ar: z.string().trim().min(1, t("MeetingPlaces.Fields.Name.required")),
+    }),
+    lat: z
+      .number({ error: t("Cities.Fields.Lat.required") })
+      .min(-90, t("Cities.Fields.Lat.invalid"))
+      .max(90, t("Cities.Fields.Lat.invalid")),
+    lng: z
+      .number({ error: t("Cities.Fields.Lng.required") })
+      .min(-180, t("Cities.Fields.Lng.invalid"))
+      .max(180, t("Cities.Fields.Lng.invalid")),
+    is_active: z.boolean(),
+  });
+
+export type MeetingPlaceFormValues = z.infer<
+  ReturnType<typeof meetingPlaceSchema>
+>;
+
+// A place in a city where buyers and sellers meet
+// (GET /cities/{id}/meeting-places). No list from the API had any places
+// yet, so the optional fields are guesses
+export type MeetingPlace = {
+  id: number;
+  city_id?: number;
+  // e.g. "gold_souk"
+  type: string;
+  // `type` in the request's language
+  type_label?: string | null;
+  name: {
+    en: string;
+    ar: string;
+  };
+  // The API doesn't require a location; may come as decimal strings
+  lat: number | string | null;
+  lng: number | string | null;
+  is_active: boolean;
+};

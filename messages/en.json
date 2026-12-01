@@ -316,13 +316,54 @@
         }
       },
       "edit": "Edit city",
-      "editDescription": "Update the city details and location."
+      "editDescription": "Update the city details and location.",
+      "meetingPlacesAction": "Meeting places"
     },
     "empty": {
       "title": "No countries yet",
       "description": "Countries you add here appear on the site once they go live."
     },
-    "deleteDescription": "{name} and its cities will be removed from the platform. This can’t be undone."
+    "deleteDescription": "{name} and its cities will be removed from the platform. This can’t be undone.",
+    "MeetingPlaces": {
+      "subtitle": "Meeting places in {city}",
+      "back": "Back to cities",
+      "empty": "No meeting places in this city yet.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "Table": {
+        "name": "Meeting place",
+        "type": "Type",
+        "coordinates": "Coordinates",
+        "status": "Status"
+      },
+      "Types": {
+        "gold_souk": "Gold souk",
+        "mall": "Mall",
+        "bank_branch": "Bank branch"
+      },
+      "add": "Add meeting place",
+      "addDescription": "Add a place in this city where buyers and sellers can meet.",
+      "edit": "Edit meeting place",
+      "editDescription": "Update the meeting place details and location.",
+      "deleteDescription": "\"{name}\" will be removed from this city's meeting places.",
+      "Fields": {
+        "Type": {
+          "label": "Type",
+          "placeholder": "Choose a type",
+          "required": "Type is required"
+        },
+        "Name": {
+          "labelEn": "Name (English)",
+          "labelAr": "Name (Arabic)",
+          "placeholderEn": "e.g. Deira Gold Souk",
+          "placeholderAr": "مثال: سوق ذهب ديرة",
+          "required": "Meeting place name is required"
+        },
+        "IsActive": {
+          "label": "Active"
+        }
+      }
+    }
   },
   "pageHeaders": {
     "filters": {

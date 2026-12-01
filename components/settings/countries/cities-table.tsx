@@ -9,9 +9,10 @@ import {
 } from "react";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
-import { MapPinIcon, PencilIcon } from "lucide-react";
+import { MapPinIcon, MapPinnedIcon, PencilIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { useRouter } from "@/i18n/navigation";
 import { updateCity } from "@/lib/actions/cities";
 import type { City } from "@/types/countries";
 import type { Locale } from "@/types/shared";
@@ -48,6 +49,7 @@ export default function CitiesTable({
   const locale = useLocale() as Locale;
   const t = useTranslations("Countries.Cities");
   const tCommon = useTranslations("Common");
+  const router = useRouter();
 
   // Same pattern as the countries table: a fresh form per opening, kept
   // mounted while it closes
@@ -106,13 +108,26 @@ export default function CitiesTable({
     [t, locale, canEdit],
   );
 
-  const rowActions = useMemo<DataTableRowAction<City>[]>(
-    () =>
-      canEdit
-        ? [{ label: tCommon("Edit"), icon: PencilIcon, onSelect: openEdit }]
-        : [],
-    [canEdit, tCommon, openEdit],
-  );
+  const rowActions = useMemo<DataTableRowAction<City>[]>(() => {
+    const actions: DataTableRowAction<City>[] = [
+      {
+        label: t("meetingPlacesAction"),
+        icon: MapPinnedIcon,
+        onSelect: (city) =>
+          router.push(
+            `/settings/countries/${countryId}/cities/${city.id}/meeting-places`,
+          ),
+      },
+    ];
+    if (canEdit) {
+      actions.push({
+        label: tCommon("Edit"),
+        icon: PencilIcon,
+        onSelect: openEdit,
+      });
+    }
+    return actions;
+  }, [canEdit, t, tCommon, openEdit, router, countryId]);
 
   return (
     <div className="flex flex-col gap-3">
