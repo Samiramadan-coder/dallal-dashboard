@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 import type { PriceUnit } from "@/constants/metal-prices";
@@ -37,13 +37,14 @@ export default function MetalTable({
   // "5 minutes ago" stays right
   const now = useNow({ updateInterval: 60_000 });
 
-  const money = (amount: number, currency: string) =>
-    format.number(amount, { style: "currency", currency });
+  const money = useCallback(
+    (amount: number, currency: string) =>
+      format.number(amount, { style: "currency", currency }),
+    [format],
+  );
 
   // A few grades per metal: no paging, no settings menu, just the rows
   const columns = useMemo<ColumnDef<GradePrice>[]>(() => {
-    const cash = (amount: number, currency: string) =>
-      format.number(amount, { style: "currency", currency });
     const unitLabel = t(`units.${unit}`);
 
     return [
@@ -62,7 +63,7 @@ export default function MetalTable({
         meta: { className: "tabular-nums" },
         cell: ({ row }) => (
           <>
-            {cash(row.original.baseAmount, row.original.currency)}{" "}
+            {money(row.original.baseAmount, row.original.currency)}{" "}
             <span className="text-muted-foreground">{unitLabel}</span>
           </>
         ),
@@ -73,7 +74,7 @@ export default function MetalTable({
         meta: { className: "tabular-nums" },
         cell: ({ row }) => (
           <>
-            {cash(row.original.margin, row.original.currency)}{" "}
+            {money(row.original.margin, row.original.currency)}{" "}
             <span className="text-muted-foreground">{unitLabel}</span>
           </>
         ),
@@ -84,7 +85,7 @@ export default function MetalTable({
         meta: { className: "tabular-nums" },
         cell: ({ row }) => (
           <span className="font-bold text-foreground">
-            {cash(row.original.siteAmount, row.original.currency)}
+            {money(row.original.siteAmount, row.original.currency)}
           </span>
         ),
       },
@@ -118,7 +119,7 @@ export default function MetalTable({
             : row.original.source,
       },
     ];
-  }, [t, tSources, format, unit, now]);
+  }, [t, tSources, format, money, unit, now]);
 
   // "Feed price (pure)" is the base price of the purest grade (24K, 999):
   // it has no alloy, so it is the metal's own price. The API only gives the

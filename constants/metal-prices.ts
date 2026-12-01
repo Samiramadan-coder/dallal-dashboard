@@ -3,6 +3,28 @@ import type { Metal } from "@/types/metal-prices";
 // Display order of the metal tables (and of the grades inside lib)
 export const METALS: Metal[] = ["gold", "silver", "platinum"];
 
+// A grade's key, "<metal>_<karat>" ("gold_21"): how the API keys margins,
+// and how the page keys grades in the URL (?grade=gold_21)
+export const gradeKey = (metal: string, karat: string | number) =>
+  `${metal}_${karat}`;
+
+export function parseGradeKey(key: string) {
+  const [metal, karat = ""] = key.split("_");
+  return { metal: metal as Metal, karat };
+}
+
+// Metals in METALS order, then purest grade first: 24K before 22K, 999
+// before 925
+export function compareGrades(
+  a: { metal: Metal; karat: string },
+  b: { metal: Metal; karat: string },
+) {
+  return (
+    METALS.indexOf(a.metal) - METALS.indexOf(b.metal) ||
+    Number(b.karat) - Number(a.karat)
+  );
+}
+
 // The gold grades shown as big cards at the top of the prices page: the
 // two a visitor sees first on the site
 export const HEADLINE_GOLD_KARATS = ["24", "22"];

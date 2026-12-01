@@ -28,9 +28,6 @@ export default async function Page({
     return <EmptyState framed icon={LockIcon} title={t("noAccess")} />;
   }
 
-  // Ending a manual price is a metal prices edit
-  const canEnd = hasPermission(me.permissions, "metal_prices.edit");
-
   const { logs, pagination } = await getPriceLogs(
     params.view,
     paginationQuery(params),
@@ -41,14 +38,14 @@ export default async function Page({
       view="overrides"
       logs={toManualPriceLogs(logs)}
       meta={pagination}
-      canEnd={canEnd}
+      // Ending a manual price is a metal prices edit
+      canEnd={hasPermission(me.permissions, "metal_prices.edit")}
     />
   ) : (
     <DataPreview
       view="reviews"
       logs={logs}
       meta={pagination}
-      canEnd={canEnd}
     />
   );
 }

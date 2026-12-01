@@ -1,10 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import { useSearchParams } from "next/navigation";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useSetQuery } from "./use-set-query";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -34,19 +33,11 @@ export default function PriceFilters({
   const id = useId();
   const format = useFormatter();
   const t = useTranslations("MetalPrices.prices");
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const update = useSetQuery();
   // Re-renders every minute so the clock stays current
   const now = useNow({ updateInterval: 60_000 });
 
   const currency = countries.find((c) => c.code === country)?.currency ?? "";
-
-  // Changes one filter and keeps the other
-  const update = (key: "country" | "unit", value: string) => {
-    const query = Object.fromEntries(searchParams.entries());
-    router.replace({ pathname, query: { ...query, [key]: value } });
-  };
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

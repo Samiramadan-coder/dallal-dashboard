@@ -18,6 +18,7 @@ import {
 
 import { toast } from "sonner";
 import { useRef } from "react";
+import { parseGradeKey } from "@/constants/metal-prices";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import Header from "@/components/form/header";
@@ -190,7 +191,6 @@ export default function EditSource({
             </legend>
             <div className="grid items-start gap-4 sm:grid-cols-2">
               {grades.map((key) => {
-                const [metal, karat] = key.split("_");
                 const id = `source-margin-${key}`;
                 const error = errors.margins?.[key];
                 return (
@@ -199,7 +199,7 @@ export default function EditSource({
                     required
                     id={id}
                     label={t("fields.margin.label", {
-                      grade: tGrade("grade", { metal, karat }),
+                      grade: tGrade("grade", parseGradeKey(key)),
                       currency: currencySymbol,
                     })}
                     error={error}

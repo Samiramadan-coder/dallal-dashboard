@@ -29,13 +29,15 @@ import { priceLogSearchParams } from "./search-params";
 // the same override (its id is the subject_id) means it was ended
 const OVERRIDDEN = "metal_price.overridden";
 
-type Props = (
-  | { view: "overrides"; logs: ManualPriceLog[]; meta: Pagination }
-  | { view: "reviews"; logs: AuditLogRow[]; meta: Pagination }
-) & {
-  // metal_prices.edit: shows "End manual price"
-  canEnd: boolean;
-};
+type Props =
+  | {
+      view: "overrides";
+      logs: ManualPriceLog[];
+      meta: Pagination;
+      // metal_prices.edit: shows "End manual price"
+      canEnd: boolean;
+    }
+  | { view: "reviews"; logs: AuditLogRow[]; meta: Pagination };
 
 // Manual prices and held-price decisions, from the audit log. Server mode:
 // one page at a time, the view and page live in the URL
@@ -234,11 +236,13 @@ export default function DataPreview(props: Props) {
     [t, router],
   );
 
+  const canEnd = props.view === "overrides" && props.canEnd;
+
   // A manual price still in force can be ended early
   const overrideActions = useMemo<DataTableRowAction<ManualPriceLog>[]>(
     () => [
       ...(rowActions as DataTableRowAction<ManualPriceLog>[]),
-      ...(props.canEnd
+      ...(canEnd
         ? [
             {
               label: t("end.action"),
@@ -256,7 +260,7 @@ export default function DataPreview(props: Props) {
           ]
         : []),
     ],
-    [rowActions, props.canEnd, t, endedIds, now],
+    [rowActions, canEnd, t, endedIds, now],
   );
 
   async function end(reason: string) {

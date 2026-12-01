@@ -22,10 +22,16 @@ import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
 import { getAuditLogs } from "@/lib/audit-log";
 import { PRICE_LOG_SUBJECTS } from "@/types/metal-prices";
-import { METALS, PRICE_UNITS, type PriceUnit } from "@/constants/metal-prices";
+import {
+  PRICE_UNITS,
+  compareGrades,
+  gradeKey,
+  parseGradeKey,
+  type PriceUnit,
+} from "@/constants/metal-prices";
 
 // Feed settings and one source per priced country. Cached per request:
-// both the prices and held-for-review pages read it
+// the layout and every page of the section read it
 export const getMetalSources = cache(async () => {
   const response = await api.get<MetalSourcesResponse>(
     "/api/v1/admin/metal-sources",
@@ -39,14 +45,12 @@ export const getMetalSources = cache(async () => {
 export async function getSourceRows(): Promise<MetalSourceRow[]> {
   const [{ sources, refresh_minutes }, countries] = await Promise.all([
     getMetalSources(),
-    getAllCountries(),
+    getCountriesById(),
   ]);
-
-  const byId = new Map(countries.map((country) => [country.id, country]));
 
   return sources.map((source) => ({
     ...source,
-    flag: byId.get(source.country.id)?.flag ?? null,
+    flag: countries.get(source.country.id)?.flag ?? null,
     delayed: isSourceDelayed(source, refresh_minutes),
   }));
 }
@@ -57,18 +61,17 @@ export function marginGrades(sources: MetalSource[]): string[] {
   const keys = new Set(
     sources.flatMap((source) => Object.keys(source.margins)),
   );
-  const parse = (key: string) => {
-    const [metal, karat] = key.split("_");
-    return { metal: metal as Metal, karat: Number(karat) };
-  };
 
-  return [...keys].sort((a, b) => {
-    const x = parse(a);
-    const y = parse(b);
-    return (
-      METALS.indexOf(x.metal) - METALS.indexOf(y.metal) || y.karat - x.karat
-    );
-  });
+  return [...keys].sort((a, b) =>
+    compareGrades(parseGradeKey(a), parseGradeKey(b)),
+  );
+}
+
+// Every country by id: the flag and both names that price and source rows
+// lack
+async function getCountriesById() {
+  const countries = await getAllCountries();
+  return new Map(countries.map((country) => [country.id, country]));
 }
 
 const numberOrNull = (value: unknown) =>
@@ -121,14 +124,12 @@ export async function getHeldCount(): Promise<number> {
 export async function getHeldPrices(): Promise<HeldPriceRow[]> {
   const [prices, countries] = await Promise.all([
     fetchHeldPrices(),
-    getAllCountries(),
+    getCountriesById(),
   ]);
-
-  const byId = new Map(countries.map((country) => [country.id, country]));
 
   return prices.map((price) => ({
     ...price,
-    country: byId.get(price.country.id) ?? null,
+    country: countries.get(price.country.id) ?? null,
   }));
 }
 
@@ -150,8 +151,7 @@ export async function getCountryPrices(
 
   const latest = new Map<string, MetalPrice>();
   for (const price of response.data.data) {
-    // Same key format as source.margins
-    const key = `${price.metal}_${price.karat}`;
+    const key = gradeKey(price.metal, price.karat);
     if (!latest.has(key)) latest.set(key, price);
   }
 
@@ -173,12 +173,7 @@ export async function getCountryPrices(
         source: price.source,
       };
     })
-    .sort(
-      (a, b) =>
-        METALS.indexOf(a.metal) - METALS.indexOf(b.metal) ||
-        // Purest grade first: 24K before 22K, 999 before 925
-        Number(b.karat) - Number(a.karat),
-    );
+    .sort(compareGrades);
 }
 
 // The same prices in another weight unit
@@ -254,7 +249,7 @@ export function toSourceTest(
       const finalPrice = numberOrNull(grade.final_price);
       const currentPrice = numberOrNull(grade.current_price);
       return {
-        key: `${grade.metal}_${grade.karat}`,
+        key: gradeKey(grade.metal, grade.karat),
         metal: grade.metal,
         karat: String(grade.karat),
         label: grade.label ?? null,

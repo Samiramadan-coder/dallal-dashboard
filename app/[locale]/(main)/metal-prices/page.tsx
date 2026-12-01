@@ -11,7 +11,7 @@ import { CoinsIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requirePageAccess } from "@/lib/permissions";
 import EmptyState from "@/components/reusable/empty-state";
-import { METALS, isPriceUnit } from "@/constants/metal-prices";
+import { METALS, gradeKey, isPriceUnit } from "@/constants/metal-prices";
 import MetalTable from "@/components/metal-prices/prices/metal-table";
 import LiveSummary from "@/components/metal-prices/prices/live-summary";
 import PriceFilters from "@/components/metal-prices/prices/price-filters";
@@ -65,7 +65,7 @@ export default async function Page({
 
   // Only grades the market prices: the history endpoint rejects others
   const grades = perGram.map((price) => ({
-    key: `${price.metal}_${price.karat}`,
+    key: gradeKey(price.metal, price.karat),
     label: price.label,
     metal: price.metal,
     karat: price.karat,
@@ -114,14 +114,14 @@ export default async function Page({
       )}
 
       {METALS.map((metal) => {
-        const grades = prices.filter((price) => price.metal === metal);
-        if (grades.length === 0) return null;
+        const metalPrices = prices.filter((price) => price.metal === metal);
+        if (metalPrices.length === 0) return null;
 
         return (
           <MetalTable
             key={metal}
             metal={metal}
-            prices={grades}
+            prices={metalPrices}
             unit={unit}
             action={
               can.edit && (

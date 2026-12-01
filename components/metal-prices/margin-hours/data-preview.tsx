@@ -6,6 +6,7 @@ import TestSource from "./test-source";
 import { useCallback, useMemo, useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { MetalSourceRow } from "@/types/metal-prices";
+import { parseGradeKey } from "@/constants/metal-prices";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { useFormatter, useNow, useTranslations } from "next-intl";
@@ -72,11 +73,10 @@ export default function DataPreview({
         ),
       },
       ...grades.map<ColumnDef<MetalSourceRow>>((key) => {
-        const [metal, karat] = key.split("_");
         return {
           id: key,
           accessorFn: (source) => source.margins[key],
-          header: t("grade", { metal, karat }),
+          header: t("grade", parseGradeKey(key)),
           meta: { className: "tabular-nums", tip: t("table.marginTip") },
           cell: ({ row }) => {
             const margin = row.original.margins[key];

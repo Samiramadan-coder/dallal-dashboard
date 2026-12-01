@@ -1,7 +1,6 @@
 "use client";
 
 import { useId } from "react";
-import { useSearchParams } from "next/navigation";
 import { ChartLineIcon } from "lucide-react";
 import {
   CartesianGrid,
@@ -14,7 +13,7 @@ import {
 } from "recharts";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useSetQuery } from "./use-set-query";
 import {
   Select,
   SelectContent,
@@ -49,9 +48,7 @@ export default function PriceHistoryChart({
   const locale = useLocale();
   const format = useFormatter();
   const t = useTranslations("MetalPrices.prices");
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const setQuery = useSetQuery();
   const rtl = locale === "ar";
 
   const { currency, points, change_pct: change, high, low } = history;
@@ -69,12 +66,8 @@ export default function PriceHistoryChart({
       timeZone: "UTC",
     });
 
-  const selectGrade = (value: string) => {
-    const query = Object.fromEntries(searchParams.entries());
-    router.replace({ pathname, query: { ...query, grade: value } }, {
-      scroll: false,
-    });
-  };
+  const selectGrade = (value: string) =>
+    setQuery("grade", value, { scroll: false });
 
   function HistoryTooltip({
     active,

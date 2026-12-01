@@ -192,8 +192,8 @@ export const SOURCE_TYPES = ["global", "local_reference"] as const;
 export type SourceType = (typeof SOURCE_TYPES)[number];
 
 // "Edit source" form: the source type, the market a local reference
-// follows, the margin on each grade (per gram, in the country currency), and why (for the audit
-// log). Valid empty number inputs come through as NaN
+// follows, the margin on each grade (per gram, in the country currency),
+// and why (for the audit log). Valid empty number inputs come through as NaN
 export const metalSourceSchema = (t: T) =>
   z
     .object({
@@ -257,7 +257,7 @@ export type SourceTestResponse = ApiResponse<{
     label?: string;
     // What the source gives, before the margin
     source_price?: number | null;
-    // Percent added on top
+    // Amount per gram added on top, in the country currency
     margin?: number | null;
     // source_price + margin: what the site would show
     final_price?: number | null;
