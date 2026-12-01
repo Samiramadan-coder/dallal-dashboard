@@ -13,6 +13,8 @@ import type {
   PriceLogView,
   PriceHistory,
   PriceHistoryResponse,
+  SourceTest,
+  SourceTestResponse,
 } from "@/types/metal-prices";
 
 import { cache } from "react";
@@ -52,7 +54,9 @@ export async function getSourceRows(): Promise<MetalSourceRow[]> {
 // The keys of every grade any source has a margin for ("gold_24", …),
 // purest first within each metal
 export function marginGrades(sources: MetalSource[]): string[] {
-  const keys = new Set(sources.flatMap((source) => Object.keys(source.margins)));
+  const keys = new Set(
+    sources.flatMap((source) => Object.keys(source.margins)),
+  );
   const parse = (key: string) => {
     const [metal, karat] = key.split("_");
     return { metal: metal as Metal, karat: Number(karat) };
@@ -80,7 +84,10 @@ export async function getPriceLogs(
   view: PriceLogView,
   pagination: QueryParams,
 ) {
-  return getAuditLogs({ subject_type: PRICE_LOG_SUBJECTS[view], ...pagination });
+  return getAuditLogs({
+    subject_type: PRICE_LOG_SUBJECTS[view],
+    ...pagination,
+  });
 }
 
 // Manual prices with their snapshot fields pulled out
@@ -230,5 +237,37 @@ export function historyToUnit(
       ...point,
       price: point.price * grams,
     })),
+  };
+}
+
+// Reads a test reading (DH-128). The response shape is a guess from the
+// ticket: when the endpoint ships, fix the names here and in
+// SourceTestResponse. Numbers may come as strings, like elsewhere in the API
+export function toSourceTest(
+  data: NonNullable<SourceTestResponse["data"]> | null,
+): SourceTest {
+  return {
+    responseMs: numberOrNull(data?.response_ms),
+    error: typeof data?.error === "string" && data.error ? data.error : null,
+    grades: (data?.grades ?? []).map((grade) => {
+      const finalPrice = numberOrNull(grade.final_price);
+      const currentPrice = numberOrNull(grade.current_price);
+      return {
+        key: `${grade.metal}_${grade.karat}`,
+        metal: grade.metal,
+        karat: String(grade.karat),
+        label: grade.label ?? null,
+        sourcePrice: numberOrNull(grade.source_price),
+        margin: numberOrNull(grade.margin),
+        finalPrice,
+        currentPrice,
+        // Worked out here if the API leaves it out
+        difference:
+          numberOrNull(grade.difference) ??
+          (finalPrice !== null && currentPrice !== null
+            ? finalPrice - currentPrice
+            : null),
+      };
+    }),
   };
 }

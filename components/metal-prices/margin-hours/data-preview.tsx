@@ -1,28 +1,33 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
+import { CoinsIcon, FlaskConicalIcon, PencilIcon } from "lucide-react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { CoinsIcon } from "lucide-react";
-import { useFormatter, useNow, useTranslations } from "next-intl";
-
 import type { MetalSourceRow } from "@/types/metal-prices";
-import DataTable from "@/components/common/data-table/data-table";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
+import { useFormatter, useNow, useTranslations } from "next-intl";
+import DataTable from "@/components/common/data-table/data-table";
+import type { DataTableRowAction } from "@/components/common/data-table/types";
+import EditSource from "./edit-source";
+import TestSource from "./test-source";
 
 // Where each country's prices come from and the margin on every grade.
-// Read only until the dashboard can save sources. A handful of countries:
-// client mode, one page
+// A handful of countries: client mode, one page
 export default function DataPreview({
   sources,
   grades,
+  canEdit,
 }: {
   sources: MetalSourceRow[];
   // Margin keys ("gold_24", …) in column order
   grades: string[];
+  // metal_prices.edit: shows the row's "Test fetch" and "Edit" actions
+  canEdit: boolean;
 }) {
   const t = useTranslations("MetalPrices.marginHours");
+  const tCommon = useTranslations("Common");
   const format = useFormatter();
   // relativeTime needs a reference time; ticks every minute
   const now = useNow({ updateInterval: 60_000 });
@@ -110,9 +115,7 @@ export default function DataPreview({
                   {t("neverFetched")}
                 </span>
               )}
-              {delayed && (
-                <StatusBadge status="delayed" label={t("delayed")} />
-              )}
+              {delayed && <StatusBadge status="delayed" label={t("delayed")} />}
             </span>
           );
         },
@@ -134,13 +137,79 @@ export default function DataPreview({
     [t, format, now, grades],
   );
 
+  // A fresh form per opening, kept mounted while it closes
+  const [editing, setEditing] = useState<{
+    source: MetalSourceRow;
+    opening: number;
+  }>();
+  const [editOpen, setEditOpen] = useState(false);
+
+  const openEdit = useCallback((source: MetalSourceRow) => {
+    setEditing((current) => ({
+      source,
+      opening: (current?.opening ?? 0) + 1,
+    }));
+    setEditOpen(true);
+  }, []);
+
+  // Same pattern for a test reading: each opening fetches a new one
+  const [testing, setTesting] = useState<{
+    source: MetalSourceRow;
+    opening: number;
+  }>();
+  const [testOpen, setTestOpen] = useState(false);
+
+  const openTest = useCallback((source: MetalSourceRow) => {
+    setTesting((current) => ({
+      source,
+      opening: (current?.opening ?? 0) + 1,
+    }));
+    setTestOpen(true);
+  }, []);
+
+  const rowActions = useMemo<DataTableRowAction<MetalSourceRow>[]>(
+    () =>
+      canEdit
+        ? [
+            {
+              label: t("testSource.action"),
+              icon: FlaskConicalIcon,
+              onSelect: openTest,
+            },
+            { label: tCommon("Edit"), icon: PencilIcon, onSelect: openEdit },
+          ]
+        : [],
+    [canEdit, t, tCommon, openEdit, openTest],
+  );
+
   return (
-    <DataTable
-      data={sources}
-      columns={columns}
-      getRowId={(source) => String(source.id)}
-      paginated={false}
-      emptyState={<EmptyState icon={CoinsIcon} title={t("empty")} />}
-    />
+    <>
+      <DataTable
+        data={sources}
+        columns={columns}
+        getRowId={(source) => String(source.id)}
+        paginated={false}
+        rowActions={rowActions}
+        emptyState={<EmptyState icon={CoinsIcon} title={t("empty")} />}
+      />
+
+      {editing && (
+        <EditSource
+          key={`${editing.source.id}-${editing.opening}`}
+          source={editing.source}
+          open={editOpen}
+          onOpenChange={setEditOpen}
+        />
+      )}
+
+      {testing && (
+        <TestSource
+          key={`${testing.source.id}-${testing.opening}`}
+          source={testing.source}
+          open={testOpen}
+          onOpenChange={setTestOpen}
+        />
+      )}
+    </>
   );
 }

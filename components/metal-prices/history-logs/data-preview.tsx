@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
+import { toast } from "sonner";
 import Image from "next/image";
 import { useQueryStates } from "nuqs";
 import type { ColumnDef } from "@tanstack/react-table";
-import { ScrollTextIcon } from "lucide-react";
+import { CircleStopIcon, ScrollTextIcon } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
@@ -20,11 +21,21 @@ import FilterTabs from "@/components/common/data-table/filter-tabs";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
+import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { endManualPrice } from "@/lib/actions/metal-prices";
 import { priceLogSearchParams } from "./search-params";
 
-type Props =
+// The audit action a new manual price is logged under; any other action on
+// the same override (its id is the subject_id) means it was ended
+const OVERRIDDEN = "metal_price.overridden";
+
+type Props = (
   | { view: "overrides"; logs: ManualPriceLog[]; meta: Pagination }
-  | { view: "reviews"; logs: AuditLogRow[]; meta: Pagination };
+  | { view: "reviews"; logs: AuditLogRow[]; meta: Pagination }
+) & {
+  // metal_prices.edit: shows "End manual price"
+  canEnd: boolean;
+};
 
 // Manual prices and held-price decisions, from the audit log. Server mode:
 // one page at a time, the view and page live in the URL
@@ -34,6 +45,8 @@ export default function DataPreview(props: Props) {
   const now = useNow({ updateInterval: 60_000 });
   const router = useRouter();
   const t = useTranslations("MetalPrices.historyLogs");
+  const tCommon = useTranslations("Common");
+  const [ending, setEnding] = useState<ManualPriceLog>();
 
   const [, startTransition] = useTransition();
   const [, setParams] = useQueryStates(priceLogSearchParams, {
@@ -103,6 +116,17 @@ export default function DataPreview(props: Props) {
     [t],
   );
 
+  // Overrides ended early, as far as this page shows
+  const endedIds = useMemo(
+    () =>
+      new Set(
+        props.logs
+          .filter((log) => log.action !== OVERRIDDEN && log.subject_id !== null)
+          .map((log) => log.subject_id),
+      ),
+    [props.logs],
+  );
+
   const overrideColumns = useMemo<ColumnDef<ManualPriceLog>[]>(() => {
     const money = (amount: number | null, currency?: string) =>
       amount === null
@@ -140,7 +164,10 @@ export default function DataPreview(props: Props) {
         id: "expires",
         header: t("table.expires"),
         cell: ({ row }) => {
-          const { expiresAt } = row.original;
+          const { expiresAt, action, subject_id } = row.original;
+          if (action !== OVERRIDDEN || endedIds.has(subject_id)) {
+            return <StatusBadge status="superseded" label={t("ended")} />;
+          }
           if (!expiresAt) return t("noExpiry");
 
           const expired = new Date(expiresAt).getTime() <= now.getTime();
@@ -163,7 +190,7 @@ export default function DataPreview(props: Props) {
         },
       },
     ];
-  }, [common, reasonColumn, t, format, now]);
+  }, [common, reasonColumn, t, format, now, endedIds]);
 
   const reviewColumns = useMemo<ColumnDef<AuditLogRow>[]>(
     () => [
@@ -207,6 +234,43 @@ export default function DataPreview(props: Props) {
     [t, router],
   );
 
+  // A manual price still in force can be ended early
+  const overrideActions = useMemo<DataTableRowAction<ManualPriceLog>[]>(
+    () => [
+      ...(rowActions as DataTableRowAction<ManualPriceLog>[]),
+      ...(props.canEnd
+        ? [
+            {
+              label: t("end.action"),
+              icon: CircleStopIcon,
+              variant: "destructive" as const,
+              separatorBefore: true,
+              onSelect: setEnding,
+              hidden: (log: ManualPriceLog) =>
+                log.action !== OVERRIDDEN ||
+                log.subject_id === null ||
+                endedIds.has(log.subject_id) ||
+                (log.expiresAt !== null &&
+                  new Date(log.expiresAt).getTime() <= now.getTime()),
+            },
+          ]
+        : []),
+    ],
+    [rowActions, props.canEnd, t, endedIds, now],
+  );
+
+  async function end(reason: string) {
+    if (!ending || ending.subject_id === null) return false;
+    const result = await endManualPrice(Number(ending.subject_id), reason);
+
+    if (!result.ok) {
+      toast.error(result.message || tCommon("ErrorOccurred"));
+      return false;
+    }
+
+    toast.success(result.data.message || t("end.success"));
+  }
+
   const header = (
     <FilterTabs<PriceLogView>
       value={props.view}
@@ -235,7 +299,7 @@ export default function DataPreview(props: Props) {
           columns={overrideColumns}
           getRowId={(log) => String(log.id)}
           header={header}
-          rowActions={rowActions as DataTableRowAction<ManualPriceLog>[]}
+          rowActions={overrideActions}
           emptyState={emptyState}
         />
       ) : (
@@ -250,6 +314,19 @@ export default function DataPreview(props: Props) {
           emptyState={emptyState}
         />
       )}
+
+      <ConfirmDialog
+        open={ending !== undefined}
+        onOpenChange={(open) => !open && setEnding(undefined)}
+        tone="destructive"
+        icon={CircleStopIcon}
+        title={t("end.title")}
+        description={t("end.description", {
+          country: ending?.country?.name[locale] ?? "—",
+        })}
+        confirmLabel={t("end.confirm")}
+        onConfirm={end}
+      />
     </div>
   );
 }

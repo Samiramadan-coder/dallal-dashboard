@@ -922,7 +922,64 @@
       },
       "neverFetched": "Never fetched",
       "delayed": "Delayed",
-      "empty": "No country has a price source yet."
+      "empty": "No country has a price source yet.",
+      "editSource": {
+        "title": "Edit {country} source",
+        "description": "Where the prices come from and what the site adds on top of the feed price.",
+        "success": "Source saved",
+        "fields": {
+          "type": {
+            "label": "Price source",
+            "required": "Choose a source",
+            "options": {
+              "global": "World price + country margin",
+              "local_reference": "Local market reference"
+            }
+          },
+          "margin": {
+            "legend": "Margins",
+            "label": "{grade} (%)",
+            "hint": "A percent of the feed price, from 0 to 100.",
+            "required": "Enter the margin",
+            "range": "Enter a percent from 0 to 100"
+          },
+          "reason": {
+            "label": "Reason",
+            "placeholder": "e.g. New margin agreed with the market",
+            "hint": "Saved to the audit log.",
+            "required": "Add a reason",
+            "maxLength": "Keep the reason under 500 characters"
+          },
+          "reference": {
+            "label": "Reference market",
+            "placeholder": "e.g. Dubai Gold Souk",
+            "hint": "The local market whose prices this country follows.",
+            "required": "Name the reference market",
+            "maxLength": "Keep the name under 120 characters"
+          }
+        }
+      },
+      "testSource": {
+        "action": "Test fetch",
+        "title": "Test fetch: {country}",
+        "description": "One reading from the source, to check it works. Nothing is saved or published.",
+        "testing": "Fetching from the source…",
+        "type": "Source: {type}",
+        "responseTime": "Answered in {ms} ms",
+        "failed": "The source didn't answer: {error}",
+        "noGrades": "The source answered with no prices.",
+        "note": "Prices are per gram. Difference: the final price minus what the site shows now. Tests are limited to a few a minute.",
+        "again": "Run again",
+        "table": {
+          "grade": "Grade",
+          "source": "Source price",
+          "margin": "Margin",
+          "final": "Final price",
+          "current": "On the site now",
+          "difference": "Difference"
+        },
+        "close": "Close"
+      }
     },
     "historyLogs": {
       "views": {
@@ -954,7 +1011,15 @@
       "confirmed": "Confirmed",
       "rejected": "Rejected",
       "openInAuditLog": "View in audit log",
-      "noAccess": "This history is read from the audit log, which you don't have access to."
+      "noAccess": "This history is read from the audit log, which you don't have access to.",
+      "ended": "Ended",
+      "end": {
+        "action": "End manual price",
+        "title": "End manual price",
+        "description": "{country} goes back to the source price for this grade.",
+        "confirm": "End price",
+        "success": "Manual price ended"
+      }
     }
   },
   "Cms": {

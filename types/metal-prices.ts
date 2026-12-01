@@ -8,10 +8,7 @@ export type Metal = "gold" | "silver" | "platinum";
 // GET /prices ?status=. "pending_confirmation": a feed move above the guard
 // percent, held until an admin confirms or rejects it
 export type PriceStatus =
-  | "published"
-  | "pending_confirmation"
-  | "rejected"
-  | "superseded";
+  "published" | "pending_confirmation" | "rejected" | "superseded";
 
 // One price per gram for a market, as returned by GET /api/v1/admin/prices.
 // The endpoint keeps every price ever fetched, newest first
@@ -187,4 +184,104 @@ export type ManualPriceLog = AuditLogRow & {
   price: number | null;
   // ISO 8601; null: stays until replaced
   expiresAt: string | null;
+};
+
+// PUT /metal-sources accepts these two (found by trying values; there's no
+// list endpoint). "global": world price + country margin; "local_reference":
+// follows a local market, named in reference_name
+export const SOURCE_TYPES = ["global", "local_reference"] as const;
+export type SourceType = (typeof SOURCE_TYPES)[number];
+
+// "Edit source" form: the source type, the market a local reference
+// follows, the margin on each grade in percent, and why (for the audit
+// log). Valid empty number inputs come through as NaN
+export const metalSourceSchema = (t: T) =>
+  z
+    .object({
+      type: z.enum(SOURCE_TYPES, { error: t("fields.type.required") }),
+      // Only sent for local_reference; the API caps it at 120
+      reference_name: z
+        .string()
+        .trim()
+        .max(120, t("fields.reference.maxLength")),
+      margins: z.record(
+        z.string(),
+        z
+          .number({ error: t("fields.margin.required") })
+          .min(0, t("fields.margin.range"))
+          .max(100, t("fields.margin.range")),
+      ),
+      reason: z
+        .string()
+        .trim()
+        .min(1, t("fields.reason.required"))
+        .max(500, t("fields.reason.maxLength")),
+    })
+    .refine(
+      (values) =>
+        values.type !== "local_reference" || values.reference_name !== "",
+      {
+        path: ["reference_name"],
+        message: t("fields.reference.required"),
+      },
+    );
+
+export type MetalSourceFormValues = z.infer<
+  ReturnType<typeof metalSourceSchema>
+>;
+
+// PUT /api/v1/admin/metal-sources: one country's source, matched by
+// country_id. Margins are keyed "<metal>_<karat>", in percent
+export type MetalSourcePayload = {
+  country_id: number;
+  type: SourceType;
+  // Required for local_reference
+  reference_name?: string;
+  margins: Record<string, number>;
+  // Saved to the audit log
+  reason: string;
+};
+
+// POST /api/v1/admin/metal-sources/{country}/test (DH-128, not live yet):
+// one reading from the country's source, nothing saved or published.
+// Field names follow the ticket; the API isn't built, so they are a guess.
+// lib/metal-prices toSourceTest reads the response, the one place to fix
+export type SourceTestResponse = ApiResponse<{
+  // How long the source took to answer
+  response_ms?: number | null;
+  // In the request language; set when the source failed
+  error?: string | null;
+  // One per grade (the ticket says "per karat")
+  grades?: {
+    metal: Metal;
+    karat: string;
+    label?: string;
+    // What the source gives, before the margin
+    source_price?: number | null;
+    // Percent added on top
+    margin?: number | null;
+    // source_price + margin: what the site would show
+    final_price?: number | null;
+    // What the site shows now
+    current_price?: number | null;
+    // final_price - current_price
+    difference?: number | null;
+  }[];
+} | null>;
+
+// A test reading ready for the dialog
+export type SourceTest = {
+  responseMs: number | null;
+  error: string | null;
+  grades: {
+    key: string;
+    metal: Metal;
+    karat: string;
+    label: string | null;
+    sourcePrice: number | null;
+    margin: number | null;
+    finalPrice: number | null;
+    currentPrice: number | null;
+    difference: number | null;
+  }[];
 };
