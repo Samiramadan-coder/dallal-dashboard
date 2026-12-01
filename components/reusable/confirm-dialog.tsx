@@ -43,6 +43,8 @@ export default function ConfirmDialog({
   onConfirm,
   open: controlledOpen,
   onOpenChange,
+  confirmDisabled = false,
+  children,
 }: {
   // Omit when the dialog is opened through `open` (e.g. from a row menu)
   trigger?: React.ReactNode;
@@ -58,6 +60,10 @@ export default function ConfirmDialog({
   onConfirm: (reason: string) => Promise<boolean | void>;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  // e.g. while something the admin should see first is still loading
+  confirmDisabled?: boolean;
+  // Shown between the description and the reason field (e.g. a checklist)
+  children?: React.ReactNode;
 }) {
   const t = useTranslations("Common");
   const id = useId();
@@ -143,6 +149,8 @@ export default function ConfirmDialog({
             )}
           </DialogHeader>
 
+          {children}
+
           {requireReason && (
             <LabeledField
               id={reasonId}
@@ -190,7 +198,7 @@ export default function ConfirmDialog({
             <Button
               type="submit"
               size="lg"
-              disabled={pending}
+              disabled={pending || confirmDisabled}
               className={
                 destructive
                   ? "bg-destructive text-background hover:bg-destructive/90 focus-visible:ring-destructive/30"

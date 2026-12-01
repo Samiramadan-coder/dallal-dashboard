@@ -59,7 +59,8 @@ export default function DataPreview({
   }>();
   const [editOpen, setEditOpen] = useState(false);
   const [deleting, setDeleting] = useState<Country>();
-  // A fresh checklist per opening, so it rechecks the ID types
+  // A fresh dialog per opening, so its checklist reloads the country's
+  // gold prices, cities, ID types and terms
   const [activating, setActivating] = useState<{
     country: Country;
     opening: number;

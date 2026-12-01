@@ -164,6 +164,31 @@ export type IdType = {
   enabled: boolean;
 };
 
+// What a country needs before it goes Live, in the order the activate
+// dialog lists them
+export const READINESS_ITEMS = [
+  "goldPrices",
+  "cities",
+  "idTypes",
+  "terms",
+] as const;
+export type ReadinessItemKey = (typeof READINESS_ITEMS)[number];
+
+// One line of the activate checklist (built by getCountryReadiness).
+// "unknown" when the dashboard couldn't check it (an API error or a
+// missing permission); the backend still has the last word on activating
+export type ReadinessItem = {
+  key: ReadinessItemKey;
+  state: "ready" | "missing" | "unknown";
+  // Why it's missing, when there's more than one way: "noPrices" for a
+  // gold price source whose feed never answered
+  reason?: "noPrices";
+  // Active cities or enabled ID types
+  count?: number;
+  // The gold price source's name, when the admin can read the sources
+  source?: string;
+};
+
 // A gold price source to pick for a country (from GET /metal-sources)
 export type PriceSourceOption = {
   id: number;
