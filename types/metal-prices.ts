@@ -65,9 +65,8 @@ export type MetalSource = {
   type: string;
   type_label: string;
   reference_name: string | null;
-  // Keyed "<metal>_<karat>", e.g. "gold_24". The API doesn't say whether
-  // a value is a percent or a fixed amount; the dashboard reads it as a
-  // percent (the only kind seen so far)
+  // Keyed "<metal>_<karat>", e.g. "gold_24". An amount per gram in the
+  // country currency, added to the feed price (the backend contract)
   margins: Record<string, number>;
   // ISO 8601; null if the feed never answered
   last_fetched_at: string | null;
@@ -103,7 +102,7 @@ export type GradePrice = {
   // Feed price before the margin; worked back from the site price, since
   // the API only returns the final one
   baseAmount: number;
-  // Percent added on top of the feed price
+  // Amount added to the feed price, in the same unit as the prices
   margin: number;
   // What the site shows
   siteAmount: number;
@@ -193,7 +192,7 @@ export const SOURCE_TYPES = ["global", "local_reference"] as const;
 export type SourceType = (typeof SOURCE_TYPES)[number];
 
 // "Edit source" form: the source type, the market a local reference
-// follows, the margin on each grade in percent, and why (for the audit
+// follows, the margin on each grade (per gram, in the country currency), and why (for the audit
 // log). Valid empty number inputs come through as NaN
 export const metalSourceSchema = (t: T) =>
   z
@@ -208,8 +207,7 @@ export const metalSourceSchema = (t: T) =>
         z.string(),
         z
           .number({ error: t("fields.margin.required") })
-          .min(0, t("fields.margin.range"))
-          .max(100, t("fields.margin.range")),
+          .min(0, t("fields.margin.range")),
       ),
       reason: z
         .string()
@@ -231,7 +229,8 @@ export type MetalSourceFormValues = z.infer<
 >;
 
 // PUT /api/v1/admin/metal-sources: one country's source, matched by
-// country_id. Margins are keyed "<metal>_<karat>", in percent
+// country_id. Margins are keyed "<metal>_<karat>", per gram in
+// the country currency
 export type MetalSourcePayload = {
   country_id: number;
   type: SourceType;

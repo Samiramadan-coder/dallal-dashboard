@@ -47,13 +47,9 @@ export default async function Page({
     getTranslations("MetalPrices.prices"),
   ]);
 
-  // console.log(sources);
-
   const source =
     sources.find((s) => s.country.code === country?.toUpperCase()) ??
     sources[0];
-
-  console.log("Source:", source);
 
   // No country has a price source yet
   if (!source) {
@@ -62,14 +58,10 @@ export default async function Page({
 
   const unit = isPriceUnit(unitParam) ? unitParam : "gram";
 
-  console.log("Unit:", unit);
-
   // The manual price form works per gram (what the API takes); everything
   // shown on the page is in the chosen unit
   const perGram = await getCountryPrices(source);
   const prices = toUnit(perGram, unit);
-
-  console.log("Prices:", prices);
 
   // Only grades the market prices: the history endpoint rejects others
   const grades = perGram.map((price) => ({

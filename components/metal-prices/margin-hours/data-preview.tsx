@@ -84,9 +84,9 @@ export default function DataPreview({
               <span className="text-muted-foreground">—</span>
             ) : (
               <span dir="ltr">
-                {format.number(margin / 100, {
-                  style: "percent",
-                  maximumFractionDigits: 2,
+                {format.number(margin, {
+                  style: "currency",
+                  currency: row.original.country.currency,
                 })}
               </span>
             );

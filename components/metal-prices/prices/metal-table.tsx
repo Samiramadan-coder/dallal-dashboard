@@ -71,11 +71,12 @@ export default function MetalTable({
         id: "margin",
         header: t("table.margin"),
         meta: { className: "tabular-nums" },
-        cell: ({ row }) =>
-          format.number(row.original.margin / 100, {
-            style: "percent",
-            maximumFractionDigits: 2,
-          }),
+        cell: ({ row }) => (
+          <>
+            {cash(row.original.margin, row.original.currency)}{" "}
+            <span className="text-muted-foreground">{unitLabel}</span>
+          </>
+        ),
       },
       {
         id: "site",

@@ -916,7 +916,7 @@
       "table": {
         "country": "Country",
         "source": "Price source",
-        "marginTip": "What the site adds on top of the feed price for this grade.",
+        "marginTip": "What the site adds to the price per gram of this grade, in the country currency.",
         "lastFetched": "Last fetched",
         "lastError": "Last error"
       },
@@ -938,10 +938,10 @@
           },
           "margin": {
             "legend": "Margins",
-            "label": "{grade} (%)",
-            "hint": "A percent of the feed price, from 0 to 100.",
+            "label": "{grade} ({currency}/gram)",
+            "hint": "An amount added to the price per gram, in the country currency.",
             "required": "Enter the margin",
-            "range": "Enter a percent from 0 to 100"
+            "range": "Enter an amount of 0 or more"
           },
           "reason": {
             "label": "Reason",

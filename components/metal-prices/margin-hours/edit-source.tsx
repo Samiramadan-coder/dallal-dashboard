@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { updateMetalSource } from "@/lib/actions/metal-prices";
@@ -49,8 +49,19 @@ export default function EditSource({
   const t = useTranslations("MetalPrices.marginHours.editSource");
   const tGrade = useTranslations("MetalPrices.marginHours");
   const tCommon = useTranslations("Common");
+  const locale = useLocale();
   const form = useRef<HTMLFormElement>(null);
   const grades = Object.keys(source.margins);
+  // "د.إ" / "AED": margins are an amount per gram in this currency
+  const currencySymbol =
+    new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: source.country.currency,
+      currencyDisplay: "narrowSymbol",
+    })
+      .formatToParts(0)
+      .find((part) => part.type === "currency")?.value ??
+    source.country.currency;
 
   const {
     control,
@@ -189,6 +200,7 @@ export default function EditSource({
                     id={id}
                     label={t("fields.margin.label", {
                       grade: tGrade("grade", { metal, karat }),
+                      currency: currencySymbol,
                     })}
                     error={error}
                   >
@@ -198,7 +210,6 @@ export default function EditSource({
                       type="number"
                       step="any"
                       min={0}
-                      max={100}
                       dir="ltr"
                       className="h-10 bg-background tabular-nums"
                     />

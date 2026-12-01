@@ -165,8 +165,8 @@ export async function getCountryPrices(
         karat: price.karat,
         label: price.label,
         currency: price.price_per_gram.currency,
-        // site = base × (1 + margin%), so base = site ÷ (1 + margin%)
-        baseAmount: siteAmount / (1 + margin / 100),
+        // The margin is an amount per gram: site = base + margin
+        baseAmount: siteAmount - margin,
         margin,
         siteAmount,
         pricedAt: price.priced_at,
@@ -188,6 +188,7 @@ export function toUnit(prices: GradePrice[], unit: PriceUnit): GradePrice[] {
   return prices.map((price) => ({
     ...price,
     baseAmount: price.baseAmount * grams,
+    margin: price.margin * grams,
     siteAmount: price.siteAmount * grams,
   }));
 }

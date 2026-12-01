@@ -159,12 +159,7 @@ export default function TestSource({
                             {money(grade.sourcePrice)}
                           </TableCell>
                           <TableCell className="tabular-nums" dir="ltr">
-                            {grade.margin === null
-                              ? "—"
-                              : format.number(grade.margin / 100, {
-                                  style: "percent",
-                                  maximumFractionDigits: 2,
-                                })}
+                            {money(grade.margin)}
                           </TableCell>
                           <TableCell
                             className="font-semibold text-foreground tabular-nums"
