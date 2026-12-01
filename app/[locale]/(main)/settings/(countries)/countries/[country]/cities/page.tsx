@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-
 import { getCountryCities } from "@/lib/countries";
 import { requirePageAccess } from "@/lib/permissions";
 import CitiesTable from "@/components/settings/countries/cities-table";
