@@ -92,6 +92,12 @@
       "passwordMinLength": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
       "ForgotPassword": "نسيت كلمة المرور؟"
     },
+    "Demo": {
+      "Title": "حسابات تجريبية",
+      "SignInAs": "تسجيل الدخول كـ {role}",
+      "Hint": "لبيئة الاختبار فقط. التحقق بخطوتين ما زال مطلوبًا.",
+      "Failed": "تعذّر تسجيل الدخول بهذا الحساب التجريبي"
+    },
     "ForgotPassword": {
       "BackToSignIn": "العودة لتسجيل الدخول",
       "Back": "رجوع",
@@ -170,7 +176,7 @@
       "switchAccount": "تبديل الحساب"
     },
     "sidebar": {
-      "brandName": "دلال هولي",
+      "brandName": "دلال حولي",
       "brandSubtitle": "لوحة الإدارة",
       "toggleExpand": "توسيع الشريط الجانبي",
       "toggleCollapse": "طي الشريط الجانبي",

@@ -92,6 +92,12 @@
       "passwordMinLength": "Password must be at least 8 characters",
       "ForgotPassword": "Forgot password?"
     },
+    "Demo": {
+      "Title": "Demo accounts",
+      "SignInAs": "Sign in as {role}",
+      "Hint": "Staging only. Two-factor authentication still applies.",
+      "Failed": "Couldn’t sign in with this demo account"
+    },
     "ForgotPassword": {
       "BackToSignIn": "Back to sign in",
       "Back": "Back",
