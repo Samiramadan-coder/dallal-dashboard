@@ -1,0 +1,53 @@
+import {
+  createLoader,
+  parseAsStringLiteral,
+  type inferParserType,
+} from "nuqs/server";
+
+import {
+  paginationQuery,
+  paginationSearchParams,
+} from "@/components/common/data-table/search-params";
+
+// The verifications table's URL: ?tab=approved&page=2. Shared by the server
+// page (loader) and the client tabs (useQueryStates)
+
+// GET /api/v1/admin/verifications?tab=; anything else is a 422.
+// needs_review is the API's default: the manual review queue. In the
+// spec's order; "auto_approved" and "merchant_applications" have no API
+// yet ("approved" mixes automatic and admin approvals)
+export const VERIFICATION_TABS = [
+  "needs_review",
+  "approved",
+  "rejected",
+  "duplicates",
+  "expiring",
+  "revoked",
+  "all",
+] as const;
+export type VerificationTab = (typeof VERIFICATION_TABS)[number];
+
+// Spread into a tab change: a new tab starts from page 1
+export const RESET_PAGE = { page: null } as const;
+
+export const verificationsSearchParams = {
+  tab: parseAsStringLiteral(VERIFICATION_TABS).withDefault("needs_review"),
+  ...paginationSearchParams,
+};
+
+export type VerificationsSearchParams = inferParserType<
+  typeof verificationsSearchParams
+>;
+
+export const loadVerificationsSearchParams = createLoader(
+  verificationsSearchParams,
+);
+
+// URL state → GET /api/v1/admin/verifications query. The API sorts on its
+// own (oldest waiting first in the queue) and takes no sort params
+export function verificationsApiQuery(params: VerificationsSearchParams) {
+  return {
+    tab: params.tab,
+    ...paginationQuery(params),
+  };
+}

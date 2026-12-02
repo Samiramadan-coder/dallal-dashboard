@@ -57,7 +57,11 @@
       "open": "Open",
       "closed": "Closed",
       "delayed": "Delayed",
-      "disabled": "Disabled"
+      "disabled": "Disabled",
+      "manual_review": "Under review",
+      "approved": "Approved",
+      "revoked": "Revoked",
+      "abandoned": "Not finished"
     },
     "moreInfo": "More info",
     "empty": {
@@ -638,6 +642,117 @@
     "unknownRole": "Unknown",
     "back": "Back to Overview"
   },
+  "Verifications": {
+    "tabs": {
+      "needs_review": "Needs review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "duplicates": "Duplicates",
+      "expiring": "Expiring (30 days)",
+      "revoked": "Revoked",
+      "all": "All"
+    },
+    "table": {
+      "user": "User",
+      "country": "Country",
+      "document": "Document",
+      "flags": "Flags",
+      "status": "Status",
+      "waiting": "Waiting",
+      "decided": "Decided",
+      "expires": "ID expires",
+      "submitted": "Submitted"
+    },
+    "automatic": "Automatic",
+    "emptyQueue": "No identities waiting for review",
+    "empty": "No verifications here",
+    "emptyDuplicates": "No duplicate identities",
+    "sla": {
+      "tip": "Individuals are reviewed within {hours} hours.",
+      "within": "On time",
+      "over": "Over SLA"
+    },
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this identity?",
+      "description": "{name} becomes a verified user.",
+      "success": "Identity approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this identity?",
+      "description": "{name} stays unverified and is notified with your reason.",
+      "success": "Identity rejected"
+    },
+    "revoke": {
+      "button": "Revoke",
+      "title": "Revoke this verification?",
+      "description": "{name} loses their verified status, their listings are paused, and they are notified with your reason.",
+      "success": "Verification revoked"
+    },
+    "details": {
+      "user": "User",
+      "identity": "OCR data",
+      "nameOnId": "Name on ID",
+      "dateOfBirth": "Date of birth",
+      "age": "{age} years old",
+      "idType": "ID type",
+      "idNumber": "ID number",
+      "idExpires": "ID expires",
+      "expired": "Expired",
+      "country": "Country",
+      "purpose": "Purpose",
+      "accountLevel": "Account level",
+      "publicName": "Shown as {name}",
+      "checks": "Automatic checks",
+      "scores": {
+        "liveness": "Liveness",
+        "face_match": "Face match"
+      },
+      "noScores": "The user hasn’t finished the check yet.",
+      "noFlags": "No issues flagged.",
+      "documents": "Documents",
+      "documentsHidden": "You don’t have permission to view ID documents.",
+      "noDocuments": "No documents uploaded yet.",
+      "document": {
+        "front": "ID front",
+        "back": "ID back",
+        "selfie": "Selfie"
+      },
+      "openDocument": "Open full size",
+      "missing": "Not uploaded",
+      "history": "History",
+      "submitted": "Submitted",
+      "waiting": "Waiting for",
+      "decided": "Decided",
+      "decidedBy": "Decided by",
+      "provider": "Provider"
+    },
+    "values": {
+      "idType": {
+        "emirates_id": "Emirates ID",
+        "national_id": "National ID",
+        "iqama": "Iqama",
+        "passport": "Passport"
+      },
+      "flag": {
+        "face_mismatch": "Face mismatch",
+        "liveness_failed": "Liveness failed",
+        "document_unreadable": "Document unreadable",
+        "duplicate_id": "Duplicate ID",
+        "id_expired": "ID expired",
+        "underage": "Under 18"
+      },
+      "purpose": {
+        "verify": "First verification",
+        "country_move": "Country change"
+      },
+      "accountLevel": {
+        "phone_verified": "Phone verified",
+        "individual_verified": "Verified individual"
+      }
+    }
+  },
   "AuditLog": {
     "table": {
       "when": "When",
@@ -719,6 +834,11 @@
         "overridden": "Set manual price",
         "confirmed": "Confirm held price",
         "rejected": "Reject held price"
+      },
+      "verification": {
+        "approved": "Approved identity",
+        "rejected": "Rejected identity",
+        "revoked": "Revoked verification"
       }
     },
     "filters": {

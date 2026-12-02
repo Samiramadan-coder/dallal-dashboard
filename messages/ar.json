@@ -57,7 +57,11 @@
       "open": "مفتوح",
       "closed": "مغلق",
       "delayed": "متأخر",
-      "disabled": "معطّلة"
+      "disabled": "معطّلة",
+      "manual_review": "قيد المراجعة",
+      "approved": "مقبولة",
+      "revoked": "ملغاة",
+      "abandoned": "لم يكتمل"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -638,6 +642,117 @@
     "unknownRole": "غير معروف",
     "back": "العودة إلى النظرة العامة"
   },
+  "Verifications": {
+    "tabs": {
+      "needs_review": "بحاجة لمراجعة",
+      "approved": "مقبولة",
+      "rejected": "مرفوضة",
+      "duplicates": "مكررة",
+      "expiring": "تنتهي خلال 30 يومًا",
+      "revoked": "ملغاة",
+      "all": "الكل"
+    },
+    "table": {
+      "user": "المستخدم",
+      "country": "الدولة",
+      "document": "المستند",
+      "flags": "الملاحظات",
+      "status": "الحالة",
+      "waiting": "مدة الانتظار",
+      "decided": "تاريخ القرار",
+      "expires": "انتهاء الهوية",
+      "submitted": "تاريخ الإرسال"
+    },
+    "automatic": "تلقائي",
+    "emptyQueue": "لا توجد هويات بانتظار المراجعة",
+    "empty": "لا توجد طلبات توثيق هنا",
+    "emptyDuplicates": "لا توجد هويات مكررة",
+    "sla": {
+      "tip": "تُراجع هويات الأفراد خلال {hours} ساعة.",
+      "within": "ضمن المهلة",
+      "over": "تجاوز المهلة"
+    },
+    "approve": {
+      "button": "قبول",
+      "title": "قبول هذه الهوية؟",
+      "description": "سيصبح {name} مستخدمًا موثقًا.",
+      "success": "تم قبول الهوية"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض هذه الهوية؟",
+      "description": "سيبقى {name} غير موثق وسيصله إشعار بالسبب الذي تكتبه.",
+      "success": "تم رفض الهوية"
+    },
+    "revoke": {
+      "button": "إلغاء التوثيق",
+      "title": "إلغاء هذا التوثيق؟",
+      "description": "سيفقد {name} صفة التوثيق وستُوقف إعلاناته مؤقتًا وسيصله إشعار بالسبب الذي تكتبه.",
+      "success": "تم إلغاء التوثيق"
+    },
+    "details": {
+      "user": "المستخدم",
+      "identity": "بيانات OCR",
+      "nameOnId": "الاسم في الهوية",
+      "dateOfBirth": "تاريخ الميلاد",
+      "age": "{age} سنة",
+      "idType": "نوع الهوية",
+      "idNumber": "رقم الهوية",
+      "idExpires": "انتهاء الهوية",
+      "expired": "منتهية",
+      "country": "الدولة",
+      "purpose": "الغرض",
+      "accountLevel": "مستوى الحساب",
+      "publicName": "يظهر باسم {name}",
+      "checks": "الفحوص التلقائية",
+      "scores": {
+        "liveness": "الحيوية",
+        "face_match": "مطابقة الوجه"
+      },
+      "noScores": "لم يُكمل المستخدم الفحص بعد.",
+      "noFlags": "لا توجد ملاحظات.",
+      "documents": "المستندات",
+      "documentsHidden": "ليست لديك صلاحية لعرض مستندات الهوية.",
+      "noDocuments": "لم تُرفع أي مستندات بعد.",
+      "document": {
+        "front": "وجه الهوية",
+        "back": "ظهر الهوية",
+        "selfie": "السيلفي"
+      },
+      "openDocument": "فتح بالحجم الكامل",
+      "missing": "لم يُرفع",
+      "history": "السجل",
+      "submitted": "تاريخ الإرسال",
+      "waiting": "بانتظار منذ",
+      "decided": "تاريخ القرار",
+      "decidedBy": "صاحب القرار",
+      "provider": "المزوّد"
+    },
+    "values": {
+      "idType": {
+        "emirates_id": "الهوية الإماراتية",
+        "national_id": "الهوية الوطنية",
+        "iqama": "الإقامة",
+        "passport": "جواز السفر"
+      },
+      "flag": {
+        "face_mismatch": "الوجه غير مطابق",
+        "liveness_failed": "فشل فحص الحيوية",
+        "document_unreadable": "المستند غير مقروء",
+        "duplicate_id": "هوية مكررة",
+        "id_expired": "الهوية منتهية",
+        "underage": "أقل من 18 سنة"
+      },
+      "purpose": {
+        "verify": "توثيق أول مرة",
+        "country_move": "تغيير الدولة"
+      },
+      "accountLevel": {
+        "phone_verified": "رقم الهاتف موثق",
+        "individual_verified": "فرد موثق"
+      }
+    }
+  },
   "AuditLog": {
     "table": {
       "when": "التوقيت",
@@ -719,6 +834,11 @@
         "overridden": "تحديد سعر يدوي",
         "confirmed": "تأكيد سعر معلّق",
         "rejected": "رفض سعر معلّق"
+      },
+      "verification": {
+        "approved": "قبول هوية",
+        "rejected": "رفض هوية",
+        "revoked": "إلغاء توثيق"
       }
     },
     "filters": {

@@ -24,6 +24,11 @@ export const STATUS_TONES = {
   open: "success",
   closed: "neutral",
   delayed: "warning",
+  // Verifications (pending and rejected above)
+  manual_review: "warning",
+  approved: "success",
+  revoked: "danger",
+  abandoned: "neutral",
   // Waitlist account type
   user: "neutral",
   merchant: "warning",
