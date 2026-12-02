@@ -14,6 +14,11 @@ export default function RolesSkeleton() {
       className="grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]"
     >
       <div className="flex flex-col gap-2">
+        {/* "Roles (n)" and the Add role button */}
+        <div className="mb-1 flex h-8 items-center justify-between">
+          <Skeleton className="h-3.5 w-20 bg-muted-foreground/15" />
+          <Skeleton className="h-8 w-24 rounded-lg bg-muted-foreground/10" />
+        </div>
         {Array.from({ length: 5 }, (_, i) => (
           <div
             key={i}

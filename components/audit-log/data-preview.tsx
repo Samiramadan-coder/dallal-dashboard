@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Image from "next/image";
+import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { ColumnDef } from "@tanstack/react-table";
 import { EyeIcon, ScrollTextIcon } from "lucide-react";
@@ -14,6 +13,7 @@ import type { Locale, Pagination } from "@/types/shared";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
+import { AuditAdmin, AuditCountry, LOG_TIME } from "./cells";
 import AuditLogDetailsDrawer from "./details-drawer";
 import AuditSubject from "./subject";
 import { subjectName, useAuditLabels } from "./use-audit-labels";
@@ -59,34 +59,19 @@ export default function DataPreview({
         enableSorting: true,
         enableHiding: false,
         cell: ({ row }) => (
-          <span className="tabular-nums">
-            {format.dateTime(new Date(row.original.created_at), {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </span>
+          <time
+            dateTime={row.original.created_at}
+            className="text-muted-foreground tabular-nums"
+          >
+            {format.dateTime(new Date(row.original.created_at), LOG_TIME)}
+          </time>
         ),
       },
       {
         id: "admin",
         header: t("table.admin"),
-        meta: { className: "min-w-40" },
-        cell: ({ row }) =>
-          row.original.admin ? (
-            <span className="flex flex-col gap-0.5">
-              <span className="font-semibold text-foreground">
-                {row.original.admin.name}
-              </span>
-              <span className="text-[11px] text-muted-foreground">
-                {row.original.admin.email}
-              </span>
-            </span>
-          ) : (
-            <span className="text-muted-foreground">—</span>
-          ),
+        meta: { className: "min-w-40 max-w-60" },
+        cell: ({ row }) => <AuditAdmin admin={row.original.admin} />,
       },
       {
         accessorKey: "action",
@@ -94,7 +79,9 @@ export default function DataPreview({
         meta: { className: "min-w-48 max-w-80 whitespace-normal" },
         cell: ({ row }) => (
           <span className="flex flex-col gap-0.5">
-            <span>{actionLabel(row.original.action)}</span>
+            <span className="font-medium text-foreground">
+              {actionLabel(row.original.action)}
+            </span>
             {row.original.reason && (
               <span className="line-clamp-2 text-[11px] text-muted-foreground">
                 {row.original.reason}
@@ -106,14 +93,15 @@ export default function DataPreview({
       {
         id: "target",
         header: t("table.target"),
+        meta: { className: "max-w-60" },
         cell: ({ row }) => {
           const log = row.original;
           const name = subjectName(log, locale);
           return (
-            <span className="flex flex-col gap-0.5">
+            <span className="flex min-w-0 flex-col gap-0.5">
               <AuditSubject log={log} permissions={permissions} />
               {name && (
-                <span className="text-[11px] text-muted-foreground">
+                <span className="truncate text-[11px] text-muted-foreground">
                   {name}
                 </span>
               )}
@@ -124,35 +112,13 @@ export default function DataPreview({
       {
         id: "country",
         header: t("table.country"),
-        cell: ({ row }) =>
-          row.original.country ? (
-            <span
-              title={row.original.country.name[locale]}
-              className="flex items-center gap-1.5"
-            >
-              <Image
-                src={row.original.country.flag}
-                alt=""
-                width={20}
-                height={14}
-                className="h-3.5 w-5 rounded-xs object-cover"
-              />
-              {row.original.country.code}
-            </span>
-          ) : row.original.country_id !== null ? (
-            // A role that can't list countries can't name it
-            <span className="font-mono text-xs">
-              #{row.original.country_id}
-            </span>
-          ) : (
-            t("allCountries")
-          ),
+        cell: ({ row }) => <AuditCountry log={row.original} />,
       },
       {
         accessorKey: "ip",
         header: t("table.ip"),
         cell: ({ row }) => (
-          <span dir="ltr" className="font-mono text-xs">
+          <span dir="ltr" className="font-mono text-xs text-muted-foreground">
             {row.original.ip ?? "—"}
           </span>
         ),
@@ -161,24 +127,24 @@ export default function DataPreview({
     [t, format, locale, actionLabel, permissions],
   );
 
-  const open = (log: AuditLogRow) => {
+  // Row click and the ⋯ menu's "View details". Only calls state setters,
+  // so it's stable for the memoized row actions
+  const open = useCallback((log: AuditLogRow) => {
     setViewing(log);
     setDrawerOpen(true);
-  };
+  }, []);
 
   const rowActions = useMemo<DataTableRowAction<AuditLogRow>[]>(
-    () => [
-      {
-        label: tCommon("drawer.open"),
-        icon: EyeIcon,
-        onSelect: (log) => {
-          setViewing(log);
-          setDrawerOpen(true);
-        },
-      },
-    ],
-    [tCommon],
+    () => [{ label: tCommon("drawer.open"), icon: EyeIcon, onSelect: open }],
+    [tCommon, open],
   );
+
+  // Step through this page's entries without closing the drawer. The rows
+  // are newest first unless sorted otherwise; either way "next" is the row
+  // below
+  const index = viewing ? logs.findIndex((log) => log.id === viewing.id) : -1;
+  const previous = index > 0 ? logs[index - 1] : undefined;
+  const next = index >= 0 && index < logs.length - 1 ? logs[index + 1] : undefined;
 
   return (
     <>
@@ -203,10 +169,11 @@ export default function DataPreview({
 
       {viewing && (
         <AuditLogDetailsDrawer
-          key={viewing.id}
           log={viewing}
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
+          onPrevious={previous && (() => setViewing(previous))}
+          onNext={next && (() => setViewing(next))}
           permissions={permissions}
           countries={countries}
           roleLabels={roleLabels}

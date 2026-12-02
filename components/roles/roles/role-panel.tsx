@@ -2,47 +2,45 @@
 
 import { toast } from "sonner";
 import { useState } from "react";
-import CreateRole from "./create-role";
-import { LockIcon } from "lucide-react";
+import { LockIcon, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import PermissionMatrix from "./permission-matrix";
 import { useLocale, useTranslations } from "next-intl";
-import DeleteBtn from "@/components/reusable/delete-btn";
+import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { deleteRole, updateRole } from "@/lib/actions/roles";
 import type { Can, Permission, PermissionModule, Role } from "@/types/roles";
 
-function sameSet(a: readonly Permission[], b: readonly Permission[]) {
-  if (a.length !== b.length) return false;
-  const set = new Set(a);
-  return b.every((item) => set.has(item));
-}
-
 // The selected role and its permission table. Custom roles are edited in
-// place: changes stay local until "Save changes"
+// place; the edits (`draft`) live in the parent so it can warn before
+// another role is picked, and stay local until "Save changes"
 export default function RolePanel({
   role,
   matrix,
   can,
-  onCreated,
+  draft,
+  dirty,
+  onDraftChange,
+  onDeleted,
 }: {
   role: Role;
   matrix: PermissionModule[];
   can: Can<"roles">;
-  onCreated: (id: number) => void;
+  // null = no edits; the table shows what the server has
+  draft: Permission[] | null;
+  dirty: boolean;
+  onDraftChange: (permissions: Permission[] | null) => void;
+  onDeleted: () => void;
 }) {
   const locale = useLocale();
   const t = useTranslations("Roles.roles");
   const tCommon = useTranslations("Common");
-  // null = no edits; the table shows what the server has
-  const [draft, setDraft] = useState<Permission[] | null>(null);
   const [saving, setSaving] = useState(false);
 
   // System roles are fixed; custom ones need roles.edit
   const editable = can.edit && !role.is_system;
 
   const value = draft ?? role.permissions;
-  const dirty = draft !== null && !sameSet(draft, role.permissions);
   const empty = value.length === 0;
 
   const save = async () => {
@@ -56,11 +54,10 @@ export default function RolePanel({
       return;
     }
 
-    setDraft(null);
+    onDraftChange(null);
     toast.success(result.data.message || t("saved"));
   };
 
-  // The page then falls back to the first role
   const remove = async (reason: string) => {
     const result = await deleteRole(role.id, reason);
 
@@ -70,23 +67,38 @@ export default function RolePanel({
     }
 
     toast.success(result.data.message || t("deleted"));
+    onDeleted();
   };
 
   return (
     <section className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
       <header className="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
         <div className="min-w-0 space-y-1">
-          <h2 className="text-base font-semibold text-foreground">
-            {role.label[locale]}
-          </h2>
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <h2 className="text-base font-semibold text-foreground">
+              {role.label[locale]}
+            </h2>
+            {/* The key the audit log and the API use */}
+            <code dir="ltr" className="font-mono text-xs text-muted-foreground">
+              {role.name}
+            </code>
+          </div>
           <p className="text-[13px] text-muted-foreground">
             {t("admins", { count: role.admins_count })}
+            {" · "}
+            {t("permissions", { count: value.length })}
           </p>
-          {role.is_system && (
+          {role.is_system ? (
             <p className="flex items-center gap-1.5 pt-1 text-xs text-primary">
               <LockIcon aria-hidden className="size-3" />
               {t("systemNote")}
             </p>
+          ) : (
+            editable && (
+              <p className="pt-1 text-xs text-muted-foreground">
+                {t("viewHint")}
+              </p>
+            )
           )}
         </div>
 
@@ -94,6 +106,7 @@ export default function RolePanel({
           {dirty ? (
             <>
               <span
+                role="status"
                 className={
                   empty
                     ? "text-xs text-destructive"
@@ -108,7 +121,7 @@ export default function RolePanel({
                 size="sm"
                 className="h-8 text-xs"
                 disabled={saving}
-                onClick={() => setDraft(null)}
+                onClick={() => onDraftChange(null)}
               >
                 {t("discard")}
               </Button>
@@ -123,14 +136,30 @@ export default function RolePanel({
               </Button>
             </>
           ) : (
-            <>
-              {can.delete && !role.is_system && (
-                <DeleteBtn onDelete={remove} />
-              )}
-              {can.create && (
-                <CreateRole matrix={matrix} onCreated={onCreated} />
-              )}
-            </>
+            can.delete &&
+            !role.is_system && (
+              <ConfirmDialog
+                tone="destructive"
+                icon={Trash2}
+                title={t("deleteTitle", { role: role.label[locale] })}
+                description={t("deleteDescription", {
+                  count: role.admins_count,
+                })}
+                confirmLabel={tCommon("Delete")}
+                onConfirm={remove}
+                trigger={
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 text-xs text-destructive/80 hover:bg-destructive/10 hover:text-destructive"
+                  >
+                    <Trash2 />
+                    {tCommon("Delete")}
+                  </Button>
+                }
+              />
+            )
           )}
         </div>
       </header>
@@ -138,8 +167,9 @@ export default function RolePanel({
       <PermissionMatrix
         matrix={matrix}
         value={value}
+        baseline={role.permissions}
         // Read-only without roles.edit: no onChange, checkboxes disabled
-        onChange={editable && !saving ? setDraft : undefined}
+        onChange={editable && !saving ? onDraftChange : undefined}
       />
     </section>
   );

@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { Minus, Plus } from "lucide-react";
+import { ChevronDown, ChevronUp, History, Minus, Plus } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import DetailsDrawer, {
@@ -17,9 +16,12 @@ import type { AuditLogRow } from "@/types/audit-log";
 import type { Country } from "@/types/countries";
 import type { Permission } from "@/types/roles";
 import type { Locale } from "@/types/shared";
+import { AuditAdmin, AuditCountry, LOG_TIME, LOG_TIME_PRECISE } from "./cells";
 import { diffSnapshots, type FieldDiff, type Primitive } from "./diff";
+import { CLEAR_FILTERS } from "./search-params";
 import AuditSubject from "./subject";
 import { subjectName, useAuditLabels } from "./use-audit-labels";
+import { useAuditLogFilters } from "./use-audit-log-filters";
 
 // "2026-11-25 19:09:59" (Laravel, UTC) or ISO 8601
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/;
@@ -28,12 +30,14 @@ const DATE_TIME = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/;
 const ROLE_FIELDS = new Set(["role", "roles"]);
 const COUNTRY_FIELDS = new Set(["country_id", "country_ids"]);
 
-// The "view details" button in an audit row and the drawer it opens: who did
-// what, when and why, and what changed field by field
+// The drawer an audit row opens: who did what, when and why, and what
+// changed field by field
 export default function AuditLogDetailsDrawer({
   log,
   open,
   onOpenChange,
+  onPrevious,
+  onNext,
   permissions,
   countries,
   roleLabels,
@@ -42,6 +46,9 @@ export default function AuditLogDetailsDrawer({
   // Opened by the audit table (row click or its ⋯ menu)
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  // Show the row above / below in the table; undefined at either end
+  onPrevious?: () => void;
+  onNext?: () => void;
   // The signed-in admin's: whether the subject links to its page
   permissions: readonly Permission[];
   // Name the country ids and role slugs in the snapshots
@@ -55,7 +62,15 @@ export default function AuditLogDetailsDrawer({
   const { actionLabel, fieldLabel } = useAuditLabels();
   // Role slugs come from the API
   const tRoles = dynamicMessages(useTranslations("layout.header.roles"));
+  const [filters, setFilters] = useAuditLogFilters();
   const [showUnchanged, setShowUnchanged] = useState(false);
+
+  // Another entry (previous / next) starts with its unchanged fields folded
+  const [shownId, setShownId] = useState(log.id);
+  if (log.id !== shownId) {
+    setShownId(log.id);
+    setShowUnchanged(false);
+  }
 
   const fields = diffSnapshots(log.before, log.after);
   const changed = fields.filter((field) => field.changed);
@@ -66,6 +81,26 @@ export default function AuditLogDetailsDrawer({
   // Only one side: a created or deleted record shows its values plainly
   const created = log.before === null && log.after !== null;
   const deleted = log.after === null && log.before !== null;
+
+  // Every entry about this record, unless the log shows exactly those now
+  const canShowHistory =
+    log.subject_type !== null &&
+    log.subject_id !== null &&
+    !(
+      filters.subject_type === log.subject_type &&
+      filters.subject_id === log.subject_id &&
+      filters.action === undefined &&
+      filters.admin_id === undefined
+    );
+
+  const showHistory = () => {
+    void setFilters({
+      ...CLEAR_FILTERS,
+      subject_type: log.subject_type,
+      subject_id: log.subject_id,
+    });
+    onOpenChange(false);
+  };
 
   const formatValue = (value: unknown): string => {
     if (value === undefined || value === null || value === "") {
@@ -78,13 +113,7 @@ export default function AuditLogDetailsDrawer({
         /[zZ]|[+-]\d{2}:?\d{2}$/.test(iso) ? iso : `${iso}Z`,
       );
       if (!Number.isNaN(date.getTime())) {
-        return format.dateTime(date, {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+        return format.dateTime(date, LOG_TIME);
       }
     }
     if (typeof value === "object") return JSON.stringify(value);
@@ -194,34 +223,50 @@ export default function AuditLogDetailsDrawer({
       }}
       title={actionLabel(log.action)}
       description={
-        <span className="font-mono">
+        <span dir="ltr" className="font-mono">
           {log.action} · #{log.id}
         </span>
+      }
+      headerActions={
+        (onPrevious || onNext) && (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              disabled={!onPrevious}
+              onClick={onPrevious}
+              aria-label={t("previous")}
+              title={t("previous")}
+              className="text-muted-foreground"
+            >
+              <ChevronUp />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              disabled={!onNext}
+              onClick={onNext}
+              aria-label={t("next")}
+              title={t("next")}
+              className="text-muted-foreground"
+            >
+              <ChevronDown />
+            </Button>
+          </>
+        )
       }
     >
       <DrawerDetails>
         <Detail label={t("time")}>
-          {format.dateTime(new Date(log.created_at), {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-          })}
+          <time dateTime={log.created_at} className="tabular-nums">
+            {format.dateTime(new Date(log.created_at), LOG_TIME_PRECISE)}
+          </time>
         </Detail>
 
         <Detail label={t("admin")}>
-          {log.admin ? (
-            <span className="flex flex-col">
-              <span className="font-semibold">{log.admin.name}</span>
-              <span className="text-[11px] text-muted-foreground">
-                {log.admin.email}
-              </span>
-            </span>
-          ) : (
-            t("system")
-          )}
+          <AuditAdmin admin={log.admin} />
         </Detail>
 
         <Detail label={t("subject")}>
@@ -230,31 +275,27 @@ export default function AuditLogDetailsDrawer({
             {name && (
               <span className="text-[11px] text-muted-foreground">{name}</span>
             )}
+            {canShowHistory && (
+              <button
+                type="button"
+                onClick={showHistory}
+                className="mt-1 inline-flex items-center gap-1 self-start rounded text-[11px] text-secondary underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+              >
+                <History className="size-3" aria-hidden />
+                {t("history")}
+              </button>
+            )}
           </span>
         </Detail>
 
         <Detail label={t("country")}>
-          {log.country ? (
-            <span className="flex items-center gap-1.5">
-              <Image
-                src={log.country.flag}
-                alt=""
-                width={20}
-                height={14}
-                className="h-3.5 w-5 rounded-xs object-cover"
-              />
-              {log.country.name[locale]}
-            </span>
-          ) : log.country_id !== null ? (
-            // A role that can't list countries can't name it
-            <span className="font-mono text-xs">#{log.country_id}</span>
-          ) : (
-            t("allCountries")
-          )}
+          <AuditCountry log={log} full />
         </Detail>
 
         <Detail label={t("ip")}>
-          <span className="font-mono text-xs">{log.ip ?? "—"}</span>
+          <span dir="ltr" className="font-mono text-xs">
+            {log.ip ?? "—"}
+          </span>
         </Detail>
       </DrawerDetails>
 

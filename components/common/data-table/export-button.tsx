@@ -4,7 +4,6 @@ import { useState } from "react";
 import { DownloadIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { withBasePath } from "@/lib/base-path";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -27,9 +26,9 @@ export function filenameFromDisposition(header: string | null): string | null {
   return name || null;
 }
 
-// Downloads a file from `url` (an app path such as "/api/admins/export?…";
-// the basePath is added here). The response's Content-Disposition names the
-// file; `filename` is the fallback
+// Downloads a file from `url` (an app path such as "/api/admins/export?…").
+// The response's Content-Disposition names the file; `filename` is the
+// fallback
 export default function ExportButton({
   url,
   filename = "export.csv",
@@ -48,7 +47,7 @@ export default function ExportButton({
   async function download() {
     setLoading(true);
     try {
-      const response = await fetch(withBasePath(url));
+      const response = await fetch(url);
 
       if (!response.ok) {
         let message = t("exportFailed");

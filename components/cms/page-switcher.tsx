@@ -1,43 +1,9 @@
 "use client";
 
-import {
-  CircleHelp,
-  FileText,
-  LayoutGrid,
-  List,
-  type LucideIcon,
-} from "lucide-react";
-
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-const PAGES: {
-  href: string;
-  label: "staticPages" | "categories" | "listsManagement" | "faq";
-  icon: LucideIcon;
-}[] = [
-  {
-    href: "/cms",
-    label: "staticPages",
-    icon: FileText,
-  },
-  {
-    href: "/cms/categories",
-    label: "categories",
-    icon: LayoutGrid,
-  },
-  {
-    href: "/cms/lists-management",
-    label: "listsManagement",
-    icon: List,
-  },
-  {
-    href: "/cms/faq",
-    label: "faq",
-    icon: CircleHelp,
-  },
-];
+import { CMS_PAGES } from "./pages";
 
 export default function PageSwitcher() {
   const t = useTranslations("Cms.switcher");
@@ -51,7 +17,7 @@ export default function PageSwitcher() {
         aria-label={t("label")}
         className="h-auto group-data-horizontal/tabs:h-auto max-w-full gap-1 overflow-x-auto overflow-y-hidden rounded-xl p-1.5"
       >
-        {PAGES.map(({ href, label, icon: Icon }) => (
+        {CMS_PAGES.map(({ href, label, icon: Icon }) => (
           <TabsTrigger
             key={href}
             value={href}

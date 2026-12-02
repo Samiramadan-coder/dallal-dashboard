@@ -1,7 +1,11 @@
-import { requirePage } from "@/lib/permissions";
+import { getTranslations } from "next-intl/server";
+import { cmsPage } from "@/components/cms/pages";
+import PagePlaceholder from "@/components/reusable/page-placeholder";
 
+// No endpoint for static pages yet
 export default async function Page() {
-  await requirePage("cms");
+  const t = await getTranslations("Cms.switcher");
+  const { label, icon } = cmsPage("staticPages");
 
-  return <div>Static Pages</div>;
+  return <PagePlaceholder inline title={t(label)} icon={icon} />;
 }

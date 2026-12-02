@@ -458,7 +458,7 @@
       },
       "cms": {
         "title": "CMS",
-        "subtitle": "Static pages and help content, in English and Arabic"
+        "subtitle": "Categories, listing rules, static pages and help content, in English and Arabic"
       },
       "site": {
         "title": "Site and marketing",
@@ -602,7 +602,16 @@
       "saved": "Permissions saved.",
       "unsaved": "Unsaved changes",
       "minOne": "Keep at least one permission.",
-      "deleted": "Role deleted."
+      "deleted": "Role deleted.",
+      "permissions": "{count, plural, =0 {No permissions} one {# permission} other {# permissions}}",
+      "system": "System role",
+      "toggleColumn": "{action} for every section",
+      "toggleRow": "Every action in {section}",
+      "viewHint": "Other actions need View, so ticking one also ticks View.",
+      "leaveTitle": "Discard unsaved changes?",
+      "leaveDescription": "Your changes to {role}’s permissions haven’t been saved.",
+      "deleteTitle": "Delete {role}?",
+      "deleteDescription": "{count, plural, =0 {No admins have this role.} one {# admin has this role and will lose its permissions.} other {# admins have this role and will lose its permissions.}} This can’t be undone."
     },
     "create": {
       "button": "Add role",
@@ -781,7 +790,10 @@
       "metal_price": "Metal price",
       "metal_price_override": "Manual price",
       "meeting_place": "Meeting place",
-      "settings": "General settings"
+      "settings": "General settings",
+      "city": "City",
+      "kyc_verification": "Identity verification",
+      "metal_price_source": "Price source"
     },
     "actions": {
       "admin": {
@@ -803,7 +815,8 @@
       "country": {
         "created": "Added country",
         "updated": "Updated country",
-        "deleted": "Deleted country"
+        "deleted": "Deleted country",
+        "id_types_changed": "Changed accepted ID types"
       },
       "category": {
         "created": "Added category",
@@ -835,10 +848,28 @@
         "confirmed": "Confirm held price",
         "rejected": "Reject held price"
       },
-      "verification": {
+      "kyc": {
         "approved": "Approved identity",
         "rejected": "Rejected identity",
         "revoked": "Revoked verification"
+      },
+      "city": {
+        "created": "Added city",
+        "updated": "Updated city",
+        "deleted": "Deleted city"
+      },
+      "meeting_place": {
+        "created": "Added meeting place",
+        "updated": "Updated meeting place",
+        "deleted": "Deleted meeting place"
+      },
+      "metal_price_source": {
+        "created": "Added price source",
+        "updated": "Updated price source",
+        "deleted": "Deleted price source"
+      },
+      "settings": {
+        "updated": "Updated country settings"
       }
     },
     "filters": {
@@ -851,7 +882,10 @@
       "country": "Country",
       "allCountries": "All countries",
       "clear": "Clear filters",
-      "dates": "Dates"
+      "dates": "Dates",
+      "record": "Record",
+      "removeRecord": "Remove filter: {record}",
+      "loading": "Loading…"
     },
     "emptyFiltered": "No activity matches these filters.",
     "details": {
@@ -876,7 +910,10 @@
       "noData": "No data was recorded for this action.",
       "noChanges": "No field changed.",
       "showUnchanged": "Show unchanged fields ({count})",
-      "hideUnchanged": "Hide unchanged fields"
+      "hideUnchanged": "Hide unchanged fields",
+      "previous": "Previous entry",
+      "next": "Next entry",
+      "history": "View this record's history"
     },
     "fields": {
       "id": "ID",

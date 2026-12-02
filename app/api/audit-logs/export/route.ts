@@ -9,7 +9,7 @@ import {
 
 const FALLBACK_FILENAME = "audit-log.csv";
 
-// GET /admin/api/audit-logs/export?admin_id=…&action=…&from=…
+// GET /api/audit-logs/export?admin_id=…&action=…&from=…
 // Reads the log's URL params the same way the page does, sends them to
 // the backend export and streams the CSV back. The backend checks the
 // admin's permissions; this route only relays

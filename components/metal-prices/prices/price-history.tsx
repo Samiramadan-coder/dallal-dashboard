@@ -13,7 +13,9 @@ import {
 } from "recharts";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
-import { useSetQuery } from "./use-set-query";
+import { useQueryParam } from "./use-set-query";
+import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Select,
   SelectContent,
@@ -48,7 +50,9 @@ export default function PriceHistoryChart({
   const locale = useLocale();
   const format = useFormatter();
   const t = useTranslations("MetalPrices.prices");
-  const setQuery = useSetQuery();
+  const [selected, selectGrade, pending] = useQueryParam("grade", grade, {
+    scroll: false,
+  });
   const rtl = locale === "ar";
 
   const { currency, points, change_pct: change, high, low } = history;
@@ -58,7 +62,7 @@ export default function PriceHistoryChart({
 
   // Each point is a day's last price, stamped 23:59:59 UTC. Read in UTC so
   // it keeps its own day; a Gulf time zone would push it to the next one
-  const formatDay = (at: string, withYear = false) =>
+  const formatDay = (at: string | number, withYear = false) =>
     format.dateTime(new Date(at), {
       day: "numeric",
       month: "short",
@@ -66,8 +70,12 @@ export default function PriceHistoryChart({
       timeZone: "UTC",
     });
 
-  const selectGrade = (value: string) =>
-    setQuery("grade", value, { scroll: false });
+  // Days placed by their date, so a gap in the feed (a weekend, an
+  // outage) shows as a gap instead of looking like the next day
+  const data = points.map((point) => ({
+    ...point,
+    time: Date.parse(point.at),
+  }));
 
   function HistoryTooltip({
     active,
@@ -81,7 +89,12 @@ export default function PriceHistoryChart({
     if (!active || !point) return null;
 
     return (
-      <div className="rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-md">
+      // The chart box is LTR (see below); the tooltip reads in the page's
+      // own direction
+      <div
+        dir={rtl ? "rtl" : "ltr"}
+        className="rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-md"
+      >
         <p className="font-semibold text-foreground tabular-nums">
           {money(point.price)}
         </p>
@@ -133,21 +146,29 @@ export default function PriceHistoryChart({
           </p>
         </div>
 
-        <Select value={grade} onValueChange={selectGrade}>
-          <SelectTrigger
-            aria-label={t("history.grade")}
-            className="h-9 w-40 bg-card"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {grades.map((option) => (
-              <SelectItem key={option.key} value={option.key}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="flex items-center gap-2">
+          {/* The server is loading the new grade's history */}
+          {pending && <Spinner className="size-3.5 text-muted-foreground" />}
+
+          <Select value={selected} onValueChange={selectGrade}>
+            <SelectTrigger
+              aria-label={t("history.grade")}
+              className="h-9 w-40 bg-card"
+            >
+              {/* Children so the server HTML already shows the grade */}
+              <SelectValue>
+                {grades.find((option) => option.key === selected)?.label}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {grades.map((option) => (
+                <SelectItem key={option.key} value={option.key}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {points.length === 0 ? (
@@ -158,7 +179,13 @@ export default function PriceHistoryChart({
           title={t("history.empty")}
         />
       ) : (
-        <>
+        <div
+          className={cn(
+            "flex flex-col gap-4 transition-opacity",
+            // The old grade stays on screen, faded, until the new one loads
+            pending && "opacity-50",
+          )}
+        >
           <dl className="grid grid-cols-3 gap-3">
             {stats.map((stat) => (
               <div
@@ -173,21 +200,27 @@ export default function PriceHistoryChart({
             ))}
           </dl>
 
-          <div aria-hidden className="h-56 w-full">
+          {/* LTR for the SVG: under RTL its text-anchor flips and the price
+              ticks land inside the plot. `reversed` and `orientation`
+              already mirror the chart for Arabic */}
+          <div aria-hidden dir="ltr" className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart
-                data={points}
+                data={data}
                 margin={{ top: 8, right: 8, bottom: 0, left: 8 }}
               >
                 <CartesianGrid vertical={false} stroke="var(--border)" />
                 <XAxis
-                  dataKey="at"
+                  dataKey="time"
+                  type="number"
+                  scale="time"
+                  domain={["dataMin", "dataMax"]}
                   reversed={rtl}
                   tick={TICK}
                   tickLine={false}
                   axisLine={{ stroke: "var(--border)" }}
                   minTickGap={24}
-                  tickFormatter={(at: string) => formatDay(at)}
+                  tickFormatter={(time: number) => formatDay(time)}
                 />
                 <YAxis
                   orientation={rtl ? "right" : "left"}
@@ -207,7 +240,9 @@ export default function PriceHistoryChart({
                   content={HistoryTooltip}
                 />
                 <Line
-                  type="monotone"
+                  // Straight lines: a curve would invent highs and lows
+                  // between the days the feed priced
+                  type="linear"
                   dataKey="price"
                   stroke="var(--primary)"
                   strokeWidth={2}
@@ -250,7 +285,7 @@ export default function PriceHistoryChart({
               ))}
             </tbody>
           </table>
-        </>
+        </div>
       )}
     </section>
   );

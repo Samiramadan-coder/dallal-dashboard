@@ -3,8 +3,9 @@
 import { useId } from "react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
-import { useSetQuery } from "./use-set-query";
+import { useQueryParam } from "./use-set-query";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Select,
   SelectContent,
@@ -15,6 +16,7 @@ import {
 import {
   MARKET_TIME_ZONES,
   PRICE_UNITS,
+  isPriceUnit,
   type PriceUnit,
 } from "@/constants/metal-prices";
 import type { MetalSource } from "@/types/metal-prices";
@@ -33,11 +35,14 @@ export default function PriceFilters({
   const id = useId();
   const format = useFormatter();
   const t = useTranslations("MetalPrices.prices");
-  const update = useSetQuery();
   // Re-renders every minute so the clock stays current
   const now = useNow({ updateInterval: 60_000 });
 
-  const currency = countries.find((c) => c.code === country)?.currency ?? "";
+  const [market, setMarket, marketPending] = useQueryParam("country", country);
+  const [weight, setWeight, weightPending] = useQueryParam("unit", unit);
+  const pending = marketPending || weightPending;
+
+  const current = countries.find((c) => c.code === market);
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -48,9 +53,11 @@ export default function PriceFilters({
         >
           {t("filters.market")}
         </Label>
-        <Select value={country} onValueChange={(v) => update("country", v)}>
+        <Select value={market} onValueChange={setMarket}>
           <SelectTrigger id={`${id}-market`} className="h-9 w-52 bg-card">
-            <SelectValue />
+            {/* Children so the server HTML already shows the choice:
+                Radix fills an empty SelectValue only after hydration */}
+            <SelectValue>{current?.name}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             {countries.map((c) => (
@@ -66,9 +73,11 @@ export default function PriceFilters({
         <Label htmlFor={`${id}-unit`} className="text-xs text-muted-foreground">
           {t("filters.unit")}
         </Label>
-        <Select value={unit} onValueChange={(v) => update("unit", v)}>
+        <Select value={weight} onValueChange={setWeight}>
           <SelectTrigger id={`${id}-unit`} className="h-9 w-36 bg-card">
-            <SelectValue />
+            <SelectValue>
+              {isPriceUnit(weight) && t(`units.${weight}`)}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             {(Object.keys(PRICE_UNITS) as PriceUnit[]).map((u) => (
@@ -82,16 +91,19 @@ export default function PriceFilters({
 
       <p className="text-xs text-muted-foreground">
         {t("filters.note", {
-          currency,
+          currency: current?.currency ?? "",
           time: format.dateTime(now, {
             hour: "2-digit",
             minute: "2-digit",
             hourCycle: "h23",
             // undefined (unknown market) falls back to the viewer's zone
-            timeZone: MARKET_TIME_ZONES[country],
+            timeZone: MARKET_TIME_ZONES[market],
           }),
         })}
       </p>
+
+      {/* The server is rendering the new market or unit */}
+      {pending && <Spinner className="size-3.5 text-muted-foreground" />}
     </div>
   );
 }

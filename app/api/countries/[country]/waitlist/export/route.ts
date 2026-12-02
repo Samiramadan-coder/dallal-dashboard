@@ -5,7 +5,7 @@ import { contentDisposition, toErrorResponse } from "@/lib/api/route";
 
 const FALLBACK_FILENAME = "waitlist.csv";
 
-// GET /admin/api/countries/{id}/waitlist/export
+// GET /api/countries/{id}/waitlist/export
 // Streams the backend's CSV of a country's whole waitlist. The backend
 // checks the admin's permissions; this route only relays
 export async function GET(

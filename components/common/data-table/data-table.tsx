@@ -118,7 +118,7 @@ export type DataTableProps<T> = {
   // Start of the toolbar: search, filters. The table never filters on its
   // own; the caller does (URL → server)
   toolbar?: ReactNode;
-  // App path of a file download (the basePath is added for you)
+  // App path of a file download
   exportUrl?: string;
   rowActions?: DataTableRowAction<T>[];
   selectable?: boolean;

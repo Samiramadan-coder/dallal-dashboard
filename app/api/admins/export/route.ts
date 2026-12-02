@@ -11,7 +11,7 @@ import {
 const BACKEND_EXPORT_PATH = "/api/v1/admin/admins/export";
 const FALLBACK_FILENAME = "admins.csv";
 
-// GET /admin/api/admins/export?status=…&search=…&sort=…
+// GET /api/admins/export?status=…&search=…&sort=…
 // Reads the table's URL params the same way the page does, sends them to
 // the backend export and streams the file back. The backend checks the
 // admin's permissions; this route only relays
