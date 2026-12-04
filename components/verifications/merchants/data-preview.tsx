@@ -23,6 +23,7 @@ import {
   startStoreApplicationReview,
 } from "@/lib/actions/store-applications";
 import type { ActionResult } from "@/lib/api/errors";
+import type { Translated } from "@/types/categories";
 import type { Locale, Pagination } from "@/types/shared";
 import type {
   StoreApplication,
@@ -61,12 +62,15 @@ export default function MerchantsDataPreview({
   meta,
   tab,
   canReview,
+  categoryNames,
 }: {
   applications: StoreApplicationRow[];
   meta: Pagination;
   tab: MerchantTab;
   // verifications.review: every decision
   canReview: boolean;
+  // Category key → name, from the catalog; empty without access
+  categoryNames: Record<string, Translated>;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -321,6 +325,7 @@ export default function MerchantsDataPreview({
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           canReview={canReview}
+          categoryNames={categoryNames}
           onDecide={(decision, application) =>
             setDeciding({ decision, application })
           }

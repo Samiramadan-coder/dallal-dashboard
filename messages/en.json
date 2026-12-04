@@ -894,6 +894,11 @@
         "expired": "Expired",
         "licenceAuthority": "Issued by",
         "licenceActivities": "Licensed activities",
+        "activities": {
+          "gold": "Gold",
+          "jewellery": "Jewellery",
+          "watches": "Watches"
+        },
         "vat": "VAT",
         "vatRegistered": "Registered",
         "vatNotRegistered": "Not registered",
@@ -1363,9 +1368,8 @@
           "margin": {
             "legend": "Margins",
             "label": "{grade} ({currency}/gram)",
-            "hint": "An amount added to the price per gram, in the country currency.",
-            "required": "Enter the margin",
-            "range": "Enter an amount of 0 or more"
+            "hint": "An amount added to the price per gram, in the country currency. It can be negative when the local market price is below the world price.",
+            "required": "Enter the margin"
           },
           "reason": {
             "label": "Reason",

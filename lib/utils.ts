@@ -36,3 +36,19 @@ export function humanizeRole(slug: string): string {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 }
+
+/**
+ * A country's name from its ISO code ("AE" → "الإمارات العربية المتحدة"),
+ * for when the country list can't be read. Falls back to the code.
+ */
+export function regionName(code: string, locale: string): string {
+  try {
+    return (
+      new Intl.DisplayNames([locale], { type: "region" }).of(
+        code.toUpperCase(),
+      ) ?? code
+    );
+  } catch {
+    return code;
+  }
+}

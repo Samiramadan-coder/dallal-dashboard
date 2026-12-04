@@ -13,7 +13,8 @@ import {
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import { getStoreApplication } from "@/lib/actions/store-applications";
-import { cn } from "@/lib/utils";
+import { cn, regionName } from "@/lib/utils";
+import type { Translated } from "@/types/categories";
 import type { Locale } from "@/types/shared";
 import type {
   StoreApplicationDetail,
@@ -83,6 +84,7 @@ export default function MerchantApplicationDrawer({
   open,
   onOpenChange,
   canReview,
+  categoryNames,
   onDecide,
 }: {
   application: StoreApplicationRow;
@@ -90,6 +92,7 @@ export default function MerchantApplicationDrawer({
   onOpenChange: (open: boolean) => void;
   // verifications.review: the footer's buttons
   canReview: boolean;
+  categoryNames: Record<string, Translated>;
   onDecide: (
     decision: MerchantDecision,
     application: StoreApplicationDetail,
@@ -171,7 +174,9 @@ export default function MerchantApplicationDrawer({
         )
       }
     >
-      {detail && <Body detail={detail} row={application} />}
+      {detail && (
+        <Body detail={detail} row={application} categoryNames={categoryNames} />
+      )}
     </DetailsDrawer>
   );
 }
@@ -179,10 +184,12 @@ export default function MerchantApplicationDrawer({
 function Body({
   detail,
   row,
+  categoryNames,
 }: {
   detail: StoreApplicationDetail;
   // The list row: its country is already matched to the country list
   row: StoreApplicationRow;
+  categoryNames: Record<string, Translated>;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -196,6 +203,11 @@ function Body({
     new Date(detail.licence_expires_at).getTime() < now.getTime();
   const country = row.countryInfo;
   const pinned = detail.lat !== null && detail.lng !== null;
+  // "gold" → "ذهب"; an activity added later shows as its slug
+  const activity = (slug: string) =>
+    t.has(`activities.${slug}` as never)
+      ? t(`activities.${slug}` as never)
+      : humanize(slug);
 
   return (
     <>
@@ -235,7 +247,7 @@ function Body({
                 {country.name[locale]}
               </span>
             ) : (
-              detail.country
+              regionName(detail.country, locale)
             )}
           </Detail>
           <Detail label={t("city")}>{detail.city?.name ?? empty}</Detail>
@@ -248,7 +260,7 @@ function Body({
                     key={category}
                     className="rounded-md bg-muted px-2 py-0.5 text-[11px]"
                   >
-                    {humanize(category)}
+                    {categoryNames[category]?.[locale] ?? humanize(category)}
                   </li>
                 ))}
               </ul>
@@ -269,7 +281,10 @@ function Body({
                 >
                   <MapPinIcon aria-hidden className="size-3.5" />
                   {t("openMap")}
-                  <span dir="ltr" className="text-muted-foreground tabular-nums">
+                  <span
+                    dir="ltr"
+                    className="text-muted-foreground tabular-nums"
+                  >
                     ({detail.lat!.toFixed(5)}, {detail.lng!.toFixed(5)})
                   </span>
                 </a>
@@ -305,7 +320,7 @@ function Body({
           </Detail>
           <Detail label={t("licenceActivities")}>
             {detail.licence_activities.length > 0
-              ? detail.licence_activities.map(humanize).join(" · ")
+              ? detail.licence_activities.map(activity).join(" · ")
               : empty}
           </Detail>
           <Detail label={t("vat")}>

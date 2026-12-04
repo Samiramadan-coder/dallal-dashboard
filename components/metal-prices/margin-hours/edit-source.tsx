@@ -209,7 +209,6 @@ export default function EditSource({
                       {...fieldA11yProps(id, error)}
                       type="number"
                       step="any"
-                      min={0}
                       dir="ltr"
                       className="h-10 bg-background tabular-nums"
                     />

@@ -894,6 +894,11 @@
         "expired": "منتهية",
         "licenceAuthority": "جهة الإصدار",
         "licenceActivities": "الأنشطة المرخّصة",
+        "activities": {
+          "gold": "ذهب",
+          "jewellery": "مجوهرات",
+          "watches": "ساعات"
+        },
         "vat": "الرقم الضريبي",
         "vatRegistered": "مسجّل",
         "vatNotRegistered": "غير مسجّل",
@@ -1363,9 +1368,8 @@
           "margin": {
             "legend": "الهوامش",
             "label": "{grade} ({currency}/جرام)",
-            "hint": "مبلغ يُضاف لسعر الجرام بعملة الدولة.",
-            "required": "أدخل الهامش",
-            "range": "أدخل مبلغًا 0 أو أكثر"
+            "hint": "مبلغ يُضاف لسعر الجرام بعملة الدولة. ممكن يكون سالب لو سعر السوق المحلي أقل من السعر العالمي.",
+            "required": "أدخل الهامش"
           },
           "reason": {
             "label": "السبب",

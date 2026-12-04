@@ -1,6 +1,7 @@
 import type { SearchParams } from "nuqs/server";
 
 import { requirePageAccess } from "@/lib/permissions";
+import { getCategoryNames } from "@/lib/categories";
 import { getStoreApplications } from "@/lib/store-applications";
 import MerchantsDataPreview from "@/components/verifications/merchants/data-preview";
 import {
@@ -21,9 +22,11 @@ export default async function Page({
     requirePageAccess("verifications"),
   ]);
 
-  const { applications, pagination } = await getStoreApplications(
-    merchantsApiQuery(params),
-  );
+  // Category names label the keys the drawer shows
+  const [{ applications, pagination }, categoryNames] = await Promise.all([
+    getStoreApplications(merchantsApiQuery(params)),
+    getCategoryNames(),
+  ]);
 
   return (
     <MerchantsDataPreview
@@ -31,6 +34,7 @@ export default async function Page({
       meta={pagination}
       tab={params.tab}
       canReview={can.review}
+      categoryNames={categoryNames}
     />
   );
 }

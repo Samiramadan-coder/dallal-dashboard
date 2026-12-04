@@ -205,9 +205,10 @@ export const metalSourceSchema = (t: T) =>
         .max(120, t("fields.reference.maxLength")),
       margins: z.record(
         z.string(),
-        z
-          .number({ error: t("fields.margin.required") })
-          .min(0, t("fields.margin.range")),
+        // Negative when the local market sells below the world price. The
+        // API rejects one that takes the price to 0 or below, keyed
+        // "margins.<grade>", and the form shows its message on the field
+        z.number({ error: t("fields.margin.required") }),
       ),
       reason: z
         .string()
