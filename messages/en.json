@@ -82,7 +82,8 @@
       "label": "Reason",
       "placeholder": "Why are you doing this?",
       "hint": "Saved to the audit log.",
-      "required": "Add a reason before you continue"
+      "required": "Add a reason before you continue",
+      "tooShort": "Write at least {min} characters"
     },
     "drawer": {
       "open": "View details",
@@ -827,7 +828,8 @@
       "proposedTimes": "Times offered",
       "openFile": "Open {name}",
       "byAdmin": "By {name}",
-      "byUser": "By the user, {name}"
+      "byUser": "By the user, {name}",
+      "answered": "Answered {time}"
     },
     "merchants": {
       "tabs": {

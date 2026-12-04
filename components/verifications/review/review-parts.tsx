@@ -46,6 +46,14 @@ export function OpenRequest({ request }: { request: ReviewRequest }) {
         {request.note}
       </p>
 
+      {request.answered_at && (
+        <span className="text-[11px] font-semibold text-secondary">
+          {t("answered", {
+            time: format.dateTime(new Date(request.answered_at), MOMENT),
+          })}
+        </span>
+      )}
+
       {request.proposed_times.length > 0 && (
         <div className="flex flex-col gap-1">
           <span className="text-[11px] text-muted-foreground">
@@ -93,7 +101,7 @@ export function ReviewFiles({
               href={href}
               target="_blank"
               rel="noreferrer"
-              title={t("openFile", { name: file.name })}
+              title={t("openFile", { name: file.name || file.type_label })}
               className="group relative flex aspect-4/3 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               {image ? (
@@ -110,7 +118,7 @@ export function ReviewFiles({
                     className="size-6 text-muted-foreground"
                   />
                   <span className="line-clamp-2 text-[11px] break-all text-foreground">
-                    {file.name}
+                    {file.name || file.type_label}
                   </span>
                 </span>
               )}

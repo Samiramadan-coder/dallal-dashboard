@@ -35,8 +35,9 @@ export type Verification = {
   reason: string | null;
   // YYYY-MM-DD
   id_expires_at: string | null;
-  // 0–1; null until the user finished the check
-  scores: { liveness: number; face_match: number } | null;
+  // 0–1; null until the user finished the check. A provider may send only
+  // some of them (face_match without liveness)
+  scores: { liveness?: number | null; face_match?: number | null } | null;
   // ISO 8601
   decided_at: string | null;
   // null for automatic decisions
@@ -62,6 +63,9 @@ export type ReviewRequest = {
   // ISO 8601, for a video call
   proposed_times: string[];
   requested_at: string;
+  // Set once the user uploaded the file or answered; the request stays
+  // open until an admin decides
+  answered_at?: string | null;
 };
 
 // A file the user uploaded. `url` is the API's, which needs the admin's
@@ -70,7 +74,8 @@ export type ReviewFile = {
   index: number;
   type: string;
   type_label: string;
-  name: string;
+  // The original file name; identity verifications don't send one
+  name?: string | null;
   mime: string;
   uploaded_at: string;
   url: string;

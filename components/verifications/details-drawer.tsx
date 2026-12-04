@@ -330,6 +330,7 @@ function Body({
           <DrawerDetails>
             {(["liveness", "face_match"] as const).map((key) => {
               const score = detail.scores![key];
+              if (score === undefined || score === null) return null;
               const failed = detail.flags.includes(SCORE_FLAGS[key]);
               return (
                 <Detail key={key} label={t(`scores.${key}`)}>

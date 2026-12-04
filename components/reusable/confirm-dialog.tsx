@@ -40,6 +40,7 @@ export default function ConfirmDialog({
   icon: Icon,
   tone = "default",
   requireReason = true,
+  reasonMin,
   reasonText,
   onConfirm,
   open: controlledOpen,
@@ -58,6 +59,8 @@ export default function ConfirmDialog({
   tone?: "default" | "destructive";
   // Off only for actions the audit log doesn't need a reason for
   requireReason?: boolean;
+  // The fewest characters the API takes (e.g. 3 for a note to the user)
+  reasonMin?: number;
   // Relabels the reason field, e.g. for a note the user will read
   reasonText?: { label?: string; placeholder?: string; hint?: string };
   onConfirm: (reason: string) => Promise<boolean | void>;
@@ -100,6 +103,10 @@ export default function ConfirmDialog({
 
     if (requireReason && !trimmed) {
       setError(t("reason.required"));
+      return;
+    }
+    if (requireReason && reasonMin && trimmed.length < reasonMin) {
+      setError(t("reason.tooShort", { min: reasonMin }));
       return;
     }
 

@@ -34,6 +34,9 @@ export type ReviewDocumentType =
 // The API takes up to 5 times, all in the future
 const MAX_TIMES = 5;
 
+// The note is 3–500 characters (500 is the dialog's own limit)
+const NOTE_MIN = 3;
+
 type Submit<A extends unknown[]> = (...args: A) => Promise<boolean | void>;
 
 // The note is read by the user (and saved as the audit log's reason)
@@ -79,6 +82,7 @@ export function RequestDocumentDialog({
       description={t("requestDocument.description", { name })}
       confirmLabel={t("requestDocument.button")}
       reasonText={noteText}
+      reasonMin={NOTE_MIN}
       onConfirm={(note) => onSubmit(documentType, note)}
     >
       <LabeledField id={typeId} label={t("requestDocument.type")} required>
@@ -143,6 +147,7 @@ export function RequestVideoCallDialog({
       description={t("requestVideoCall.description", { name })}
       confirmLabel={t("requestVideoCall.button")}
       reasonText={noteText}
+      reasonMin={NOTE_MIN}
       confirmDisabled={past}
       onConfirm={(note) =>
         onSubmit(

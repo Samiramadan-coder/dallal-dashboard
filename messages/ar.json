@@ -82,7 +82,8 @@
       "label": "السبب",
       "placeholder": "لماذا تقوم بهذا الإجراء؟",
       "hint": "يُحفظ في سجل التدقيق.",
-      "required": "اكتب سببًا قبل المتابعة"
+      "required": "اكتب سببًا قبل المتابعة",
+      "tooShort": "اكتب {min} أحرف على الأقل"
     },
     "drawer": {
       "open": "عرض التفاصيل",
@@ -827,7 +828,8 @@
       "proposedTimes": "المواعيد المقترحة",
       "openFile": "فتح {name}",
       "byAdmin": "بواسطة {name}",
-      "byUser": "بواسطة المستخدم {name}"
+      "byUser": "بواسطة المستخدم {name}",
+      "answered": "رد المستخدم {time}"
     },
     "merchants": {
       "tabs": {
