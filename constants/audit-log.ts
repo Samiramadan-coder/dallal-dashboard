@@ -31,6 +31,13 @@ export const AUDIT_ACTIONS = {
     "meeting_place.deleted",
   ],
   kyc_verification: ["kyc.approved", "kyc.rejected", "kyc.revoked"],
+  user: [
+    "user.warned",
+    "user.suspended",
+    "user.banned",
+    "user.sanction_lifted",
+    "user.viewed_as",
+  ],
   category: ["category.created", "category.updated", "category.deleted"],
   category_type: [
     "category_type.created",

@@ -61,7 +61,10 @@
       "manual_review": "قيد المراجعة",
       "approved": "مقبولة",
       "revoked": "ملغاة",
-      "abandoned": "لم يكتمل"
+      "abandoned": "لم يكتمل",
+      "warned": "منذَر",
+      "suspended": "موقوف",
+      "banned": "محظور"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -762,6 +765,102 @@
       }
     }
   },
+  "Users": {
+    "tabs": {
+      "all": "الكل",
+      "active": "نشط",
+      "pending": "قيد الانتظار",
+      "warned": "منذَر",
+      "suspended": "موقوف",
+      "banned": "محظور"
+    },
+    "filters": {
+      "search": "الاسم أو البريد أو الهاتف أو الرقم",
+      "clearSearch": "مسح البحث",
+      "level": "مستوى الحساب",
+      "allLevels": "كل المستويات",
+      "levels": {
+        "phone_verified": "رقم موثّق",
+        "individual_verified": "فرد موثّق",
+        "merchant_verified": "تاجر موثّق"
+      },
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "sort": "الترتيب",
+      "sorts": {
+        "newest": "الأحدث أولًا",
+        "oldest": "الأقدم أولًا",
+        "name": "الاسم"
+      },
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "table": {
+      "user": "المستخدم",
+      "contact": "التواصل",
+      "country": "الدولة",
+      "level": "المستوى",
+      "status": "الحالة",
+      "lastLogin": "آخر دخول",
+      "joined": "تاريخ الانضمام"
+    },
+    "until": "حتى {date}",
+    "never": "أبدًا",
+    "empty": "لا يوجد مستخدمون بعد",
+    "warn": {
+      "button": "إنذار",
+      "title": "إنذار هذا المستخدم؟",
+      "description": "سيرى {name} السبب الذي تكتبه، ويظل حسابه يعمل.",
+      "success": "تم إنذار المستخدم"
+    },
+    "suspend": {
+      "button": "إيقاف",
+      "title": "إيقاف هذا المستخدم؟",
+      "description": "سيتم تسجيل خروج {name} من كل الأجهزة ولن يستطيع الدخول حتى تنتهي مدة الإيقاف. سيرى السبب الذي تكتبه.",
+      "days": "عدد الأيام",
+      "daysRange": "من {min} إلى {max} يومًا",
+      "success": "تم إيقاف المستخدم"
+    },
+    "ban": {
+      "button": "حظر",
+      "title": "حظر هذا المستخدم؟",
+      "description": "سيتم تسجيل خروج {name} من كل الأجهزة ولن يستطيع الدخول مرة أخرى. سيرى السبب الذي تكتبه.",
+      "success": "تم حظر المستخدم"
+    },
+    "lift": {
+      "button": "رفع العقوبة",
+      "title": "رفع هذه العقوبة؟",
+      "description": "سيعود حساب {name} نشطًا.",
+      "success": "تم رفع العقوبة"
+    },
+    "details": {
+      "currentSanction": "العقوبة الحالية",
+      "status": "الحالة",
+      "suspendedUntil": "موقوف حتى",
+      "account": "الحساب",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "level": "مستوى الحساب",
+      "publicName": "يظهر باسم {name}",
+      "primaryCountry": "الدولة الأساسية",
+      "browseCountry": "دولة التصفح",
+      "city": "المدينة",
+      "language": "اللغة",
+      "joined": "تاريخ الانضمام",
+      "lastLogin": "آخر دخول",
+      "phones": "أرقام الهاتف",
+      "noPhones": "لا توجد أرقام.",
+      "primary": "أساسي",
+      "verifiedOn": "تم التحقق {date}",
+      "notVerified": "غير موثّق",
+      "sanctions": "سجل العقوبات",
+      "noSanctions": "لا توجد عقوبات.",
+      "activity": "إجراءات أخرى للمشرفين",
+      "untilDate": "حتى {date}",
+      "by": "بواسطة {name}",
+      "system": "النظام"
+    }
+  },
   "AuditLog": {
     "table": {
       "when": "التوقيت",
@@ -870,6 +969,13 @@
       },
       "settings": {
         "updated": "تعديل إعدادات الدولة"
+      },
+      "user": {
+        "warned": "إنذار مستخدم",
+        "suspended": "إيقاف مستخدم",
+        "banned": "حظر مستخدم",
+        "sanction_lifted": "رفع عقوبة عن مستخدم",
+        "viewed_as": "عرض كمستخدم"
       }
     },
     "filters": {

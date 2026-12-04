@@ -61,7 +61,10 @@
       "manual_review": "Under review",
       "approved": "Approved",
       "revoked": "Revoked",
-      "abandoned": "Not finished"
+      "abandoned": "Not finished",
+      "warned": "Warned",
+      "suspended": "Suspended",
+      "banned": "Banned"
     },
     "moreInfo": "More info",
     "empty": {
@@ -762,6 +765,102 @@
       }
     }
   },
+  "Users": {
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "pending": "Pending",
+      "warned": "Warned",
+      "suspended": "Suspended",
+      "banned": "Banned"
+    },
+    "filters": {
+      "search": "Name, email, phone or ID",
+      "clearSearch": "Clear search",
+      "level": "Account level",
+      "allLevels": "All levels",
+      "levels": {
+        "phone_verified": "Phone verified",
+        "individual_verified": "Verified individual",
+        "merchant_verified": "Verified merchant"
+      },
+      "country": "Country",
+      "allCountries": "All countries",
+      "sort": "Sort",
+      "sorts": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "Name"
+      },
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "table": {
+      "user": "User",
+      "contact": "Contact",
+      "country": "Country",
+      "level": "Level",
+      "status": "Status",
+      "lastLogin": "Last sign-in",
+      "joined": "Joined"
+    },
+    "until": "Until {date}",
+    "never": "Never",
+    "empty": "No users yet",
+    "warn": {
+      "button": "Warn",
+      "title": "Warn this user?",
+      "description": "{name} sees your reason. Their account keeps working.",
+      "success": "User warned"
+    },
+    "suspend": {
+      "button": "Suspend",
+      "title": "Suspend this user?",
+      "description": "{name} is signed out everywhere and can't sign in until the suspension ends. They see your reason.",
+      "days": "Days",
+      "daysRange": "Between {min} and {max} days",
+      "success": "User suspended"
+    },
+    "ban": {
+      "button": "Ban",
+      "title": "Ban this user?",
+      "description": "{name} is signed out everywhere and can't sign in again. They see your reason.",
+      "success": "User banned"
+    },
+    "lift": {
+      "button": "Lift sanction",
+      "title": "Lift this sanction?",
+      "description": "{name}'s account goes back to active.",
+      "success": "Sanction lifted"
+    },
+    "details": {
+      "currentSanction": "Current sanction",
+      "status": "Status",
+      "suspendedUntil": "Suspended until",
+      "account": "Account",
+      "email": "Email",
+      "phone": "Phone",
+      "level": "Account level",
+      "publicName": "Shown as {name}",
+      "primaryCountry": "Primary country",
+      "browseCountry": "Browsing country",
+      "city": "City",
+      "language": "Language",
+      "joined": "Joined",
+      "lastLogin": "Last sign-in",
+      "phones": "Phone numbers",
+      "noPhones": "No phone numbers.",
+      "primary": "Primary",
+      "verifiedOn": "Verified {date}",
+      "notVerified": "Not verified",
+      "sanctions": "Sanction history",
+      "noSanctions": "No sanctions.",
+      "activity": "Other admin activity",
+      "untilDate": "until {date}",
+      "by": "By {name}",
+      "system": "System"
+    }
+  },
   "AuditLog": {
     "table": {
       "when": "When",
@@ -870,6 +969,13 @@
       },
       "settings": {
         "updated": "Updated country settings"
+      },
+      "user": {
+        "warned": "Warned user",
+        "suspended": "Suspended user",
+        "banned": "Banned user",
+        "sanction_lifted": "Lifted user sanction",
+        "viewed_as": "Viewed as user"
       }
     },
     "filters": {
