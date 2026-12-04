@@ -8,8 +8,10 @@ import {
   BadgeCheckIcon,
   CheckIcon,
   EyeIcon,
+  FileQuestionIcon,
   ShieldCheckIcon,
   ShieldOffIcon,
+  VideoIcon,
   XIcon,
 } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -17,6 +19,8 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import {
   approveVerification,
   rejectVerification,
+  requestVerificationDocument,
+  requestVerificationVideoCall,
   revokeVerification,
 } from "@/lib/actions/verifications";
 import type { Locale, Pagination } from "@/types/shared";
@@ -26,9 +30,17 @@ import type { DataTableRowAction } from "@/components/common/data-table/types";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
-import { cn } from "@/lib/utils";
-import { decisionsFor, type Decision } from "./decisions";
-import { INDIVIDUAL_SLA_HOURS, isOverSla } from "./sla";
+import {
+  VERIFICATION_DOCUMENT_TYPES,
+  decisionsFor,
+  type Decision,
+} from "./decisions";
+import {
+  RequestDocumentDialog,
+  RequestVideoCallDialog,
+} from "./review/request-dialogs";
+import WaitingTime from "./review/waiting-time";
+import { INDIVIDUAL_SLA_HOURS } from "./sla";
 import VerificationDetailsDrawer from "./details-drawer";
 import type { VerificationTab } from "./search-params";
 import VerificationsTabs from "./status-tabs";
@@ -76,17 +88,16 @@ export default function DataPreview({
     setDrawerOpen(true);
   };
 
-  // Returns false on failure, so the dialog stays open to retry
-  async function confirm(reason: string) {
+  // Runs the chosen decision. Returns false on failure, so the dialog stays
+  // open to retry
+  async function run(
+    action: (verification: Verification) => Promise<
+      Awaited<ReturnType<typeof approveVerification>>
+    >,
+  ) {
     if (!deciding) return false;
     const { decision, verification } = deciding;
-
-    const result =
-      decision === "approve"
-        ? await approveVerification(verification.id)
-        : decision === "reject"
-          ? await rejectVerification(verification.id, reason)
-          : await revokeVerification(verification.id, reason);
+    const result = await action(verification);
 
     if (!result.ok) {
       toast.error(result.message || tCommon("ErrorOccurred"));
@@ -96,6 +107,15 @@ export default function DataPreview({
     // Its status changed: the drawer would show the old one
     setDrawerOpen(false);
   }
+
+  const confirm = (reason: string) =>
+    run((verification) =>
+      deciding?.decision === "approve"
+        ? approveVerification(verification.id)
+        : deciding?.decision === "reject"
+          ? rejectVerification(verification.id, reason)
+          : revokeVerification(verification.id, reason),
+    );
 
   const columns = useMemo<ColumnDef<VerificationRow>[]>(() => {
     const result: ColumnDef<VerificationRow>[] = [
@@ -186,7 +206,9 @@ export default function DataPreview({
       },
     ];
 
-    // The queue: how long each one has waited. Elsewhere: when it was decided
+    // The queue: how long each one has waited. Waiting on the user: nothing
+    // decided yet (the status says what was asked). Elsewhere: when it was
+    // decided
     if (tab === "needs_review") {
       result.push({
         id: "waiting",
@@ -194,37 +216,14 @@ export default function DataPreview({
         meta: { tip: t("sla.tip", { hours: INDIVIDUAL_SLA_HOURS }) },
         cell: ({ row }) => {
           const hours = row.original.waiting_hours;
-          if (hours === null) return "—";
-          const over = isOverSla(hours);
-          return (
-            <span className="flex items-center gap-2">
-              <span
-                className={cn(
-                  "tabular-nums",
-                  over && "font-semibold text-destructive",
-                )}
-              >
-                {hours >= 48
-                  ? format.number(Math.floor(hours / 24), {
-                      style: "unit",
-                      unit: "day",
-                      unitDisplay: "long",
-                    })
-                  : format.number(hours, {
-                      style: "unit",
-                      unit: "hour",
-                      unitDisplay: "short",
-                    })}
-              </span>
-              <StatusBadge
-                status={over ? "rejected" : "active"}
-                label={over ? t("sla.over") : t("sla.within")}
-              />
-            </span>
+          return hours === null ? (
+            "—"
+          ) : (
+            <WaitingTime hours={hours} kind="individual" />
           );
         },
       });
-    } else {
+    } else if (tab !== "waiting_on_user") {
       result.push({
         id: "decided",
         header: t("table.decided"),
@@ -309,6 +308,8 @@ export default function DataPreview({
     return [
       view,
       item("approve", CheckIcon, { separatorBefore: true }),
+      item("request_document", FileQuestionIcon),
+      item("request_video_call", VideoIcon),
       item("reject", XIcon, { variant: "destructive" }),
       item("revoke", ShieldOffIcon, {
         variant: "destructive",
@@ -332,6 +333,8 @@ export default function DataPreview({
         emptyState={
           tab === "needs_review" ? (
             <EmptyState icon={BadgeCheckIcon} title={t("emptyQueue")} />
+          ) : tab === "waiting_on_user" ? (
+            <EmptyState icon={BadgeCheckIcon} title={t("emptyWaiting")} />
           ) : tab === "duplicates" ? (
             <EmptyState icon={ShieldCheckIcon} title={t("emptyDuplicates")} />
           ) : (
@@ -384,6 +387,29 @@ export default function DataPreview({
         description={t("revoke.description", { name })}
         confirmLabel={t("revoke.button")}
         onConfirm={confirm}
+      />
+
+      <RequestDocumentDialog
+        open={deciding?.decision === "request_document"}
+        onOpenChange={(next) => !next && setDeciding(undefined)}
+        name={name}
+        documentTypes={VERIFICATION_DOCUMENT_TYPES}
+        onSubmit={(documentType, note) =>
+          run((verification) =>
+            requestVerificationDocument(verification.id, documentType, note),
+          )
+        }
+      />
+
+      <RequestVideoCallDialog
+        open={deciding?.decision === "request_video_call"}
+        onOpenChange={(next) => !next && setDeciding(undefined)}
+        name={name}
+        onSubmit={(note, times) =>
+          run((verification) =>
+            requestVerificationVideoCall(verification.id, note, times),
+          )
+        }
       />
     </>
   );

@@ -30,7 +30,22 @@ export const AUDIT_ACTIONS = {
     "meeting_place.updated",
     "meeting_place.deleted",
   ],
-  kyc_verification: ["kyc.approved", "kyc.rejected", "kyc.revoked"],
+  kyc_verification: [
+    "kyc.approved",
+    "kyc.rejected",
+    "kyc.revoked",
+    "kyc.document_requested",
+    "kyc.video_call_requested",
+  ],
+  store_application: [
+    "store_application.submitted",
+    "store_application.review_started",
+    "store_application.document_requested",
+    "store_application.video_call_requested",
+    "store_application.document_uploaded",
+    "store_application.approved",
+    "store_application.rejected",
+  ],
   user: [
     "user.warned",
     "user.suspended",

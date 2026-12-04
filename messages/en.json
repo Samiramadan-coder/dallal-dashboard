@@ -64,7 +64,11 @@
       "abandoned": "Not finished",
       "warned": "Warned",
       "suspended": "Suspended",
-      "banned": "Banned"
+      "banned": "Banned",
+      "needs_info": "Waiting on user",
+      "video_call_requested": "Video call requested",
+      "submitted": "New",
+      "under_review": "Under review"
     },
     "moreInfo": "More info",
     "empty": {
@@ -657,6 +661,7 @@
   "Verifications": {
     "tabs": {
       "needs_review": "Needs review",
+      "waiting_on_user": "Waiting on user",
       "approved": "Approved",
       "rejected": "Rejected",
       "duplicates": "Duplicates",
@@ -682,7 +687,9 @@
     "sla": {
       "tip": "Individuals are reviewed within {hours} hours.",
       "within": "On time",
-      "over": "Over SLA"
+      "over": "Over SLA",
+      "due": "Due soon",
+      "merchantTip": "Merchant applications are reviewed within {target}–{max} hours."
     },
     "approve": {
       "button": "Approve",
@@ -738,7 +745,10 @@
       "waiting": "Waiting for",
       "decided": "Decided",
       "decidedBy": "Decided by",
-      "provider": "Provider"
+      "provider": "Provider",
+      "openRequest": "Waiting on the user for",
+      "extraDocuments": "Sent on request",
+      "timeline": "Timeline"
     },
     "values": {
       "idType": {
@@ -761,7 +771,144 @@
       },
       "accountLevel": {
         "phone_verified": "Phone verified",
-        "individual_verified": "Verified individual"
+        "individual_verified": "Verified individual",
+        "merchant_verified": "Verified merchant"
+      }
+    },
+    "switcher": {
+      "label": "Verification queues",
+      "individuals": "Individuals",
+      "merchants": "Merchant applications"
+    },
+    "emptyWaiting": "No one owes us a document or a call",
+    "request_document": {
+      "button": "Request document",
+      "success": "Document requested"
+    },
+    "request_video_call": {
+      "button": "Request video call",
+      "success": "Video call requested"
+    },
+    "review": {
+      "note": {
+        "label": "Message to the user",
+        "placeholder": "What do you need, and why?",
+        "hint": "The user sees this. Saved to the audit log."
+      },
+      "requestDocument": {
+        "title": "Request another document?",
+        "description": "{name} is asked to upload it and notified. The review waits until they do.",
+        "button": "Send request",
+        "type": "Document"
+      },
+      "requestVideoCall": {
+        "title": "Request a video call?",
+        "description": "{name} is notified with your message and the times you offer. Approve or reject after the call.",
+        "button": "Send request",
+        "times": "Times to offer",
+        "timesTip": "Optional. Up to {max}, in your time zone.",
+        "time": "Time {n}",
+        "addTime": "Add a time",
+        "removeTime": "Remove this time",
+        "pastTime": "Pick times in the future"
+      },
+      "documentTypes": {
+        "id_front": "ID front",
+        "id_back": "ID back",
+        "selfie": "Selfie",
+        "passport": "Passport",
+        "residence_permit": "Residence permit",
+        "proof_of_address": "Proof of address",
+        "licence": "Trade licence",
+        "authorisation_letter": "Authorisation letter",
+        "storefront": "Storefront photo",
+        "other": "Other"
+      },
+      "proposedTimes": "Times offered",
+      "openFile": "Open {name}",
+      "byAdmin": "By {name}",
+      "byUser": "By the user, {name}"
+    },
+    "merchants": {
+      "tabs": {
+        "new": "New",
+        "under_review": "Under review",
+        "needs_info": "Waiting on applicant",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "all": "All"
+      },
+      "table": {
+        "store": "Store",
+        "country": "Country",
+        "status": "Status",
+        "licenceExpires": "Licence expires",
+        "waiting": "Waiting",
+        "decided": "Decided",
+        "submitted": "Submitted"
+      },
+      "empty": "No applications here",
+      "emptyQueue": "No new merchant applications",
+      "start_review": {
+        "button": "Start review",
+        "title": "Start reviewing this application?",
+        "description": "You become the reviewer of {name}.",
+        "success": "Review started"
+      },
+      "approve": {
+        "button": "Approve",
+        "title": "Approve this merchant?",
+        "description": "{name} becomes a store with a 14-day Gold trial, and the account becomes a verified merchant. The applicant is notified.",
+        "success": "Merchant approved"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Reject this application?",
+        "description": "{name} is notified with your reason and may apply again.",
+        "success": "Application rejected"
+      },
+      "request_document": {
+        "button": "Request document",
+        "success": "Document requested"
+      },
+      "request_video_call": {
+        "button": "Request video call",
+        "success": "Video call requested"
+      },
+      "details": {
+        "openRequest": "Waiting on the applicant for",
+        "reason": "Rejection reason",
+        "store": "Store",
+        "nameAr": "Name (Arabic)",
+        "nameEn": "Name (English)",
+        "country": "Country",
+        "city": "City",
+        "categories": "Categories",
+        "address": "Address",
+        "openMap": "Open the pin in Maps",
+        "licence": "Licence & VAT",
+        "licenceNumber": "Licence number",
+        "licenceExpires": "Licence expires",
+        "expired": "Expired",
+        "licenceAuthority": "Issued by",
+        "licenceActivities": "Licensed activities",
+        "vat": "VAT",
+        "vatRegistered": "Registered",
+        "vatNotRegistered": "Not registered",
+        "owner": "Applicant",
+        "isOwner": "The owner",
+        "notOwner": "Not the owner (authorisation letter)",
+        "documents": "Documents",
+        "documentsHidden": "You don’t have access to merchant documents. A Verification Officer can review them.",
+        "noDocuments": "No documents uploaded.",
+        "review": "Review",
+        "applicant": "Applicant",
+        "submitted": "Submitted",
+        "waiting": "Waiting for",
+        "reviewer": "Reviewer",
+        "decided": "Decided",
+        "createdStore": "Store created",
+        "timeline": "Timeline"
       }
     }
   },
@@ -892,7 +1039,8 @@
       "settings": "General settings",
       "city": "City",
       "kyc_verification": "Identity verification",
-      "metal_price_source": "Price source"
+      "metal_price_source": "Price source",
+      "store_application": "Merchant application"
     },
     "actions": {
       "admin": {
@@ -950,7 +1098,9 @@
       "kyc": {
         "approved": "Approved identity",
         "rejected": "Rejected identity",
-        "revoked": "Revoked verification"
+        "revoked": "Revoked verification",
+        "document_requested": "Requested another document",
+        "video_call_requested": "Requested a video call"
       },
       "city": {
         "created": "Added city",
@@ -976,6 +1126,15 @@
         "banned": "Banned user",
         "sanction_lifted": "Lifted user sanction",
         "viewed_as": "Viewed as user"
+      },
+      "store_application": {
+        "submitted": "Merchant applied",
+        "review_started": "Started merchant review",
+        "document_requested": "Requested a merchant document",
+        "video_call_requested": "Requested a merchant video call",
+        "document_uploaded": "Merchant uploaded a document",
+        "approved": "Approved merchant",
+        "rejected": "Rejected merchant"
       }
     },
     "filters": {

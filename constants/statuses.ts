@@ -29,6 +29,12 @@ export const STATUS_TONES = {
   approved: "success",
   revoked: "danger",
   abandoned: "neutral",
+  // Sent back to the user for a document or a video call (DH-132)
+  needs_info: "neutral",
+  video_call_requested: "neutral",
+  // Merchant applications (needs_info, approved, rejected above)
+  submitted: "warning",
+  under_review: "warning",
   // Users (active and pending above)
   warned: "warning",
   suspended: "danger",

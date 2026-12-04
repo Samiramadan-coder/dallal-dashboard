@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { CheckIcon, ExternalLinkIcon, ShieldOffIcon, XIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ExternalLinkIcon,
+  FileQuestionIcon,
+  ShieldOffIcon,
+  VideoIcon,
+  XIcon,
+} from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import { getVerification } from "@/lib/actions/verifications";
@@ -20,7 +27,12 @@ import DetailsDrawer, {
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
 import { decisionsFor, type Decision } from "./decisions";
-import { isOverSla } from "./sla";
+import {
+  OpenRequest,
+  ReviewFiles,
+  ReviewHistory,
+} from "./review/review-parts";
+import WaitingTime from "./review/waiting-time";
 import { useVerificationLabels } from "./use-verification-labels";
 
 type State =
@@ -127,6 +139,24 @@ export default function VerificationDetailsDrawer({
         detail &&
         decisions.length > 0 && (
           <>
+            {decisions.includes("request_document") && (
+              <Button
+                variant="outline"
+                onClick={() => onDecide("request_document", detail)}
+              >
+                <FileQuestionIcon />
+                {tDecisions("request_document.button")}
+              </Button>
+            )}
+            {decisions.includes("request_video_call") && (
+              <Button
+                variant="outline"
+                onClick={() => onDecide("request_video_call", detail)}
+              >
+                <VideoIcon />
+                {tDecisions("request_video_call.button")}
+              </Button>
+            )}
             {decisions.includes("reject") && (
               <Button
                 variant="outline"
@@ -205,6 +235,12 @@ function Body({
 
   return (
     <>
+      {detail.request && (
+        <Section title={t("openRequest")}>
+          <OpenRequest request={detail.request} />
+        </Section>
+      )}
+
       {/* Read from the ID by the provider */}
       <Section title={t("identity")}>
         <DrawerDetails>
@@ -396,36 +432,27 @@ function Body({
         )}
       </Section>
 
+      {/* Files sent on request; hidden like the ID images */}
+      {!detail.documents_hidden &&
+        detail.extra_documents &&
+        detail.extra_documents.length > 0 && (
+          <Section title={t("extraDocuments")}>
+            <ReviewFiles
+              files={detail.extra_documents}
+              hrefFor={(file) =>
+                `/api/verifications/${detail.id}/files/${file.index}`
+              }
+            />
+          </Section>
+        )}
+
       <Section title={t("history")}>
         <DrawerDetails>
           <Detail label={t("submitted")}>{moment(detail.created_at)}</Detail>
 
           {detail.waiting_hours !== null && (
             <Detail label={t("waiting")}>
-              <span className="flex flex-wrap items-center gap-2">
-                <span
-                  className={cn(
-                    isOverSla(detail.waiting_hours) &&
-                      "font-semibold text-destructive",
-                  )}
-                >
-                  {format.number(detail.waiting_hours, {
-                    style: "unit",
-                    unit: "hour",
-                    unitDisplay: "long",
-                  })}
-                </span>
-                <StatusBadge
-                  status={
-                    isOverSla(detail.waiting_hours) ? "rejected" : "active"
-                  }
-                  label={
-                    isOverSla(detail.waiting_hours)
-                      ? tList("sla.over")
-                      : tList("sla.within")
-                  }
-                />
-              </span>
+              <WaitingTime hours={detail.waiting_hours} kind="individual" />
             </Detail>
           )}
 
@@ -449,6 +476,13 @@ function Body({
           </p>
         )}
       </Section>
+
+      {/* DH-132: what was asked of the user and what they sent back */}
+      {detail.history && detail.history.length > 0 && (
+        <Section title={t("timeline")}>
+          <ReviewHistory entries={detail.history} />
+        </Section>
+      )}
     </>
   );
 }

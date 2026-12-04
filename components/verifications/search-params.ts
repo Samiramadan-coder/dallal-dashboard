@@ -13,11 +13,14 @@ import {
 // page (loader) and the client tabs (useQueryStates)
 
 // GET /api/v1/admin/verifications?tab=; anything else is a 422.
-// needs_review is the API's default: the manual review queue. In the
-// spec's order; "auto_approved" and "merchant_applications" have no API
-// yet ("approved" mixes automatic and admin approvals)
+// needs_review is the API's default: the manual review queue;
+// waiting_on_user holds the ones sent back for a document or a video call
+// (DH-132). In the spec's order; "auto_approved" has no API yet
+// ("approved" mixes automatic and admin approvals). Merchant applications
+// have their own page (/verifications/merchants)
 export const VERIFICATION_TABS = [
   "needs_review",
+  "waiting_on_user",
   "approved",
   "rejected",
   "duplicates",

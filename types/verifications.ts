@@ -1,8 +1,9 @@
 import type { Country } from "./countries";
 import type { ApiResponse, Pagination } from "./shared";
 
-// "pending" (waiting for the user's ID), "manual_review", "approved",
-// "rejected", "revoked", "abandoned"; a string so a new one still renders
+// "pending" (waiting for the user's ID), "manual_review", "needs_info",
+// "video_call_requested", "approved", "rejected", "revoked", "abandoned";
+// a string so a new one still renders
 export type VerificationStatus = string;
 
 // One identity check, as listed by GET /api/v1/admin/verifications
@@ -47,6 +48,46 @@ export type Verification = {
   documents_hidden: boolean;
 };
 
+// The open ask for another document or a video call (DH-132). Shared by
+// identity verifications and merchant applications
+export type ReviewRequest = {
+  type: "document" | "video_call" | (string & {});
+  // Translated by the API
+  type_label: string;
+  // Set for a document request
+  document_type: string | null;
+  document_label: string | null;
+  // Shown to the user
+  note: string;
+  // ISO 8601, for a video call
+  proposed_times: string[];
+  requested_at: string;
+};
+
+// A file the user uploaded. `url` is the API's, which needs the admin's
+// token: open it through the dashboard's file route by `index` instead
+export type ReviewFile = {
+  index: number;
+  type: string;
+  type_label: string;
+  name: string;
+  mime: string;
+  uploaded_at: string;
+  url: string;
+};
+
+// One step of a review, oldest first
+export type ReviewHistoryEntry = {
+  // "kyc.document_requested", "store_application.review_started", …
+  action: string;
+  // Translated by the API
+  label: string;
+  by: { type: "user" | "admin" | (string & {}); id: number; name: string } | null;
+  reason: string | null;
+  details: Record<string, unknown> | null;
+  at: string;
+};
+
 // GET /api/v1/admin/verifications/{id}: the list row plus the ID's data
 export type VerificationDetail = Verification & {
   id_number: string | null;
@@ -60,6 +101,11 @@ export type VerificationDetail = Verification & {
     back: string | null;
     selfie: string | null;
   } | null;
+  // DH-132. Optional until every environment serves them
+  request?: ReviewRequest | null;
+  // Files uploaded on request; null without verifications.view_documents
+  extra_documents?: ReviewFile[] | null;
+  history?: ReviewHistoryEntry[];
 };
 
 export type VerificationsResponse = ApiResponse<{

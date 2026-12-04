@@ -64,7 +64,11 @@
       "abandoned": "لم يكتمل",
       "warned": "منذَر",
       "suspended": "موقوف",
-      "banned": "محظور"
+      "banned": "محظور",
+      "needs_info": "بانتظار المستخدم",
+      "video_call_requested": "بانتظار مكالمة فيديو",
+      "submitted": "جديد",
+      "under_review": "تحت المراجعة"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -657,6 +661,7 @@
   "Verifications": {
     "tabs": {
       "needs_review": "بحاجة لمراجعة",
+      "waiting_on_user": "بانتظار المستخدم",
       "approved": "مقبولة",
       "rejected": "مرفوضة",
       "duplicates": "مكررة",
@@ -682,7 +687,9 @@
     "sla": {
       "tip": "تُراجع هويات الأفراد خلال {hours} ساعة.",
       "within": "ضمن المهلة",
-      "over": "تجاوز المهلة"
+      "over": "تجاوز المهلة",
+      "due": "قارب الموعد",
+      "merchantTip": "تُراجع طلبات التجار خلال {target}–{max} ساعة."
     },
     "approve": {
       "button": "قبول",
@@ -738,7 +745,10 @@
       "waiting": "بانتظار منذ",
       "decided": "تاريخ القرار",
       "decidedBy": "صاحب القرار",
-      "provider": "المزوّد"
+      "provider": "المزوّد",
+      "openRequest": "بانتظار المستخدم",
+      "extraDocuments": "مستندات مرسلة بطلب",
+      "timeline": "السجل الزمني"
     },
     "values": {
       "idType": {
@@ -761,7 +771,144 @@
       },
       "accountLevel": {
         "phone_verified": "رقم الهاتف موثق",
-        "individual_verified": "فرد موثق"
+        "individual_verified": "فرد موثق",
+        "merchant_verified": "تاجر موثّق"
+      }
+    },
+    "switcher": {
+      "label": "قوائم التوثيق",
+      "individuals": "الأفراد",
+      "merchants": "طلبات التجار"
+    },
+    "emptyWaiting": "لا توجد طلبات بانتظار المستخدمين",
+    "request_document": {
+      "button": "طلب مستند آخر",
+      "success": "تم طلب المستند"
+    },
+    "request_video_call": {
+      "button": "طلب مكالمة فيديو",
+      "success": "تم طلب مكالمة الفيديو"
+    },
+    "review": {
+      "note": {
+        "label": "رسالة للمستخدم",
+        "placeholder": "ما المطلوب ولماذا؟",
+        "hint": "يراها المستخدم، وتُحفظ في سجل التدقيق."
+      },
+      "requestDocument": {
+        "title": "طلب مستند آخر؟",
+        "description": "سيُطلب من {name} رفعه وسيصله إشعار. تنتظر المراجعة حتى يرسله.",
+        "button": "إرسال الطلب",
+        "type": "المستند"
+      },
+      "requestVideoCall": {
+        "title": "طلب مكالمة فيديو؟",
+        "description": "سيصل {name} إشعار برسالتك والمواعيد المقترحة. اقبل أو ارفض بعد المكالمة.",
+        "button": "إرسال الطلب",
+        "times": "مواعيد مقترحة",
+        "timesTip": "اختياري. حتى {max} مواعيد، بتوقيتك.",
+        "time": "الموعد {n}",
+        "addTime": "إضافة موعد",
+        "removeTime": "حذف هذا الموعد",
+        "pastTime": "اختر مواعيد في المستقبل"
+      },
+      "documentTypes": {
+        "id_front": "وجه الهوية",
+        "id_back": "ظهر الهوية",
+        "selfie": "صورة شخصية",
+        "passport": "جواز السفر",
+        "residence_permit": "تصريح الإقامة",
+        "proof_of_address": "إثبات العنوان",
+        "licence": "الرخصة التجارية",
+        "authorisation_letter": "خطاب التفويض",
+        "storefront": "صورة واجهة المحل",
+        "other": "أخرى"
+      },
+      "proposedTimes": "المواعيد المقترحة",
+      "openFile": "فتح {name}",
+      "byAdmin": "بواسطة {name}",
+      "byUser": "بواسطة المستخدم {name}"
+    },
+    "merchants": {
+      "tabs": {
+        "new": "جديدة",
+        "under_review": "تحت المراجعة",
+        "needs_info": "بانتظار المستخدم",
+        "approved": "مقبولة",
+        "rejected": "مرفوضة",
+        "all": "الكل"
+      },
+      "table": {
+        "store": "المتجر",
+        "country": "الدولة",
+        "status": "الحالة",
+        "licenceExpires": "انتهاء الرخصة",
+        "waiting": "مدة الانتظار",
+        "decided": "تاريخ القرار",
+        "submitted": "تاريخ التقديم"
+      },
+      "empty": "لا توجد طلبات هنا",
+      "emptyQueue": "لا توجد طلبات تجار جديدة",
+      "start_review": {
+        "button": "بدء المراجعة",
+        "title": "بدء مراجعة هذا الطلب؟",
+        "description": "ستصبح المراجع لطلب {name}.",
+        "success": "بدأت المراجعة"
+      },
+      "approve": {
+        "button": "قبول",
+        "title": "قبول هذا التاجر؟",
+        "description": "سيُنشأ متجر {name} مع تجربة Gold لمدة 14 يومًا، ويصبح الحساب تاجرًا موثّقًا. سيصل مقدّم الطلب إشعار.",
+        "success": "تم قبول التاجر"
+      },
+      "reject": {
+        "button": "رفض",
+        "title": "رفض هذا الطلب؟",
+        "description": "سيصل {name} إشعار بالسبب الذي تكتبه، ويمكنه التقديم مرة أخرى.",
+        "success": "تم رفض الطلب"
+      },
+      "request_document": {
+        "button": "طلب مستند آخر",
+        "success": "تم طلب المستند"
+      },
+      "request_video_call": {
+        "button": "طلب مكالمة فيديو",
+        "success": "تم طلب مكالمة الفيديو"
+      },
+      "details": {
+        "openRequest": "بانتظار مقدّم الطلب",
+        "reason": "سبب الرفض",
+        "store": "المتجر",
+        "nameAr": "الاسم (عربي)",
+        "nameEn": "الاسم (إنجليزي)",
+        "country": "الدولة",
+        "city": "المدينة",
+        "categories": "الفئات",
+        "address": "العنوان",
+        "openMap": "فتح الموقع في الخرائط",
+        "licence": "الرخصة والضريبة",
+        "licenceNumber": "رقم الرخصة",
+        "licenceExpires": "انتهاء الرخصة",
+        "expired": "منتهية",
+        "licenceAuthority": "جهة الإصدار",
+        "licenceActivities": "الأنشطة المرخّصة",
+        "vat": "الرقم الضريبي",
+        "vatRegistered": "مسجّل",
+        "vatNotRegistered": "غير مسجّل",
+        "owner": "مقدّم الطلب",
+        "isOwner": "المالك",
+        "notOwner": "ليس المالك (خطاب تفويض)",
+        "documents": "المستندات",
+        "documentsHidden": "ليست لديك صلاحية عرض مستندات التجار. يمكن لموظف التوثيق مراجعتها.",
+        "noDocuments": "لم تُرفع مستندات.",
+        "review": "المراجعة",
+        "applicant": "مقدّم الطلب",
+        "submitted": "تاريخ التقديم",
+        "waiting": "مدة الانتظار",
+        "reviewer": "المراجع",
+        "decided": "تاريخ القرار",
+        "createdStore": "المتجر المُنشأ",
+        "timeline": "السجل الزمني"
       }
     }
   },
@@ -892,7 +1039,8 @@
       "settings": "إعدادات عامة",
       "city": "مدينة",
       "kyc_verification": "توثيق هوية",
-      "metal_price_source": "مصدر سعر"
+      "metal_price_source": "مصدر سعر",
+      "store_application": "طلب تاجر"
     },
     "actions": {
       "admin": {
@@ -950,7 +1098,9 @@
       "kyc": {
         "approved": "قبول هوية",
         "rejected": "رفض هوية",
-        "revoked": "إلغاء توثيق"
+        "revoked": "إلغاء توثيق",
+        "document_requested": "طلب مستند آخر",
+        "video_call_requested": "طلب مكالمة فيديو"
       },
       "city": {
         "created": "إضافة مدينة",
@@ -976,6 +1126,15 @@
         "banned": "حظر مستخدم",
         "sanction_lifted": "رفع عقوبة عن مستخدم",
         "viewed_as": "عرض كمستخدم"
+      },
+      "store_application": {
+        "submitted": "تقديم طلب تاجر",
+        "review_started": "بدء مراجعة طلب تاجر",
+        "document_requested": "طلب مستند من التاجر",
+        "video_call_requested": "طلب مكالمة فيديو مع التاجر",
+        "document_uploaded": "رفع التاجر مستندًا",
+        "approved": "قبول تاجر",
+        "rejected": "رفض تاجر"
       }
     },
     "filters": {
