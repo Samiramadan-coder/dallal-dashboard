@@ -60,8 +60,8 @@ export type ReviewRequest = {
   document_label: string | null;
   // Shown to the user
   note: string;
-  // ISO 8601, for a video call
-  proposed_times: string[];
+  // ISO 8601, for a video call; null for a document request
+  proposed_times: string[] | null;
   requested_at: string;
   // Set once the user uploaded the file or answered; the request stays
   // open until an admin decides

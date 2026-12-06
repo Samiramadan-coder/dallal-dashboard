@@ -43,6 +43,9 @@ export default function DataPreview({
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<UserRow>();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Bumped on every open: the drawer loads again, so reopening it after
+  // an action never shows the old data
+  const [opened, setOpened] = useState(0);
 
   // The user whose sanction dialog is open, from a row menu or the drawer
   const [sanctioning, setSanctioning] = useState<{
@@ -52,6 +55,7 @@ export default function DataPreview({
 
   const open = (user: UserRow) => {
     setViewing(user);
+    setOpened((n) => n + 1);
     setDrawerOpen(true);
   };
 
@@ -186,6 +190,7 @@ export default function DataPreview({
       icon: EyeIcon,
       onSelect: (user) => {
         setViewing(user);
+        setOpened((n) => n + 1);
         setDrawerOpen(true);
       },
     };
@@ -235,7 +240,7 @@ export default function DataPreview({
 
       {viewing && (
         <UserDetailsDrawer
-          key={viewing.id}
+          key={`${viewing.id}-${opened}`}
           user={viewing}
           open={drawerOpen}
           onOpenChange={setDrawerOpen}

@@ -81,6 +81,9 @@ export default function MerchantsDataPreview({
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<StoreApplicationRow>();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Bumped on every open: the drawer loads the application again, so
+  // reopening it after a decision never shows the old status
+  const [opened, setOpened] = useState(0);
 
   // The application whose dialog is open, from a row menu or the drawer
   const [deciding, setDeciding] = useState<{
@@ -90,6 +93,7 @@ export default function MerchantsDataPreview({
 
   const open = (application: StoreApplicationRow) => {
     setViewing(application);
+    setOpened((n) => n + 1);
     setDrawerOpen(true);
   };
 
@@ -268,6 +272,7 @@ export default function MerchantsDataPreview({
       icon: EyeIcon,
       onSelect: (application) => {
         setViewing(application);
+        setOpened((n) => n + 1);
         setDrawerOpen(true);
       },
     };
@@ -320,7 +325,7 @@ export default function MerchantsDataPreview({
 
       {viewing && (
         <MerchantApplicationDrawer
-          key={viewing.id}
+          key={`${viewing.id}-${opened}`}
           application={viewing}
           open={drawerOpen}
           onOpenChange={setDrawerOpen}

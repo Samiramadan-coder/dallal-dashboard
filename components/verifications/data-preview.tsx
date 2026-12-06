@@ -75,6 +75,9 @@ export default function DataPreview({
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<VerificationRow>();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Bumped on every open: the drawer loads again, so reopening it after
+  // an action never shows the old data
+  const [opened, setOpened] = useState(0);
 
   // The verification whose confirm dialog is open, from a row menu or the
   // drawer's footer
@@ -85,6 +88,7 @@ export default function DataPreview({
 
   const open = (verification: VerificationRow) => {
     setViewing(verification);
+    setOpened((n) => n + 1);
     setDrawerOpen(true);
   };
 
@@ -287,6 +291,7 @@ export default function DataPreview({
       icon: EyeIcon,
       onSelect: (verification) => {
         setViewing(verification);
+        setOpened((n) => n + 1);
         setDrawerOpen(true);
       },
     };
@@ -345,7 +350,7 @@ export default function DataPreview({
 
       {viewing && (
         <VerificationDetailsDrawer
-          key={viewing.id}
+          key={`${viewing.id}-${opened}`}
           verification={viewing}
           open={drawerOpen}
           onOpenChange={setDrawerOpen}

@@ -54,13 +54,13 @@ export function OpenRequest({ request }: { request: ReviewRequest }) {
         </span>
       )}
 
-      {request.proposed_times.length > 0 && (
+      {Boolean(request.proposed_times?.length) && (
         <div className="flex flex-col gap-1">
           <span className="text-[11px] text-muted-foreground">
             {t("proposedTimes")}
           </span>
           <ul className="flex flex-wrap gap-1.5">
-            {request.proposed_times.map((time) => (
+            {request.proposed_times?.map((time) => (
               <li
                 key={time}
                 className="rounded-md bg-card px-2 py-0.5 text-[11px] text-foreground tabular-nums"
