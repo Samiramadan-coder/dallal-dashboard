@@ -81,7 +81,8 @@ export function ResetPasswordForm({
     });
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    // POST: a submit before hydration must never put the password in the URL
+    <form method="post" onSubmit={handleSubmit(onSubmit)}>
       <button
         type="button"
         onClick={onBack}

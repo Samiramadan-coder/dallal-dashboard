@@ -63,6 +63,7 @@ export function TwoFactorForm({
 
   return (
     <form
+      method="post"
       onSubmit={(event) => {
         event.preventDefault();
         submit(code);
