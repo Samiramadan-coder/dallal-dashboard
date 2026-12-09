@@ -52,6 +52,7 @@ export const AUDIT_ACTIONS = {
     "user.banned",
     "user.sanction_lifted",
     "user.viewed_as",
+    "user.converted_to_merchant",
   ],
   category: ["category.created", "category.updated", "category.deleted"],
   category_type: [

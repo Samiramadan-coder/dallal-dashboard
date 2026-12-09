@@ -1,5 +1,10 @@
 import type { Country } from "./countries";
 import type { ApiResponse, Pagination } from "./shared";
+import type {
+  ReviewRequest,
+  Verification,
+  VerificationStatus,
+} from "./verifications";
 
 // "pending", "active", "warned", "suspended", "banned"; a string so a new
 // one still renders
@@ -49,7 +54,7 @@ export type UserRow = User & {
 export type UserAuditEntry = {
   id: number;
   // "user.warned", "user.suspended", "user.banned", "user.sanction_lifted",
-  // "user.viewed_as", …
+  // "user.viewed_as", "user.converted_to_merchant", …
   action: string;
   label: string;
   admin: { id: number; name: string } | null;
@@ -60,7 +65,45 @@ export type UserAuditEntry = {
   at: string;
 };
 
-// GET /api/v1/admin/users/{id}: the drawer
+// The user's latest identity check, with any open request (DH-132). The
+// drawer's "Verification" section; the full check is at /verifications?id=
+export type UserVerification = Pick<
+  Verification,
+  "id" | "country" | "id_type" | "status" | "status_label" | "id_expires_at"
+> &
+  Partial<
+    Pick<Verification, "purpose" | "decided_at" | "created_at" | "reason">
+  > & {
+    request?: ReviewRequest | null;
+  };
+
+// A move of the user's primary country, decided by a country_move
+// verification (DH-136)
+export type CountryMove = {
+  verification_id: number;
+  // ISO codes ("SA", "AE"); `from` is null for a first country
+  from: string | null;
+  to: string;
+  status: VerificationStatus;
+  status_label: string;
+  // ISO 8601: asked, and decided (null while pending)
+  at: string;
+  decided_at: string | null;
+};
+
+// Why the user may have to open a store (DH-136, a "hidden merchant")
+export type MerchantFlags = {
+  sell_requests_30d: number;
+  // Asked to open a store: new sell requests are refused until they apply
+  merchant_required: boolean;
+  merchant_required_at: string | null;
+  has_open_store_application: boolean;
+  // Stores the user owns; a count or the list, depending on the endpoint
+  stores: number | unknown[];
+};
+
+// GET /api/v1/admin/users/{id}: the drawer. verification, country_moves and
+// flags are optional until every environment serves them
 export type UserDetail = {
   user: User;
   phones: {
@@ -68,6 +111,18 @@ export type UserDetail = {
     is_primary: boolean;
     verified_at: string | null;
   }[];
+  verification?: UserVerification | null;
+  country_moves?: CountryMove[];
+  flags?: MerchantFlags | null;
   sanctions: UserAuditEntry[];
   audit: UserAuditEntry[];
+};
+
+// POST /api/v1/admin/users/{id}/view-as: a read-only token for the user's
+// account (30 minutes), for the website's view-as page
+export type ViewAsSession = {
+  token: string;
+  // Seconds, or an ISO 8601 time, depending on how the API answers
+  expires_in?: number;
+  expires_at?: string;
 };

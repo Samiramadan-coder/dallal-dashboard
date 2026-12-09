@@ -5,7 +5,7 @@ import { updateTag } from "next/cache";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { ApiResponse } from "@/types/shared";
-import type { UserDetail } from "@/types/users";
+import type { UserDetail, ViewAsSession } from "@/types/users";
 
 // One user with phones, sanctions and admin activity. A Server Action so the
 // drawer can load it on open without the token leaving the server
@@ -55,4 +55,55 @@ export async function banUser(id: number, reason: string) {
 // when there is nothing to lift
 export async function liftUserSanction(id: number, reason: string) {
   return sanction(id, "unban", { reason });
+}
+
+// A 30-minute token for the user's account that can only read: the API
+// answers every write with 403 read_only. Audited as user.viewed_as.
+// The token goes to the browser on purpose: it opens the website's view-as
+// page, which is another site. users.view, 10 a minute
+export async function viewAsUser(
+  id: number,
+  reason: string,
+): Promise<ActionResult<ViewAsSession>> {
+  return runAction(async () => {
+    const response = await api.post<ApiResponse<Record<string, unknown>>>(
+      `/api/v1/admin/users/${id}/view-as`,
+      { reason },
+    );
+
+    updateTag("audit-logs");
+
+    const data = response.data ?? {};
+    const token = data.token ?? data.access_token;
+    if (typeof token !== "string" || !token) {
+      throw new Error("The API answered view-as without a token");
+    }
+    return {
+      token,
+      expires_in:
+        typeof data.expires_in === "number" ? data.expires_in : undefined,
+      expires_at:
+        typeof data.expires_at === "string" ? data.expires_at : undefined,
+    };
+  });
+}
+
+// DH-136: asks a user who sells like a merchant to open a store. The reason
+// (3–500) is emailed to them; new sell requests are refused until they
+// apply. 422 already_asked / already_merchant. users.edit
+export async function convertToMerchant(
+  id: number,
+  reason: string,
+): Promise<ActionResult<{ message?: string }>> {
+  return runAction(async () => {
+    const response = await api.post<ApiResponse<unknown>>(
+      `/api/v1/admin/users/${id}/convert-to-merchant`,
+      { reason },
+    );
+
+    updateTag("users");
+    updateTag("audit-logs");
+
+    return { message: response.message ?? undefined };
+  });
 }

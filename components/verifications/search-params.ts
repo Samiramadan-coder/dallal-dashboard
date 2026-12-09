@@ -1,5 +1,6 @@
 import {
   createLoader,
+  parseAsInteger,
   parseAsStringLiteral,
   type inferParserType,
 } from "nuqs/server";
@@ -35,6 +36,9 @@ export const RESET_PAGE = { page: null } as const;
 
 export const verificationsSearchParams = {
   tab: parseAsStringLiteral(VERIFICATION_TABS).withDefault("needs_review"),
+  // ?id=42 opens that verification's drawer, whatever the tab (a link from
+  // the users drawer). Not sent to the list endpoint
+  id: parseAsInteger,
   ...paginationSearchParams,
 };
 

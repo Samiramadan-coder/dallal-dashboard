@@ -16,8 +16,9 @@ export default async function Page({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  // The layout already required users.view; `can.sanction` decides whether
-  // Warn / Suspend / Ban / Lift show
+  // The layout already required users.view (enough for View as user);
+  // `can.sanction` decides whether Warn / Suspend / Ban / Lift show,
+  // `can.edit` whether Convert to merchant does
   const [params, { can }] = await Promise.all([
     loadUsersSearchParams(searchParams),
     requirePageAccess("users"),
@@ -36,6 +37,7 @@ export default async function Page({
       filtered={hasUserFilters(params)}
       toolbar={<UsersFilters countries={countries} />}
       canSanction={can.sanction}
+      canEdit={can.edit}
     />
   );
 }

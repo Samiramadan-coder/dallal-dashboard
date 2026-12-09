@@ -14,8 +14,13 @@ import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import UserDetailsDrawer from "./details-drawer";
 import { UsersStatusTabs } from "./filters";
-import SanctionDialog, { SANCTION_ICONS } from "./sanction-dialog";
-import { sanctionsFor, type Sanction } from "./sanctions";
+import UserActionDialog, { USER_ACTION_ICONS } from "./user-action-dialog";
+import {
+  canConvert,
+  sanctionsFor,
+  type Sanction,
+  type UserAction,
+} from "./sanctions";
 
 export default function DataPreview({
   users,
@@ -23,6 +28,7 @@ export default function DataPreview({
   filtered,
   toolbar,
   canSanction,
+  canEdit,
 }: {
   users: UserRow[];
   meta: Pagination;
@@ -32,6 +38,8 @@ export default function DataPreview({
   toolbar: ReactNode;
   // users.sanction: Warn / Suspend / Ban / Lift
   canSanction: boolean;
+  // users.edit: Convert to merchant
+  canEdit: boolean;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -47,9 +55,9 @@ export default function DataPreview({
   // an action never shows the old data
   const [opened, setOpened] = useState(0);
 
-  // The user whose sanction dialog is open, from a row menu or the drawer
-  const [sanctioning, setSanctioning] = useState<{
-    sanction: Sanction;
+  // The user whose action dialog is open, from a row menu or the drawer
+  const [acting, setActing] = useState<{
+    action: UserAction;
     user: Pick<User, "id" | "name">;
   }>();
 
@@ -194,28 +202,40 @@ export default function DataPreview({
         setDrawerOpen(true);
       },
     };
-    if (!canSanction) return [view];
-
-    // One menu item per sanction, shown only where the status takes it
     const item = (
-      sanction: Sanction,
+      action: UserAction,
       extra: Partial<DataTableRowAction<UserRow>> = {},
     ): DataTableRowAction<UserRow> => ({
-      label: t(`${sanction}.button`),
-      icon: SANCTION_ICONS[sanction],
-      onSelect: (user) => setSanctioning({ sanction, user }),
-      hidden: (row) => !sanctionsFor(row.status).includes(sanction),
+      label: t(`${action}.button`),
+      icon: USER_ACTION_ICONS[action],
+      onSelect: (user) => setActing({ action, user }),
       ...extra,
     });
+    // A sanction shows only where the status takes it
+    const sanction = (
+      action: Sanction,
+      extra: Partial<DataTableRowAction<UserRow>> = {},
+    ) =>
+      item(action, {
+        hidden: (row) => !sanctionsFor(row.status).includes(action),
+        ...extra,
+      });
 
-    return [
-      view,
-      item("warn", { separatorBefore: true }),
-      item("suspend", { variant: "destructive" }),
-      item("ban", { variant: "destructive" }),
-      item("lift", { separatorBefore: true }),
-    ];
-  }, [canSanction, t, tCommon]);
+    // users.view is enough to view as the user
+    const actions = [view, item("viewAs")];
+    if (canEdit) {
+      actions.push(item("convert", { hidden: (row) => !canConvert(row) }));
+    }
+    if (canSanction) {
+      actions.push(
+        sanction("warn", { separatorBefore: true }),
+        sanction("suspend", { variant: "destructive" }),
+        sanction("ban", { variant: "destructive" }),
+        sanction("lift", { separatorBefore: true }),
+      );
+    }
+    return actions;
+  }, [canSanction, canEdit, t, tCommon]);
 
   return (
     <>
@@ -245,15 +265,16 @@ export default function DataPreview({
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           canSanction={canSanction}
-          onSanction={(sanction, user) => setSanctioning({ sanction, user })}
+          canEdit={canEdit}
+          onAction={(action, user) => setActing({ action, user })}
         />
       )}
 
-      <SanctionDialog
-        sanction={sanctioning?.sanction}
-        user={sanctioning?.user}
-        onOpenChange={(next) => !next && setSanctioning(undefined)}
-        // Its status changed: the drawer would show the old one
+      <UserActionDialog
+        action={acting?.action}
+        user={acting?.user}
+        onOpenChange={(next) => !next && setActing(undefined)}
+        // The user changed: the drawer would show the old data
         onDone={() => setDrawerOpen(false)}
       />
     </>

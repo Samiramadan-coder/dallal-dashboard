@@ -987,6 +987,23 @@
       "description": "سيعود حساب {name} نشطًا.",
       "success": "تم رفع العقوبة"
     },
+    "viewAs": {
+      "button": "عرض كمستخدم",
+      "title": "عرض الحساب كمستخدم؟",
+      "description": "سيفتح الموقع بحساب {name} للقراءة فقط لمدة 30 دقيقة، ولا يمكن تغيير أي شيء. يُسجَّل ذلك في سجل التدقيق.",
+      "success": "تم فتح الحساب في تبويب جديد",
+      "ready": "الحساب جاهز للعرض",
+      "open": "فتح",
+      "noWebsite": "رابط الموقع غير مضبوط في لوحة التحكم (NEXT_PUBLIC_WEBSITE_URL)."
+    },
+    "convert": {
+      "button": "تحويل لتاجر",
+      "title": "مطالبة هذا المستخدم بفتح متجر؟",
+      "description": "سيُطلب من {name} إكمال طلب فتح متجر، ولن تُقبل طلبات بيع جديدة منه حتى يرسل الطلب.",
+      "reasonLabel": "السبب (يُرسل للمستخدم)",
+      "reasonHint": "يصل للمستخدم بالبريد، ويُسجَّل في سجل التدقيق.",
+      "success": "تم مطالبة المستخدم بفتح متجر"
+    },
     "details": {
       "currentSanction": "العقوبة الحالية",
       "status": "الحالة",
@@ -1012,7 +1029,26 @@
       "activity": "إجراءات أخرى للمشرفين",
       "untilDate": "حتى {date}",
       "by": "بواسطة {name}",
-      "system": "النظام"
+      "system": "النظام",
+      "verification": "التوثيق",
+      "noVerification": "لم يبدأ التوثيق بعد.",
+      "idType": "نوع الهوية",
+      "idCountry": "دولة الهوية",
+      "idExpires": "انتهاء الهوية",
+      "purpose": "الغرض",
+      "openVerification": "فتح في التوثيقات",
+      "countryMoves": "سجل تغيير الدولة",
+      "noCountry": "بدون دولة",
+      "movedOn": "انتقل {date}",
+      "askedOn": "طُلب {date}",
+      "basedOn": "التوثيق #{id}",
+      "selling": "نشاط البيع",
+      "sellRequests30d": "طلبات البيع (30 يومًا)",
+      "storeApplication": "طلب فتح متجر",
+      "open": "مفتوح",
+      "none": "لا يوجد",
+      "merchantRequired": "طُلب منه فتح متجر.",
+      "merchantRequiredOn": "طُلب منه فتح متجر في {date}."
     }
   },
   "AuditLog": {
@@ -1132,7 +1168,8 @@
         "suspended": "إيقاف مستخدم",
         "banned": "حظر مستخدم",
         "sanction_lifted": "رفع عقوبة عن مستخدم",
-        "viewed_as": "عرض كمستخدم"
+        "viewed_as": "عرض كمستخدم",
+        "converted_to_merchant": "تحويل مستخدم لتاجر"
       },
       "store_application": {
         "submitted": "تقديم طلب تاجر",

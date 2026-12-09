@@ -1,7 +1,10 @@
 import type { SearchParams } from "nuqs/server";
 
 import { requirePageAccess } from "@/lib/permissions";
-import { getVerifications } from "@/lib/verifications";
+import {
+  getLinkedVerification,
+  getVerifications,
+} from "@/lib/verifications";
 import DataPreview from "@/components/verifications/data-preview";
 import {
   loadVerificationsSearchParams,
@@ -20,9 +23,10 @@ export default async function Page({
     requirePageAccess("verifications"),
   ]);
 
-  const { verifications, pagination } = await getVerifications(
-    verificationsApiQuery(params),
-  );
+  const [{ verifications, pagination }, linked] = await Promise.all([
+    getVerifications(verificationsApiQuery(params)),
+    params.id ? getLinkedVerification(params.id) : null,
+  ]);
 
   return (
     <DataPreview
@@ -30,6 +34,7 @@ export default async function Page({
       meta={pagination}
       tab={params.tab}
       canReview={can.review}
+      linked={linked}
     />
   );
 }

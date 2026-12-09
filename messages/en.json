@@ -987,6 +987,23 @@
       "description": "{name}'s account goes back to active.",
       "success": "Sanction lifted"
     },
+    "viewAs": {
+      "button": "View as user",
+      "title": "View this account as the user?",
+      "description": "Opens the website as {name}, read-only, for 30 minutes. Nothing can be changed. This is written to the audit log.",
+      "success": "Opened in a new tab",
+      "ready": "The account is ready to view",
+      "open": "Open",
+      "noWebsite": "The website's address isn't set for the dashboard (NEXT_PUBLIC_WEBSITE_URL)."
+    },
+    "convert": {
+      "button": "Convert to merchant",
+      "title": "Ask this user to open a store?",
+      "description": "{name} is asked to complete a store application. Their new sell requests are refused until they send it.",
+      "reasonLabel": "Reason (sent to the user)",
+      "reasonHint": "Emailed to the user and written to the audit log.",
+      "success": "User asked to open a store"
+    },
     "details": {
       "currentSanction": "Current sanction",
       "status": "Status",
@@ -1012,7 +1029,26 @@
       "activity": "Other admin activity",
       "untilDate": "until {date}",
       "by": "By {name}",
-      "system": "System"
+      "system": "System",
+      "verification": "Verification",
+      "noVerification": "Hasn't started verification.",
+      "idType": "ID type",
+      "idCountry": "ID country",
+      "idExpires": "ID expires",
+      "purpose": "Purpose",
+      "openVerification": "Open in Verifications",
+      "countryMoves": "Country moves",
+      "noCountry": "No country",
+      "movedOn": "Moved {date}",
+      "askedOn": "Asked {date}",
+      "basedOn": "Verification #{id}",
+      "selling": "Selling activity",
+      "sellRequests30d": "Sell requests (30 days)",
+      "storeApplication": "Store application",
+      "open": "Open",
+      "none": "None",
+      "merchantRequired": "Asked to open a store.",
+      "merchantRequiredOn": "Asked to open a store on {date}."
     }
   },
   "AuditLog": {
@@ -1132,7 +1168,8 @@
         "suspended": "Suspended user",
         "banned": "Banned user",
         "sanction_lifted": "Lifted user sanction",
-        "viewed_as": "Viewed as user"
+        "viewed_as": "Viewed as user",
+        "converted_to_merchant": "Asked user to open a store"
       },
       "store_application": {
         "submitted": "Merchant applied",

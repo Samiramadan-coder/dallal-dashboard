@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useQueryStates } from "nuqs";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
@@ -42,7 +43,10 @@ import {
 import WaitingTime from "./review/waiting-time";
 import { INDIVIDUAL_SLA_HOURS } from "./sla";
 import VerificationDetailsDrawer from "./details-drawer";
-import type { VerificationTab } from "./search-params";
+import {
+  verificationsSearchParams,
+  type VerificationTab,
+} from "./search-params";
 import VerificationsTabs from "./status-tabs";
 import { useVerificationLabels } from "./use-verification-labels";
 
@@ -59,12 +63,15 @@ export default function DataPreview({
   meta,
   tab,
   canReview,
+  linked,
 }: {
   verifications: VerificationRow[];
   meta: Pagination;
   tab: VerificationTab;
   // verifications.review: Approve / Reject / Revoke
   canReview: boolean;
+  // ?id=: opened on load, wherever it is in the list
+  linked?: VerificationRow | null;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -73,11 +80,32 @@ export default function DataPreview({
   const { label } = useVerificationLabels();
 
   // Kept after closing, so the drawer can animate out with its content
-  const [viewing, setViewing] = useState<VerificationRow>();
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [viewing, setViewing] = useState<VerificationRow | undefined>(
+    linked ?? undefined,
+  );
+  const [drawerOpen, setDrawerOpen] = useState(Boolean(linked));
   // Bumped on every open: the drawer loads again, so reopening it after
   // an action never shows the old data
   const [opened, setOpened] = useState(0);
+
+  // A new ?id= while the page is open (e.g. back/forward) opens that one
+  const [shownLinkId, setShownLinkId] = useState(linked?.id);
+  if (linked && linked.id !== shownLinkId) {
+    setShownLinkId(linked.id);
+    setViewing(linked);
+    setOpened((n) => n + 1);
+    setDrawerOpen(true);
+  }
+
+  // Closing drops ?id=, so a refresh doesn't open it again
+  const [, setParams] = useQueryStates(verificationsSearchParams);
+  const changeDrawerOpen = (next: boolean) => {
+    setDrawerOpen(next);
+    if (!next && linked) {
+      setShownLinkId(undefined);
+      setParams({ id: null });
+    }
+  };
 
   // The verification whose confirm dialog is open, from a row menu or the
   // drawer's footer
@@ -353,7 +381,7 @@ export default function DataPreview({
           key={`${viewing.id}-${opened}`}
           verification={viewing}
           open={drawerOpen}
-          onOpenChange={setDrawerOpen}
+          onOpenChange={changeDrawerOpen}
           canReview={canReview}
           onDecide={(decision, verification) =>
             setDeciding({ decision, verification })
