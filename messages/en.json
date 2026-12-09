@@ -78,7 +78,11 @@
       "failed": "Failed",
       "refunded": "Refunded",
       "refund_requested": "Refund requested",
-      "unavailable": "Unavailable"
+      "unavailable": "Unavailable",
+      "reserved": "Reserved",
+      "expired": "Expired",
+      "sold": "Sold",
+      "draft": "Draft"
     },
     "moreInfo": "More info",
     "empty": {
@@ -2161,6 +2165,110 @@
       "exteriorPhoto": "Storefront photo",
       "openPhoto": "Open the storefront photo",
       "noPhoto": "No storefront photo"
+    }
+  },
+  "Listings": {
+    "tabs": {
+      "under_review": "Under review",
+      "active": "Active",
+      "rejected": "Rejected",
+      "reserved": "Reserved",
+      "paused": "Paused",
+      "expired": "Expired",
+      "sold": "Sold",
+      "draft": "Drafts"
+    },
+    "filters": {
+      "country": "Country",
+      "allCountries": "All countries",
+      "category": "Category",
+      "allCategories": "All categories",
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "table": {
+      "listing": "Listing",
+      "reasons": "Why it's here",
+      "seller": "Seller",
+      "country": "Country",
+      "price": "Price",
+      "waiting": "Waiting",
+      "status": "Status",
+      "published": "Published"
+    },
+    "sellerTypes": {
+      "store": "Store",
+      "individual": "Individual"
+    },
+    "justNow": "Just now",
+    "empty": "No listings here",
+    "emptyQueue": "Nothing waiting for review",
+    "reasonLabel": "Reason (shown to the seller)",
+    "reasonHint": "The seller sees this, edits the listing and publishes it again. It's also written to the audit log.",
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this listing?",
+      "description": "“{title}” goes live and buyers can see it.",
+      "success": "Listing approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this listing?",
+      "description": "“{title}” stays hidden. The seller is notified with your reason.",
+      "success": "Listing rejected"
+    },
+    "details": {
+      "reviewReasons": "Why it's in review",
+      "rejectReason": "Rejection reason",
+      "pausedReason": "Paused because",
+      "media": "Photos & videos",
+      "noMedia": "No photos.",
+      "openMedia": "Open in a new tab",
+      "photo": "Photo {n}",
+      "item": "Item",
+      "category": "Category",
+      "type": "Type",
+      "karat": "Karat",
+      "condition": "Condition",
+      "hallmark": "Hallmark",
+      "yes": "Yes",
+      "no": "No",
+      "grossWeight": "Gross weight",
+      "netGoldWeight": "Net gold weight",
+      "making": "Making charge",
+      "makingPerGram": "{value} per gram",
+      "quantity": "Quantity",
+      "quantityValue": "{available} available of {total} · {sold} sold",
+      "location": "Location",
+      "price": "Price",
+      "pricingMode": "Pricing",
+      "pricingModes": {
+        "live": "Live gold price",
+        "fixed": "Fixed price"
+      },
+      "fixedPrice": "Fixed price",
+      "minPrice": "Lowest accepted",
+      "fairPrice": "Fair price",
+      "breakdown": {
+        "gold_value": "Gold value",
+        "making": "Making",
+        "stones": "Stones",
+        "vat": "VAT",
+        "total": "Total"
+      },
+      "priceUpdated": "Price as of {date}",
+      "seller": "Seller",
+      "account": "Account",
+      "noSeller": "No seller on record.",
+      "openStore": "Open in Stores",
+      "openUser": "Open in Users",
+      "activity": "Activity",
+      "published": "Published",
+      "reservedUntil": "Reserved until",
+      "expires": "Expires",
+      "views": "Views",
+      "saves": "Saves",
+      "offers": "Offers"
     }
   }
 }

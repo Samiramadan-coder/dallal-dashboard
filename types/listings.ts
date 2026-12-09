@@ -1,0 +1,124 @@
+import type { Country } from "./countries";
+import type { ApiResponse, Pagination } from "./shared";
+import type { Money } from "./subscriptions";
+
+// Shapes of the admin Listings review module, as GET /api/v1/admin/listings
+// answers them (the example saved in Apidog)
+
+// "under_review", "active", "rejected", "reserved", "paused", "expired",
+// "sold", "draft"; a string so a new one still renders
+export type ListingStatus = string;
+
+// A weight with its unit ("g")
+export type ListingWeight = { unit: string; value: number };
+
+// Why the listing was sent to review, e.g. { key: "new_store", label: "…" }.
+// The label is translated by the API
+export type ReviewReason = { key: string; label: string };
+
+export type ListingMedia = {
+  id: number;
+  // "photo" or "video"
+  kind: string;
+  // Absolute: getListings resolves the API's /storage paths
+  url: string;
+  thumb_url: string | null;
+};
+
+// The store, or the individual, selling it
+export type ListingSeller = {
+  // "store" or "individual"
+  type: string;
+  id: number;
+  name: string;
+  slug: string | null;
+  logo_url: string | null;
+};
+
+// The listing's fields, as the seller filled them. Known keys are typed;
+// a category may add others
+export type ListingAttributes = {
+  karat?: string;
+  hallmark?: boolean;
+  condition?: string;
+  gross_weight?: ListingWeight;
+  net_gold_weight?: ListingWeight;
+  making_charge_type?: string;
+  making_charge_value?: number;
+  city_id?: number;
+  title?: string;
+  description?: string;
+  [key: string]: unknown;
+};
+
+export type PriceBreakdown = {
+  gold_value: Money | null;
+  making: Money | null;
+  stones: Money | null;
+  vat: Money | null;
+  total: Money | null;
+  // ISO 8601
+  updated_at: string | null;
+};
+
+// One row of GET /api/v1/admin/listings
+export type Listing = {
+  id: number;
+  title: string;
+  description: string | null;
+  // Category key ("gold_jewellery") and its name in the request's language
+  category: string;
+  category_name: string;
+  // Type key inside the category ("ring")
+  type: string | null;
+  attributes: ListingAttributes;
+  // "live" follows the gold price, "fixed" is set by the seller
+  pricing_mode: string;
+  price: Money | null;
+  price_breakdown: PriceBreakdown | null;
+  price_updated_at: string | null;
+  badge: string | null;
+  badge_label: string | null;
+  fair_price: Money | null;
+  karat: string | null;
+  weight_g: number | null;
+  // ISO code ("AE")
+  country: string;
+  city: { id: number; name: string } | null;
+  status: ListingStatus;
+  // Translated by the API: "Under review", "قيد المراجعة"
+  status_label: string;
+  quantity_available: number;
+  media: ListingMedia[];
+  seller: ListingSeller | null;
+  counts: { views: number; saves: number; offers: number };
+  // ISO 8601. When the seller published it, which is when review started
+  published_at: string | null;
+  store_id: number | null;
+  fixed_price: Money | null;
+  min_price: Money | null;
+  making: { type: string; value: number } | null;
+  quantity: number;
+  sold_quantity: number;
+  // Why it is (or was) in the review queue
+  review_reasons: ReviewReason[];
+  // Shown to the seller
+  reject_reason: string | null;
+  paused_reason: string | null;
+  paused_reason_label: string | null;
+  reserved_until: string | null;
+  expires_at: string | null;
+  // The account behind the listing
+  user: { id: number; name: string } | null;
+};
+
+// The list's meta has current_page, last_page and total only; getListings
+// fills in the rest
+export type ListingsResponse = ApiResponse<{
+  data: Listing[];
+  meta: Pick<Pagination, "current_page" | "last_page" | "total"> &
+    Partial<Pagination>;
+}>;
+
+// A row ready to render: the country code matched to the country list
+export type ListingRow = Listing & { countryInfo: Country | null };

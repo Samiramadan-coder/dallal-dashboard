@@ -78,7 +78,11 @@
       "failed": "فشل",
       "refunded": "مسترجع",
       "refund_requested": "طلب استرجاع",
-      "unavailable": "غير متاح"
+      "unavailable": "غير متاح",
+      "reserved": "محجوز",
+      "expired": "منتهي",
+      "sold": "مُباع",
+      "draft": "مسودة"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -2161,6 +2165,110 @@
       "exteriorPhoto": "صورة الواجهة",
       "openPhoto": "فتح صورة الواجهة",
       "noPhoto": "لا توجد صورة للواجهة"
+    }
+  },
+  "Listings": {
+    "tabs": {
+      "under_review": "قيد المراجعة",
+      "active": "نشط",
+      "rejected": "مرفوض",
+      "reserved": "محجوز",
+      "paused": "متوقف",
+      "expired": "منتهي",
+      "sold": "مُباع",
+      "draft": "مسودات"
+    },
+    "filters": {
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "table": {
+      "listing": "الإعلان",
+      "reasons": "سبب المراجعة",
+      "seller": "البائع",
+      "country": "الدولة",
+      "price": "السعر",
+      "waiting": "مدة الانتظار",
+      "status": "الحالة",
+      "published": "تاريخ النشر"
+    },
+    "sellerTypes": {
+      "store": "متجر",
+      "individual": "فرد"
+    },
+    "justNow": "الآن",
+    "empty": "لا توجد إعلانات هنا",
+    "emptyQueue": "لا توجد إعلانات بانتظار المراجعة",
+    "reasonLabel": "السبب (يظهر للبائع)",
+    "reasonHint": "يرى البائع هذا السبب، فيعدّل الإعلان وينشره من جديد. ويُسجَّل أيضًا في سجل التدقيق.",
+    "approve": {
+      "button": "قبول",
+      "title": "قبول هذا الإعلان؟",
+      "description": "سيُنشر «{title}» ويظهر للمشترين.",
+      "success": "تم قبول الإعلان"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض هذا الإعلان؟",
+      "description": "سيبقى «{title}» مخفيًا، ويُبلَّغ البائع بالسبب.",
+      "success": "تم رفض الإعلان"
+    },
+    "details": {
+      "reviewReasons": "سبب المراجعة",
+      "rejectReason": "سبب الرفض",
+      "pausedReason": "سبب الإيقاف",
+      "media": "الصور والفيديو",
+      "noMedia": "لا توجد صور.",
+      "openMedia": "فتح في تبويب جديد",
+      "photo": "صورة {n}",
+      "item": "القطعة",
+      "category": "الفئة",
+      "type": "النوع",
+      "karat": "العيار",
+      "condition": "الحالة",
+      "hallmark": "الدمغة",
+      "yes": "نعم",
+      "no": "لا",
+      "grossWeight": "الوزن الإجمالي",
+      "netGoldWeight": "وزن الذهب الصافي",
+      "making": "المصنعية",
+      "makingPerGram": "{value} للغرام",
+      "quantity": "الكمية",
+      "quantityValue": "{available} متاح من {total} · {sold} مُباع",
+      "location": "الموقع",
+      "price": "السعر",
+      "pricingMode": "التسعير",
+      "pricingModes": {
+        "live": "سعر الذهب اللحظي",
+        "fixed": "سعر ثابت"
+      },
+      "fixedPrice": "السعر الثابت",
+      "minPrice": "أقل سعر مقبول",
+      "fairPrice": "السعر العادل",
+      "breakdown": {
+        "gold_value": "قيمة الذهب",
+        "making": "المصنعية",
+        "stones": "الأحجار",
+        "vat": "ضريبة القيمة المضافة",
+        "total": "الإجمالي"
+      },
+      "priceUpdated": "السعر حتى {date}",
+      "seller": "البائع",
+      "account": "الحساب",
+      "noSeller": "لا يوجد بائع مسجّل.",
+      "openStore": "فتح في المتاجر",
+      "openUser": "فتح في المستخدمين",
+      "activity": "النشاط",
+      "published": "تاريخ النشر",
+      "reservedUntil": "محجوز حتى",
+      "expires": "ينتهي في",
+      "views": "المشاهدات",
+      "saves": "الحفظ",
+      "offers": "العروض"
     }
   }
 }

@@ -53,6 +53,11 @@ export const STATUS_TONES = {
   // Stores (active, suspended, closed above; branches use pending,
   // approved, rejected). Switched off by the store itself
   unavailable: "neutral",
+  // Listings (under_review, active, rejected, paused above)
+  reserved: "warning",
+  expired: "neutral",
+  sold: "success",
+  draft: "neutral",
   // Waitlist account type
   user: "neutral",
   merchant: "warning",
