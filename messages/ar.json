@@ -68,7 +68,16 @@
       "needs_info": "بانتظار المستخدم",
       "video_call_requested": "بانتظار مكالمة فيديو",
       "submitted": "جديد",
-      "under_review": "تحت المراجعة"
+      "under_review": "تحت المراجعة",
+      "trialing": "تجربة مجانية",
+      "past_due": "دفعة مستحقة",
+      "grace": "فترة سماح",
+      "paused": "موقوف مؤقتًا",
+      "cancelled": "ملغي",
+      "paid": "مدفوع",
+      "failed": "فشل",
+      "refunded": "مسترجع",
+      "refund_requested": "طلب استرجاع"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -1928,6 +1937,125 @@
           "title": "الإعلانات عالية المخاطر",
           "description": "إرسال الإعلانات للمراجعة عندما يحتاج السعر أو المنتج إلى تدقيق."
         }
+      }
+    },
+    "plansPricing": {
+      "empty": "لا توجد باقات بعد",
+      "trial": "تجربة مجانية {days} يومًا",
+      "noTrial": "بدون تجربة مجانية",
+      "editLimits": "تعديل الحدود",
+      "limitsTitle": "الحدود",
+      "pricesTitle": "الأسعار",
+      "pricesHint": "بعملة كل دولة. تغيير السعر يُطبَّق على الاشتراكات الجديدة فقط.",
+      "country": "الدولة",
+      "notSet": "غير محدد",
+      "noCountries": "لا توجد لديك دول لتسعيرها.",
+      "editPrice": "تعديل السعر ال{cycle}",
+      "unlimited": "غير محدود",
+      "yes": "نعم",
+      "no": "لا",
+      "limits": {
+        "active_listings": "الإعلانات النشطة",
+        "photos_per_listing": "الصور لكل إعلان",
+        "videos_per_listing": "الفيديوهات لكل إعلان",
+        "offers_per_month": "العروض شهريًا",
+        "sell_request_head_start_minutes": "أسبقية طلبات البيع (دقائق)",
+        "branches": "الفروع",
+        "featured_per_month": "الإعلانات المميزة شهريًا",
+        "boost_credits_per_month": "رصيد التعزيز شهريًا",
+        "team_members": "أعضاء الفريق",
+        "analytics_export": "تصدير التحليلات",
+        "listings_api": "واجهة برمجة الإعلانات",
+        "countries": "الدول"
+      },
+      "priceDialog": {
+        "title": "{plan}: السعر ال{cycle}",
+        "description": "السعر في {country}.",
+        "hint": "يُطبَّق على الاشتراكات الجديدة فقط ويُحفظ في سجل التدقيق.",
+        "amount": {
+          "label": "المبلغ",
+          "labelWithCurrency": "المبلغ ({currency})",
+          "required": "أدخل المبلغ",
+          "invalid": "أدخل عددًا صحيحًا، 0 أو أكثر"
+        }
+      },
+      "limitsDialog": {
+        "title": "حدود {plan}",
+        "description": "نفسها في كل الدول، وتُحفظ في سجل التدقيق.",
+        "invalid": "أدخل عددًا صحيحًا، 0 أو أكثر"
+      }
+    }
+  },
+  "Subscriptions": {
+    "switcher": {
+      "label": "صفحات الاشتراكات",
+      "subscriptions": "الاشتراكات",
+      "payments": "المدفوعات"
+    },
+    "cycles": {
+      "monthly": "شهري",
+      "yearly": "سنوي"
+    },
+    "filters": {
+      "plan": "الباقة",
+      "allPlans": "كل الباقات",
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "subscriptions": {
+      "tabs": {
+        "all": "الكل",
+        "trialing": "تجربة مجانية",
+        "active": "نشط",
+        "past_due": "دفعة مستحقة",
+        "grace": "فترة سماح",
+        "paused": "موقوف مؤقتًا",
+        "cancelled": "ملغي"
+      },
+      "table": {
+        "store": "المتجر",
+        "country": "الدولة",
+        "plan": "الباقة",
+        "status": "الحالة",
+        "date": "التاريخ المهم",
+        "amount": "السعر"
+      },
+      "trialEnds": "تنتهي التجربة",
+      "graceEnds": "تنتهي فترة السماح",
+      "renewsOn": "يتجدد",
+      "endsOn": "ينتهي",
+      "nextPlan": "ثم {plan}",
+      "cancelsAtPeriodEnd": "يُلغى بنهاية الفترة",
+      "empty": "لا توجد اشتراكات بعد"
+    },
+    "payments": {
+      "tabs": {
+        "all": "الكل",
+        "refund_requests": "طلبات الاسترجاع"
+      },
+      "table": {
+        "store": "المتجر",
+        "country": "الدولة",
+        "plan": "الباقة",
+        "amount": "المبلغ",
+        "status": "الحالة",
+        "paid": "التاريخ",
+        "refundableUntil": "قابل للاسترجاع حتى",
+        "invoice": "الفاتورة"
+      },
+      "refundableTip": "يمكن استرجاع المبلغ للمتجر خلال 7 أيام من أول دفعة فقط.",
+      "refundRequested": "طلب استرجاع",
+      "empty": "لا توجد مدفوعات بعد",
+      "emptyQueue": "لا توجد طلبات استرجاع",
+      "refund": {
+        "button": "استرجاع",
+        "title": "استرجاع هذه الدفعة؟",
+        "description": "يسترد {store} مبلغ {amount}. تُلغى باقته ويُوقف المتجر مؤقتًا.",
+        "success": "تم استرجاع الدفعة"
       }
     }
   }

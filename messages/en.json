@@ -68,7 +68,16 @@
       "needs_info": "Waiting on user",
       "video_call_requested": "Video call requested",
       "submitted": "New",
-      "under_review": "Under review"
+      "under_review": "Under review",
+      "trialing": "Free trial",
+      "past_due": "Payment due",
+      "grace": "Grace period",
+      "paused": "Paused",
+      "cancelled": "Cancelled",
+      "paid": "Paid",
+      "failed": "Failed",
+      "refunded": "Refunded",
+      "refund_requested": "Refund requested"
     },
     "moreInfo": "More info",
     "empty": {
@@ -1928,6 +1937,125 @@
           "title": "Risky listings",
           "description": "Send listings to review when the price or the item needs a closer look."
         }
+      }
+    },
+    "plansPricing": {
+      "empty": "No plans yet",
+      "trial": "{days}-day free trial",
+      "noTrial": "No free trial",
+      "editLimits": "Edit limits",
+      "limitsTitle": "Limits",
+      "pricesTitle": "Prices",
+      "pricesHint": "In each country's currency. A price change applies to new subscriptions only.",
+      "country": "Country",
+      "notSet": "Not set",
+      "noCountries": "You have no countries to price.",
+      "editPrice": "Edit {cycle} price",
+      "unlimited": "Unlimited",
+      "yes": "Yes",
+      "no": "No",
+      "limits": {
+        "active_listings": "Active listings",
+        "photos_per_listing": "Photos per listing",
+        "videos_per_listing": "Videos per listing",
+        "offers_per_month": "Offers per month",
+        "sell_request_head_start_minutes": "Sell request head start (minutes)",
+        "branches": "Branches",
+        "featured_per_month": "Featured listings per month",
+        "boost_credits_per_month": "Boost credits per month",
+        "team_members": "Team members",
+        "analytics_export": "Analytics export",
+        "listings_api": "Listings API",
+        "countries": "Countries"
+      },
+      "priceDialog": {
+        "title": "{plan}: {cycle} price",
+        "description": "The price in {country}.",
+        "hint": "Applies to new subscriptions only. Saved to the audit log.",
+        "amount": {
+          "label": "Amount",
+          "labelWithCurrency": "Amount ({currency})",
+          "required": "Enter an amount",
+          "invalid": "Enter a whole number, 0 or more"
+        }
+      },
+      "limitsDialog": {
+        "title": "{plan} limits",
+        "description": "The same in every country. Saved to the audit log.",
+        "invalid": "Enter a whole number, 0 or more"
+      }
+    }
+  },
+  "Subscriptions": {
+    "switcher": {
+      "label": "Subscription pages",
+      "subscriptions": "Subscriptions",
+      "payments": "Payments"
+    },
+    "cycles": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "filters": {
+      "plan": "Plan",
+      "allPlans": "All plans",
+      "country": "Country",
+      "allCountries": "All countries",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "subscriptions": {
+      "tabs": {
+        "all": "All",
+        "trialing": "Free trial",
+        "active": "Active",
+        "past_due": "Payment due",
+        "grace": "Grace period",
+        "paused": "Paused",
+        "cancelled": "Cancelled"
+      },
+      "table": {
+        "store": "Store",
+        "country": "Country",
+        "plan": "Plan",
+        "status": "Status",
+        "date": "Key date",
+        "amount": "Price"
+      },
+      "trialEnds": "Trial ends",
+      "graceEnds": "Grace ends",
+      "renewsOn": "Renews",
+      "endsOn": "Ends",
+      "nextPlan": "Then {plan}",
+      "cancelsAtPeriodEnd": "Cancels at period end",
+      "empty": "No subscriptions yet"
+    },
+    "payments": {
+      "tabs": {
+        "all": "All",
+        "refund_requests": "Refund requests"
+      },
+      "table": {
+        "store": "Store",
+        "country": "Country",
+        "plan": "Plan",
+        "amount": "Amount",
+        "status": "Status",
+        "paid": "Date",
+        "refundableUntil": "Refundable until",
+        "invoice": "Invoice"
+      },
+      "refundableTip": "A store can be refunded within 7 days of its first payment only.",
+      "refundRequested": "Refund requested",
+      "empty": "No payments yet",
+      "emptyQueue": "No refund requests",
+      "refund": {
+        "button": "Refund",
+        "title": "Refund this payment?",
+        "description": "{store} gets {amount} back. Its plan is cancelled and the store is paused.",
+        "success": "Payment refunded"
       }
     }
   }

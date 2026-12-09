@@ -39,6 +39,17 @@ export const STATUS_TONES = {
   warned: "warning",
   suspended: "danger",
   banned: "danger",
+  // Subscriptions (active and pending above)
+  trialing: "warning",
+  past_due: "danger",
+  grace: "warning",
+  paused: "neutral",
+  cancelled: "neutral",
+  // Payments (pending above)
+  paid: "success",
+  failed: "danger",
+  refunded: "neutral",
+  refund_requested: "warning",
   // Waitlist account type
   user: "neutral",
   merchant: "warning",
