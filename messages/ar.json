@@ -77,7 +77,8 @@
       "paid": "مدفوع",
       "failed": "فشل",
       "refunded": "مسترجع",
-      "refund_requested": "طلب استرجاع"
+      "refund_requested": "طلب استرجاع",
+      "unavailable": "غير متاح"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -2057,6 +2058,109 @@
         "description": "يسترد {store} مبلغ {amount}. تُلغى باقته ويُوقف المتجر مؤقتًا.",
         "success": "تم استرجاع الدفعة"
       }
+    }
+  },
+  "Stores": {
+    "tabs": {
+      "all": "الكل",
+      "active": "مفتوح",
+      "suspended": "موقوف",
+      "unavailable": "غير متاح",
+      "closed": "مغلق"
+    },
+    "filters": {
+      "search": "اسم المتجر أو رقمه",
+      "clearSearch": "مسح البحث",
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "table": {
+      "store": "المتجر",
+      "country": "الدولة",
+      "plan": "الباقة",
+      "status": "الحالة",
+      "pendingBranches": "فروع جديدة",
+      "followers": "المتابعون",
+      "joined": "تاريخ الانضمام"
+    },
+    "noPlan": "بدون باقة",
+    "pendingCount": "{count, plural, one {# بانتظار المراجعة} other {# بانتظار المراجعة}}",
+    "empty": "لا توجد متاجر بعد",
+    "reasonLabel": "السبب (يظهر للمتجر)",
+    "reasonHint": "يراه المتجر، ويُسجَّل في سجل التدقيق.",
+    "suspend": {
+      "button": "إيقاف",
+      "title": "إيقاف هذا المتجر؟",
+      "description": "يُخفى {name} عن المشترين ويظهر موقوفًا حتى تعيد فتحه.",
+      "success": "تم إيقاف المتجر"
+    },
+    "unsuspend": {
+      "button": "إلغاء الإيقاف",
+      "title": "إلغاء إيقاف هذا المتجر؟",
+      "description": "يُفتح {name} من جديد ويراه المشترون.",
+      "success": "تم إلغاء إيقاف المتجر"
+    },
+    "approve": {
+      "button": "اعتماد",
+      "title": "اعتماد هذا الفرع؟",
+      "description": "يظهر {name} في صفحة المتجر. راجع صورة الواجهة أولًا.",
+      "success": "تم اعتماد الفرع"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض هذا الفرع؟",
+      "description": "يبقى {name} مخفيًا، ويرى المتجر السبب.",
+      "success": "تم رفض الفرع"
+    },
+    "details": {
+      "suspension": "الإيقاف",
+      "noReason": "لم يُسجَّل سبب.",
+      "profile": "الملف",
+      "country": "الدولة",
+      "city": "المدينة",
+      "verified": "موثّق",
+      "available": "يستقبل الطلبات",
+      "yes": "نعم",
+      "no": "لا",
+      "founded": "سنة التأسيس",
+      "joined": "تاريخ الانضمام",
+      "openPage": "فتح صفحة المتجر",
+      "owner": "المالك",
+      "ownerName": "الاسم",
+      "email": "البريد الإلكتروني",
+      "openOwner": "فتح في المستخدمين",
+      "noOwner": "لا يوجد مالك مسجّل.",
+      "licence": "الرخصة التجارية",
+      "licenceNumber": "الرقم",
+      "licenceAuthority": "جهة الإصدار",
+      "licenceExpires": "تنتهي في",
+      "expired": "منتهية",
+      "subscription": "الاشتراك",
+      "noSubscription": "لا يوجد اشتراك.",
+      "plan": "الباقة",
+      "planStatus": "الحالة",
+      "trialEnds": "تنتهي التجربة",
+      "periodEnds": "تنتهي الفترة",
+      "graceEnds": "تنتهي المهلة",
+      "renewal": "التجديد",
+      "cancelsAtPeriodEnd": "يُلغى في نهاية الفترة",
+      "nextPlan": "الباقة التالية",
+      "trust": "السمعة",
+      "rating": "التقييم",
+      "reviewsCount": "{count, plural, one {(تقييم واحد)} other {(# تقييمات)}}",
+      "noReviews": "لا توجد تقييمات بعد",
+      "followers": "المتابعون",
+      "sold": "المبيعات",
+      "responseRate": "نسبة الرد",
+      "branches": "الفروع",
+      "noBranches": "لا توجد فروع.",
+      "main": "الرئيسي",
+      "map": "الخريطة",
+      "exteriorPhoto": "صورة الواجهة",
+      "openPhoto": "فتح صورة الواجهة",
+      "noPhoto": "لا توجد صورة للواجهة"
     }
   }
 }

@@ -50,6 +50,9 @@ export const STATUS_TONES = {
   failed: "danger",
   refunded: "neutral",
   refund_requested: "warning",
+  // Stores (active, suspended, closed above; branches use pending,
+  // approved, rejected). Switched off by the store itself
+  unavailable: "neutral",
   // Waitlist account type
   user: "neutral",
   merchant: "warning",

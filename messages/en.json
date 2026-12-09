@@ -77,7 +77,8 @@
       "paid": "Paid",
       "failed": "Failed",
       "refunded": "Refunded",
-      "refund_requested": "Refund requested"
+      "refund_requested": "Refund requested",
+      "unavailable": "Unavailable"
     },
     "moreInfo": "More info",
     "empty": {
@@ -2057,6 +2058,109 @@
         "description": "{store} gets {amount} back. Its plan is cancelled and the store is paused.",
         "success": "Payment refunded"
       }
+    }
+  },
+  "Stores": {
+    "tabs": {
+      "all": "All",
+      "active": "Open",
+      "suspended": "Suspended",
+      "unavailable": "Unavailable",
+      "closed": "Closed"
+    },
+    "filters": {
+      "search": "Store name or ID",
+      "clearSearch": "Clear search",
+      "country": "Country",
+      "allCountries": "All countries",
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "table": {
+      "store": "Store",
+      "country": "Country",
+      "plan": "Plan",
+      "status": "Status",
+      "pendingBranches": "New branches",
+      "followers": "Followers",
+      "joined": "Joined"
+    },
+    "noPlan": "No plan",
+    "pendingCount": "{count, plural, one {# waiting} other {# waiting}}",
+    "empty": "No stores yet",
+    "reasonLabel": "Reason (shown to the store)",
+    "reasonHint": "The store sees this. It's also written to the audit log.",
+    "suspend": {
+      "button": "Suspend",
+      "title": "Suspend this store?",
+      "description": "{name} is hidden from buyers and shows as suspended until you unsuspend it.",
+      "success": "Store suspended"
+    },
+    "unsuspend": {
+      "button": "Unsuspend",
+      "title": "Unsuspend this store?",
+      "description": "{name} opens again and buyers can see it.",
+      "success": "Store unsuspended"
+    },
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this branch?",
+      "description": "{name} goes live on the store's page. Check the storefront photo first.",
+      "success": "Branch approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this branch?",
+      "description": "{name} stays hidden. The store sees your reason.",
+      "success": "Branch rejected"
+    },
+    "details": {
+      "suspension": "Suspension",
+      "noReason": "No reason recorded.",
+      "profile": "Profile",
+      "country": "Country",
+      "city": "City",
+      "verified": "Verified",
+      "available": "Taking orders",
+      "yes": "Yes",
+      "no": "No",
+      "founded": "Founded",
+      "joined": "Joined",
+      "openPage": "Open store page",
+      "owner": "Owner",
+      "ownerName": "Name",
+      "email": "Email",
+      "openOwner": "Open in Users",
+      "noOwner": "No owner on record.",
+      "licence": "Trade licence",
+      "licenceNumber": "Number",
+      "licenceAuthority": "Issued by",
+      "licenceExpires": "Expires",
+      "expired": "Expired",
+      "subscription": "Subscription",
+      "noSubscription": "No subscription.",
+      "plan": "Plan",
+      "planStatus": "Status",
+      "trialEnds": "Trial ends",
+      "periodEnds": "Period ends",
+      "graceEnds": "Grace ends",
+      "renewal": "Renewal",
+      "cancelsAtPeriodEnd": "Cancels at the end of the period",
+      "nextPlan": "Next plan",
+      "trust": "Reputation",
+      "rating": "Rating",
+      "reviewsCount": "{count, plural, one {(# review)} other {(# reviews)}}",
+      "noReviews": "No reviews yet",
+      "followers": "Followers",
+      "sold": "Sold",
+      "responseRate": "Response rate",
+      "branches": "Branches",
+      "noBranches": "No branches.",
+      "main": "Main",
+      "map": "Map",
+      "exteriorPhoto": "Storefront photo",
+      "openPhoto": "Open the storefront photo",
+      "noPhoto": "No storefront photo"
     }
   }
 }

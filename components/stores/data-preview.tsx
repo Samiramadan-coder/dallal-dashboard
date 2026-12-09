@@ -1,0 +1,231 @@
+"use client";
+
+import { useMemo, useState, type ReactNode } from "react";
+import type { ColumnDef } from "@tanstack/react-table";
+import { EyeIcon, StoreIcon } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
+
+import type { Pagination } from "@/types/shared";
+import type { StoreRow } from "@/types/stores";
+import DataTable from "@/components/common/data-table/data-table";
+import type { DataTableRowAction } from "@/components/common/data-table/types";
+import EmptyState from "@/components/reusable/empty-state";
+import StatusBadge from "@/components/reusable/status-badge";
+import { CountryCell, DateCell } from "@/components/subscriptions/cells";
+import StoreDetailsDrawer from "./details-drawer";
+import { StoresStatusTabs } from "./filters";
+import StoreActionDialog, {
+  STORE_ACTION_ICONS,
+  type StoreAction,
+} from "./store-action-dialog";
+
+// "diamond_vip" → "Diamond vip": the list sends the plan's key only
+export function planLabel(key: string) {
+  const text = key.replace(/[_-]+/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+export default function DataPreview({
+  stores,
+  meta,
+  filtered,
+  toolbar,
+  canSuspend,
+  canEdit,
+}: {
+  stores: StoreRow[];
+  meta: Pagination;
+  // Some filter is on: the empty state offers to clear them
+  filtered: boolean;
+  // The filters, rendered by the page
+  toolbar: ReactNode;
+  // stores.suspend: Suspend / Unsuspend
+  canSuspend: boolean;
+  // stores.edit: approve / reject branches
+  canEdit: boolean;
+}) {
+  const format = useFormatter();
+  const t = useTranslations("Stores");
+  const tCommon = useTranslations("Common");
+
+  // Kept after closing, so the drawer can animate out with its content
+  const [viewing, setViewing] = useState<StoreRow>();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  // Bumped on every open and after an action: the drawer loads again
+  const [opened, setOpened] = useState(0);
+
+  const [acting, setActing] = useState<{
+    action: StoreAction;
+    target: { id: number; name: string };
+  }>();
+
+  const open = (store: StoreRow) => {
+    setViewing(store);
+    setOpened((n) => n + 1);
+    setDrawerOpen(true);
+  };
+
+  const columns = useMemo<ColumnDef<StoreRow>[]>(
+    () => [
+      {
+        id: "store",
+        header: t("table.store"),
+        enableHiding: false,
+        meta: { className: "min-w-44" },
+        cell: ({ row }) => (
+          <span className="flex flex-col gap-0.5">
+            <span className="font-semibold text-foreground">
+              {row.original.name}
+            </span>
+            <span className="text-[11px] text-muted-foreground">
+              #{row.original.id}
+              {row.original.owner && ` · ${row.original.owner.name}`}
+            </span>
+          </span>
+        ),
+      },
+      {
+        id: "country",
+        header: t("table.country"),
+        cell: ({ row }) => (
+          <CountryCell
+            country={row.original.countryInfo}
+            code={row.original.country}
+          />
+        ),
+      },
+      {
+        id: "plan",
+        header: t("table.plan"),
+        cell: ({ row }) =>
+          row.original.plan ? (
+            <span className="flex flex-col items-start gap-1">
+              {planLabel(row.original.plan)}
+              {row.original.plan_status && (
+                <StatusBadge status={row.original.plan_status} />
+              )}
+            </span>
+          ) : (
+            <span className="text-muted-foreground">{t("noPlan")}</span>
+          ),
+      },
+      {
+        id: "status",
+        header: t("table.status"),
+        cell: ({ row }) => (
+          <StatusBadge
+            status={row.original.status}
+            label={row.original.status_label}
+          />
+        ),
+      },
+      {
+        id: "branches",
+        header: t("table.pendingBranches"),
+        cell: ({ row }) =>
+          row.original.pending_branches > 0 ? (
+            <StatusBadge
+              status="pending"
+              label={t("pendingCount", {
+                count: row.original.pending_branches,
+              })}
+            />
+          ) : (
+            <span className="text-muted-foreground">—</span>
+          ),
+      },
+      {
+        id: "followers",
+        header: t("table.followers"),
+        cell: ({ row }) => (
+          <span className="tabular-nums">
+            {format.number(row.original.followers_count)}
+          </span>
+        ),
+      },
+      {
+        id: "joined",
+        header: t("table.joined"),
+        cell: ({ row }) => <DateCell value={row.original.created_at} />,
+      },
+    ],
+    [t, format],
+  );
+
+  const rowActions = useMemo<DataTableRowAction<StoreRow>[]>(() => {
+    const actions: DataTableRowAction<StoreRow>[] = [
+      {
+        label: tCommon("drawer.open"),
+        icon: EyeIcon,
+        onSelect: (store) => {
+          setViewing(store);
+          setOpened((n) => n + 1);
+          setDrawerOpen(true);
+        },
+      },
+    ];
+    if (canSuspend) {
+      actions.push(
+        {
+          label: t("suspend.button"),
+          icon: STORE_ACTION_ICONS.suspend,
+          variant: "destructive",
+          separatorBefore: true,
+          hidden: (row) => row.status === "suspended",
+          onSelect: (store) => setActing({ action: "suspend", target: store }),
+        },
+        {
+          label: t("unsuspend.button"),
+          icon: STORE_ACTION_ICONS.unsuspend,
+          separatorBefore: true,
+          hidden: (row) => row.status !== "suspended",
+          onSelect: (store) =>
+            setActing({ action: "unsuspend", target: store }),
+        },
+      );
+    }
+    return actions;
+  }, [canSuspend, t, tCommon]);
+
+  return (
+    <>
+      <DataTable
+        data={stores}
+        meta={meta}
+        columns={columns}
+        getRowId={(store) => String(store.id)}
+        header={<StoresStatusTabs />}
+        toolbar={toolbar}
+        rowActions={rowActions}
+        onRowClick={open}
+        emptyState={
+          filtered ? (
+            <EmptyState variant="filtered" />
+          ) : (
+            <EmptyState icon={StoreIcon} title={t("empty")} />
+          )
+        }
+      />
+
+      {viewing && (
+        <StoreDetailsDrawer
+          key={`${viewing.id}-${opened}`}
+          store={viewing}
+          open={drawerOpen}
+          onOpenChange={setDrawerOpen}
+          canSuspend={canSuspend}
+          canEdit={canEdit}
+          onAction={(action, target) => setActing({ action, target })}
+        />
+      )}
+
+      <StoreActionDialog
+        action={acting?.action}
+        target={acting?.target}
+        onOpenChange={(next) => !next && setActing(undefined)}
+        // Reload the drawer so it shows the new status
+        onDone={() => setOpened((n) => n + 1)}
+      />
+    </>
+  );
+}
