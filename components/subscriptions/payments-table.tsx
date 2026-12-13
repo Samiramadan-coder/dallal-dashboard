@@ -74,7 +74,7 @@ export default function PaymentsTable({
         id: "plan",
         header: t("table.plan"),
         cell: ({ row }) => {
-          const { plan, plan_name, cycle } = row.original;
+          const { plan, plan_name, cycle, cycle_label } = row.original;
           if (!plan && !plan_name) {
             return <span className="text-muted-foreground">—</span>;
           }
@@ -85,7 +85,7 @@ export default function PaymentsTable({
               </span>
               {cycle && (
                 <span className="text-[11px] text-muted-foreground">
-                  {tCycle.has(cycle) ? tCycle(cycle) : cycle}
+                  {cycle_label || (tCycle.has(cycle) ? tCycle(cycle) : cycle)}
                 </span>
               )}
             </span>
@@ -142,9 +142,10 @@ export default function PaymentsTable({
         cell: ({ row }) => {
           const invoice = row.original.invoice;
           if (!invoice) return <span className="text-muted-foreground">—</span>;
-          return invoice.pdf_url ? (
+          // The PDF needs the admin's token: app/api/invoices relays it
+          return (
             <a
-              href={invoice.pdf_url}
+              href={`/api/invoices/${invoice.id}/pdf`}
               target="_blank"
               rel="noopener noreferrer"
               // The row itself has no click handler, but keep it explicit
@@ -152,10 +153,8 @@ export default function PaymentsTable({
               className="inline-flex items-center gap-1 font-medium text-secondary tabular-nums underline-offset-2 hover:underline"
             >
               <FileTextIcon aria-hidden className="size-3.5" />
-              {invoice.number}
+              {invoice.number || `#${invoice.id}`}
             </a>
-          ) : (
-            <span className="tabular-nums">{invoice.number}</span>
           );
         },
       },

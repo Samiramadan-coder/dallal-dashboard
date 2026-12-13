@@ -1,30 +1,35 @@
 import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
+import { completePagination } from "@/lib/api/pagination";
 import { getAllCountries } from "@/lib/admin";
 import type { Country } from "@/types/countries";
 import type {
+  BoostPricesResponse,
   PaymentRow,
   PaymentsResponse,
   PlansResponse,
   SubscriptionRow,
   SubscriptionsResponse,
+  SubscriptionStore,
 } from "@/types/subscriptions";
 
-// Matches each row's country code to the country list (flag, name)
-function withCountries<T extends { country?: string | null }>(
-  rows: T[],
-  countries: Country[],
-): (T & { countryInfo: Country | null })[] {
+// Matches each row's country code to the country list (flag, name). The
+// row's own country, else its store's
+function withCountries<
+  T extends { country?: string | null; store?: SubscriptionStore | null },
+>(rows: T[], countries: Country[]): (T & { countryInfo: Country | null })[] {
   const byCode = new Map(
     countries.map((country) => [country.code.toUpperCase(), country]),
   );
-  return rows.map((row) => ({
-    ...row,
-    countryInfo: row.country
-      ? (byCode.get(row.country.toUpperCase()) ?? null)
-      : null,
-  }));
+  return rows.map((row) => {
+    const code = row.country || row.store?.country || null;
+    return {
+      ...row,
+      country: code,
+      countryInfo: code ? (byCode.get(code.toUpperCase()) ?? null) : null,
+    };
+  });
 }
 
 // Every plan with its limits and its prices in the admin's countries
@@ -50,7 +55,12 @@ export async function getSubscriptions(query: QueryParams) {
     response.data.data,
     countries,
   );
-  return { subscriptions, pagination: response.data.meta };
+  const pagination = completePagination(
+    response.data.meta,
+    subscriptions.length,
+    query.per_page,
+  );
+  return { subscriptions, pagination };
 }
 
 // One page of payments with their invoice. `query` comes from
@@ -65,5 +75,19 @@ export async function getPayments(query: QueryParams) {
   ]);
 
   const payments: PaymentRow[] = withCountries(response.data.data, countries);
-  return { payments, pagination: response.data.meta };
+  const pagination = completePagination(
+    response.data.meta,
+    payments.length,
+    query.per_page,
+  );
+  return { payments, pagination };
+}
+
+// Bump, featured and pinned prices in the admin's countries
+export async function getBoostPrices() {
+  const response = await api.get<BoostPricesResponse>(
+    "/api/v1/admin/boost-prices",
+    { next: { tags: ["boost-prices"] } },
+  );
+  return response.data;
 }

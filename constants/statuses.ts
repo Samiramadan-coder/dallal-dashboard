@@ -50,9 +50,11 @@ export const STATUS_TONES = {
   failed: "danger",
   refunded: "neutral",
   refund_requested: "warning",
-  // Stores (active, suspended, closed above; branches use pending,
-  // approved, rejected). Switched off by the store itself
+  // Stores (active, suspended, closed above). Switched off by the store
+  // itself or by an admin
   unavailable: "neutral",
+  // Branches (approved, rejected above)
+  pending_review: "warning",
   // Listings (under_review, active, rejected, paused above)
   reserved: "warning",
   expired: "neutral",

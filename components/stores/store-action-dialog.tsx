@@ -6,6 +6,8 @@ import {
   CheckIcon,
   CirclePauseIcon,
   CirclePlayIcon,
+  EyeIcon,
+  EyeOffIcon,
   XIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -13,24 +15,42 @@ import { useTranslations } from "next-intl";
 
 import {
   approveBranch,
+  makeStoreAvailable,
+  makeStoreUnavailable,
   rejectBranch,
   suspendStore,
   unsuspendStore,
 } from "@/lib/actions/stores";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 
-// suspend / unsuspend act on a store, approve / reject on one of its
-// branches
-export type StoreAction = "suspend" | "unsuspend" | "approve" | "reject";
+// suspend / unsuspend and unavailable / available act on a store, approve /
+// reject on one of its branches
+export type StoreAction =
+  "suspend" | "unsuspend" | "unavailable" | "available" | "approve" | "reject";
 
 export const STORE_ACTION_ICONS: Record<StoreAction, LucideIcon> = {
   suspend: CirclePauseIcon,
   unsuspend: CirclePlayIcon,
+  unavailable: EyeOffIcon,
+  available: EyeIcon,
   approve: CheckIcon,
   reject: XIcon,
 };
 
-const DESTRUCTIVE: StoreAction[] = ["suspend", "reject"];
+const DESTRUCTIVE: StoreAction[] = ["suspend", "unavailable", "reject"];
+
+// What each action calls; approve takes no reason
+const RUN: Record<
+  StoreAction,
+  (id: number, reason: string) => ReturnType<typeof suspendStore>
+> = {
+  suspend: suspendStore,
+  unsuspend: unsuspendStore,
+  unavailable: makeStoreUnavailable,
+  available: makeStoreAvailable,
+  approve: (id) => approveBranch(id),
+  reject: rejectBranch,
+};
 
 // Asks for the reason (none to approve a branch) and runs the action.
 // Opened from a row menu or the drawer
@@ -54,14 +74,7 @@ export default function StoreActionDialog({
   async function confirm(reason: string) {
     if (!action || !target) return false;
 
-    const result =
-      action === "suspend"
-        ? await suspendStore(target.id, reason)
-        : action === "unsuspend"
-          ? await unsuspendStore(target.id, reason)
-          : action === "approve"
-            ? await approveBranch(target.id)
-            : await rejectBranch(target.id, reason);
+    const result = await RUN[action](target.id, reason);
 
     if (!result.ok) {
       toast.error(result.message || tCommon("ErrorOccurred"));
@@ -86,7 +99,7 @@ export default function StoreActionDialog({
       confirmLabel={t(`${shown}.button`)}
       requireReason={shown !== "approve"}
       reasonText={
-        shown === "suspend" || shown === "reject"
+        shown === "suspend" || shown === "unavailable" || shown === "reject"
           ? { label: t("reasonLabel"), hint: t("reasonHint") }
           : undefined
       }

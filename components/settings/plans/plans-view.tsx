@@ -11,6 +11,7 @@ import type { Locale } from "@/types/shared";
 import {
   BILLING_CYCLES,
   type BillingCycle,
+  type BoostPrice,
   type Plan,
   type PlanPrice,
 } from "@/types/subscriptions";
@@ -25,17 +26,21 @@ import {
 } from "@/components/ui/table";
 import EditBtn from "@/components/reusable/edit-btn";
 import StatusBadge from "@/components/reusable/status-badge";
+import BoostPricesCard from "./boost-prices-card";
 import LimitsDialog, { isLimitFlag } from "./limits-dialog";
 import PriceDialog, { type PriceTarget } from "./price-dialog";
 
-// Every plan as a card: its limits, then its price per country and cycle
+// Every plan as a card: its limits, then its price per country and cycle.
+// Boost prices close the page
 export default function PlansView({
   plans,
+  boostPrices,
   countries,
   canEdit,
   canEditLimits,
 }: {
   plans: Plan[];
+  boostPrices: BoostPrice[];
   // The admin's countries: one price row each, set or not
   countries: Country[];
   // subscriptions.edit: prices
@@ -72,6 +77,12 @@ export default function PlansView({
           }}
         />
       ))}
+
+      <BoostPricesCard
+        prices={boostPrices}
+        countries={countries}
+        canEdit={canEdit}
+      />
 
       {price && (
         <PriceDialog
@@ -149,7 +160,11 @@ function PlanCard({
     return value === null ? t("unlimited") : format.number(value);
   };
 
-  const priceCell = (country: Country | null, cycle: BillingCycle, row?: PlanPrice) => (
+  const priceCell = (
+    country: Country | null,
+    cycle: BillingCycle,
+    row?: PlanPrice,
+  ) => (
     <span className="inline-flex items-center gap-1">
       {row ? (
         <span className="font-medium tabular-nums">{row.amount.formatted}</span>
@@ -193,7 +208,12 @@ function PlanCard({
         </div>
 
         {canEditLimits && (
-          <Button type="button" variant="outline" size="sm" onClick={onEditLimits}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={onEditLimits}
+          >
             <SlidersHorizontalIcon />
             {t("editLimits")}
           </Button>

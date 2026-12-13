@@ -1,5 +1,5 @@
 import type { Country } from "./countries";
-import type { ApiResponse, Pagination } from "./shared";
+import type { ApiResponse, PartialPagination } from "./shared";
 
 // Shapes of the admin Subscriptions module (DH-55 / DH-56 / DH-59).
 // GET /admin/plans is documented with an example; /admin/subscriptions and
@@ -65,6 +65,8 @@ export type SubscriptionStore = {
   id: number;
   name: string;
   names?: { en?: string; ar?: string };
+  // ISO code, e.g. "AE"
+  country?: string | null;
 };
 
 // "trialing", "active", "past_due", "grace", "paused", "cancelled"; a string
@@ -80,6 +82,8 @@ export type Subscription = {
   plan: string;
   plan_name?: string;
   cycle: BillingCycle | (string & {}) | null;
+  // Translated by the API: "شهري"
+  cycle_label?: string | null;
   status: SubscriptionStatus;
   status_label?: string;
   // ISO 8601
@@ -89,7 +93,9 @@ export type Subscription = {
   cancel_at_period_end?: boolean;
   // A change booked for the next renewal
   next_plan?: string | null;
+  next_plan_name?: string | null;
   next_cycle?: string | null;
+  // The price of the cycle, VAT included
   amount?: Money | null;
   // Until when the store may still be refunded (first payment + 7 days)
   refundable_until?: string | null;
@@ -98,7 +104,7 @@ export type Subscription = {
 
 export type SubscriptionsResponse = ApiResponse<{
   data: Subscription[];
-  meta: Pagination;
+  meta: PartialPagination;
 }>;
 
 // The VAT invoice issued for a payment
@@ -111,6 +117,8 @@ export type Invoice = {
   vat_rate?: number;
   vat?: Money;
   total?: Money;
+  // The backend's own link, which needs the admin's token; the table opens
+  // /api/invoices/{id}/pdf instead
   pdf_url?: string | null;
 };
 
@@ -125,6 +133,7 @@ export type Payment = {
   plan?: string | null;
   plan_name?: string | null;
   cycle?: string | null;
+  cycle_label?: string | null;
   status: PaymentStatus;
   status_label?: string;
   amount?: Money | null;
@@ -141,9 +150,57 @@ export type Payment = {
 
 export type PaymentsResponse = ApiResponse<{
   data: Payment[];
-  meta: Pagination;
+  meta: PartialPagination;
 }>;
 
 // Rows ready to render: the store's country matched to the country list
 export type SubscriptionRow = Subscription & { countryInfo: Country | null };
 export type PaymentRow = Payment & { countryInfo: Country | null };
+
+// When a plan change or a cancellation takes effect
+export type ChangeWhen = "now" | "period_end";
+
+// POST /api/v1/admin/subscriptions/{id}/change-plan
+export type ChangePlanInput = {
+  // A plan key
+  plan: string;
+  cycle: BillingCycle;
+  when: ChangeWhen;
+  reason: string;
+};
+
+// POST /api/v1/admin/subscriptions/{id}/cancel
+export type CancelInput = { when: ChangeWhen; reason: string };
+
+// ---- Boost prices: what a listing boost costs in each country
+
+// Bump moves a listing up once; featured and pinned last duration_days
+export const BOOST_KINDS = ["bump", "featured", "pinned"] as const;
+export type BoostKind = (typeof BOOST_KINDS)[number];
+
+// One row of GET /api/v1/admin/boost-prices. Typed from the endpoint's
+// description (no example saved in Apidog yet): check against a real
+// response
+export type BoostPrice = {
+  id?: number;
+  country_id: number;
+  // ISO code, e.g. "AE"
+  country?: string;
+  kind: BoostKind | (string & {});
+  amount: Money;
+  // null for a bump
+  duration_days: number | null;
+  is_active: boolean;
+};
+
+export type BoostPricesResponse = ApiResponse<BoostPrice[]>;
+
+// PUT /api/v1/admin/boost-prices
+export type BoostPriceInput = {
+  country_id: number;
+  kind: BoostKind;
+  // Whole units of the country's currency
+  amount: number;
+  duration_days: number | null;
+  is_active: boolean;
+};

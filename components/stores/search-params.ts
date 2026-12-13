@@ -11,7 +11,7 @@ import {
   paginationSearchParams,
 } from "@/components/common/data-table/search-params";
 
-// The stores table's URL: ?status=suspended&q=gold&country=1&page=2. Shared
+// The stores table's URL: ?status=suspended&q=gold&country=1&city=4&page=2. Shared
 // by the server page (loader) and the client filters (useQueryStates)
 
 // GET /api/v1/admin/stores?status=; "all" sends nothing. The API refuses
@@ -30,6 +30,8 @@ export const storesSearchParams = {
   q: parseAsString.withDefault(""),
   // The country's id (the API filters by country_id)
   country: parseAsInteger,
+  // The city's id (city_id); offered once a country is known
+  city: parseAsInteger,
   ...paginationSearchParams,
 };
 
@@ -39,14 +41,22 @@ export type StoresSearchParams = inferParserType<typeof storesSearchParams>;
 export const RESET_PAGE = { page: null } as const;
 
 // The filters alone (not the status tab): "Clear filters"
-export const CLEAR_FILTERS = { q: null, country: null, page: null } as const;
+export const CLEAR_FILTERS = {
+  q: null,
+  country: null,
+  city: null,
+  page: null,
+} as const;
 
 export const loadStoresSearchParams = createLoader(storesSearchParams);
 
 // Whether anything narrows the list, for the empty state
 export function hasStoreFilters(params: StoresSearchParams): boolean {
   return (
-    params.status !== "all" || params.q.trim() !== "" || params.country !== null
+    params.status !== "all" ||
+    params.q.trim() !== "" ||
+    params.country !== null ||
+    params.city !== null
   );
 }
 
@@ -57,6 +67,7 @@ export function storesApiQuery(params: StoresSearchParams) {
     q: q || undefined,
     status: params.status === "all" ? undefined : params.status,
     country_id: params.country ?? undefined,
+    city_id: params.city ?? undefined,
     ...paginationQuery(params),
   };
 }

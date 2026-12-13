@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { getAdminCountries } from "@/lib/admin";
 import { requirePageAccess } from "@/lib/permissions";
-import { getPlans } from "@/lib/subscriptions";
+import { getBoostPrices, getPlans } from "@/lib/subscriptions";
 import EmptyState from "@/components/reusable/empty-state";
 import PlansView from "@/components/settings/plans/plans-view";
 
@@ -16,8 +16,9 @@ export default async function Page() {
     getTranslations("Settings.plansPricing"),
   ]);
 
-  const [plans, countries] = await Promise.all([
+  const [plans, boostPrices, countries] = await Promise.all([
     getPlans(),
+    getBoostPrices(),
     getAdminCountries(admin),
   ]);
 
@@ -28,6 +29,7 @@ export default async function Page() {
   return (
     <PlansView
       plans={plans}
+      boostPrices={boostPrices}
       countries={countries}
       canEdit={can.edit}
       canEditLimits={can.edit && admin.all_countries}

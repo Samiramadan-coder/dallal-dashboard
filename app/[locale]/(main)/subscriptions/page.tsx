@@ -16,8 +16,9 @@ export default async function Page({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  // The layout already required subscriptions.view
-  const [params, { admin }] = await Promise.all([
+  // The layout already required subscriptions.view; `can.edit` decides
+  // whether Extend trial / Change plan / Cancel show
+  const [params, { admin, can }] = await Promise.all([
     loadSubscriptionsSearchParams(searchParams),
     requirePageAccess("subscriptions"),
   ]);
@@ -35,6 +36,8 @@ export default async function Page({
       meta={pagination}
       filtered={hasSubscriptionFilters(params)}
       toolbar={<SubscriptionsFilters plans={plans} countries={countries} />}
+      plans={plans}
+      canEdit={can.edit}
     />
   );
 }

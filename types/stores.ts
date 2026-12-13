@@ -1,5 +1,5 @@
 import type { Country } from "./countries";
-import type { ApiResponse, Pagination } from "./shared";
+import type { ApiResponse, PartialPagination } from "./shared";
 import type { Money, PlanLimits } from "./subscriptions";
 
 // Shapes of the admin Stores module, as the API answers them (no example is
@@ -31,23 +31,22 @@ export type Store = {
   created_at: string;
 };
 
-// The list's meta has current_page, last_page and total only; getStores
-// fills in the rest
+// The list's meta may have current_page, last_page and total only;
+// getStores fills in the rest
 export type StoresResponse = ApiResponse<{
   data: Store[];
-  meta: Pick<Pagination, "current_page" | "last_page" | "total"> &
-    Partial<Pagination>;
+  meta: PartialPagination;
 }>;
 
 // A row ready to render: the country code matched to the country list
 export type StoreRow = Store & { countryInfo: Country | null };
 
-// "pending", "approved", "rejected"
+// "pending_review", "approved", "rejected"
 export type BranchStatus = string;
 
 export type StoreBranch = {
   id: number;
-  // null for the main branch, which goes by the store's name
+  // null when the store gave none: shown as "فرع {city}"
   name: string | null;
   is_main: boolean;
   city: { id: number; name: string } | null;
@@ -58,6 +57,8 @@ export type StoreBranch = {
   // The storefront, checked before a new branch is approved
   exterior_photo_url: string | null;
   status: BranchStatus;
+  // Translated by the API: "قيد المراجعة"
+  status_label?: string;
   // Why it was rejected
   reason: string | null;
 };

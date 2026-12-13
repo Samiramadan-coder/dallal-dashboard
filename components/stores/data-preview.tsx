@@ -3,35 +3,31 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { EyeIcon, StoreIcon } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 
-import type { Pagination } from "@/types/shared";
+import type { Locale, Pagination } from "@/types/shared";
 import type { StoreRow } from "@/types/stores";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
-import StoreDetailsDrawer from "./details-drawer";
+import StoreDetailsDrawer, { availabilityAction } from "./details-drawer";
 import { StoresStatusTabs } from "./filters";
 import StoreActionDialog, {
   STORE_ACTION_ICONS,
   type StoreAction,
 } from "./store-action-dialog";
 
-// "diamond_vip" → "Diamond vip": the list sends the plan's key only
-export function planLabel(key: string) {
-  const text = key.replace(/[_-]+/g, " ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
 export default function DataPreview({
   stores,
   meta,
   filtered,
   toolbar,
+  planNames,
   canSuspend,
   canEdit,
+  canExtendTrial,
 }: {
   stores: StoreRow[];
   meta: Pagination;
@@ -39,11 +35,16 @@ export default function DataPreview({
   filtered: boolean;
   // The filters, rendered by the page
   toolbar: ReactNode;
+  // Plan key → its name, from GET /admin/plans: the list sends the key only
+  planNames: Record<string, Record<Locale, string>>;
   // stores.suspend: Suspend / Unsuspend
   canSuspend: boolean;
-  // stores.edit: approve / reject branches
+  // stores.edit: approve / reject branches, unavailable / available
   canEdit: boolean;
+  // subscriptions.edit: extend a free trial
+  canExtendTrial: boolean;
 }) {
+  const locale = useLocale() as Locale;
   const format = useFormatter();
   const t = useTranslations("Stores");
   const tCommon = useTranslations("Common");
@@ -100,7 +101,7 @@ export default function DataPreview({
         cell: ({ row }) =>
           row.original.plan ? (
             <span className="flex flex-col items-start gap-1">
-              {planLabel(row.original.plan)}
+              {planNames[row.original.plan]?.[locale] ?? row.original.plan}
               {row.original.plan_status && (
                 <StatusBadge status={row.original.plan_status} />
               )}
@@ -149,7 +150,7 @@ export default function DataPreview({
         cell: ({ row }) => <DateCell value={row.original.created_at} />,
       },
     ],
-    [t, format],
+    [t, format, planNames, locale],
   );
 
   const rowActions = useMemo<DataTableRowAction<StoreRow>[]>(() => {
@@ -164,6 +165,18 @@ export default function DataPreview({
         },
       },
     ];
+    if (canEdit) {
+      for (const action of ["unavailable", "available"] as const) {
+        actions.push({
+          label: t(`${action}.button`),
+          icon: STORE_ACTION_ICONS[action],
+          variant: action === "unavailable" ? "destructive" : undefined,
+          separatorBefore: true,
+          hidden: (row) => availabilityAction(row.status) !== action,
+          onSelect: (store) => setActing({ action, target: store }),
+        });
+      }
+    }
     if (canSuspend) {
       actions.push(
         {
@@ -185,7 +198,7 @@ export default function DataPreview({
       );
     }
     return actions;
-  }, [canSuspend, t, tCommon]);
+  }, [canEdit, canSuspend, t, tCommon]);
 
   return (
     <>
@@ -215,6 +228,7 @@ export default function DataPreview({
           onOpenChange={setDrawerOpen}
           canSuspend={canSuspend}
           canEdit={canEdit}
+          canExtendTrial={canExtendTrial}
           onAction={(action, target) => setActing({ action, target })}
         />
       )}

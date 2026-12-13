@@ -11,6 +11,14 @@ export type Pagination = {
   total: number;
 };
 
+// The meta some lists answer: current_page, last_page and total for sure,
+// the rest maybe. completePagination (lib/api/pagination) fills it in
+export type PartialPagination = Pick<
+  Pagination,
+  "current_page" | "last_page" | "total"
+> &
+  Partial<Pagination>;
+
 // Envelope every Laravel API response comes in
 export type ApiResponse<T> = {
   success: boolean;

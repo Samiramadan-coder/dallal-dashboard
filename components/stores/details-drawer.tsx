@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
+  CalendarPlusIcon,
   ExternalLinkIcon,
   ImageOffIcon,
   MapPinIcon,
@@ -11,7 +12,7 @@ import {
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
-import { getStore } from "@/lib/actions/stores";
+import { extendStoreTrial, getStore } from "@/lib/actions/stores";
 import type { Locale } from "@/types/shared";
 import type {
   StoreBranch,
@@ -26,7 +27,27 @@ import DetailsDrawer, {
   DrawerSection as Section,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
+import ExtendTrialDialog from "@/components/subscriptions/extend-trial-dialog";
 import { STORE_ACTION_ICONS, type StoreAction } from "./store-action-dialog";
+
+// A new branch waiting for its storefront photo to be checked. The API
+// sends pending_review; pending is the older name
+function isPendingBranch(status: string) {
+  return status === "pending_review" || status === "pending";
+}
+
+// Unavailable / available for a store that is open or switched off; a
+// suspended or closed store goes through suspend / unsuspend instead
+export function availabilityAction(status: string): StoreAction | null {
+  if (status === "active") return "unavailable";
+  if (status === "unavailable") return "available";
+  return null;
+}
+
+function ActionIconOf({ action }: { action: StoreAction }) {
+  const Icon = STORE_ACTION_ICONS[action];
+  return <Icon />;
+}
 
 type State =
   | { status: "loading" }
@@ -48,6 +69,7 @@ export default function StoreDetailsDrawer({
   onOpenChange,
   canSuspend,
   canEdit,
+  canExtendTrial,
   onAction,
 }: {
   store: StoreRow;
@@ -55,14 +77,17 @@ export default function StoreDetailsDrawer({
   onOpenChange: (open: boolean) => void;
   // stores.suspend: Suspend / Unsuspend
   canSuspend: boolean;
-  // stores.edit: approve / reject branches
+  // stores.edit: approve / reject branches, unavailable / available
   canEdit: boolean;
+  // subscriptions.edit: extend a free trial
+  canExtendTrial: boolean;
   onAction: (action: StoreAction, target: Target) => void;
 }) {
   const t = useTranslations("Stores");
   const [state, setState] = useState<State>({ status: "loading" });
-  // Bumped by "Try again" to rerun the load
+  // Bumped by "Try again" and after extending the trial to rerun the load
   const [attempt, setAttempt] = useState(0);
+  const [extending, setExtending] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -89,50 +114,77 @@ export default function StoreDetailsDrawer({
   const action: StoreAction =
     current.status === "suspended" ? "unsuspend" : "suspend";
   const ActionIcon = STORE_ACTION_ICONS[action];
+  const availability = canEdit ? availabilityAction(current.status) : null;
 
   return (
-    <DetailsDrawer
-      size="lg"
-      trigger={null}
-      open={open}
-      onOpenChange={onOpenChange}
-      title={current.name}
-      description={<span className="font-mono">#{current.id}</span>}
-      headerActions={
-        <StatusBadge status={current.status} label={current.status_label} />
-      }
-      status={state.status}
-      onRetry={() => {
-        setState({ status: "loading" });
-        setAttempt((n) => n + 1);
-      }}
-      footer={
-        detail &&
-        canSuspend && (
-          <Button
-            variant="outline"
-            className={
-              action === "suspend"
-                ? "text-destructive hover:text-destructive"
-                : undefined
-            }
-            onClick={() => onAction(action, detail)}
-          >
-            <ActionIcon />
-            {t(`${action}.button`)}
-          </Button>
-        )
-      }
-    >
-      {detail && (
-        <Body
-          detail={detail}
-          row={store}
-          canEdit={canEdit}
-          onAction={onAction}
+    <>
+      {detail && canExtendTrial && (
+        <ExtendTrialDialog
+          name={detail.name}
+          open={extending}
+          onOpenChange={setExtending}
+          run={(days, reason) => extendStoreTrial(detail.id, days, reason)}
+          onDone={() => setAttempt((n) => n + 1)}
         />
       )}
-    </DetailsDrawer>
+      <DetailsDrawer
+        size="lg"
+        trigger={null}
+        open={open}
+        onOpenChange={onOpenChange}
+        title={current.name}
+        description={<span className="font-mono">#{current.id}</span>}
+        headerActions={
+          <StatusBadge status={current.status} label={current.status_label} />
+        }
+        status={state.status}
+        onRetry={() => {
+          setState({ status: "loading" });
+          setAttempt((n) => n + 1);
+        }}
+        footer={
+          detail &&
+          (canSuspend || availability) && (
+            <>
+              {availability && (
+                <Button
+                  variant="outline"
+                  onClick={() => onAction(availability, detail)}
+                >
+                  <ActionIconOf action={availability} />
+                  {t(`${availability}.button`)}
+                </Button>
+              )}
+              {canSuspend && (
+                <Button
+                  variant="outline"
+                  className={
+                    action === "suspend"
+                      ? "text-destructive hover:text-destructive"
+                      : undefined
+                  }
+                  onClick={() => onAction(action, detail)}
+                >
+                  <ActionIcon />
+                  {t(`${action}.button`)}
+                </Button>
+              )}
+            </>
+          )
+        }
+      >
+        {detail && (
+          <Body
+            detail={detail}
+            row={store}
+            canEdit={canEdit}
+            canExtendTrial={canExtendTrial}
+            onAction={onAction}
+            onExtendTrial={() => setExtending(true)}
+          />
+        )}
+      </DetailsDrawer>
+    </>
   );
 }
 
@@ -140,18 +192,23 @@ function Body({
   detail,
   row,
   canEdit,
+  canExtendTrial,
   onAction,
+  onExtendTrial,
 }: {
   detail: StoreDetail;
   // The list row: its country is already matched to the country list
   row: StoreRow;
   canEdit: boolean;
+  canExtendTrial: boolean;
   onAction: (action: StoreAction, target: Target) => void;
+  onExtendTrial: () => void;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const now = useNow();
   const t = useTranslations("Stores.details");
+  const tExtend = useTranslations("Subscriptions.actions.extendTrial");
 
   const empty = <span className="text-muted-foreground">—</span>;
   const country = row.countryInfo;
@@ -159,7 +216,7 @@ function Body({
   // Pending first: those are what the admin is here for
   const branches = [...(detail.all_branches ?? detail.branches ?? [])].sort(
     (a, b) =>
-      Number(b.status === "pending") - Number(a.status === "pending") ||
+      Number(isPendingBranch(b.status)) - Number(isPendingBranch(a.status)) ||
       Number(b.is_main) - Number(a.is_main),
   );
 
@@ -292,7 +349,20 @@ function Body({
 
       <Section title={t("subscription")}>
         {detail.subscription ? (
-          <Subscription subscription={detail.subscription} />
+          <>
+            <Subscription subscription={detail.subscription} />
+            {canExtendTrial && detail.subscription.status === "trialing" && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="self-start"
+                onClick={onExtendTrial}
+              >
+                <CalendarPlusIcon />
+                {tExtend("button")}
+              </Button>
+            )}
+          </>
         ) : (
           <p className="text-xs text-muted-foreground">{t("noSubscription")}</p>
         )}
@@ -430,8 +500,13 @@ function Branch({
   onAction: (action: StoreAction, target: Target) => void;
 }) {
   const t = useTranslations("Stores");
-  const name = branch.name || storeName;
-  const pending = branch.status === "pending";
+  // A branch the store didn't name goes by its city: "فرع دبي"
+  const name =
+    branch.name ||
+    (branch.city
+      ? t("details.branchIn", { city: branch.city.name })
+      : storeName);
+  const pending = isPendingBranch(branch.status);
 
   return (
     <li className="flex gap-3 rounded-lg border border-border p-3">
@@ -469,7 +544,7 @@ function Branch({
               </span>
             )}
           </span>
-          <StatusBadge status={branch.status} />
+          <StatusBadge status={branch.status} label={branch.status_label} />
         </div>
 
         <span className="text-[12px] text-muted-foreground">

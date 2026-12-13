@@ -6,7 +6,7 @@ import { SearchIcon, XIcon } from "lucide-react";
 import { debounce, useQueryStates } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 
-import type { Country } from "@/types/countries";
+import type { City, Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,12 +59,16 @@ export function StoresStatusTabs() {
   );
 }
 
-// Search and country, for the table's toolbar
+// Search, country and city, for the table's toolbar
 export function StoresFilters({
   countries,
+  cities,
 }: {
   // The admin's countries
   countries: Country[];
+  // The chosen country's cities (or the only country's); empty hides the
+  // city filter
+  cities: City[];
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Stores.filters");
@@ -94,7 +98,14 @@ export function StoresFilters({
       ? (country?.name[locale] ?? String(params.country))
       : t("allCountries");
 
-  const filtered = params.q !== "" || params.country !== null;
+  const city = cities.find((item) => item.id === params.city);
+  const cityName =
+    params.city !== null
+      ? (city?.name[locale] ?? String(params.city))
+      : t("allCities");
+
+  const filtered =
+    params.q !== "" || params.country !== null || params.city !== null;
 
   return (
     <>
@@ -130,6 +141,8 @@ export function StoresFilters({
           onValueChange={(v) =>
             void setParams({
               country: v === ALL ? null : Number(v),
+              // The old city belongs to the old country
+              city: null,
               ...RESET_PAGE,
             })
           }
@@ -154,6 +167,33 @@ export function StoresFilters({
                   />
                   {item.name[locale]}
                 </span>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+
+      {cities.length > 0 && (
+        <Select
+          value={params.city !== null ? String(params.city) : ALL}
+          onValueChange={(v) =>
+            void setParams({
+              city: v === ALL ? null : Number(v),
+              ...RESET_PAGE,
+            })
+          }
+        >
+          <SelectTrigger
+            aria-label={t("city")}
+            className="h-8 w-40 bg-card text-xs"
+          >
+            <SelectValue>{cityName}</SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>{t("allCities")}</SelectItem>
+            {cities.map((item) => (
+              <SelectItem key={item.id} value={String(item.id)}>
+                {item.name[locale]}
               </SelectItem>
             ))}
           </SelectContent>
