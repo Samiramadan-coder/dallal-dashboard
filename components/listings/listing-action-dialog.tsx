@@ -2,21 +2,57 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { CheckIcon, XIcon, type LucideIcon } from "lucide-react";
+import {
+  CheckIcon,
+  PauseIcon,
+  PlayIcon,
+  Trash2Icon,
+  XIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { approveListing, rejectListing } from "@/lib/actions/listings";
+import {
+  approveListing,
+  pauseListing,
+  rejectListing,
+  removeListing,
+  resumeListing,
+} from "@/lib/actions/listings";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 
-export type ListingAction = "approve" | "reject";
+export type ListingAction =
+  "approve" | "reject" | "pause" | "resume" | "remove";
 
 export const LISTING_ACTION_ICONS: Record<ListingAction, LucideIcon> = {
   approve: CheckIcon,
   reject: XIcon,
+  pause: PauseIcon,
+  resume: PlayIcon,
+  remove: Trash2Icon,
 };
 
+const RUN: Record<
+  ListingAction,
+  (id: number, reason: string) => ReturnType<typeof approveListing>
+> = {
+  approve: (id) => approveListing(id),
+  reject: rejectListing,
+  pause: pauseListing,
+  resume: resumeListing,
+  remove: removeListing,
+};
+
+const DESTRUCTIVE: ListingAction[] = ["reject", "remove"];
+
+// Approve takes no reason; the seller reads a rejection's, the others go to
+// the audit log
+const reasonKind = (action: ListingAction) =>
+  action === "approve" ? null : action === "reject" ? "seller" : "audit";
+
 // Asks for the reason (none to approve) and runs the action. Opened from a
-// row menu or the drawer
+// row menu or the drawer. `onDone` gets the action, so the caller can close
+// the drawer or reload it
 export default function ListingActionDialog({
   action,
   target,
@@ -27,7 +63,7 @@ export default function ListingActionDialog({
   action: ListingAction | undefined;
   target: { id: number; title: string } | undefined;
   onOpenChange: (open: boolean) => void;
-  onDone?: () => void;
+  onDone?: (action: ListingAction) => void;
 }) {
   const t = useTranslations("Listings");
   const tCommon = useTranslations("Common");
@@ -36,17 +72,14 @@ export default function ListingActionDialog({
   async function confirm(reason: string) {
     if (!action || !target) return false;
 
-    const result =
-      action === "approve"
-        ? await approveListing(target.id)
-        : await rejectListing(target.id, reason);
+    const result = await RUN[action](target.id, reason);
 
     if (!result.ok) {
       toast.error(result.message || tCommon("ErrorOccurred"));
       return false;
     }
     toast.success(result.data.message || t(`${action}.success`));
-    onDone?.();
+    onDone?.(action);
   }
 
   // Keeps the last action's text while the dialog animates out
@@ -57,14 +90,14 @@ export default function ListingActionDialog({
     <ConfirmDialog
       open={action !== undefined}
       onOpenChange={onOpenChange}
-      tone={shown === "reject" ? "destructive" : "default"}
+      tone={DESTRUCTIVE.includes(shown) ? "destructive" : "default"}
       icon={LISTING_ACTION_ICONS[shown]}
       title={t(`${shown}.title`)}
       description={t(`${shown}.description`, { title: target?.title ?? "" })}
       confirmLabel={t(`${shown}.button`)}
-      requireReason={shown === "reject"}
+      requireReason={reasonKind(shown) !== null}
       reasonText={
-        shown === "reject"
+        reasonKind(shown) === "seller"
           ? { label: t("reasonLabel"), hint: t("reasonHint") }
           : undefined
       }

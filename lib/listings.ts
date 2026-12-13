@@ -2,7 +2,7 @@ import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
-import type { Pagination } from "@/types/shared";
+import { completePagination } from "@/lib/api/pagination";
 import type { Listing, ListingRow, ListingsResponse } from "@/types/listings";
 
 // The API sends media as "/storage/…" paths on its own host
@@ -14,7 +14,9 @@ function absolute(url: string | null) {
   return `${base.replace(/\/+$/, "")}/${url.replace(/^\/+/, "")}`;
 }
 
-function withAbsoluteMedia<T extends Pick<Listing, "media">>(listing: T): T {
+export function withAbsoluteMedia<T extends Pick<Listing, "media">>(
+  listing: T,
+): T {
   return {
     ...listing,
     media: (listing.media ?? []).map((item) => ({
@@ -47,18 +49,11 @@ export async function getListings(query: QueryParams) {
       : null,
   }));
 
-  // Like the stores list, the meta has only current_page, last_page and
-  // total: the table needs the page size, and from / to follow from it
-  const meta = response.data.meta;
-  const perPage = meta.per_page ?? Number(query.per_page ?? 20);
-  const from =
-    meta.from ?? (listings.length ? (meta.current_page - 1) * perPage + 1 : 0);
-  const pagination: Pagination = {
-    ...meta,
-    per_page: perPage,
-    from,
-    to: meta.to ?? (listings.length ? from + listings.length - 1 : 0),
-  };
+  const pagination = completePagination(
+    response.data.meta,
+    listings.length,
+    query.per_page,
+  );
 
   return { listings, pagination };
 }

@@ -1,5 +1,5 @@
 import type { Country } from "./countries";
-import type { ApiResponse, Pagination } from "./shared";
+import type { ApiResponse, PartialPagination } from "./shared";
 import type { Money } from "./subscriptions";
 
 // Shapes of the admin Listings review module, as GET /api/v1/admin/listings
@@ -31,8 +31,9 @@ export type ListingSeller = {
   type: string;
   id: number;
   name: string;
-  slug: string | null;
-  logo_url: string | null;
+  // Stores only
+  slug?: string | null;
+  logo_url?: string | null;
 };
 
 // The listing's fields, as the seller filled them. Known keys are typed;
@@ -94,6 +95,13 @@ export type Listing = {
   counts: { views: number; saves: number; offers: number };
   // ISO 8601. When the seller published it, which is when review started
   published_at: string | null;
+  // The category's badge on the listing, translated ("Accessory — not gold")
+  category_badge?: string | null;
+  // Categories that take a material certificate (prayer beads): "pending"
+  // while it waits for a check; the label is translated
+  material_status?: string | null;
+  material_status_label?: string | null;
+  has_material_certificate?: boolean;
   store_id: number | null;
   fixed_price: Money | null;
   min_price: Money | null;
@@ -104,6 +112,7 @@ export type Listing = {
   review_reasons: ReviewReason[];
   // Shown to the seller
   reject_reason: string | null;
+  // "admin" when a team member paused it: only an admin can resume it
   paused_reason: string | null;
   paused_reason_label: string | null;
   reserved_until: string | null;
@@ -112,13 +121,32 @@ export type Listing = {
   user: { id: number; name: string } | null;
 };
 
-// The list's meta has current_page, last_page and total only; getListings
-// fills in the rest
+// getListings fills in the meta when the API leaves parts out
 export type ListingsResponse = ApiResponse<{
   data: Listing[];
-  meta: Pick<Pagination, "current_page" | "last_page" | "total"> &
-    Partial<Pagination>;
+  meta: PartialPagination;
 }>;
+
+// One attribute as the seller filled it, labelled by the API in the
+// request's language: "Karat" / "21 karat", "Hallmark" / "Yes". value_label
+// is null when the value reads as is (a title, a number)
+export type AttributeDetail = {
+  key: string;
+  label: string;
+  value: unknown;
+  value_label: string | null;
+};
+
+// GET /admin/listings/{id}, and what pause / resume / category / material
+// answer with
+export type ListingDetail = Listing & {
+  attribute_details: AttributeDetail[];
+  created_at: string | null;
+};
+
+// GET /admin/listings?seller_type=
+export const SELLER_TYPES = ["store", "individual"] as const;
+export type SellerType = (typeof SELLER_TYPES)[number];
 
 // A row ready to render: the country code matched to the country list
 export type ListingRow = Listing & { countryInfo: Country | null };

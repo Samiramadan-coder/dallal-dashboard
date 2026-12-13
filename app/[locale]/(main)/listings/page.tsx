@@ -16,11 +16,17 @@ import {
   loadListingsSearchParams,
 } from "@/components/listings/search-params";
 
-// The category filter needs the catalog; without access to it, no filter
+// The category filter and "Change category" need the catalog; without
+// access to it, neither shows
 async function getCategoryOptions(): Promise<CategoryOption[]> {
   try {
     const categories = await getCategories();
-    return categories.map(({ key, name }) => ({ key, name }));
+    return categories.map(({ id, key, name, audience }) => ({
+      id,
+      key,
+      name,
+      audience,
+    }));
   } catch (error) {
     if (error instanceof ForbiddenError) return [];
     throw error;
@@ -54,7 +60,9 @@ export default async function Page({
       toolbar={
         <ListingsFilters countries={countries} categories={categories} />
       }
+      categories={categories}
       canReview={can.review}
+      canEdit={can.edit}
     />
   );
 }

@@ -1,8 +1,14 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { EyeIcon, ImageOffIcon, ListFilterIcon } from "lucide-react";
+import {
+  EyeIcon,
+  FileCheckIcon,
+  FolderInputIcon,
+  ImageOffIcon,
+  ListFilterIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { Pagination } from "@/types/shared";
@@ -12,8 +18,10 @@ import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
-import ListingDetailsDrawer from "./details-drawer";
-import { ListingsStatusTabs } from "./filters";
+import ChangeCategoryDialog from "./change-category-dialog";
+import ListingDetailsDrawer, { pauseAction } from "./details-drawer";
+import MaterialDialog from "./material-dialog";
+import { ListingsStatusTabs, type CategoryOption } from "./filters";
 import ListingActionDialog, {
   LISTING_ACTION_ICONS,
   type ListingAction,
@@ -29,7 +37,9 @@ export default function DataPreview({
   status,
   filtered,
   toolbar,
+  categories,
   canReview,
+  canEdit,
 }: {
   listings: ListingRow[];
   meta: Pagination;
@@ -39,8 +49,12 @@ export default function DataPreview({
   filtered: boolean;
   // The filters, rendered by the page
   toolbar: ReactNode;
-  // listings.review: Approve / Reject
+  // The catalog's categories, to label each listing's attributes
+  categories: CategoryOption[];
+  // listings.review: Approve / Reject, material check
   canReview: boolean;
+  // listings.edit: pause / resume, change category, remove
+  canEdit: boolean;
 }) {
   const t = useTranslations("Listings");
   const tCommon = useTranslations("Common");
@@ -48,10 +62,29 @@ export default function DataPreview({
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<ListingRow>();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Bumped after an action that keeps the listing in view: the drawer
+  // loads it again
+  const [version, setVersion] = useState(0);
   const [acting, setActing] = useState<{
     action: ListingAction;
     target: Target;
   }>();
+  // Change category / material check. Kept after closing, so the dialog
+  // can animate out with its content
+  const [editing, setEditing] = useState<{
+    kind: "category" | "material";
+    listing: ListingRow;
+  }>();
+  const [editOpen, setEditOpen] = useState(false);
+
+  const edit = useCallback(
+    (kind: "category" | "material", listing: ListingRow) => {
+      setEditing({ kind, listing });
+      setEditOpen(true);
+    },
+    [],
+  );
+  const canMove = canEdit && categories.length > 0;
 
   const open = (listing: ListingRow) => {
     setViewing(listing);
@@ -220,8 +253,50 @@ export default function DataPreview({
         },
       );
     }
+    if (canReview) {
+      actions.push({
+        label: t("material.button"),
+        icon: FileCheckIcon,
+        separatorBefore: true,
+        hidden: (row) => !row.has_material_certificate,
+        onSelect: (listing) => edit("material", listing),
+      });
+    }
+    if (canEdit) {
+      actions.push(
+        {
+          label: t("pause.button"),
+          icon: LISTING_ACTION_ICONS.pause,
+          separatorBefore: true,
+          hidden: (row) => pauseAction(row) !== "pause",
+          onSelect: (listing) =>
+            setActing({ action: "pause", target: listing }),
+        },
+        {
+          label: t("resume.button"),
+          icon: LISTING_ACTION_ICONS.resume,
+          hidden: (row) => pauseAction(row) !== "resume",
+          onSelect: (listing) =>
+            setActing({ action: "resume", target: listing }),
+        },
+      );
+      if (canMove) {
+        actions.push({
+          label: t("changeCategory.button"),
+          icon: FolderInputIcon,
+          onSelect: (listing) => edit("category", listing),
+        });
+      }
+      actions.push({
+        label: t("remove.button"),
+        icon: LISTING_ACTION_ICONS.remove,
+        variant: "destructive",
+        separatorBefore: true,
+        onSelect: (listing) => setActing({ action: "remove", target: listing }),
+      });
+    }
     return actions;
-  }, [canReview, t, tCommon]);
+  }, [canReview, canEdit, canMove, edit, t, tCommon]);
 
   return (
     <>
@@ -250,10 +325,35 @@ export default function DataPreview({
         <ListingDetailsDrawer
           key={viewing.id}
           listing={viewing}
+          categories={categories}
+          version={version}
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           canReview={canReview}
+          canEdit={canEdit}
           onAction={(action, target) => setActing({ action, target })}
+          onChangeCategory={(listing) => edit("category", listing)}
+          onCheckMaterial={(listing) => edit("material", listing)}
+        />
+      )}
+
+      {editing?.kind === "category" && (
+        <ChangeCategoryDialog
+          key={editing.listing.id}
+          listing={editing.listing}
+          categories={categories}
+          open={editOpen}
+          onOpenChange={setEditOpen}
+          onDone={() => setVersion((n) => n + 1)}
+        />
+      )}
+      {editing?.kind === "material" && (
+        <MaterialDialog
+          key={editing.listing.id}
+          listing={editing.listing}
+          open={editOpen}
+          onOpenChange={setEditOpen}
+          onDone={() => setVersion((n) => n + 1)}
         />
       )}
 
@@ -261,8 +361,14 @@ export default function DataPreview({
         action={acting?.action}
         target={acting?.target}
         onOpenChange={(next) => !next && setActing(undefined)}
-        // The listing leaves this tab: nothing left to show in the drawer
-        onDone={() => setDrawerOpen(false)}
+        onDone={(action) =>
+          // Approved, rejected or removed, the listing leaves this tab:
+          // nothing left to show in the drawer. Paused or resumed, it shows
+          // its new state
+          action === "pause" || action === "resume"
+            ? setVersion((n) => n + 1)
+            : setDrawerOpen(false)
+        }
       />
     </>
   );

@@ -1,18 +1,35 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLinkIcon, PlayIcon } from "lucide-react";
+import {
+  ExternalLinkIcon,
+  FileCheckIcon,
+  FileTextIcon,
+  FolderInputIcon,
+  MoreHorizontalIcon,
+  PlayIcon,
+} from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import { getListing } from "@/lib/actions/listings";
 import type { Locale } from "@/types/shared";
 import type { Money } from "@/types/subscriptions";
 import type {
-  ListingAttributes,
+  AttributeDetail,
+  ListingDetail,
   ListingRow,
-  ListingWeight,
 } from "@/types/listings";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import DetailsDrawer, {
   DrawerDetail as Detail,
   DrawerDetails,
@@ -20,55 +37,117 @@ import DetailsDrawer, {
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
 import { ReviewReasons } from "./cells";
+import type { CategoryOption } from "./filters";
 import {
   LISTING_ACTION_ICONS,
   type ListingAction,
 } from "./listing-action-dialog";
+import { useCategory } from "./use-category";
 
 type Target = { id: number; title: string };
+
+// A listing as the drawer shows it: its row, with what GET /listings/{id}
+// adds on top
+type Current = ListingRow & ListingDetail;
+
+type State =
+  | { status: "loading" }
+  | { status: "ready"; detail: ListingDetail }
+  | { status: "error" };
 
 const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 const DATE_TIME = { ...DATE, hour: "numeric", minute: "2-digit" } as const;
 
-// Attributes shown in their own rows; any other the category adds is listed
-// after them as it came
-const KNOWN_ATTRIBUTES = new Set([
-  "title",
-  "description",
-  "city_id",
-  "karat",
-  "hallmark",
-  "condition",
-  "gross_weight",
-  "net_gold_weight",
-  "making_charge_type",
-  "making_charge_value",
-]);
+// Attributes the drawer shows elsewhere: the title in the header, the
+// description under the item, the city in Location
+const SHOWN_ELSEWHERE = new Set(["title", "description", "city_id"]);
 
-// "making_charge_type" → "Making charge type"
+// "like_new" → "Like new": for a key the catalog has no name for
 function humanize(key: string) {
   const text = key.replace(/[_-]+/g, " ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-// One listing, from its row: there is no single-listing endpoint yet, and
-// the row already carries every field. Approve / Reject while under review
+// Only a live listing can be paused (the API answers not_live), and only
+// one an admin paused can be resumed (not_paused_by_admin)
+export function pauseAction(
+  listing: Pick<ListingRow, "status" | "paused_reason">,
+): "pause" | "resume" | null {
+  if (listing.status === "active") return "pause";
+  if (listing.status === "paused" && listing.paused_reason === "admin") {
+    return "resume";
+  }
+  return null;
+}
+
+// A certificate waits for a check, or one was checked
+export function hasMaterialCheck(
+  listing: Pick<ListingRow, "material_status" | "has_material_certificate">,
+) {
+  return Boolean(listing.material_status || listing.has_material_certificate);
+}
+
+// One listing, loaded on open (GET /admin/listings/{id}) for its labelled
+// attributes; the row fills the header meanwhile. Approve / Reject while
+// under review; pause / resume, change category and remove with
+// listings.edit; the material check with listings.review
 export default function ListingDetailsDrawer({
   listing,
+  categories,
+  version,
   open,
   onOpenChange,
   canReview,
+  canEdit,
   onAction,
+  onChangeCategory,
+  onCheckMaterial,
 }: {
   listing: ListingRow;
+  // The catalog's categories: type names, and whether "Change category"
+  // can show. Empty when the admin can't read the catalog
+  categories: CategoryOption[];
+  // Bumped after an action that changes the listing: loads it again
+  version: number;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  // listings.review: Approve / Reject
+  // listings.review: Approve / Reject, material check
   canReview: boolean;
+  // listings.edit: pause / resume, change category, remove
+  canEdit: boolean;
   onAction: (action: ListingAction, target: Target) => void;
+  onChangeCategory: (listing: Current) => void;
+  onCheckMaterial: (listing: Current) => void;
 }) {
   const t = useTranslations("Listings");
-  const reviewable = canReview && listing.status === "under_review";
+  const [state, setState] = useState<State>({ status: "loading" });
+  // Bumped by "Try again"
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getListing(listing.id).then((result) => {
+      if (cancelled) return;
+      setState(
+        result.ok
+          ? { status: "ready", detail: result.data }
+          : { status: "error" },
+      );
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [listing.id, version, attempt]);
+
+  const current: Current | undefined =
+    state.status === "ready" ? { ...listing, ...state.detail } : undefined;
+  const shown = current ?? listing;
+
+  const reviewable = canReview && shown.status === "under_review";
+  const pause = canEdit ? pauseAction(shown) : null;
+  const canMove = canEdit && categories.length > 0;
 
   return (
     <DetailsDrawer
@@ -76,63 +155,170 @@ export default function ListingDetailsDrawer({
       trigger={null}
       open={open}
       onOpenChange={onOpenChange}
-      title={listing.title}
+      title={shown.title}
       description={
         <span>
-          <span className="font-mono">#{listing.id}</span> ·{" "}
-          {listing.category_name}
+          <span className="font-mono">#{shown.id}</span> · {shown.category_name}
         </span>
       }
       headerActions={
-        <StatusBadge status={listing.status} label={listing.status_label} />
+        <>
+          <StatusBadge status={shown.status} label={shown.status_label} />
+          {current && canEdit && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t("moreActions")}
+                  title={t("moreActions")}
+                >
+                  <MoreHorizontalIcon />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {canMove && (
+                  <DropdownMenuItem onSelect={() => onChangeCategory(current)}>
+                    <FolderInputIcon />
+                    {t("changeCategory.button")}
+                  </DropdownMenuItem>
+                )}
+                {canMove && <DropdownMenuSeparator />}
+                <DropdownMenuItem
+                  variant="destructive"
+                  onSelect={() => onAction("remove", current)}
+                >
+                  <LISTING_ACTION_ICONS.remove />
+                  {t("remove.button")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </>
       }
+      status={state.status}
+      onRetry={() => {
+        setState({ status: "loading" });
+        setAttempt((n) => n + 1);
+      }}
       footer={
-        reviewable && (
+        current &&
+        (reviewable ? (
           <>
             <Button
               variant="outline"
               className="text-destructive hover:text-destructive"
-              onClick={() => onAction("reject", listing)}
+              onClick={() => onAction("reject", current)}
             >
               <LISTING_ACTION_ICONS.reject />
               {t("reject.button")}
             </Button>
-            <Button onClick={() => onAction("approve", listing)}>
+            <Button onClick={() => onAction("approve", current)}>
               <LISTING_ACTION_ICONS.approve />
               {t("approve.button")}
             </Button>
           </>
-        )
+        ) : (
+          pause && (
+            <PauseButton
+              action={pause}
+              onClick={() => onAction(pause, current)}
+            />
+          )
+        ))
       }
     >
-      <Body listing={listing} />
+      {current && (
+        <Body
+          listing={current}
+          categories={categories}
+          canReview={canReview}
+          onCheckMaterial={() => onCheckMaterial(current)}
+        />
+      )}
     </DetailsDrawer>
   );
 }
 
-function Body({ listing }: { listing: ListingRow }) {
+function PauseButton({
+  action,
+  onClick,
+}: {
+  action: "pause" | "resume";
+  onClick: () => void;
+}) {
+  const t = useTranslations("Listings");
+  const Icon = LISTING_ACTION_ICONS[action];
+  return (
+    <Button variant="outline" onClick={onClick}>
+      <Icon />
+      {t(`${action}.button`)}
+    </Button>
+  );
+}
+
+function Body({
+  listing,
+  categories,
+  canReview,
+  onCheckMaterial,
+}: {
+  listing: Current;
+  categories: CategoryOption[];
+  canReview: boolean;
+  onCheckMaterial: () => void;
+}) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const t = useTranslations("Listings.details");
   const tListings = useTranslations("Listings");
 
+  // The type's name comes from the catalog; the API sends only its key
+  const category = useCategory(
+    listing.type
+      ? categories.find((item) => item.key === listing.category)?.id
+      : undefined,
+  );
+  const typeName =
+    category.status === "ready" && listing.type
+      ? category.category.types.find((type) => type.key === listing.type)?.name[
+          locale
+        ]
+      : undefined;
+
   const empty = <span className="text-muted-foreground">—</span>;
   const date = (value: string | null) =>
     value ? format.dateTime(new Date(value), DATE_TIME) : empty;
-  const weight = (value: ListingWeight | undefined) =>
-    value ? `${format.number(value.value)} ${value.unit}` : empty;
 
-  const attributes: ListingAttributes = listing.attributes ?? {};
-  const extra = Object.entries(attributes).filter(
-    ([key, value]) =>
-      !KNOWN_ATTRIBUTES.has(key) && value !== null && value !== undefined,
+  // value_label when the API sends one ("Yes", "21 karat", "5.2 g"),
+  // otherwise the value as it reads
+  const attributeValue = ({ value, value_label }: AttributeDetail) => {
+    if (value_label) return value_label;
+    if (value === null || value === undefined || value === "") return empty;
+    if (typeof value === "boolean") return value ? t("yes") : t("no");
+    if (typeof value === "number") {
+      return <span className="tabular-nums">{format.number(value)}</span>;
+    }
+    if (Array.isArray(value)) return value.join(locale === "ar" ? "، " : ", ");
+    if (typeof value === "object" && "value" in value) {
+      const { value: amount, unit } = value as {
+        value: unknown;
+        unit?: string;
+      };
+      return (
+        <span className="tabular-nums">
+          {typeof amount === "number" ? format.number(amount) : String(amount)}{" "}
+          {unit}
+        </span>
+      );
+    }
+    return typeof value === "object" ? JSON.stringify(value) : String(value);
+  };
+
+  const attributes = (listing.attribute_details ?? []).filter(
+    (item) => !SHOWN_ELSEWHERE.has(item.key),
   );
-
-  const making = listing.making
-    ? listing.making.type === "per_gram"
-      ? t("makingPerGram", { value: format.number(listing.making.value) })
-      : `${format.number(listing.making.value)} · ${humanize(listing.making.type)}`
-    : null;
 
   const country = listing.countryInfo;
   const seller = listing.seller;
@@ -158,6 +344,42 @@ function Body({ listing }: { listing: ListingRow }) {
           <p className="rounded-lg bg-muted px-3 py-2 text-[13px] leading-relaxed text-pretty text-foreground">
             {listing.paused_reason_label || listing.paused_reason}
           </p>
+        </Section>
+      )}
+
+      {hasMaterialCheck(listing) && (
+        <Section title={t("material")}>
+          <div className="flex flex-wrap items-center gap-2">
+            {listing.material_status_label && (
+              <StatusBadge
+                status={listing.material_status ?? ""}
+                label={listing.material_status_label}
+              />
+            )}
+            {listing.has_material_certificate && (
+              <Button asChild variant="outline" size="sm">
+                <a
+                  href={`/api/listings/${listing.id}/certificate`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FileTextIcon />
+                  {t("openCertificate")}
+                </a>
+              </Button>
+            )}
+            {canReview && listing.has_material_certificate && (
+              <Button size="sm" onClick={onCheckMaterial}>
+                <FileCheckIcon />
+                {tListings("material.button")}
+              </Button>
+            )}
+          </div>
+          {!listing.has_material_certificate && (
+            <p className="text-xs text-muted-foreground">
+              {t("noCertificate")}
+            </p>
+          )}
         </Section>
       )}
 
@@ -196,30 +418,22 @@ function Body({ listing }: { listing: ListingRow }) {
 
       <Section title={t("item")}>
         <DrawerDetails>
-          <Detail label={t("category")}>{listing.category_name}</Detail>
+          <Detail label={t("category")}>
+            <span className="flex flex-wrap items-center gap-1.5">
+              {listing.category_name}
+              {listing.category_badge && (
+                <Badge variant="outline">{listing.category_badge}</Badge>
+              )}
+            </span>
+          </Detail>
           <Detail label={t("type")}>
-            {listing.type ? humanize(listing.type) : empty}
+            {listing.type ? (typeName ?? humanize(listing.type)) : empty}
           </Detail>
-          <Detail label={t("karat")}>
-            {(listing.karat ?? attributes.karat) || empty}
-          </Detail>
-          <Detail label={t("condition")}>
-            {attributes.condition ? humanize(attributes.condition) : empty}
-          </Detail>
-          <Detail label={t("hallmark")}>
-            {attributes.hallmark === undefined
-              ? empty
-              : attributes.hallmark
-                ? t("yes")
-                : t("no")}
-          </Detail>
-          <Detail label={t("grossWeight")}>
-            {weight(attributes.gross_weight)}
-          </Detail>
-          <Detail label={t("netGoldWeight")}>
-            {weight(attributes.net_gold_weight)}
-          </Detail>
-          <Detail label={t("making")}>{making ?? empty}</Detail>
+          {attributes.map((item) => (
+            <Detail key={item.key} label={item.label || humanize(item.key)}>
+              {attributeValue(item)}
+            </Detail>
+          ))}
           <Detail label={t("quantity")}>
             <span className="tabular-nums">
               {t("quantityValue", {
@@ -245,13 +459,6 @@ function Body({ listing }: { listing: ListingRow }) {
                 .join(" · ")}
             </span>
           </Detail>
-          {extra.map(([key, value]) => (
-            <Detail key={key} label={humanize(key)}>
-              {typeof value === "object"
-                ? JSON.stringify(value)
-                : String(value)}
-            </Detail>
-          ))}
         </DrawerDetails>
         {listing.description && (
           <p className="text-[13px] leading-relaxed text-pretty whitespace-pre-line text-foreground">
