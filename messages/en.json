@@ -2555,11 +2555,16 @@
       "allRatings": "All ratings",
       "maxRating": "{rating} stars or less",
       "storeChip": "Store #{id}",
-      "clearStore": "Show all stores",
       "sellerChip": "Seller #{id}",
       "clearSeller": "Show all sellers",
       "clear": "Clear filters",
-      "loading": "Loading results"
+      "loading": "Loading results",
+      "search": "Search store, reviewer or text",
+      "clearSearch": "Clear search",
+      "store": "Store",
+      "allStores": "All stores",
+      "flag": "Flag",
+      "allFlags": "All flags"
     },
     "table": {
       "subject": "Store / seller",
@@ -2590,6 +2595,30 @@
       "title": "Show this review again?",
       "description": "The review by {name} returns to the store page and its rating.",
       "success": "Review shown again"
+    },
+    "verified": "Verified buyer",
+    "unverified": "Not a verified buyer",
+    "ratings": {
+      "title": "Store rating before and after hidden reviews",
+      "store": "Store",
+      "reviews": "Reviews",
+      "hidden": "Hidden",
+      "before": "Rating before",
+      "after": "Rating after"
+    },
+    "flags": {
+      "no_deal": "No linked deal",
+      "same_device": "Same device or IP",
+      "burst": "Review burst",
+      "profanity": "Profanity"
+    },
+    "warn": {
+      "button": "Warn reviewer",
+      "title": "Warn this reviewer?",
+      "description": "{name} is warned. Their account keeps working.",
+      "success": "Reviewer warned",
+      "reasonLabel": "Reason (shown to the reviewer)",
+      "reasonHint": "The reviewer reads this. It's also written to the audit log."
     }
   }
 }

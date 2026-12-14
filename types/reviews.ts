@@ -6,7 +6,8 @@ import type { ApiResponse, PartialPagination } from "./shared";
 
 export type Review = {
   id: number;
-  deal_id: number;
+  // null: not from a deal, so the writer isn't a verified buyer
+  deal_id: number | null;
   // "listing"
   kind: string;
   reviewer: { name: string } | null;
@@ -26,6 +27,8 @@ export type Review = {
   hidden: boolean;
   hidden_at: string | null;
   hidden_reason: string | null;
+  // Not sent yet. "same_device" is the one only the backend can know
+  flags?: string[];
 };
 
 export type ReviewsResponse = ApiResponse<{
@@ -33,5 +36,30 @@ export type ReviewsResponse = ApiResponse<{
   meta: PartialPagination;
 }>;
 
-// A row ready to render: the country code matched to the country list
-export type ReviewRow = Review & { countryInfo: Country | null };
+// Signs of a fake or abusive review (lib/review-flags)
+export const REVIEW_FLAGS = [
+  "no_deal",
+  "same_device",
+  "burst",
+  "profanity",
+] as const;
+export type ReviewFlag = (typeof REVIEW_FLAGS)[number];
+
+// A row ready to render: the country code matched to the country list, and
+// the flags worked out
+export type ReviewRow = Review & {
+  countryInfo: Country | null;
+  signs: ReviewFlag[];
+};
+
+// One store's rating with and without its hidden reviews
+export type StoreRating = {
+  id: number;
+  name: string;
+  reviews: number;
+  hidden: number;
+  // The average of every review
+  before: number;
+  // Of the visible ones; null when all are hidden
+  after: number | null;
+};

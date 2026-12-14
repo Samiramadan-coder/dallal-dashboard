@@ -1,10 +1,18 @@
 import type { SearchParams } from "nuqs/server";
 
-import { getAdminCountries } from "@/lib/admin";
+import { getAdminCountries, getAllCountries } from "@/lib/admin";
 import { requirePageAccess } from "@/lib/permissions";
-import { getReviews } from "@/lib/reviews";
+import { findFlags } from "@/lib/review-flags";
+import {
+  getAllReviews,
+  getReviewBannedWords,
+  getReviews,
+  rateStores,
+  searchReviews,
+} from "@/lib/reviews";
 import DataPreview from "@/components/reviews/data-preview";
 import { ReviewsFilters } from "@/components/reviews/filters";
+import RatingsTable from "@/components/reviews/ratings-table";
 import {
   hasReviewFilters,
   loadReviewsSearchParams,
@@ -23,23 +31,68 @@ export default async function Page({
     requirePageAccess("reports"),
   ]);
 
-  const [{ reviews, pagination }, countries] = await Promise.all([
-    getReviews(reviewsApiQuery(params)),
-    getAdminCountries(admin),
-  ]);
+  const [countries, allCountries, { reviews: all, complete }, bannedWords] =
+    await Promise.all([
+      getAdminCountries(admin),
+      getAllCountries(),
+      getAllReviews(),
+      getReviewBannedWords(),
+    ]);
 
-  const storeName =
-    params.store !== null ? (reviews[0]?.store?.name ?? null) : null;
+  const byCode = new Map(
+    allCountries.map((country) => [country.code.toUpperCase(), country]),
+  );
+  const countryIds = new Map(
+    [...byCode].map(([code, country]) => [code, country.id]),
+  );
+  const flags = findFlags(all, bannedWords, countryIds);
+
+  // The API can't search or filter by flag: those run over all the reviews
+  const { reviews, pagination } =
+    complete && (params.q !== "" || params.flag !== "all")
+      ? searchReviews(all, params, {
+          flags,
+          countryCode: countries
+            .find((country) => country.id === params.country)
+            ?.code.toUpperCase(),
+        })
+      : await getReviews(reviewsApiQuery(params));
+
+  const rows = reviews.map((review) => ({
+    ...review,
+    countryInfo: review.country
+      ? (byCode.get(review.country.toUpperCase()) ?? null)
+      : null,
+    // A review newer than the full read is flagged on its own
+    signs:
+      flags.get(review.id) ??
+      findFlags([review], bannedWords, countryIds).get(review.id) ??
+      [],
+  }));
+
+  const stores = rateStores(all);
+  const rated =
+    params.store === null
+      ? stores
+      : stores.filter((store) => store.id === params.store);
 
   return (
-    <DataPreview
-      reviews={reviews}
-      meta={pagination}
-      filtered={hasReviewFilters(params)}
-      toolbar={
-        <ReviewsFilters countries={countries} storeName={storeName} />
-      }
-      canHandle={can.handle}
-    />
+    <div className="flex flex-col gap-5">
+      {complete && rated.length > 0 && <RatingsTable stores={rated} />}
+      <DataPreview
+        reviews={rows}
+        meta={pagination}
+        filtered={hasReviewFilters(params)}
+        toolbar={
+          <ReviewsFilters
+            countries={countries}
+            stores={stores}
+            searchable={complete}
+          />
+        }
+        canHandle={can.handle}
+        canWarn={admin.permissions.includes("users.sanction")}
+      />
+    </div>
   );
 }

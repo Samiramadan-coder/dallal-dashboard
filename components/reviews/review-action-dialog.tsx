@@ -2,22 +2,36 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { EyeIcon, EyeOffIcon, type LucideIcon } from "lucide-react";
+import {
+  EyeIcon,
+  EyeOffIcon,
+  TriangleAlertIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { hideReview, unhideReview } from "@/lib/actions/reviews";
+import { warnUser } from "@/lib/actions/users";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 
-export type ReviewAction = "hide" | "unhide";
+export type ReviewAction = "hide" | "unhide" | "warn";
 
 export const REVIEW_ACTION_ICONS: Record<ReviewAction, LucideIcon> = {
   hide: EyeOffIcon,
   unhide: EyeIcon,
+  warn: TriangleAlertIcon,
 };
 
-export type ReviewTarget = { id: number; name: string };
+const RUN = { hide: hideReview, unhide: unhideReview, warn: warnUser };
 
-// Hides a review or shows it again. The API needs a reason for both
+export type ReviewTarget = {
+  // The review's id, or the reviewer's user id for "warn"
+  id: number;
+  name: string;
+};
+
+// Hides a review, shows it again or warns its writer. The API needs a reason
+// for all three
 export default function ReviewActionDialog({
   action,
   target,
@@ -35,8 +49,7 @@ export default function ReviewActionDialog({
   async function confirm(reason: string) {
     if (!action || !target) return false;
 
-    const run = action === "hide" ? hideReview : unhideReview;
-    const result = await run(target.id, reason);
+    const result = await RUN[action](target.id, reason);
 
     if (!result.ok) {
       toast.error(result.message || tCommon("ErrorOccurred"));
@@ -53,11 +66,18 @@ export default function ReviewActionDialog({
     <ConfirmDialog
       open={action !== undefined}
       onOpenChange={onOpenChange}
-      tone={shown === "hide" ? "destructive" : "default"}
+      tone={shown === "unhide" ? "default" : "destructive"}
       icon={REVIEW_ACTION_ICONS[shown]}
       title={t(`${shown}.title`)}
       description={t(`${shown}.description`, { name: target?.name ?? "" })}
       confirmLabel={t(`${shown}.button`)}
+      // The warned user reads it
+      reasonMin={shown === "warn" ? 3 : undefined}
+      reasonText={
+        shown === "warn"
+          ? { label: t("warn.reasonLabel"), hint: t("warn.reasonHint") }
+          : undefined
+      }
       onConfirm={confirm}
     />
   );

@@ -2,6 +2,7 @@ import {
   createLoader,
   parseAsInteger,
   parseAsNumberLiteral,
+  parseAsString,
   parseAsStringLiteral,
   type inferParserType,
 } from "nuqs/server";
@@ -10,6 +11,7 @@ import {
   paginationQuery,
   paginationSearchParams,
 } from "@/components/common/data-table/search-params";
+import { REVIEW_FLAGS } from "@/types/reviews";
 
 // The reviews table's URL: ?visibility=hidden&country=1&rating=2&store=4
 // &seller=7&page=2. Shared by the server page (loader) and the client filters
@@ -19,10 +21,15 @@ import {
 export const REVIEW_VISIBILITY_TABS = ["visible", "hidden", "all"] as const;
 export type ReviewVisibility = (typeof REVIEW_VISIBILITY_TABS)[number];
 
+export const FLAG_OPTIONS = ["all", ...REVIEW_FLAGS] as const;
+
 // ?max_rating=: up to this many stars
 export const MAX_RATINGS = [1, 2, 3, 4] as const;
 
 export const reviewsSearchParams = {
+  // Store, reviewer or text
+  q: parseAsString.withDefault(""),
+  flag: parseAsStringLiteral(FLAG_OPTIONS).withDefault("all"),
   visibility: parseAsStringLiteral(REVIEW_VISIBILITY_TABS).withDefault(
     "visible",
   ),
@@ -42,6 +49,8 @@ export const RESET_PAGE = { page: null } as const;
 
 // The filters alone (not the visibility tab): "Clear filters"
 export const CLEAR_FILTERS = {
+  q: null,
+  flag: null,
   country: null,
   rating: null,
   store: null,
@@ -54,6 +63,8 @@ export const loadReviewsSearchParams = createLoader(reviewsSearchParams);
 // Whether a filter narrows the tab, for the empty state
 export function hasReviewFilters(params: ReviewsSearchParams): boolean {
   return (
+    params.q !== "" ||
+    params.flag !== "all" ||
     params.country !== null ||
     params.rating !== null ||
     params.store !== null ||

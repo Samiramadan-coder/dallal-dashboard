@@ -1,14 +1,15 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import Image from "next/image";
-import { XIcon } from "lucide-react";
-import { useQueryStates } from "nuqs";
+import { SearchIcon, XIcon } from "lucide-react";
+import { debounce, useQueryStates } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -20,6 +21,7 @@ import { Spinner } from "@/components/ui/spinner";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
 import {
   CLEAR_FILTERS,
+  FLAG_OPTIONS,
   hasReviewFilters,
   MAX_RATINGS,
   RESET_PAGE,
@@ -89,24 +91,124 @@ function Chip({
   );
 }
 
-// Country, rating, one store and one seller, for the table's toolbar
+// Search, store, flag, country, rating and one seller, for the table's toolbar
 export function ReviewsFilters({
   countries,
-  storeName,
+  stores,
+  searchable,
 }: {
   // The admin's countries
   countries: Country[];
-  // The filtered store's name, when a row on this page carries it
-  storeName: string | null;
+  // The stores that have reviews
+  stores: { id: number; name: string }[];
+  // Off when there are too many reviews to search in the dashboard
+  searchable: boolean;
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Reviews.filters");
+  const tFlags = useTranslations("Reviews.flags");
   const [params, setParams, pending] = useReviewsParams();
 
+  // The input answers every keystroke; the URL waits until typing pauses
+  const [value, setValue] = useState(params.q);
+  // Follow the URL when it changes from elsewhere ("Clear filters", back)
+  const [lastQ, setLastQ] = useState(params.q);
+  if (params.q !== lastQ) {
+    setLastQ(params.q);
+    setValue(params.q);
+  }
+
+  function search(next: string) {
+    setValue(next);
+    void setParams(
+      { q: next || null, ...RESET_PAGE },
+      { limitUrlUpdates: next ? debounce(300) : undefined },
+    );
+  }
+
   const country = countries.find((item) => item.id === params.country);
+  const store = stores.find((item) => item.id === params.store);
 
   return (
     <>
+      {searchable && (
+        <div className="relative w-full max-w-64">
+          <SearchIcon
+            aria-hidden
+            className="pointer-events-none absolute inset-s-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            type="search"
+            value={value}
+            onChange={(event) => search(event.target.value)}
+            placeholder={t("search")}
+            aria-label={t("search")}
+            className="h-8 ps-8 pe-8 text-xs [&::-webkit-search-cancel-button]:hidden"
+          />
+          {value && (
+            <button
+              type="button"
+              onClick={() => search("")}
+              aria-label={t("clearSearch")}
+              className="absolute inset-e-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <XIcon className="size-3.5" />
+            </button>
+          )}
+        </div>
+      )}
+
+      <Select
+        value={params.store !== null ? String(params.store) : ALL}
+        onValueChange={(v) =>
+          void setParams({
+            store: v === ALL ? null : Number(v),
+            ...RESET_PAGE,
+          })
+        }
+      >
+        <SelectTrigger aria-label={t("store")} className={`${TRIGGER} w-44`}>
+          <SelectValue>
+            {params.store !== null
+              ? (store?.name ?? t("storeChip", { id: String(params.store) }))
+              : t("allStores")}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL}>{t("allStores")}</SelectItem>
+          {stores.map((item) => (
+            <SelectItem key={item.id} value={String(item.id)}>
+              {item.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      {searchable && (
+        <Select
+          value={params.flag}
+          onValueChange={(v) =>
+            void setParams({
+              flag: FLAG_OPTIONS.find((item) => item === v) ?? null,
+              ...RESET_PAGE,
+            })
+          }
+        >
+          <SelectTrigger aria-label={t("flag")} className={`${TRIGGER} w-40`}>
+            <SelectValue>
+              {params.flag === "all" ? t("allFlags") : tFlags(params.flag)}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            {FLAG_OPTIONS.map((item) => (
+              <SelectItem key={item} value={item}>
+                {item === "all" ? t("allFlags") : tFlags(item)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+
       {/* One country needs no filter */}
       {countries.length > 1 && (
         <Select
@@ -173,14 +275,6 @@ export function ReviewsFilters({
           ))}
         </SelectContent>
       </Select>
-
-      {params.store !== null && (
-        <Chip
-          label={storeName ?? t("storeChip", { id: String(params.store) })}
-          clearLabel={t("clearStore")}
-          onClear={() => void setParams({ store: null, ...RESET_PAGE })}
-        />
-      )}
 
       {params.seller !== null && (
         <Chip

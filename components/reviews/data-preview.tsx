@@ -26,6 +26,7 @@ export default function DataPreview({
   filtered,
   toolbar,
   canHandle,
+  canWarn,
 }: {
   reviews: ReviewRow[];
   meta: Pagination;
@@ -35,6 +36,8 @@ export default function DataPreview({
   toolbar: ReactNode;
   // reports.handle: Hide / Show again
   canHandle: boolean;
+  // users.sanction: Warn reviewer
+  canWarn: boolean;
 }) {
   const t = useTranslations("Reviews");
   const format = useFormatter();
@@ -70,7 +73,14 @@ export default function DataPreview({
       {
         id: "reviewer",
         header: t("table.reviewer"),
-        cell: ({ row }) => row.original.reviewer?.name ?? "—",
+        cell: ({ row }) => (
+          <span className="flex flex-col gap-0.5">
+            {row.original.reviewer?.name ?? "—"}
+            <span className="text-[11px] text-muted-foreground">
+              {t(row.original.deal_id === null ? "unverified" : "verified")}
+            </span>
+          </span>
+        ),
       },
       {
         id: "rating",
@@ -108,6 +118,17 @@ export default function DataPreview({
           return (
             <span className="flex max-w-md flex-col gap-1.5">
               <span className="text-pretty text-foreground">{text ?? "—"}</span>
+              {row.original.signs.length > 0 && (
+                <span className="flex flex-wrap gap-1.5">
+                  {row.original.signs.map((flag) => (
+                    <StatusBadge
+                      key={flag}
+                      status={flag === "no_deal" ? "pending" : "rejected"}
+                      label={t(`flags.${flag}`)}
+                    />
+                  ))}
+                </span>
+              )}
               {reply && (
                 <span className="rounded-md bg-muted px-2 py-1.5 text-[12px] text-pretty text-foreground">
                   <span className="font-semibold">{t("reply")}: </span>
@@ -213,8 +234,27 @@ export default function DataPreview({
         },
       );
     }
+    if (canWarn) {
+      actions.push({
+        label: t("warn.button"),
+        icon: REVIEW_ACTION_ICONS.warn,
+        variant: "destructive",
+        separatorBefore: !canHandle,
+        hidden: (row) => !row.reviewer_user_id,
+        onSelect: (review) => {
+          if (!review.reviewer_user_id) return;
+          setActing({
+            action: "warn",
+            target: {
+              id: review.reviewer_user_id,
+              name: review.reviewer?.name ?? `#${review.id}`,
+            },
+          });
+        },
+      });
+    }
     return actions;
-  }, [canHandle, setParams, t]);
+  }, [canHandle, canWarn, setParams, t]);
 
   return (
     <>
