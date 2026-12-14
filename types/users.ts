@@ -32,7 +32,8 @@ export type User = {
   // ISO codes ("SA", "AE")
   primary_country: string | null;
   browse_country: string | null;
-  city: string | null;
+  // Its name is translated by the API
+  city: { id: number; name: string } | null;
   locale: string | null;
   // ISO 8601
   phone_verified_at: string | null;

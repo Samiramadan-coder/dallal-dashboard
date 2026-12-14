@@ -248,7 +248,7 @@ function Body({
           <Detail label={t("browseCountry")}>
             {displayName("region", user.browse_country)}
           </Detail>
-          <Detail label={t("city")}>{user.city ?? empty}</Detail>
+          <Detail label={t("city")}>{user.city?.name ?? empty}</Detail>
           <Detail label={t("language")}>
             {displayName("language", user.locale)}
           </Detail>

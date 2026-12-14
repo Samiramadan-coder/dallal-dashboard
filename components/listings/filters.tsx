@@ -80,11 +80,14 @@ const TRIGGER = "h-8 bg-card text-xs";
 export function ListingsFilters({
   countries,
   categories,
+  hideSellerType = false,
 }: {
   // The admin's countries
   countries: Country[];
   // Empty when the admin can't read the catalog: the filter hides
   categories: CategoryOption[];
+  // The market page shows individuals only
+  hideSellerType?: boolean;
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Listings.filters");
@@ -214,32 +217,34 @@ export function ListingsFilters({
         </Select>
       )}
 
-      <Select
-        value={params.seller_type ?? ALL}
-        onValueChange={(v) =>
-          void setParams({
-            seller_type:
-              v === ALL ? null : SELLER_TYPES.find((type) => type === v),
-            ...RESET_PAGE,
-          })
-        }
-      >
-        <SelectTrigger aria-label={t("seller")} className={`${TRIGGER} w-36`}>
-          <SelectValue>
-            {params.seller_type
-              ? tListings(`sellerTypes.${params.seller_type}`)
-              : t("allSellers")}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={ALL}>{t("allSellers")}</SelectItem>
-          {SELLER_TYPES.map((type) => (
-            <SelectItem key={type} value={type}>
-              {tListings(`sellerTypes.${type}`)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      {!hideSellerType && (
+        <Select
+          value={params.seller_type ?? ALL}
+          onValueChange={(v) =>
+            void setParams({
+              seller_type:
+                v === ALL ? null : SELLER_TYPES.find((type) => type === v),
+              ...RESET_PAGE,
+            })
+          }
+        >
+          <SelectTrigger aria-label={t("seller")} className={`${TRIGGER} w-36`}>
+            <SelectValue>
+              {params.seller_type
+                ? tListings(`sellerTypes.${params.seller_type}`)
+                : t("allSellers")}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>{t("allSellers")}</SelectItem>
+            {SELLER_TYPES.map((type) => (
+              <SelectItem key={type} value={type}>
+                {tListings(`sellerTypes.${type}`)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
 
       <PriceFilter
         value={{ min: params.price_min, max: params.price_max }}

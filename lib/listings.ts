@@ -2,6 +2,8 @@ import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
+import { getCategories } from "@/lib/categories";
+import { ForbiddenError } from "@/lib/api/errors";
 import { completePagination } from "@/lib/api/pagination";
 import type { Listing, ListingRow, ListingsResponse } from "@/types/listings";
 
@@ -25,6 +27,23 @@ export function withAbsoluteMedia<T extends Pick<Listing, "media">>(
       thumb_url: absolute(item.thumb_url),
     })),
   };
+}
+
+// The category filter and "Change category" need the catalog; without
+// access to it, neither shows
+export async function getCategoryOptions() {
+  try {
+    const categories = await getCategories();
+    return categories.map(({ id, key, name, audience }) => ({
+      id,
+      key,
+      name,
+      audience,
+    }));
+  } catch (error) {
+    if (error instanceof ForbiddenError) return [];
+    throw error;
+  }
 }
 
 // One page of listings, with countries resolved. `query` comes from

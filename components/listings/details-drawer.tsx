@@ -42,6 +42,7 @@ import {
   LISTING_ACTION_ICONS,
   type ListingAction,
 } from "./listing-action-dialog";
+import { USER_ACTION_ICONS } from "@/components/users/user-action-dialog";
 import { useCategory } from "./use-category";
 
 type Target = { id: number; title: string };
@@ -102,6 +103,7 @@ export default function ListingDetailsDrawer({
   onAction,
   onChangeCategory,
   onCheckMaterial,
+  onConvert,
 }: {
   listing: ListingRow;
   // The catalog's categories: type names, and whether "Change category"
@@ -118,6 +120,8 @@ export default function ListingDetailsDrawer({
   onAction: (action: ListingAction, target: Target) => void;
   onChangeCategory: (listing: Current) => void;
   onCheckMaterial: (listing: Current) => void;
+  // Set when the admin may ask the seller to open a store
+  onConvert?: (user: { id: number; name: string }) => void;
 }) {
   const t = useTranslations("Listings");
   const [state, setState] = useState<State>({ status: "loading" });
@@ -235,6 +239,7 @@ export default function ListingDetailsDrawer({
           categories={categories}
           canReview={canReview}
           onCheckMaterial={() => onCheckMaterial(current)}
+          onConvert={onConvert}
         />
       )}
     </DetailsDrawer>
@@ -263,11 +268,13 @@ function Body({
   categories,
   canReview,
   onCheckMaterial,
+  onConvert,
 }: {
   listing: Current;
   categories: CategoryOption[];
   canReview: boolean;
   onCheckMaterial: () => void;
+  onConvert?: (user: { id: number; name: string }) => void;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -322,6 +329,9 @@ function Body({
 
   const country = listing.countryInfo;
   const seller = listing.seller;
+  const user = listing.user;
+  const ConvertIcon = USER_ACTION_ICONS.convert;
+  const tUsers = useTranslations("Users");
 
   return (
     <>
@@ -587,6 +597,17 @@ function Body({
                     <ExternalLinkIcon />
                     {t("openUser")}
                   </Link>
+                </Button>
+              )}
+              {user && onConvert && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onConvert(user)}
+                >
+                  <ConvertIcon />
+                  {tUsers("convert.button")}
                 </Button>
               )}
             </div>

@@ -18,6 +18,9 @@ import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
+import UserActionDialog, {
+  USER_ACTION_ICONS,
+} from "@/components/users/user-action-dialog";
 import ChangeCategoryDialog from "./change-category-dialog";
 import ListingDetailsDrawer, { pauseAction } from "./details-drawer";
 import MaterialDialog from "./material-dialog";
@@ -40,6 +43,7 @@ export default function DataPreview({
   categories,
   canReview,
   canEdit,
+  canConvert = false,
 }: {
   listings: ListingRow[];
   meta: Pagination;
@@ -55,9 +59,12 @@ export default function DataPreview({
   canReview: boolean;
   // listings.edit: pause / resume, change category, remove
   canEdit: boolean;
+  // users.edit, on the market page: ask a seller to open a store
+  canConvert?: boolean;
 }) {
   const t = useTranslations("Listings");
   const tCommon = useTranslations("Common");
+  const tUsers = useTranslations("Users");
 
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<ListingRow>();
@@ -76,6 +83,8 @@ export default function DataPreview({
     listing: ListingRow;
   }>();
   const [editOpen, setEditOpen] = useState(false);
+  // The account being asked to open a store
+  const [converting, setConverting] = useState<{ id: number; name: string }>();
 
   const edit = useCallback(
     (kind: "category" | "material", listing: ListingRow) => {
@@ -295,8 +304,17 @@ export default function DataPreview({
         onSelect: (listing) => setActing({ action: "remove", target: listing }),
       });
     }
+    if (canConvert) {
+      actions.push({
+        label: tUsers("convert.button"),
+        icon: USER_ACTION_ICONS.convert,
+        separatorBefore: true,
+        hidden: (row) => !row.user,
+        onSelect: (listing) => setConverting(listing.user ?? undefined),
+      });
+    }
     return actions;
-  }, [canReview, canEdit, canMove, edit, t, tCommon]);
+  }, [canReview, canEdit, canConvert, canMove, edit, t, tCommon, tUsers]);
 
   return (
     <>
@@ -334,6 +352,7 @@ export default function DataPreview({
           onAction={(action, target) => setActing({ action, target })}
           onChangeCategory={(listing) => edit("category", listing)}
           onCheckMaterial={(listing) => edit("material", listing)}
+          onConvert={canConvert ? setConverting : undefined}
         />
       )}
 
@@ -354,6 +373,14 @@ export default function DataPreview({
           open={editOpen}
           onOpenChange={setEditOpen}
           onDone={() => setVersion((n) => n + 1)}
+        />
+      )}
+
+      {canConvert && (
+        <UserActionDialog
+          action={converting ? "convert" : undefined}
+          user={converting}
+          onOpenChange={(next) => !next && setConverting(undefined)}
         />
       )}
 
