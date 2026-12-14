@@ -2454,5 +2454,91 @@
       "saves": "الحفظ",
       "offers": "العروض"
     }
+  },
+  "SellRequests": {
+    "tabs": {
+      "under_review": "قيد المراجعة",
+      "open": "لدى التجار",
+      "rejected": "مرفوضة",
+      "cancelled": "ملغاة",
+      "expired": "منتهية",
+      "all": "الكل"
+    },
+    "filters": {
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "city": "المدينة",
+      "allCities": "كل المدن",
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "flagged": "المشتبه بها فقط",
+      "sellerChip": "البائع #{id}",
+      "clearSeller": "عرض كل البائعين",
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "table": {
+      "item": "القطعة",
+      "seller": "البائع",
+      "location": "الموقع",
+      "price": "السعر المطلوب",
+      "flags": "مؤشرات",
+      "waiting": "مدة الانتظار",
+      "status": "الحالة",
+      "offers": "العروض",
+      "created": "تاريخ الإرسال"
+    },
+    "flags": {
+      "frequent_seller": "بائع متكرر",
+      "new_piece": "قطعة جديدة"
+    },
+    "estimateValue": "التقدير {value}",
+    "storesReached": "{count, plural, =0 {لم يصل إلى متاجر} one {متجر واحد} two {متجران} few {# متاجر} many {# متجرًا} other {# متجر}}",
+    "sellerRequests": "طلبات هذا البائع",
+    "empty": "لا توجد طلبات بيع هنا",
+    "emptyQueue": "لا توجد طلبات بانتظار المراجعة",
+    "reasonLabel": "السبب (يظهر للبائع)",
+    "reasonHint": "يصل هذا السبب إلى البائع، ويُسجَّل أيضًا في سجل التدقيق.",
+    "approve": {
+      "button": "قبول",
+      "title": "قبول طلب البيع؟",
+      "description": "يُفتح {name} لمتاجر المدينة لمدة 72 ساعة ويُرسل بريد إلى البائع.",
+      "success": "تم قبول طلب البيع"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض طلب البيع؟",
+      "description": "لن يصل {name} إلى أي متجر، ويُبلَّغ البائع بالسبب.",
+      "success": "تم رفض طلب البيع"
+    },
+    "details": {
+      "rejectReason": "سبب الرفض",
+      "flags": "مؤشرات",
+      "flagsHint": "علامات على تاجر يبيع بصفة فرد.",
+      "photos": "الصور",
+      "noPhotos": "لا توجد صور.",
+      "openPhoto": "فتح في تبويب جديد",
+      "photo": "صورة {n}",
+      "item": "القطعة",
+      "category": "الفئة",
+      "type": "النوع",
+      "location": "الموقع",
+      "price": "السعر",
+      "expectedPrice": "السعر المطلوب",
+      "estimate": "التقدير",
+      "seller": "البائع",
+      "account": "الحساب",
+      "accountLevel": "مستوى الحساب",
+      "openUser": "فتح في المستخدمين",
+      "noSeller": "لا يوجد بائع مسجّل.",
+      "activity": "النشاط",
+      "created": "تاريخ الإرسال",
+      "reviewed": "تاريخ المراجعة",
+      "opened": "فُتح للمتاجر",
+      "expires": "ينتهي في",
+      "widened": "تاريخ توسيع النطاق",
+      "storesReached": "المتاجر التي وصلها",
+      "offers": "العروض"
+    }
   }
 }

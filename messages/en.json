@@ -2454,5 +2454,91 @@
       "saves": "Saves",
       "offers": "Offers"
     }
+  },
+  "SellRequests": {
+    "tabs": {
+      "under_review": "Under review",
+      "open": "With stores",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "expired": "Expired",
+      "all": "All"
+    },
+    "filters": {
+      "country": "Country",
+      "allCountries": "All countries",
+      "city": "City",
+      "allCities": "All cities",
+      "category": "Category",
+      "allCategories": "All categories",
+      "flagged": "Flagged only",
+      "sellerChip": "Seller #{id}",
+      "clearSeller": "Show all sellers",
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "table": {
+      "item": "Item",
+      "seller": "Seller",
+      "location": "Location",
+      "price": "Asking price",
+      "flags": "Flags",
+      "waiting": "Waiting",
+      "status": "Status",
+      "offers": "Offers",
+      "created": "Sent"
+    },
+    "flags": {
+      "frequent_seller": "Frequent seller",
+      "new_piece": "New piece"
+    },
+    "estimateValue": "Estimate {value}",
+    "storesReached": "{count, plural, =0 {No stores yet} one {# store} other {# stores}}",
+    "sellerRequests": "Seller's requests",
+    "empty": "No sell requests here",
+    "emptyQueue": "Nothing waiting for review",
+    "reasonLabel": "Reason (shown to the seller)",
+    "reasonHint": "The seller receives this. It's also written to the audit log.",
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this sell request?",
+      "description": "{name} opens to the city's stores for 72 hours and the seller is emailed.",
+      "success": "Sell request approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this sell request?",
+      "description": "{name} won't reach any store. The seller is told your reason.",
+      "success": "Sell request rejected"
+    },
+    "details": {
+      "rejectReason": "Rejection reason",
+      "flags": "Flags",
+      "flagsHint": "Signs of a merchant selling as an individual.",
+      "photos": "Photos",
+      "noPhotos": "No photos.",
+      "openPhoto": "Open in a new tab",
+      "photo": "Photo {n}",
+      "item": "Item",
+      "category": "Category",
+      "type": "Type",
+      "location": "Location",
+      "price": "Price",
+      "expectedPrice": "Seller asks",
+      "estimate": "Estimate",
+      "seller": "Seller",
+      "account": "Account",
+      "accountLevel": "Account level",
+      "openUser": "Open in Users",
+      "noSeller": "No seller on record.",
+      "activity": "Activity",
+      "created": "Sent",
+      "reviewed": "Reviewed",
+      "opened": "Opened to stores",
+      "expires": "Expires",
+      "widened": "Widened",
+      "storesReached": "Stores reached",
+      "offers": "Offers"
+    }
   }
 }
