@@ -453,7 +453,7 @@
       },
       "reports": {
         "title": "Reports",
-        "subtitle": "Reports on the same listing, user, message or store are grouped into one case. High priority comes first."
+        "subtitle": "Reports on listings, users and messages. The oldest come first."
       },
       "support": {
         "title": "Support",
@@ -2619,6 +2619,126 @@
       "success": "Reviewer warned",
       "reasonLabel": "Reason (shown to the reviewer)",
       "reasonHint": "The reviewer reads this. It's also written to the audit log."
+    }
+  },
+  "Reports": {
+    "tabs": {
+      "open": "New",
+      "in_review": "In review",
+      "confirmed": "Confirmed",
+      "dismissed": "Dismissed",
+      "all": "All"
+    },
+    "filters": {
+      "targetType": "Reported item",
+      "allTargetTypes": "All types",
+      "reason": "Reason",
+      "allReasons": "All reasons",
+      "country": "Country",
+      "allCountries": "All countries",
+      "mine": "Assigned to me",
+      "accountChip": "Account #{id}",
+      "clearAccount": "Show all accounts",
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "targets": {
+      "listing": "Listing",
+      "user": "User",
+      "message": "Message"
+    },
+    "reasons": {
+      "fake_stolen": "Fake or stolen",
+      "wrong_karat_weight": "Wrong karat or weight",
+      "prohibited_item": "Prohibited item",
+      "scam_price": "Scam or suspicious price",
+      "already_sold": "Already sold",
+      "other": "Other"
+    },
+    "violations": {
+      "stolen": "Stolen item",
+      "counterfeit": "Counterfeit",
+      "plated_as_gold": "Plated sold as gold",
+      "forged_karat_weight": "Forged karat or weight",
+      "conflict_diamonds": "Conflict diamonds",
+      "fake_watch": "Fake watch",
+      "other": "Other"
+    },
+    "table": {
+      "target": "Reported",
+      "account": "Account answerable",
+      "reason": "Reason",
+      "country": "Country",
+      "reporter": "Reporter",
+      "status": "Status",
+      "assigned": "Assigned to",
+      "waiting": "Waiting",
+      "received": "Received",
+      "resolved": "Resolved"
+    },
+    "confirmedCount": "{count, plural, =0 {No confirmed reports} one {# confirmed report} other {# confirmed reports}}",
+    "removed": "Removed",
+    "unassigned": "Unassigned",
+    "accountReports": "Reports on this account",
+    "empty": "No reports here",
+    "emptyQueue": "No reports waiting",
+    "assign": {
+      "button": "Assign",
+      "buttonMine": "Assign to me",
+      "title": "Assign this report",
+      "description": "The report moves to In review.",
+      "admin": "Admin",
+      "me": "Me",
+      "success": "Report assigned"
+    },
+    "resolve": {
+      "button": "Resolve",
+      "title": "Resolve this report",
+      "description": "About the account of {name}. The reporter and the account are emailed. This can't be undone.",
+      "outcome": "Outcome",
+      "confirmed": "Confirm",
+      "dismissed": "Dismiss",
+      "violation": "Violation",
+      "noViolation": "No specific violation",
+      "removeListing": "Remove the listing",
+      "noteLabel": "Note (the sanctioned account reads it)",
+      "noteLabelDismiss": "Note",
+      "notePlaceholder": "What did you find?",
+      "noteHint": "Sent to the account and written to the audit log.",
+      "noteHintDismiss": "Written to the audit log.",
+      "preview": {
+        "ban": "Confirming bans the account at once.",
+        "warning": "This is the 3rd confirmed report: the account gets a warning.",
+        "suspension": "5 or more confirmed reports: the account is suspended for 30 days.",
+        "none": "The report counts against the account. No sanction yet.",
+        "alreadyBanned": "The account is already banned."
+      },
+      "success": "Report resolved"
+    },
+    "details": {
+      "target": "Reported",
+      "sender": "Sender",
+      "store": "Store",
+      "listingRemoved": "The listing was removed.",
+      "report": "Report",
+      "reporter": "Reporter",
+      "received": "Received",
+      "country": "Country",
+      "photos": "Photos",
+      "noPhotos": "No photos.",
+      "openPhoto": "Open in a new tab",
+      "photo": "Photo {n}",
+      "account": "Account answerable",
+      "openUser": "Open in Users",
+      "noAccount": "No account on record.",
+      "handling": "Handling",
+      "assignedTo": "Assigned to",
+      "assignedAt": "Assigned",
+      "resolvedBy": "Resolved by",
+      "resolvedAt": "Resolved",
+      "violation": "Violation",
+      "sanction": "Sanction",
+      "note": "Note"
     }
   }
 }

@@ -1,4 +1,5 @@
 import type { Country } from "./countries";
+import type { Report } from "./reports";
 import type { Listing } from "./listings";
 import type { Review } from "./reviews";
 import type { ApiResponse, PartialPagination } from "./shared";
@@ -180,18 +181,19 @@ export type StoreReview = Pick<
   "id" | "reviewer" | "rating" | "text" | "reply" | "created_at" | "hidden"
 >;
 
-// One row of GET /api/v1/admin/reports
-export type StoreReport = {
-  id: number;
-  target: { type: string; type_label: string; title?: string | null };
-  store: { id: number } | null;
-  reporter: { id: number; name: string } | null;
-  reason_label: string;
-  text: string | null;
-  status: string;
-  status_label: string;
-  created_at: string;
-};
+// One row of GET /api/v1/admin/reports, as the drawer shows it
+export type StoreReport = Pick<
+  Report,
+  | "id"
+  | "target"
+  | "store"
+  | "reporter"
+  | "reason_label"
+  | "text"
+  | "status"
+  | "status_label"
+  | "created_at"
+>;
 
 // A page of rows and how many there are in all
 export type StoreRecords<T> = { data: T[]; total: number };

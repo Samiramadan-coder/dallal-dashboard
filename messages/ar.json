@@ -453,7 +453,7 @@
       },
       "reports": {
         "title": "البلاغات",
-        "subtitle": "تُجمَّع البلاغات على الإعلان أو المستخدم أو الرسالة أو المتجر نفسه في حالة واحدة. تأتي الأولوية العالية أولاً."
+        "subtitle": "البلاغات على الإعلانات والمستخدمين والرسائل. الأقدم أولاً."
       },
       "support": {
         "title": "الدعم",
@@ -2619,6 +2619,126 @@
       "success": "تم تحذير صاحب التقييم",
       "reasonLabel": "السبب (يظهر لصاحب التقييم)",
       "reasonHint": "يقرأ صاحب التقييم هذا السبب، ويُسجَّل أيضًا في سجل التدقيق."
+    }
+  },
+  "Reports": {
+    "tabs": {
+      "open": "جديدة",
+      "in_review": "قيد المراجعة",
+      "confirmed": "مؤكدة",
+      "dismissed": "مرفوضة",
+      "all": "الكل"
+    },
+    "filters": {
+      "targetType": "المُبلَّغ عنه",
+      "allTargetTypes": "كل الأنواع",
+      "reason": "السبب",
+      "allReasons": "كل الأسباب",
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "mine": "المسندة إليّ",
+      "accountChip": "الحساب رقم {id}",
+      "clearAccount": "عرض كل الحسابات",
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "targets": {
+      "listing": "إعلان",
+      "user": "مستخدم",
+      "message": "رسالة"
+    },
+    "reasons": {
+      "fake_stolen": "مزيف أو مسروق",
+      "wrong_karat_weight": "عيار أو وزن غير صحيح",
+      "prohibited_item": "سلعة ممنوعة",
+      "scam_price": "احتيال أو سعر مريب",
+      "already_sold": "تم بيعه بالفعل",
+      "other": "أخرى"
+    },
+    "violations": {
+      "stolen": "سلعة مسروقة",
+      "counterfeit": "تقليد",
+      "plated_as_gold": "مطلي يُباع كذهب",
+      "forged_karat_weight": "تزوير العيار أو الوزن",
+      "conflict_diamonds": "ألماس الصراعات",
+      "fake_watch": "ساعة مقلدة",
+      "other": "أخرى"
+    },
+    "table": {
+      "target": "المُبلَّغ عنه",
+      "account": "الحساب المسؤول",
+      "reason": "السبب",
+      "country": "الدولة",
+      "reporter": "المُبلِّغ",
+      "status": "الحالة",
+      "assigned": "مسند إلى",
+      "waiting": "مدة الانتظار",
+      "received": "تاريخ الاستلام",
+      "resolved": "تاريخ الإغلاق"
+    },
+    "confirmedCount": "{count, plural, =0 {لا بلاغات مؤكدة} one {بلاغ مؤكد واحد} two {بلاغان مؤكدان} few {# بلاغات مؤكدة} many {# بلاغًا مؤكدًا} other {# بلاغ مؤكد}}",
+    "removed": "محذوف",
+    "unassigned": "غير مسند",
+    "accountReports": "بلاغات هذا الحساب",
+    "empty": "لا توجد بلاغات هنا",
+    "emptyQueue": "لا توجد بلاغات في الانتظار",
+    "assign": {
+      "button": "إسناد",
+      "buttonMine": "إسناد إليّ",
+      "title": "إسناد هذا البلاغ",
+      "description": "ينتقل البلاغ إلى قيد المراجعة.",
+      "admin": "المشرف",
+      "me": "أنا",
+      "success": "تم إسناد البلاغ"
+    },
+    "resolve": {
+      "button": "إغلاق البلاغ",
+      "title": "إغلاق هذا البلاغ",
+      "description": "بخصوص حساب {name}. يُرسَل بريد إلى المُبلِّغ وإلى صاحب الحساب. لا يمكن التراجع.",
+      "outcome": "النتيجة",
+      "confirmed": "تأكيد",
+      "dismissed": "رفض",
+      "violation": "المخالفة",
+      "noViolation": "بدون مخالفة محددة",
+      "removeListing": "حذف الإعلان",
+      "noteLabel": "ملاحظة (يقرؤها الحساب المعاقَب)",
+      "noteLabelDismiss": "ملاحظة",
+      "notePlaceholder": "ما الذي وجدته؟",
+      "noteHint": "تُرسَل إلى صاحب الحساب وتُسجَّل في سجل التدقيق.",
+      "noteHintDismiss": "تُسجَّل في سجل التدقيق.",
+      "preview": {
+        "ban": "التأكيد يحظر الحساب فورًا.",
+        "warning": "هذا ثالث بلاغ مؤكد: يتلقى الحساب إنذارًا.",
+        "suspension": "5 بلاغات مؤكدة أو أكثر: يُوقَف الحساب 30 يومًا.",
+        "none": "يُحتسَب البلاغ على الحساب، دون عقوبة بعد.",
+        "alreadyBanned": "الحساب محظور بالفعل."
+      },
+      "success": "تم إغلاق البلاغ"
+    },
+    "details": {
+      "target": "المُبلَّغ عنه",
+      "sender": "المرسل",
+      "store": "المتجر",
+      "listingRemoved": "تم حذف الإعلان.",
+      "report": "البلاغ",
+      "reporter": "المُبلِّغ",
+      "received": "تاريخ الاستلام",
+      "country": "الدولة",
+      "photos": "الصور",
+      "noPhotos": "لا توجد صور.",
+      "openPhoto": "فتح في تبويب جديد",
+      "photo": "صورة {n}",
+      "account": "الحساب المسؤول",
+      "openUser": "فتح في المستخدمين",
+      "noAccount": "لا يوجد حساب مسجَّل.",
+      "handling": "المعالجة",
+      "assignedTo": "مسند إلى",
+      "assignedAt": "تاريخ الإسناد",
+      "resolvedBy": "أغلقه",
+      "resolvedAt": "تاريخ الإغلاق",
+      "violation": "المخالفة",
+      "sanction": "العقوبة",
+      "note": "ملاحظة"
     }
   }
 }
