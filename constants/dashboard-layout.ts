@@ -61,8 +61,8 @@ const link = (
 // requirePage closes the page too. Only the landing pages (Overview,
 // Analytics) are open to every admin. Pages the API has no section for yet
 // use the closest one: sell requests, market and deals → listings,
-// conversations → support, reviews → users, boosts → subscriptions,
-// CMS → catalog
+// conversations → support, boosts → subscriptions, CMS → catalog. The API
+// files reviews under reports
 export const navigation = (): DashboardNavigationItem[] => [
   section("main"),
   link("overview", "/", LayoutDashboard),
@@ -83,7 +83,7 @@ export const navigation = (): DashboardNavigationItem[] => [
   link("conversations", "/conversations", MessagesSquare, {
     permission: "support.view",
   }),
-  link("reviews", "/reviews", Star, { permission: "users.view" }),
+  link("reviews", "/reviews", Star, { permission: "reports.view" }),
 
   section("people"),
   link("users", "/users", Users, { permission: "users.view" }),

@@ -114,6 +114,15 @@ export function Reviews({ storeId }: { storeId: number }) {
       empty={t("noReviews")}
       storeId={storeId}
       load={getStoreReviews}
+      action={
+        <Link
+          href={`/reviews?store=${storeId}&visibility=all`}
+          className="flex items-center gap-1 self-start text-[11px] text-secondary underline-offset-2 hover:underline"
+        >
+          <ExternalLinkIcon aria-hidden className="size-3" />
+          {t("allReviews")}
+        </Link>
+      }
     >
       {(review) => (
         <li key={review.id} className={ROW}>
@@ -203,6 +212,7 @@ function LoadedSection<T>({
   empty,
   storeId,
   load,
+  action,
   children,
 }: {
   title: string;
@@ -211,6 +221,8 @@ function LoadedSection<T>({
   // A Server Action: stable between renders
   load: (id: number) => Promise<ActionResult<StoreRecords<T>>>;
   children: (row: T) => ReactNode;
+  // Under the list, once it has rows
+  action?: ReactNode;
 }) {
   const t = useTranslations("Stores.details");
   // null: loading
@@ -266,6 +278,7 @@ function LoadedSection<T>({
               })}
             </Empty>
           )}
+          {action}
         </>
       )}
     </Section>

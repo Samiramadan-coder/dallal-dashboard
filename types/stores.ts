@@ -1,5 +1,6 @@
 import type { Country } from "./countries";
 import type { Listing } from "./listings";
+import type { Review } from "./reviews";
 import type { ApiResponse, PartialPagination } from "./shared";
 import type { Money, PlanLimits } from "./subscriptions";
 
@@ -173,16 +174,11 @@ export type StoreAuditEntry = {
   created_at: string;
 };
 
-// One row of GET /api/v1/admin/reviews?store_id=
-export type StoreReview = {
-  id: number;
-  reviewer: { name: string } | null;
-  rating: number;
-  text: string | null;
-  reply: { text: string; at: string } | null;
-  created_at: string;
-  hidden: boolean;
-};
+// One row of GET /api/v1/admin/reviews?store_id=, as the drawer shows it
+export type StoreReview = Pick<
+  Review,
+  "id" | "reviewer" | "rating" | "text" | "reply" | "created_at" | "hidden"
+>;
 
 // One row of GET /api/v1/admin/reports
 export type StoreReport = {

@@ -2280,7 +2280,8 @@
       "loading": "جارٍ التحميل",
       "loadFailed": "تعذّر التحميل.",
       "retry": "إعادة المحاولة",
-      "showing": "المعروض {shown} من {total}"
+      "showing": "المعروض {shown} من {total}",
+      "allReviews": "عرض كل التقييمات"
     },
     "edit": {
       "button": "تعديل البيانات",
@@ -2539,6 +2540,56 @@
       "widened": "تاريخ توسيع النطاق",
       "storesReached": "المتاجر التي وصلها",
       "offers": "العروض"
+    }
+  },
+  "Reviews": {
+    "tabs": {
+      "visible": "ظاهر",
+      "hidden": "مخفي",
+      "all": "الكل"
+    },
+    "filters": {
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "rating": "التقييم",
+      "allRatings": "كل التقييمات",
+      "maxRating": "{rating} نجوم أو أقل",
+      "storeChip": "المتجر #{id}",
+      "clearStore": "عرض كل المتاجر",
+      "sellerChip": "البائع #{id}",
+      "clearSeller": "عرض كل البائعين",
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "table": {
+      "subject": "المتجر / البائع",
+      "reviewer": "صاحب التقييم",
+      "rating": "التقييم",
+      "review": "نص التقييم",
+      "country": "الدولة",
+      "date": "التاريخ",
+      "status": "الحالة"
+    },
+    "axes": {
+      "accuracy": "الدقة",
+      "response": "سرعة الرد",
+      "fair_price": "عدالة السعر"
+    },
+    "reply": "رد المتجر",
+    "storeReviews": "تقييمات المتجر",
+    "sellerReviews": "تقييمات البائع",
+    "empty": "لا توجد تقييمات هنا",
+    "hide": {
+      "button": "إخفاء",
+      "title": "إخفاء هذا التقييم؟",
+      "description": "يُزال تقييم {name} من صفحة المتجر ولا يُحتسب في تقييمه.",
+      "success": "تم إخفاء التقييم"
+    },
+    "unhide": {
+      "button": "إظهار مجددًا",
+      "title": "إظهار هذا التقييم مجددًا؟",
+      "description": "يعود تقييم {name} إلى صفحة المتجر ويُحتسب في تقييمه.",
+      "success": "تم إظهار التقييم"
     }
   }
 }

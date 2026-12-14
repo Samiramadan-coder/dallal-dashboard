@@ -2280,7 +2280,8 @@
       "loading": "Loading",
       "loadFailed": "Couldn’t load this.",
       "retry": "Try again",
-      "showing": "Showing {shown} of {total}"
+      "showing": "Showing {shown} of {total}",
+      "allReviews": "View all reviews"
     },
     "edit": {
       "button": "Edit info",
@@ -2539,6 +2540,56 @@
       "widened": "Widened",
       "storesReached": "Stores reached",
       "offers": "Offers"
+    }
+  },
+  "Reviews": {
+    "tabs": {
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "all": "All"
+    },
+    "filters": {
+      "country": "Country",
+      "allCountries": "All countries",
+      "rating": "Rating",
+      "allRatings": "All ratings",
+      "maxRating": "{rating} stars or less",
+      "storeChip": "Store #{id}",
+      "clearStore": "Show all stores",
+      "sellerChip": "Seller #{id}",
+      "clearSeller": "Show all sellers",
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "table": {
+      "subject": "Store / seller",
+      "reviewer": "Reviewer",
+      "rating": "Rating",
+      "review": "Review",
+      "country": "Country",
+      "date": "Date",
+      "status": "Status"
+    },
+    "axes": {
+      "accuracy": "Accuracy",
+      "response": "Response",
+      "fair_price": "Fair price"
+    },
+    "reply": "Store reply",
+    "storeReviews": "Store's reviews",
+    "sellerReviews": "Seller's reviews",
+    "empty": "No reviews here",
+    "hide": {
+      "button": "Hide",
+      "title": "Hide this review?",
+      "description": "The review by {name} leaves the store page and its rating.",
+      "success": "Review hidden"
+    },
+    "unhide": {
+      "button": "Show again",
+      "title": "Show this review again?",
+      "description": "The review by {name} returns to the store page and its rating.",
+      "success": "Review shown again"
     }
   }
 }
