@@ -2,8 +2,8 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { EyeIcon, StoreIcon } from "lucide-react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { EyeIcon, PencilIcon, StarIcon, StoreIcon } from "lucide-react";
+import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import type { Locale, Pagination } from "@/types/shared";
 import type { StoreRow } from "@/types/stores";
@@ -28,6 +28,7 @@ export default function DataPreview({
   canSuspend,
   canEdit,
   canExtendTrial,
+  canViewReports,
 }: {
   stores: StoreRow[];
   meta: Pagination;
@@ -39,13 +40,17 @@ export default function DataPreview({
   planNames: Record<string, Record<Locale, string>>;
   // stores.suspend: Suspend / Unsuspend
   canSuspend: boolean;
-  // stores.edit: approve / reject branches, unavailable / available
+  // stores.edit: public info, approve / reject branches, unavailable /
+  // available
   canEdit: boolean;
   // subscriptions.edit: extend a free trial
   canExtendTrial: boolean;
+  // reports.view: the drawer's reviews and reports
+  canViewReports: boolean;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
+  const now = useNow();
   const t = useTranslations("Stores");
   const tCommon = useTranslations("Common");
 
@@ -54,6 +59,8 @@ export default function DataPreview({
   const [drawerOpen, setDrawerOpen] = useState(false);
   // Bumped on every open and after an action: the drawer loads again
   const [opened, setOpened] = useState(0);
+  // The row menu's "Edit info": the drawer opens with the dialog up
+  const [editing, setEditing] = useState(false);
 
   const [acting, setActing] = useState<{
     action: StoreAction;
@@ -61,6 +68,7 @@ export default function DataPreview({
   }>();
 
   const open = (store: StoreRow) => {
+    setEditing(false);
     setViewing(store);
     setOpened((n) => n + 1);
     setDrawerOpen(true);
@@ -96,6 +104,14 @@ export default function DataPreview({
         ),
       },
       {
+        id: "city",
+        header: t("table.city"),
+        cell: ({ row }) =>
+          row.original.city?.name ?? (
+            <span className="text-muted-foreground">—</span>
+          ),
+      },
+      {
         id: "plan",
         header: t("table.plan"),
         cell: ({ row }) =>
@@ -103,7 +119,10 @@ export default function DataPreview({
             <span className="flex flex-col items-start gap-1">
               {planNames[row.original.plan]?.[locale] ?? row.original.plan}
               {row.original.plan_status && (
-                <StatusBadge status={row.original.plan_status} />
+                <StatusBadge
+                  status={row.original.plan_status}
+                  label={row.original.plan_status_label ?? undefined}
+                />
               )}
             </span>
           ) : (
@@ -119,6 +138,50 @@ export default function DataPreview({
             label={row.original.status_label}
           />
         ),
+      },
+      {
+        id: "listings",
+        header: t("table.listings"),
+        cell: ({ row }) => (
+          <span className="tabular-nums">
+            {format.number(row.original.listings_count)}
+          </span>
+        ),
+      },
+      {
+        id: "rating",
+        header: t("table.rating"),
+        cell: ({ row }) => {
+          const { rating } = row.original;
+          const average =
+            typeof rating === "number" ? rating : (rating?.average ?? null);
+          return average === null ? (
+            <span className="text-muted-foreground">—</span>
+          ) : (
+            <span className="flex items-center gap-1 tabular-nums">
+              <StarIcon
+                aria-hidden
+                className="size-3.5 fill-primary text-primary"
+              />
+              {format.number(average, { maximumFractionDigits: 1 })}
+            </span>
+          );
+        },
+      },
+      {
+        id: "licence",
+        header: t("table.licence"),
+        cell: ({ row }) => {
+          const expires = row.original.licence_expires_at;
+          return (
+            <span className="flex flex-col items-start gap-1">
+              <DateCell value={expires} />
+              {expires && new Date(expires) < now && (
+                <StatusBadge status="rejected" label={t("details.expired")} />
+              )}
+            </span>
+          );
+        },
       },
       {
         id: "branches",
@@ -150,7 +213,7 @@ export default function DataPreview({
         cell: ({ row }) => <DateCell value={row.original.created_at} />,
       },
     ],
-    [t, format, planNames, locale],
+    [t, format, planNames, locale, now],
   );
 
   const rowActions = useMemo<DataTableRowAction<StoreRow>[]>(() => {
@@ -159,6 +222,7 @@ export default function DataPreview({
         label: tCommon("drawer.open"),
         icon: EyeIcon,
         onSelect: (store) => {
+          setEditing(false);
           setViewing(store);
           setOpened((n) => n + 1);
           setDrawerOpen(true);
@@ -166,6 +230,16 @@ export default function DataPreview({
       },
     ];
     if (canEdit) {
+      actions.push({
+        label: t("edit.button"),
+        icon: PencilIcon,
+        onSelect: (store) => {
+          setEditing(true);
+          setViewing(store);
+          setOpened((n) => n + 1);
+          setDrawerOpen(true);
+        },
+      });
       for (const action of ["unavailable", "available"] as const) {
         actions.push({
           label: t(`${action}.button`),
@@ -229,6 +303,8 @@ export default function DataPreview({
           canSuspend={canSuspend}
           canEdit={canEdit}
           canExtendTrial={canExtendTrial}
+          canViewReports={canViewReports}
+          startEditing={editing}
           onAction={(action, target) => setActing({ action, target })}
         />
       )}
@@ -238,7 +314,10 @@ export default function DataPreview({
         target={acting?.target}
         onOpenChange={(next) => !next && setActing(undefined)}
         // Reload the drawer so it shows the new status
-        onDone={() => setOpened((n) => n + 1)}
+        onDone={() => {
+          setEditing(false);
+          setOpened((n) => n + 1);
+        }}
       />
     </>
   );

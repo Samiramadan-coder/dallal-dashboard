@@ -5,7 +5,13 @@ import { updateTag } from "next/cache";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { ApiResponse } from "@/types/shared";
-import type { StoreDetail } from "@/types/stores";
+import type {
+  StoreDetail,
+  StoreRecords,
+  StoreReport,
+  StoreReview,
+  StoreUpdate,
+} from "@/types/stores";
 
 type Result = Promise<ActionResult<{ message?: string }>>;
 
@@ -20,13 +26,49 @@ export async function getStore(id: number): Promise<ActionResult<StoreDetail>> {
   });
 }
 
-async function post(
+type Page<T> = ApiResponse<{ data: T[]; meta?: { total?: number } }>;
+
+// The first page of the store's reviews. reports.view
+export async function getStoreReviews(
+  id: number,
+): Promise<ActionResult<StoreRecords<StoreReview>>> {
+  return runAction(async () => {
+    const response = await api.get<Page<StoreReview>>("/api/v1/admin/reviews", {
+      query: { store_id: id },
+    });
+    const { data, meta } = response.data;
+    return { data, total: meta?.total ?? data.length };
+  });
+}
+
+// Reports against the store, in every status. reports.view. Apidog lists no
+// store_id filter, so rows of other stores are dropped here too
+export async function getStoreReports(
+  id: number,
+): Promise<ActionResult<StoreRecords<StoreReport>>> {
+  return runAction(async () => {
+    const response = await api.get<Page<StoreReport>>("/api/v1/admin/reports", {
+      query: { store_id: id, status: "all" },
+    });
+    const { data, meta } = response.data;
+    const own = data.filter((report) => report.store?.id === id);
+    // The API's total only counts if it filtered for us
+    const filtered = own.length === data.length;
+    return {
+      data: own,
+      total: filtered ? (meta?.total ?? own.length) : own.length,
+    };
+  });
+}
+
+async function send(
+  method: "post" | "put",
   path: string,
   body: object = {},
   tags: string[] = [],
 ): Result {
   return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
+    const response = await api[method]<ApiResponse<unknown>>(
       `/api/v1/admin/${path}`,
       body,
     );
@@ -37,6 +79,19 @@ async function post(
 
     return { message: response.message ?? undefined };
   });
+}
+
+function post(path: string, body?: object, tags?: string[]): Result {
+  return send("post", path, body, tags);
+}
+
+// Edits the public info. Audited with before / after. stores.edit
+export async function updateStore(
+  id: number,
+  changes: StoreUpdate,
+  reason: string,
+) {
+  return send("put", `stores/${id}`, { ...changes, reason });
 }
 
 // The store shows "Suspended" and is hidden until unsuspended. The reason

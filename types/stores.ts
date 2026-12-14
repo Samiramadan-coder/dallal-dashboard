@@ -1,9 +1,9 @@
 import type { Country } from "./countries";
+import type { Listing } from "./listings";
 import type { ApiResponse, PartialPagination } from "./shared";
 import type { Money, PlanLimits } from "./subscriptions";
 
-// Shapes of the admin Stores module, as the API answers them (no example is
-// saved in Apidog yet)
+// Shapes of the admin Stores module, as Apidog documents them
 
 // "active", "suspended", "unavailable", "closed"; a string so a new one
 // still renders
@@ -17,6 +17,7 @@ export type Store = {
   slug: string;
   // ISO code ("AE")
   country: string;
+  city: { id: number; name: string } | null;
   owner: { id: number; name: string } | null;
   status: StoreStatus;
   // Translated by the API: "Open", "مفتوح"
@@ -24,9 +25,15 @@ export type Store = {
   // Plan key ("gold") and the subscription's status ("trialing")
   plan: string | null;
   plan_status: string | null;
+  plan_status_label?: string | null;
   // Branches waiting for approval
   pending_branches: number;
+  listings_count: number;
   followers_count: number;
+  // YYYY-MM-DD
+  licence_expires_at: string | null;
+  // Not in the Apidog example: read it either way it could come
+  rating?: number | { average: number | null; count: number } | null;
   // ISO 8601
   created_at: string;
 };
@@ -103,6 +110,9 @@ export type StoreDetail = {
   founded_year: number | null;
   joined_at: string;
   description: string | null;
+  specialities: string[] | null;
+  brands: string[] | null;
+  delivers_in_country: boolean;
   trust: {
     response_rate: number | null;
     response_time_avg_minutes: number | null;
@@ -127,9 +137,77 @@ export type StoreDetail = {
   branches: StoreBranch[];
   // Every branch, pending and rejected too
   all_branches: StoreBranch[];
+  team: StoreTeamMember[];
+  // The newest 10
+  latest_listings: Listing[];
+  // The store, its subscription and its branches, newest first (50)
+  audit: StoreAuditEntry[];
   gold_prices?: {
     karat: string;
     label: string;
     total_per_gram: Money | null;
   }[];
 };
+
+// As the store's own team list (/v1/my/stores/{id}/team) sends it; the admin
+// example has no members yet
+export type StoreTeamMember = {
+  id: number;
+  user: { id: number; name: string } | null;
+  role: string;
+  role_label?: string;
+  display_name?: string;
+  // "invited", "active"
+  status?: string;
+};
+
+export type StoreAuditEntry = {
+  id: number;
+  // "store.updated", "subscription.trial_extended", …
+  action: string;
+  admin: { id: number; name: string } | null;
+  reason: string | null;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  // ISO 8601
+  created_at: string;
+};
+
+// One row of GET /api/v1/admin/reviews?store_id=
+export type StoreReview = {
+  id: number;
+  reviewer: { name: string } | null;
+  rating: number;
+  text: string | null;
+  reply: { text: string; at: string } | null;
+  created_at: string;
+  hidden: boolean;
+};
+
+// One row of GET /api/v1/admin/reports
+export type StoreReport = {
+  id: number;
+  target: { type: string; type_label: string; title?: string | null };
+  store: { id: number } | null;
+  reporter: { id: number; name: string } | null;
+  reason_label: string;
+  text: string | null;
+  status: string;
+  status_label: string;
+  created_at: string;
+};
+
+// A page of rows and how many there are in all
+export type StoreRecords<T> = { data: T[]; total: number };
+
+// PUT /api/v1/admin/stores/{id}: only what changes, plus the reason. "about"
+// and "policies" also exist, but need both languages, which the detail
+// doesn't send
+export type StoreUpdate = Partial<{
+  name: { ar: string; en: string };
+  description: string | null;
+  founded_year: number | null;
+  specialities: string[];
+  brands: string[];
+  delivers_in_country: boolean;
+}>;

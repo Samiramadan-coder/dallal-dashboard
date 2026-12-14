@@ -52,6 +52,7 @@ export default async function Page({
       canSuspend={can.suspend}
       canEdit={can.edit}
       canExtendTrial={hasPermission(admin.permissions, "subscriptions.edit")}
+      canViewReports={hasPermission(admin.permissions, "reports.view")}
     />
   );
 }

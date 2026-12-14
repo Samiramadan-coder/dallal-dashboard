@@ -12,7 +12,6 @@ import type {
   CountryMove,
   MerchantFlags,
   User,
-  UserAuditEntry,
   UserDetail,
   UserRow,
   UserVerification,
@@ -24,7 +23,7 @@ import DetailsDrawer, {
   DrawerSection as Section,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
-import { useAuditLabels } from "@/components/audit-log/use-audit-labels";
+import AuditTimeline from "@/components/audit-log/timeline";
 import { useVerificationLabels } from "@/components/verifications/use-verification-labels";
 import { USER_ACTION_ICONS } from "./user-action-dialog";
 import { canConvert, sanctionsFor, type UserAction } from "./sanctions";
@@ -324,13 +323,13 @@ function Body({
         {sanctions.length === 0 ? (
           <p className="text-xs text-muted-foreground">{t("noSanctions")}</p>
         ) : (
-          <Timeline entries={sanctions} />
+          <AuditTimeline entries={sanctions} />
         )}
       </Section>
 
       {activity.length > 0 && (
         <Section title={t("activity")}>
-          <Timeline entries={activity} />
+          <AuditTimeline entries={activity} />
         </Section>
       )}
     </>
@@ -478,69 +477,5 @@ function SellingActivity({ flags }: { flags: MerchantFlags }) {
         </p>
       )}
     </Section>
-  );
-}
-
-// Newest first: what was done, by whom, when, why and the status change
-function Timeline({ entries }: { entries: UserAuditEntry[] }) {
-  const format = useFormatter();
-  const t = useTranslations("Users.details");
-  const { actionLabel } = useAuditLabels();
-
-  return (
-    <ol className="flex flex-col gap-3">
-      {entries.map((entry) => {
-        const changed =
-          entry.before &&
-          entry.after &&
-          entry.before.status !== entry.after.status;
-        return (
-          <li
-            key={entry.id}
-            className="flex flex-col gap-1.5 rounded-lg border border-border px-3 py-2.5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-foreground">
-                {actionLabel(entry.action)}
-              </span>
-              <span className="text-[11px] text-muted-foreground tabular-nums">
-                {format.dateTime(new Date(entry.at), MOMENT)}
-              </span>
-            </div>
-
-            {changed && (
-              <span className="flex items-center gap-1.5">
-                <StatusBadge status={entry.before!.status} />
-                <ArrowRightIcon
-                  aria-hidden
-                  className="size-3 text-muted-foreground rtl:rotate-180"
-                />
-                <StatusBadge status={entry.after!.status} />
-                {entry.after!.suspended_until && (
-                  <span className="text-[11px] text-muted-foreground">
-                    {t("untilDate", {
-                      date: format.dateTime(
-                        new Date(entry.after!.suspended_until),
-                        DATE,
-                      ),
-                    })}
-                  </span>
-                )}
-              </span>
-            )}
-
-            {entry.reason && (
-              <p className="text-[13px] leading-relaxed text-pretty text-foreground">
-                {entry.reason}
-              </p>
-            )}
-
-            <span className="text-[11px] text-muted-foreground">
-              {t("by", { name: entry.admin?.name ?? t("system") })}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
   );
 }

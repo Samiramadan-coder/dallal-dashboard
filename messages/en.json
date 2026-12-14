@@ -1042,9 +1042,6 @@
       "sanctions": "Sanction history",
       "noSanctions": "No sanctions.",
       "activity": "Other admin activity",
-      "untilDate": "until {date}",
-      "by": "By {name}",
-      "system": "System",
       "verification": "Verification",
       "noVerification": "Hasn't started verification.",
       "idType": "ID type",
@@ -1194,6 +1191,20 @@
         "document_uploaded": "Merchant uploaded a document",
         "approved": "Approved merchant",
         "rejected": "Rejected merchant"
+      },
+      "store": {
+        "updated": "Store edited",
+        "suspended": "Store suspended",
+        "unsuspended": "Store unsuspended",
+        "made_unavailable": "Store made unavailable",
+        "made_available": "Store made available"
+      },
+      "subscription": {
+        "trial_extended": "Trial extended"
+      },
+      "branch": {
+        "approved": "Branch approved",
+        "rejected": "Branch rejected"
       }
     },
     "filters": {
@@ -1261,6 +1272,11 @@
     "languages": {
       "ar": "Arabic",
       "en": "English"
+    },
+    "timeline": {
+      "untilDate": "until {date}",
+      "by": "By {name}",
+      "system": "System"
     }
   },
   "MetalPrices": {
@@ -2152,7 +2168,11 @@
       "status": "Status",
       "pendingBranches": "New branches",
       "followers": "Followers",
-      "joined": "Joined"
+      "joined": "Joined",
+      "city": "City",
+      "listings": "Listings",
+      "rating": "Rating",
+      "licence": "Licence expiry"
     },
     "noPlan": "No plan",
     "pendingCount": "{count, plural, one {# waiting} other {# waiting}}",
@@ -2242,7 +2262,40 @@
       "exteriorPhoto": "Storefront photo",
       "openPhoto": "Open the storefront photo",
       "noPhoto": "No storefront photo",
-      "branchIn": "{city} branch"
+      "branchIn": "{city} branch",
+      "team": "Team",
+      "noTeam": "No team members.",
+      "invited": "Invited",
+      "openMember": "Open in Users",
+      "listings": "Latest listings",
+      "noListings": "No listings.",
+      "reviews": "Reviews",
+      "reply": "Store reply",
+      "hidden": "Hidden",
+      "reports": "Reports",
+      "noReports": "No reports.",
+      "reportedBy": "Reported by {name}",
+      "audit": "Activity",
+      "noAudit": "No recorded activity.",
+      "loading": "Loading",
+      "loadFailed": "Couldn’t load this.",
+      "retry": "Try again",
+      "showing": "Showing {shown} of {total}"
+    },
+    "edit": {
+      "button": "Edit info",
+      "title": "Edit store info",
+      "description": "Changes the public information of {name}.",
+      "nameAr": "Name (Arabic)",
+      "nameEn": "Name (English)",
+      "about": "Description",
+      "founded": "Founded",
+      "specialities": "Specialities",
+      "brands": "Brands",
+      "listHint": "Separate with commas.",
+      "delivers": "Delivers within the country",
+      "invalidYear": "Enter a year from 1800 to {max}.",
+      "success": "Store saved"
     }
   },
   "Listings": {

@@ -7,6 +7,7 @@ import {
   ExternalLinkIcon,
   ImageOffIcon,
   MapPinIcon,
+  PencilIcon,
   StarIcon,
 } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
@@ -27,7 +28,10 @@ import DetailsDrawer, {
   DrawerSection as Section,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
+import AuditTimeline from "@/components/audit-log/timeline";
 import ExtendTrialDialog from "@/components/subscriptions/extend-trial-dialog";
+import { LatestListings, Reports, Reviews, Team } from "./drawer-sections";
+import EditStoreDialog from "./edit-store-dialog";
 import { STORE_ACTION_ICONS, type StoreAction } from "./store-action-dialog";
 
 // A new branch waiting for its storefront photo to be checked. The API
@@ -60,9 +64,9 @@ const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 // "2029-01-15" is a calendar day: formatted in UTC so it doesn't shift
 const DAY = { ...DATE, timeZone: "UTC" } as const;
 
-// One store: suspension, profile, owner, licence, subscription, trust and
-// every branch, with approve / reject for the pending ones. Opened by the
-// table; the row's data shows in the header at once, the rest loads on open
+// One store: suspension, profile, owner, team, licence, subscription, trust,
+// every branch (approve / reject for the pending ones), latest listings,
+// reviews, reports and audit trail. Opened by the table; the row's data shows in the header at once, the rest loads on open
 export default function StoreDetailsDrawer({
   store,
   open,
@@ -70,6 +74,8 @@ export default function StoreDetailsDrawer({
   canSuspend,
   canEdit,
   canExtendTrial,
+  canViewReports,
+  startEditing = false,
   onAction,
 }: {
   store: StoreRow;
@@ -77,10 +83,15 @@ export default function StoreDetailsDrawer({
   onOpenChange: (open: boolean) => void;
   // stores.suspend: Suspend / Unsuspend
   canSuspend: boolean;
-  // stores.edit: approve / reject branches, unavailable / available
+  // stores.edit: public info, approve / reject branches, unavailable /
+  // available
   canEdit: boolean;
   // subscriptions.edit: extend a free trial
   canExtendTrial: boolean;
+  // reports.view: the reviews and reports sections
+  canViewReports: boolean;
+  // Opened from "Edit info" in the row menu
+  startEditing?: boolean;
   onAction: (action: StoreAction, target: Target) => void;
 }) {
   const t = useTranslations("Stores");
@@ -88,6 +99,7 @@ export default function StoreDetailsDrawer({
   // Bumped by "Try again" and after extending the trial to rerun the load
   const [attempt, setAttempt] = useState(0);
   const [extending, setExtending] = useState(false);
+  const [editing, setEditing] = useState(startEditing);
 
   useEffect(() => {
     let cancelled = false;
@@ -127,6 +139,13 @@ export default function StoreDetailsDrawer({
           onDone={() => setAttempt((n) => n + 1)}
         />
       )}
+      {detail && canEdit && editing && (
+        <EditStoreDialog
+          detail={detail}
+          onOpenChange={setEditing}
+          onDone={() => setAttempt((n) => n + 1)}
+        />
+      )}
       <DetailsDrawer
         size="lg"
         trigger={null}
@@ -144,8 +163,14 @@ export default function StoreDetailsDrawer({
         }}
         footer={
           detail &&
-          (canSuspend || availability) && (
+          (canSuspend || canEdit) && (
             <>
+              {canEdit && (
+                <Button variant="outline" onClick={() => setEditing(true)}>
+                  <PencilIcon />
+                  {t("edit.button")}
+                </Button>
+              )}
               {availability && (
                 <Button
                   variant="outline"
@@ -179,6 +204,7 @@ export default function StoreDetailsDrawer({
             row={store}
             canEdit={canEdit}
             canExtendTrial={canExtendTrial}
+            canViewReports={canViewReports}
             onAction={onAction}
             onExtendTrial={() => setExtending(true)}
           />
@@ -193,6 +219,7 @@ function Body({
   row,
   canEdit,
   canExtendTrial,
+  canViewReports,
   onAction,
   onExtendTrial,
 }: {
@@ -201,6 +228,7 @@ function Body({
   row: StoreRow;
   canEdit: boolean;
   canExtendTrial: boolean;
+  canViewReports: boolean;
   onAction: (action: StoreAction, target: Target) => void;
   onExtendTrial: () => void;
 }) {
@@ -318,6 +346,8 @@ function Body({
         )}
       </Section>
 
+      <Team members={detail.team ?? []} />
+
       <Section title={t("licence")}>
         <DrawerDetails>
           <Detail label={t("licenceNumber")}>
@@ -423,6 +453,28 @@ function Body({
               />
             ))}
           </ul>
+        )}
+      </Section>
+
+      <LatestListings listings={detail.latest_listings ?? []} />
+
+      {canViewReports && (
+        <>
+          <Reviews storeId={detail.id} />
+          <Reports storeId={detail.id} />
+        </>
+      )}
+
+      <Section title={t("audit")}>
+        {detail.audit?.length ? (
+          <AuditTimeline
+            entries={detail.audit.map((entry) => ({
+              ...entry,
+              at: entry.created_at,
+            }))}
+          />
+        ) : (
+          <p className="text-xs text-muted-foreground">{t("noAudit")}</p>
         )}
       </Section>
     </>

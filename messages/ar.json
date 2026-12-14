@@ -1042,9 +1042,6 @@
       "sanctions": "سجل العقوبات",
       "noSanctions": "لا توجد عقوبات.",
       "activity": "إجراءات أخرى للمشرفين",
-      "untilDate": "حتى {date}",
-      "by": "بواسطة {name}",
-      "system": "النظام",
       "verification": "التوثيق",
       "noVerification": "لم يبدأ التوثيق بعد.",
       "idType": "نوع الهوية",
@@ -1194,6 +1191,20 @@
         "document_uploaded": "رفع التاجر مستندًا",
         "approved": "قبول تاجر",
         "rejected": "رفض تاجر"
+      },
+      "store": {
+        "updated": "تعديل بيانات متجر",
+        "suspended": "إيقاف متجر",
+        "unsuspended": "إلغاء إيقاف متجر",
+        "made_unavailable": "جعل متجر غير متاح",
+        "made_available": "إتاحة متجر"
+      },
+      "subscription": {
+        "trial_extended": "تمديد الفترة التجريبية"
+      },
+      "branch": {
+        "approved": "اعتماد فرع",
+        "rejected": "رفض فرع"
       }
     },
     "filters": {
@@ -1261,6 +1272,11 @@
     "languages": {
       "ar": "عربي",
       "en": "إنجليزي"
+    },
+    "timeline": {
+      "untilDate": "حتى {date}",
+      "by": "بواسطة {name}",
+      "system": "النظام"
     }
   },
   "MetalPrices": {
@@ -2152,7 +2168,11 @@
       "status": "الحالة",
       "pendingBranches": "فروع جديدة",
       "followers": "المتابعون",
-      "joined": "تاريخ الانضمام"
+      "joined": "تاريخ الانضمام",
+      "city": "المدينة",
+      "listings": "الإعلانات",
+      "rating": "التقييم",
+      "licence": "انتهاء الرخصة"
     },
     "noPlan": "بدون باقة",
     "pendingCount": "{count, plural, one {# بانتظار المراجعة} other {# بانتظار المراجعة}}",
@@ -2242,7 +2262,40 @@
       "exteriorPhoto": "صورة الواجهة",
       "openPhoto": "فتح صورة الواجهة",
       "noPhoto": "لا توجد صورة للواجهة",
-      "branchIn": "فرع {city}"
+      "branchIn": "فرع {city}",
+      "team": "الفريق",
+      "noTeam": "لا يوجد أعضاء في الفريق.",
+      "invited": "مدعوّ",
+      "openMember": "فتح في المستخدمين",
+      "listings": "أحدث الإعلانات",
+      "noListings": "لا توجد إعلانات.",
+      "reviews": "التقييمات",
+      "reply": "رد المتجر",
+      "hidden": "مخفي",
+      "reports": "البلاغات",
+      "noReports": "لا توجد بلاغات.",
+      "reportedBy": "أبلغ عنه {name}",
+      "audit": "سجل العمليات",
+      "noAudit": "لا توجد عمليات مسجّلة.",
+      "loading": "جارٍ التحميل",
+      "loadFailed": "تعذّر التحميل.",
+      "retry": "إعادة المحاولة",
+      "showing": "المعروض {shown} من {total}"
+    },
+    "edit": {
+      "button": "تعديل البيانات",
+      "title": "تعديل بيانات المتجر",
+      "description": "تعديل المعلومات العامة لمتجر {name}.",
+      "nameAr": "الاسم بالعربية",
+      "nameEn": "الاسم بالإنجليزية",
+      "about": "الوصف",
+      "founded": "سنة التأسيس",
+      "specialities": "التخصصات",
+      "brands": "العلامات التجارية",
+      "listHint": "افصل بينها بفاصلة.",
+      "delivers": "يوصّل داخل الدولة",
+      "invalidYear": "أدخل سنة من 1800 حتى {max}.",
+      "success": "تم حفظ المتجر"
     }
   },
   "Listings": {
