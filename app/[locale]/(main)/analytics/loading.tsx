@@ -1,5 +1,5 @@
-import InsightsSkeleton from "@/components/insights/insights-skeleton";
+import AnalyticsSkeleton from "@/components/analytics/analytics-skeleton";
 
 export default function Loading() {
-  return <InsightsSkeleton tiles={0} panels={6} />;
+  return <AnalyticsSkeleton />;
 }

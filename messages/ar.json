@@ -440,6 +440,23 @@
   "Analytics": {
     "none": "—",
     "ofFirst": "{count} · {share}",
+    "sections": {
+      "conversion": {
+        "title": "التحويل",
+        "description": "التسجيلات وطلبات البيع، خطوة بخطوة"
+      },
+      "listings": {
+        "title": "الإعلانات",
+        "description": "توزيع الإعلانات النشطة حسب الفئة والدولة"
+      },
+      "search": {
+        "title": "البحث",
+        "description": "ما يبحث عنه الناس في التطبيق"
+      },
+      "map": {
+        "description": "كيف تُستخدم خريطة المتاجر"
+      }
+    },
     "funnel": {
       "title": "مسار التسجيل",
       "description": "من سجّلوا خلال الفترة، وإلى أين وصلوا",

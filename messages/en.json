@@ -440,6 +440,23 @@
   "Analytics": {
     "none": "—",
     "ofFirst": "{count} · {share}",
+    "sections": {
+      "conversion": {
+        "title": "Conversion",
+        "description": "Sign-ups and sell requests, step by step"
+      },
+      "listings": {
+        "title": "Listings",
+        "description": "Where live listings sit by category and country"
+      },
+      "search": {
+        "title": "Search",
+        "description": "What people look for in the app"
+      },
+      "map": {
+        "description": "How the store map is used"
+      }
+    },
     "funnel": {
       "title": "Sign-up funnel",
       "description": "People who signed up in the period, and how far they got",

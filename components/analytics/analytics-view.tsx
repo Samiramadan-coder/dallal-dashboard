@@ -1,10 +1,12 @@
+import { Filter, Gem, MapPin, Search } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { getAllCountries } from "@/lib/admin";
 import { getCategoryNames } from "@/lib/categories";
 import BarList from "@/components/insights/bar-list";
 import PeriodNote from "@/components/insights/period-note";
-import { Panel, StatGroup, StatTile } from "@/components/insights/stat-tile";
+import AnalyticsSection from "@/components/analytics/analytics-section";
+import { Panel, StatTile } from "@/components/insights/stat-tile";
 import type { DashboardAnalytics } from "@/types/dashboard";
 import type { Locale } from "@/types/shared";
 
@@ -72,8 +74,12 @@ export default async function AnalyticsView({
     }));
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid gap-4 lg:grid-cols-2">
+    <div className="flex flex-col gap-8">
+      <AnalyticsSection
+        icon={Filter}
+        title={t("sections.conversion.title")}
+        description={t("sections.conversion.description")}
+      >
         <Panel title={t("funnel.title")} description={t("funnel.description")}>
           <BarList
             items={funnelItems}
@@ -101,9 +107,13 @@ export default async function AnalyticsView({
             empty={t("sellRequests.empty")}
           />
         </Panel>
-      </div>
+      </AnalyticsSection>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <AnalyticsSection
+        icon={Gem}
+        title={t("sections.listings.title")}
+        description={t("sections.listings.description")}
+      >
         <Panel title={t("byCategory.title")}>
           <BarList
             items={analytics.listings_by_category.map((row) => ({
@@ -127,9 +137,13 @@ export default async function AnalyticsView({
             empty={t("byCountry.empty")}
           />
         </Panel>
-      </div>
+      </AnalyticsSection>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <AnalyticsSection
+        icon={Search}
+        title={t("sections.search.title")}
+        description={t("sections.search.description")}
+      >
         <Panel title={t("search.top")}>
           <BarList items={terms(search.top)} empty={t("search.empty")} />
         </Panel>
@@ -143,9 +157,14 @@ export default async function AnalyticsView({
             empty={t("search.noResultsEmpty")}
           />
         </Panel>
-      </div>
+      </AnalyticsSection>
 
-      <StatGroup title={t("map.title")} className="sm:grid-cols-3">
+      <AnalyticsSection
+        icon={MapPin}
+        title={t("map.title")}
+        description={t("sections.map.description")}
+        className="sm:grid-cols-3 lg:grid-cols-3"
+      >
         <StatTile
           label={t("map.impressions")}
           value={number(map.impressions)}
@@ -165,7 +184,7 @@ export default async function AnalyticsView({
             share: share(map.directions_taps, map.pin_taps),
           })}
         />
-      </StatGroup>
+      </AnalyticsSection>
 
       <PeriodNote
         range={analytics.range}
