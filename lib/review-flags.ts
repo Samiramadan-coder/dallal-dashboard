@@ -73,7 +73,6 @@ export function findFlags(
     reviews.map((review) => {
       const flags: ReviewFlag[] = [];
       if (review.deal_id === null) flags.push("no_deal");
-      if (review.flags?.includes("same_device")) flags.push("same_device");
       if (bursts.has(review.id)) flags.push("burst");
       const matcher = matcherFor(review.country?.toUpperCase() ?? "");
       if (review.text && matcher?.test(review.text)) flags.push("profanity");

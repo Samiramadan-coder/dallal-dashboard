@@ -2837,7 +2837,6 @@
     },
     "flags": {
       "no_deal": "No linked deal",
-      "same_device": "Same device or IP",
       "burst": "Review burst",
       "profanity": "Profanity"
     },

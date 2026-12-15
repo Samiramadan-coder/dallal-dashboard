@@ -27,8 +27,6 @@ export type Review = {
   hidden: boolean;
   hidden_at: string | null;
   hidden_reason: string | null;
-  // Not sent yet. "same_device" is the one only the backend can know
-  flags?: string[];
 };
 
 export type ReviewsResponse = ApiResponse<{
@@ -36,13 +34,9 @@ export type ReviewsResponse = ApiResponse<{
   meta: PartialPagination;
 }>;
 
-// Signs of a fake or abusive review (lib/review-flags)
-export const REVIEW_FLAGS = [
-  "no_deal",
-  "same_device",
-  "burst",
-  "profanity",
-] as const;
+// Signs of a fake or abusive review (lib/review-flags). Self-reviews (same
+// device or sign-in as the seller) never get here: the API refuses them
+export const REVIEW_FLAGS = ["no_deal", "burst", "profanity"] as const;
 export type ReviewFlag = (typeof REVIEW_FLAGS)[number];
 
 // A row ready to render: the country code matched to the country list, and

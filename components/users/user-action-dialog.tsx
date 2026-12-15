@@ -54,6 +54,7 @@ export default function UserActionDialog({
   user,
   onOpenChange,
   onDone,
+  suspendDays = DEFAULT_DAYS,
 }: {
   // undefined: closed
   action: UserAction | undefined;
@@ -61,12 +62,14 @@ export default function UserActionDialog({
   onOpenChange: (open: boolean) => void;
   // After an action that changed the user (not after "View as user")
   onDone?: () => void;
+  // The suspension the days field starts at
+  suspendDays?: number;
 }) {
   const t = useTranslations("Users");
   const tCommon = useTranslations("Common");
   const locale = useLocale() as Locale;
   const daysId = `${useId()}-days`;
-  const [days, setDays] = useState(String(DEFAULT_DAYS));
+  const [days, setDays] = useState(String(suspendDays));
 
   const parsedDays = Number(days);
   const daysValid =
@@ -140,7 +143,7 @@ export default function UserActionDialog({
       return false;
     }
     toast.success(result.data.message || t(`${action}.success`));
-    setDays(String(DEFAULT_DAYS));
+    setDays(String(suspendDays));
     onDone?.();
   }
 

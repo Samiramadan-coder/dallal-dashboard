@@ -38,6 +38,7 @@ export default async function Page({
       filtered={hasReportFilters(params)}
       toolbar={<ReportsFilters countries={countries} />}
       canHandle={can.handle}
+      canSanction={admin.permissions.includes("users.sanction")}
       adminId={admin.id}
       assignees={assignees}
     />

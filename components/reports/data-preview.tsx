@@ -22,6 +22,9 @@ import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
 import { WaitingTime } from "@/components/listings/cells";
+import UserActionDialog, {
+  USER_ACTION_ICONS,
+} from "@/components/users/user-action-dialog";
 import AssignReportDialog from "./assign-dialog";
 import {
   ConfirmedCount,
@@ -32,6 +35,12 @@ import {
 import ReportDetailsDrawer from "./details-drawer";
 import { ReportsStatusTabs, useReportsParams } from "./filters";
 import ResolveReportDialog from "./resolve-dialog";
+import {
+  REPORT_SANCTIONS,
+  REPORT_SUSPEND_DAYS,
+  reportSanctionsFor,
+  type ReportSanction,
+} from "./sanctions";
 import { RESET_PAGE, type ReportStatusTab } from "./search-params";
 
 export default function DataPreview({
@@ -41,6 +50,7 @@ export default function DataPreview({
   filtered,
   toolbar,
   canHandle,
+  canSanction,
   adminId,
   assignees,
 }: {
@@ -54,12 +64,15 @@ export default function DataPreview({
   toolbar: ReactNode;
   // reports.handle: Assign / Resolve
   canHandle: boolean;
+  // users.sanction: Warn / Suspend / Ban the reported account
+  canSanction: boolean;
   // The signed-in admin
   adminId: number;
   assignees: AuditLogAdminOption[];
 }) {
   const t = useTranslations("Reports");
   const tCommon = useTranslations("Common");
+  const tUsers = useTranslations("Users");
   const [, setParams] = useReportsParams();
 
   // Kept after closing, so the drawer can animate out with its content
@@ -69,6 +82,16 @@ export default function DataPreview({
   const [version, setVersion] = useState(0);
   const [assigning, setAssigning] = useState<Report>();
   const [resolving, setResolving] = useState<Report>();
+  const [sanctioning, setSanctioning] = useState<{
+    action: ReportSanction;
+    user: { id: number; name: string };
+  }>();
+
+  const sanction = (action: ReportSanction, report: Report) => {
+    if (report.target_user) {
+      setSanctioning({ action, user: report.target_user });
+    }
+  };
 
   const open = (report: ReportRow) => {
     setViewing(report);
@@ -244,8 +267,22 @@ export default function DataPreview({
         },
       );
     }
+    if (canSanction) {
+      REPORT_SANCTIONS.forEach((action, index) =>
+        actions.push({
+          label: tUsers(`${action}.button`),
+          icon: USER_ACTION_ICONS[action],
+          variant: action === "warn" ? undefined : "destructive",
+          separatorBefore: index === 0,
+          hidden: (row) => !reportSanctionsFor(row.target_user).includes(action),
+          onSelect: (report) =>
+            report.target_user &&
+            setSanctioning({ action, user: report.target_user }),
+        }),
+      );
+    }
     return actions;
-  }, [canHandle, adminId, setParams, t, tCommon]);
+  }, [canHandle, canSanction, adminId, setParams, t, tCommon, tUsers]);
 
   return (
     <>
@@ -278,8 +315,20 @@ export default function DataPreview({
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           canHandle={canHandle}
+          canSanction={canSanction}
           onAssign={setAssigning}
           onResolve={setResolving}
+          onSanction={sanction}
+        />
+      )}
+
+      {canSanction && (
+        <UserActionDialog
+          action={sanctioning?.action}
+          user={sanctioning?.user}
+          suspendDays={REPORT_SUSPEND_DAYS}
+          onOpenChange={(next) => !next && setSanctioning(undefined)}
+          onDone={reload}
         />
       )}
 

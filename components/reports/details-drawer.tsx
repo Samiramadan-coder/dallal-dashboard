@@ -16,6 +16,8 @@ import DetailsDrawer, {
   DrawerSection as Section,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
+import { USER_ACTION_ICONS } from "@/components/users/user-action-dialog";
+import { reportSanctionsFor, type ReportSanction } from "./sanctions";
 import {
   ConfirmedCount,
   isResolved,
@@ -44,8 +46,10 @@ export default function ReportDetailsDrawer({
   open,
   onOpenChange,
   canHandle,
+  canSanction,
   onAssign,
   onResolve,
+  onSanction,
 }: {
   item: ReportRow;
   // A change reloads the report
@@ -54,8 +58,11 @@ export default function ReportDetailsDrawer({
   onOpenChange: (open: boolean) => void;
   // reports.handle
   canHandle: boolean;
+  // users.sanction
+  canSanction: boolean;
   onAssign: (report: Report) => void;
   onResolve: (report: Report) => void;
+  onSanction: (action: ReportSanction, report: Report) => void;
 }) {
   const t = useTranslations("Reports");
   const [state, setState] = useState<State>({ status: "loading" });
@@ -119,16 +126,31 @@ export default function ReportDetailsDrawer({
         )
       }
     >
-      {current && <Body report={current} />}
+      {current && (
+        <Body
+          report={current}
+          onSanction={
+            canSanction ? (action) => onSanction(action, current) : undefined
+          }
+        />
+      )}
     </DetailsDrawer>
   );
 }
 
-function Body({ report }: { report: ReportRow }) {
+function Body({
+  report,
+  onSanction,
+}: {
+  report: ReportRow;
+  // Without users.sanction: no sanction buttons
+  onSanction?: (action: ReportSanction) => void;
+}) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const t = useTranslations("Reports.details");
   const tReports = useTranslations("Reports");
+  const tUsers = useTranslations("Users");
 
   const empty = <span className="text-muted-foreground">—</span>;
   const date = (value: string | null) =>
@@ -223,13 +245,28 @@ function Body({ report }: { report: ReportRow }) {
               />
               <ConfirmedCount count={account.confirmed_reports} />
             </div>
-            <div>
+            <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm">
                 <Link href={`/users?q=${account.id}`}>
                   <ExternalLinkIcon />
                   {t("openUser")}
                 </Link>
               </Button>
+              {onSanction &&
+                reportSanctionsFor(account).map((action) => {
+                  const Icon = USER_ACTION_ICONS[action];
+                  return (
+                    <Button
+                      key={action}
+                      variant={action === "warn" ? "outline" : "destructive"}
+                      size="sm"
+                      onClick={() => onSanction(action)}
+                    >
+                      <Icon />
+                      {tUsers(`${action}.button`)}
+                    </Button>
+                  );
+                })}
             </div>
           </>
         ) : (
