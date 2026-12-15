@@ -103,6 +103,24 @@
     "drawer": {
       "open": "View details",
       "close": "Close"
+    },
+    "Preview": "Preview",
+    "markdown": {
+      "h2": "Heading",
+      "h3": "Subheading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "list": "Bulleted list",
+      "link": "Link",
+      "nothingToPreview": "Nothing to preview yet.",
+      "sample": {
+        "h2": "Heading",
+        "h3": "Subheading",
+        "bold": "bold text",
+        "italic": "italic text",
+        "list": "item",
+        "link": "link text"
+      }
     }
   },
   "Auth": {
@@ -213,7 +231,8 @@
           "marketplace": "Marketplace",
           "people": "People",
           "revenue": "Revenue",
-          "system": "System"
+          "system": "System",
+          "reference": "Reference"
         },
         "links": {
           "overview": "Overview",
@@ -238,7 +257,8 @@
           "site": "Site & Marketing",
           "roles": "Roles",
           "settings": "Settings",
-          "auditLog": "Audit Log"
+          "auditLog": "Audit Log",
+          "help": "User guide"
         }
       }
     },
@@ -498,6 +518,10 @@
       "auditLog": {
         "title": "Audit Log",
         "subtitle": "Every sensitive action and settings change by staff, limited to your countries."
+      },
+      "help": {
+        "title": "User guide",
+        "subtitle": "How each page works, who uses it and the rules behind it"
       }
     },
     "guide": {
@@ -1759,6 +1783,62 @@
         "duplicate": "This word is already in the list.",
         "remove": "Remove {word}"
       }
+    },
+    "staticPages": {
+      "termsMissing": "The Terms page is not written yet. Registration requires accepting the terms, so write them before launch.",
+      "slugs": {
+        "terms": "Terms of use",
+        "privacy": "Privacy policy",
+        "about": "About"
+      },
+      "allCountries": "All countries",
+      "notWritten": "Not written yet",
+      "edit": "Edit",
+      "write": "Write",
+      "breadcrumb": "Breadcrumb",
+      "allPages": "All pages",
+      "version": "Version",
+      "ownVersion": "{country} (own version)",
+      "language": "Language",
+      "saveChanges": "Save changes",
+      "edited": "Edited {date}",
+      "lastSaved": "Last saved {date}",
+      "countryVersions": "{count, plural, one {# country version} other {# country versions}}",
+      "view": "View",
+      "forAll": "The version every country sees, unless a country has its own.",
+      "forCountry": "The version for {country}. It replaces the general one there. Delete it to go back to the general one.",
+      "newCountry": "{country} has no version of its own yet. Saving creates one, starting from the general text.",
+      "title": "Title",
+      "body": "Content (Markdown)",
+      "required": "Required in both languages"
+    },
+    "faq": {
+      "add": "Add new FAQ",
+      "empty": "No questions in this topic yet.",
+      "topics": {
+        "account": "Account",
+        "buying": "Buying",
+        "selling": "Selling",
+        "stores": "Stores",
+        "payments": "Payments",
+        "verification": "Verification",
+        "safety": "Safety",
+        "other": "Other"
+      },
+      "topicsLabel": "Topics",
+      "dragHandle": "Move “{title}”",
+      "form": {
+        "addLabel": "New question",
+        "editLabel": "Edit question",
+        "language": "Language",
+        "question": "Question",
+        "answer": "Answer",
+        "topic": "Topic",
+        "slug": "Slug",
+        "slugInvalid": "Lower case letters, numbers and dashes only",
+        "published": "Published",
+        "required": "Required in both languages"
+      }
     }
   },
   "DataTable": {
@@ -2836,5 +2916,18 @@
       "closedAt": "Closed",
       "related": "About"
     }
+  },
+  "Help": {
+    "tabs": {
+      "start": "Start here",
+      "pages": "Page guides",
+      "workflows": "Workflows",
+      "glossary": "Glossary"
+    },
+    "search": "Search pages, steps, rules and terms",
+    "startHint": "The pages this role can open, in the order to learn them",
+    "you": "Your role",
+    "noResults": "Nothing matches your search",
+    "openPage": "Open the page"
   }
 }

@@ -1,11 +1,12 @@
-import { getTranslations } from "next-intl/server";
-import { cmsPage } from "@/components/cms/pages";
-import PagePlaceholder from "@/components/reusable/page-placeholder";
+import { requirePageAccess } from "@/lib/permissions";
+import { getHelpArticles } from "@/lib/help-articles";
+import Articles from "@/components/cms/faq/articles";
 
-// No endpoint for the FAQ yet
 export default async function Page() {
-  const t = await getTranslations("Cms.switcher");
-  const { label, icon } = cmsPage("faq");
+  const [{ can }, articles] = await Promise.all([
+    requirePageAccess("catalog"),
+    getHelpArticles(),
+  ]);
 
-  return <PagePlaceholder inline title={t(label)} icon={icon} />;
+  return <Articles articles={articles} canEdit={can.edit} />;
 }

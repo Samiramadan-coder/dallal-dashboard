@@ -28,11 +28,12 @@ export type NavigationKey =
   | "site"
   | "roles"
   | "settings"
-  | "auditLog";
+  | "auditLog"
+  | "help";
 
 // Sidebar group headings
 export type NavigationSectionKey =
-  "main" | "marketplace" | "people" | "revenue" | "system";
+  "main" | "marketplace" | "people" | "revenue" | "system" | "reference";
 
 // A message key under "layout" (e.g. "sidebar.navigation.links.users"), so a
 // link without a translation fails the build

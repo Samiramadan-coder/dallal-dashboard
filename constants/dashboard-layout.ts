@@ -1,6 +1,7 @@
 import { createElement, type ComponentType } from "react";
 import {
   Bell,
+  BookOpen,
   ChartColumn,
   Coins,
   CreditCard,
@@ -121,6 +122,10 @@ export const navigation = (): DashboardNavigationItem[] => [
   link("auditLog", "/audit-log", ScrollText, {
     permission: "audit_logs.view",
   }),
+
+  section("reference"),
+  // Explains the modules; open to every admin
+  link("help", "/help", BookOpen),
 ];
 
 export function canSee(

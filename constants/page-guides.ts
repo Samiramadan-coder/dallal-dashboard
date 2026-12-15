@@ -1214,7 +1214,20 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       ar: "الصفحات الثابتة (من نحن، الأسئلة الشائعة، الشروط، الخصوصية، كيف يعمل) والقوائم والأقسام.",
     },
     whoUses: ["admin", "super_admin"],
-    steps: [],
+    steps: [
+      {
+        en: "In Static Pages, write Terms, Privacy and About once for every country.",
+        ar: "في الصفحات الثابتة، اكتب الشروط والخصوصية ومن نحن مرة واحدة لكل الدول.",
+      },
+      {
+        en: "If a country needs different text, add a version for that country. Delete it to go back to the general one.",
+        ar: "إذا احتاجت دولة نصًا مختلفًا، أضف نسخة لها. احذفها لتعود النسخة العامة.",
+      },
+      {
+        en: "In FAQ, add help articles by topic. Drafts stay hidden until you publish them.",
+        ar: "في الأسئلة الشائعة، أضف مقالات المساعدة حسب الموضوع. المسودات تبقى مخفية حتى تنشرها.",
+      },
+    ],
     rules: [
       {
         en: "Every page needs Arabic and English before it is published.",

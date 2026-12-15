@@ -1,11 +1,14 @@
-import { getTranslations } from "next-intl/server";
-import { cmsPage } from "@/components/cms/pages";
-import PagePlaceholder from "@/components/reusable/page-placeholder";
+import { getAllCountries } from "@/lib/admin";
+import { requirePageAccess } from "@/lib/permissions";
+import { getStaticPages } from "@/lib/pages";
+import StaticPages from "@/components/cms/pages/static-pages";
 
-// No endpoint for static pages yet
 export default async function Page() {
-  const t = await getTranslations("Cms.switcher");
-  const { label, icon } = cmsPage("staticPages");
+  const [{ can }, pages, countries] = await Promise.all([
+    requirePageAccess("catalog"),
+    getStaticPages(),
+    getAllCountries(),
+  ]);
 
-  return <PagePlaceholder inline title={t(label)} icon={icon} />;
+  return <StaticPages pages={pages} countries={countries} canEdit={can.edit} />;
 }
