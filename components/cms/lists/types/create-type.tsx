@@ -14,7 +14,7 @@ import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
-import { useAutoKey } from "./use-auto-key";
+import { useAutoKey } from "@/components/cms/categories/list/editor/use-auto-key";
 
 const EMPTY_TYPE: NewTypeValues = { key: "", name: { en: "", ar: "" } };
 

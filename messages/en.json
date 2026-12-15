@@ -1578,7 +1578,7 @@
         },
         "empty": "No categories here yet.",
         "addCategory": "Add category",
-        "addCategoryDescription": "Open it after it's created to add its image, types and fields.",
+        "addCategoryDescription": "Open it after it's created to add its image and fields. Its types are added under Lists Management.",
         "create": {
           "nameEn": "Name (English)",
           "nameAr": "Name (Arabic)",
@@ -1588,7 +1588,6 @@
           "audience": "Who can post",
           "pricingMode": "Pricing"
         },
-        "typesCount": "{count, plural, =0 {No types} one {# type} other {# types}}",
         "fieldsCount": "{count, plural, =0 {No fields} one {# field} other {# fields}}",
         "toggleActive": "{name} active",
         "reorder": "Drag to reorder {name}"
@@ -1599,10 +1598,6 @@
           "details": {
             "title": "Category details",
             "description": "How the category looks to sellers and buyers, and how its prices work."
-          },
-          "types": {
-            "title": "Types",
-            "description": "The kinds of item a seller picks from when posting here, e.g. Bar or Coin."
           },
           "fields": {
             "title": "Listing fields",
@@ -1652,7 +1647,6 @@
           "certifiedWhen": "The material counts as certified once “{field}” is uploaded."
         },
         "addType": "Add type",
-        "noTypes": "No types yet. Add one if sellers should pick a kind of item.",
         "typeNameEn": "Name (English)",
         "typeNameAr": "Name (Arabic)",
         "typeKey": "Key",
@@ -1782,6 +1776,22 @@
         "none": "No words yet.",
         "duplicate": "This word is already in the list.",
         "remove": "Remove {word}"
+      }
+    },
+    "lists": {
+      "types": {
+        "title": "Item types per category",
+        "description": "Shown in the “Type” field when posting in this category · {count, plural, =0 {no items} one {# item} other {# items}}",
+        "empty": "No types yet. Add one if sellers should pick a kind of item.",
+        "inactive": "Inactive",
+        "loadFailed": "We couldn’t load this category’s types."
+      },
+      "cities": {
+        "title": "Cities per country",
+        "description": "{count, plural, =0 {No cities} one {# city} other {# cities}} · {currency}",
+        "empty": "No cities in this country yet.",
+        "inactive": "Inactive",
+        "manage": "Manage cities"
       }
     },
     "staticPages": {

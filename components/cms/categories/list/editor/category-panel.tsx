@@ -1,7 +1,6 @@
 "use client";
 
 import { RotateCw } from "lucide-react";
-import TypesSection from "./types-section";
 import { useTranslations } from "next-intl";
 import FieldsSection from "./fields-section";
 import DetailsSection from "./details-section";
@@ -18,7 +17,8 @@ type State =
 
 // A category's editor, loaded the first time its row opens. The row keeps
 // this mounted after closing, so unsaved edits survive collapsing it.
-// Three sections, each saved on its own: details, types and fields
+// Two sections, each saved on its own: details and fields. Its item types
+// are managed under CMS → Lists Management
 export default function CategoryPanel({
   categoryId,
   // Known from the list; sizes the skeleton to the real editor
@@ -55,7 +55,7 @@ export default function CategoryPanel({
     };
   }, [categoryId, attempt]);
 
-  // After types or fields are created: refresh the saved lists. A failed
+  // After fields are created: refresh the saved lists. A failed
   // reload keeps what's shown rather than replacing it with an error
   const reload = useCallback(async () => {
     const result = await getCategory(categoryId);
@@ -86,7 +86,6 @@ export default function CategoryPanel({
     return (
       <div aria-busy className="flex flex-col gap-4">
         <Skeleton className="h-56 w-full rounded-xl" />
-        <Skeleton className="h-24 w-full rounded-xl" />
         <Skeleton
           className="w-full rounded-xl"
           style={{ height: `${Math.min(expectedFields, 4) * 3 + 6}rem` }}
@@ -98,7 +97,6 @@ export default function CategoryPanel({
   return (
     <div className="flex flex-col gap-4">
       <DetailsSection category={state.category} />
-      <TypesSection category={state.category} reload={reload} />
       <FieldsSection category={state.category} reload={reload} />
     </div>
   );
