@@ -15,6 +15,7 @@ export default function NotificationsBell({ count = 0 }: { count?: number }) {
   return (
     <Link
       href="/notifications"
+      prefetch={false}
       aria-label={label}
       title={label}
       className="relative flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-secondary/40"

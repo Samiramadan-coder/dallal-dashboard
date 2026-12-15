@@ -69,6 +69,26 @@ export class NotFoundError extends ApiError {
   }
 }
 
+// 429: `retryAfter` is in seconds
+export class RateLimitError extends ApiError {
+  readonly retryAfter: number;
+
+  constructor(message: string, retryAfter: number, body?: unknown) {
+    super(429, message, body);
+    this.name = "RateLimitError";
+    this.retryAfter = retryAfter;
+  }
+}
+
+const DEFAULT_RETRY_AFTER = 60;
+
+function parseRetryAfter(value: string | null): number {
+  const seconds = Number(value);
+  return Number.isFinite(seconds) && seconds > 0
+    ? Math.ceil(seconds)
+    : DEFAULT_RETRY_AFTER;
+}
+
 // 5xx: always carries the generic message
 export class ServerError extends ApiError {
   constructor(status: number, message: string, body?: unknown) {
@@ -161,6 +181,12 @@ export async function createResponseError(
       return new UnauthorizedError(message, body);
     case 403:
       return new ForbiddenError(message, body);
+    case 429:
+      return new RateLimitError(
+        message,
+        parseRetryAfter(response.headers.get("retry-after")),
+        body,
+      );
     case 404:
       return new NotFoundError(message, body);
     case 422:

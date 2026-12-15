@@ -9,6 +9,7 @@ import { routing } from "@/i18n/routing";
 export const SIGN_IN_PATH = "/login";
 export const FORGOT_PASSWORD_PATH = "/forgot-password";
 export const HOME_PATH = "/";
+export const RATE_LIMITED_PATH = "/rate-limited";
 
 // Pages that need a signed-in user (the route and all of its sub-paths;
 // "/" covers every page). Guest-only routes are never protected

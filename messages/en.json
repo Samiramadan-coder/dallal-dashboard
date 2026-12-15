@@ -2,6 +2,11 @@
   "Api": {
     "genericError": "Something went wrong. Please try again."
   },
+  "RateLimit": {
+    "Title": "Too many requests",
+    "Description": "You're opening pages too fast. Retrying in {seconds, plural, one {# second} other {# seconds}}.",
+    "Retry": "Try again"
+  },
   "Common": {
     "English": "English",
     "Arabic": "Arabic",

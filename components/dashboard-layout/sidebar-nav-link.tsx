@@ -47,6 +47,9 @@ export default function SidebarNavLink({
       >
         <Link
           href={item.href}
+          // A prefetch renders the layout on the server, which calls the API
+          // (auth/me, countries) once per link and burns the rate limit
+          prefetch={false}
           className="flex items-center gap-3"
           onClick={handleClick}
         >
