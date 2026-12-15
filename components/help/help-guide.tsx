@@ -58,7 +58,7 @@ export default function HelpGuide({
       <div className="relative w-full sm:w-64">
         <Search
           aria-hidden
-          className="pointer-events-none absolute start-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute inset-s-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
         />
         <Input
           type="search"
@@ -306,7 +306,7 @@ function Workflows({
                 {index < flow.steps.length - 1 && (
                   <span
                     aria-hidden
-                    className="absolute start-2.5 top-6 bottom-0 w-px -translate-x-1/2 bg-border rtl:translate-x-1/2"
+                    className="absolute inset-s-2.5 top-6 bottom-0 w-px -translate-x-1/2 bg-border rtl:translate-x-1/2"
                   />
                 )}
                 <span

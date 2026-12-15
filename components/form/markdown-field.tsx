@@ -298,7 +298,7 @@ export function MarkdownEditor({
           className="block w-full resize-y bg-card px-3.5 py-3 font-mono text-[13px] leading-relaxed text-foreground outline-none"
         />
       ) : (
-        <div className="max-h-[32rem] min-h-48 overflow-y-auto px-4 py-4">
+        <div className="max-h-128 min-h-48 overflow-y-auto px-4 py-4">
           {value.trim() ? (
             <MarkdownPreview source={value} dir={dir} />
           ) : (
