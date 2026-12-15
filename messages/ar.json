@@ -535,8 +535,12 @@
       "description": "الاشتراكات المدفوعة النشطة بسعر كل دولة",
       "empty": "لا اشتراكات مدفوعة بعد."
     },
+    "exportCsv": "تصدير CSV",
     "columns": {
       "country": "الدولة",
+      "currency": "العملة",
+      "boostsSold": "عدد مرات الترويج",
+      "refundsCount": "عدد المستردات",
       "mrr": "شهري متكرر",
       "arr": "سنوي متكرر",
       "subscriptions": "الاشتراكات",

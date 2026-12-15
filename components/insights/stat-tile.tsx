@@ -73,11 +73,14 @@ export function StatTile({
 export function Panel({
   title,
   description,
+  action,
   children,
   className,
 }: {
   title: string;
   description?: string;
+  // Beside the title, e.g. an export button
+  action?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
@@ -88,11 +91,16 @@ export function Panel({
         className,
       )}
     >
-      <div>
-        <h2 className="text-sm font-semibold text-foreground">{title}</h2>
-        {description && (
-          <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
-        )}
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+          {description && (
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {description}
+            </p>
+          )}
+        </div>
+        {action}
       </div>
       {children}
     </section>

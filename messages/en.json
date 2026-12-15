@@ -535,8 +535,12 @@
       "description": "Paid live subscriptions at each country’s price",
       "empty": "No paid subscriptions yet."
     },
+    "exportCsv": "Export CSV",
     "columns": {
       "country": "Country",
+      "currency": "Currency",
+      "boostsSold": "Boosts sold",
+      "refundsCount": "Refunds count",
       "mrr": "MRR",
       "arr": "ARR",
       "subscriptions": "Subscriptions",

@@ -9,6 +9,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import CsvDownloadButton, {
+  type CsvCell,
+} from "@/components/common/csv-download-button";
 import PeriodNote from "@/components/insights/period-note";
 import { Panel, StatGroup, StatTile } from "@/components/insights/stat-tile";
 import type { DashboardRevenue } from "@/types/dashboard";
@@ -53,10 +56,38 @@ export default async function RevenueView({
       ? amounts.map((money) => money.formatted).join(" · ")
       : none;
 
+  // The API lists coming-soon countries too, all zeros. Only live countries
+  // and ones with money in them are shown, and only their currencies
+  const isLive = (code: string) => {
+    const country = countries.find(
+      (c) => c.code.toUpperCase() === code.toUpperCase(),
+    );
+    // Unknown status: shown
+    return !country?.status || country.status === "live";
+  };
+  const byCountry = revenue.by_country.filter(
+    (row) =>
+      isLive(row.country) ||
+      row.plans.length > 0 ||
+      row.boosts_sold > 0 ||
+      row.refunds.count > 0 ||
+      [
+        row.mrr,
+        row.arr,
+        row.subscriptions_revenue,
+        row.boosts_revenue,
+        row.refunds.amount,
+        row.vat_collected,
+      ].some((money) => money.amount !== 0),
+  );
+  const totals = revenue.totals.filter((total) =>
+    byCountry.some((row) => row.mrr.currency === total.currency),
+  );
+
   // The totals have no subscriptions revenue, so it's summed here, per
   // currency. A currency with one country keeps the API's own formatting
   const byCurrency = new Map<string, Money[]>();
-  for (const { subscriptions_revenue: money } of revenue.by_country) {
+  for (const { subscriptions_revenue: money } of byCountry) {
     byCurrency.set(money.currency, [
       ...(byCurrency.get(money.currency) ?? []),
       money,
@@ -85,11 +116,69 @@ export default async function RevenueView({
       ? tCycles(cycle as BillingCycle)
       : cycle;
 
-  const { totals, churn, trial_conversion: trials } = revenue;
-  const manyCountries = revenue.by_country.length > 1;
-  const planRows = revenue.by_country.flatMap((row) =>
-    row.plans.map((plan) => ({ country: row.country, ...plan })),
+  const { churn, trial_conversion: trials } = revenue;
+  const manyCountries = byCountry.length > 1;
+  const planRows = byCountry.flatMap((row) =>
+    row.plans.map((plan) => ({
+      country: row.country,
+      currency: row.mrr.currency,
+      ...plan,
+    })),
   );
+
+  // The two tables as CSV: plain amounts with a currency column, so a
+  // spreadsheet can add them up. Named after the country and period shown,
+  // e.g. revenue-by-country-ae-30d.csv
+  const scope =
+    revenue.countries.length === 1
+      ? revenue.countries[0].toLowerCase()
+      : "all";
+  const filename = (table: string) =>
+    `revenue-${table}-${scope}-${revenue.range.key}.csv`;
+  const countryCsv: CsvCell[][] = [
+    [
+      t("columns.country"),
+      t("columns.currency"),
+      t("columns.mrr"),
+      t("columns.arr"),
+      t("columns.subscriptions"),
+      t("columns.boosts"),
+      t("columns.boostsSold"),
+      t("columns.refunds"),
+      t("columns.refundsCount"),
+      t("columns.vat"),
+    ],
+    ...byCountry.map((row) => [
+      countryName(row.country),
+      row.mrr.currency,
+      row.mrr.amount,
+      row.arr.amount,
+      row.subscriptions_revenue.amount,
+      row.boosts_revenue.amount,
+      row.boosts_sold,
+      row.refunds.amount.amount,
+      row.refunds.count,
+      row.vat_collected.amount,
+    ]),
+  ];
+  const plansCsv: CsvCell[][] = [
+    [
+      t("columns.country"),
+      t("columns.currency"),
+      t("columns.plan"),
+      t("columns.cycle"),
+      t("columns.activeSubscriptions"),
+      t("columns.mrr"),
+    ],
+    ...planRows.map((row) => [
+      countryName(row.country),
+      row.currency,
+      planName(row.plan),
+      cycleName(row.cycle),
+      row.subscriptions,
+      row.mrr.amount,
+    ]),
+  ];
 
   return (
     <div className="flex flex-col gap-6">
@@ -146,8 +235,17 @@ export default async function RevenueView({
       <Panel
         title={t("byCountry.title")}
         description={t("byCountry.description")}
+        action={
+          byCountry.length > 0 && (
+            <CsvDownloadButton
+              rows={countryCsv}
+              filename={filename("by-country")}
+              label={t("exportCsv")}
+            />
+          )
+        }
       >
-        {revenue.by_country.length === 0 ? (
+        {byCountry.length === 0 ? (
           <p className="py-4 text-xs text-muted-foreground">
             {t("byCountry.empty")}
           </p>
@@ -171,7 +269,7 @@ export default async function RevenueView({
               </TableRow>
             </TableHeader>
             <TableBody className="tabular-nums">
-              {revenue.by_country.map((row) => (
+              {byCountry.map((row) => (
                 <TableRow key={row.country}>
                   <TableCell className="font-medium">
                     {countryName(row.country)}
@@ -207,7 +305,19 @@ export default async function RevenueView({
         )}
       </Panel>
 
-      <Panel title={t("plans.title")} description={t("plans.description")}>
+      <Panel
+        title={t("plans.title")}
+        description={t("plans.description")}
+        action={
+          planRows.length > 0 && (
+            <CsvDownloadButton
+              rows={plansCsv}
+              filename={filename("plans")}
+              label={t("exportCsv")}
+            />
+          )
+        }
+      >
         {planRows.length === 0 ? (
           <p className="py-4 text-xs text-muted-foreground">
             {t("plans.empty")}
