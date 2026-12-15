@@ -34,12 +34,12 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
         ar: "ابدأ يومك بكارت «يحتاج متابعة» واضغط أي رقم للذهاب للقائمة.",
       },
       {
-        en: "Choose the country and the period.",
-        ar: "اختر الدولة والفتر��.",
+        en: "Choose a country, or keep all of yours.",
+        ar: "اختر دولة، أو اترك كل دولك.",
       },
       {
-        en: "Each indicator compares with the previous period. Click it to open its page.",
-        ar: "كل مؤشر يقارن بالفترة السابقة واضغطه لفتح صفحته.",
+        en: "Click an indicator to open its page.",
+        ar: "اضغط أي مؤشر لفتح صفحته.",
       },
     ],
     rules: [],

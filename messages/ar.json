@@ -418,14 +418,153 @@
       }
     }
   },
-  "pageHeaders": {
+  "Insights": {
     "filters": {
       "country": "الدولة",
-      "period": "الفترة",
       "allCountries": "كل الدول",
-      "countryName": "{ar}",
-      "lastDays": "آخر {days} يومًا"
+      "period": "الفترة",
+      "ranges": {
+        "7d": "آخر 7 أيام",
+        "30d": "آخر 30 يومًا",
+        "90d": "آخر 90 يومًا",
+        "12m": "آخر 12 شهرًا"
+      },
+      "loading": "جارٍ التحميل"
     },
+    "updatedAt": "الأرقام حتى {time}",
+    "forbidden": {
+      "title": "لا يوجد ما يُعرض هنا",
+      "description": "لا يستطيع دورك رؤية هذه الأرقام لهذه الدولة. اطلب الصلاحية من المشرف العام إن احتجتها."
+    }
+  },
+  "Analytics": {
+    "none": "—",
+    "ofFirst": "{count} · {share}",
+    "funnel": {
+      "title": "مسار التسجيل",
+      "description": "من سجّلوا خلال الفترة، وإلى أين وصلوا",
+      "empty": "لا تسجيلات في هذه الفترة."
+    },
+    "sellRequests": {
+      "title": "تحويل طلبات البيع",
+      "conversion": "{percent} من طلبات البيع انتهت بصفقة",
+      "noConversion": "لا طلبات بيع في هذه الفترة",
+      "empty": "لا طلبات بيع في هذه الفترة.",
+      "steps": {
+        "created": "أُنشئت",
+        "with_offers": "وصلها عرض واحد على الأقل",
+        "offer_chosen": "اختير عرض",
+        "completed": "اكتملت"
+      }
+    },
+    "byCategory": {
+      "title": "الإعلانات النشطة حسب الفئة",
+      "empty": "لا إعلانات نشطة."
+    },
+    "byCountry": {
+      "title": "الإعلانات النشطة حسب الدولة",
+      "empty": "لا إعلانات نشطة."
+    },
+    "search": {
+      "top": "الأكثر بحثًا",
+      "empty": "لا عمليات بحث في هذه الفترة.",
+      "noResults": "بحث بلا نتائج",
+      "noResultsDescription": "ما بحث عنه الناس ولم يجدوه",
+      "noResultsEmpty": "كل عمليات البحث وجدت نتائج."
+    },
+    "map": {
+      "title": "الخريطة",
+      "impressions": "مشاهدات الخريطة",
+      "impressionsHint": "مرات فتح خريطة المتاجر",
+      "pinTaps": "ضغطات الدبوس",
+      "ofImpressions": "{share} من مشاهدات الخريطة",
+      "directionsTaps": "ضغطات الاتجاهات",
+      "ofPinTaps": "{share} من ضغطات الدبوس"
+    }
+  },
+  "Revenue": {
+    "none": "—",
+    "groups": {
+      "recurring": "الإيراد المتكرر",
+      "period": "خلال الفترة"
+    },
+    "stats": {
+      "mrr": "الإيراد الشهري المتكرر",
+      "mrrHint": "الاشتراكات المدفوعة النشطة، شهريًا",
+      "arr": "الإيراد السنوي المتكرر",
+      "arrHint": "الإيراد الشهري × 12",
+      "churn": "معدل الإلغاء",
+      "churnHint": "انتهى {ended} من {paying} متجرًا مدفوعًا",
+      "trialConversion": "من التجربة إلى الدفع",
+      "trialConversionHint": "{converted} من {ended} تجربة منتهية",
+      "subscriptions": "إيراد الاشتراكات",
+      "boosts": "إيراد الترويج",
+      "beforeVat": "قبل الضريبة",
+      "refunds": "المبالغ المستردة",
+      "vat": "الضريبة المحصّلة"
+    },
+    "byCountry": {
+      "title": "حسب الدولة",
+      "description": "كل دولة بعملتها. الإيراد قبل الضريبة",
+      "empty": "لا إيراد في هذه الفترة."
+    },
+    "plans": {
+      "title": "الباقات",
+      "description": "الاشتراكات المدفوعة النشطة بسعر كل دولة",
+      "empty": "لا اشتراكات مدفوعة بعد."
+    },
+    "columns": {
+      "country": "الدولة",
+      "mrr": "شهري متكرر",
+      "arr": "سنوي متكرر",
+      "subscriptions": "الاشتراكات",
+      "boosts": "الترويج",
+      "sold": "{count, plural, zero {لم يُبع شيء} one {بيع واحد} two {بيعان} few {# مبيعات} many {# مبيعًا} other {# مبيع}}",
+      "refunds": "المستردات",
+      "refundCount": "{count, plural, zero {لا شيء} one {استرداد واحد} two {استردادان} few {# استردادات} many {# استردادًا} other {# استرداد}}",
+      "vat": "الضريبة المحصّلة",
+      "plan": "الباقة",
+      "cycle": "الفوترة",
+      "activeSubscriptions": "الاشتراكات"
+    }
+  },
+  "Overview": {
+    "attention": {
+      "title": "يحتاج متابعة",
+      "open": "{count, number} مفتوح",
+      "clear": "لا شيء معلّق"
+    },
+    "queues": {
+      "verifications": "توثيق الهوية",
+      "store_applications": "طلبات المتاجر",
+      "listings": "إعلانات قيد المراجعة",
+      "branches": "فروع جديدة بانتظار الموافقة",
+      "sell_requests": "طلبات بيع قيد المراجعة",
+      "reports": "بلاغات مفتوحة"
+    },
+    "groups": {
+      "growth": "النمو",
+      "marketplace": "السوق",
+      "money": "الإيرادات"
+    },
+    "stats": {
+      "newUsersToday": "مستخدمون جدد اليوم",
+      "newUsersWeek": "مستخدمون جدد، آخر 7 أيام",
+      "activeListings": "إعلانات نشطة",
+      "openSellRequests": "طلبات بيع مفتوحة",
+      "openSellRequestsHint": "بانتظار العروض",
+      "trialsEnding": "تجارب تنتهي قريبًا",
+      "trialsEndingHint": "خلال 3 أيام",
+      "mrr": "الإيراد الشهري المتكرر",
+      "mrrHint": "MRR"
+    },
+    "quickLinks": "روابط سريعة",
+    "forbidden": {
+      "title": "لا يوجد ما يُعرض هنا",
+      "description": "تعرض النظرة العامة أعداد القوائم التي يطّلع عليها دورك. اطلب من المشرف العام الصلاحية إن احتجت إحداها."
+    }
+  },
+  "pageHeaders": {
     "pages": {
       "overview": {
         "title": "نظرة عامة",
@@ -433,7 +572,7 @@
       },
       "analytics": {
         "title": "التحليلات",
-        "subtitle": "رؤى على مستوى المنصة · تُحدَّث تلقائياً كل 6 ساعات"
+        "subtitle": "مسار التسجيل والإعلانات والبحث وطلبات البيع والخريطة"
       },
       "listings": {
         "title": "الإعلانات",
@@ -481,7 +620,7 @@
       },
       "revenue": {
         "title": "الإيرادات",
-        "subtitle": "الأموال لكل بلد وعملة والمدفوعات والفواتير وتكاليف المزوّد"
+        "subtitle": "الإيراد المتكرر والباقات والترويج والمستردات والضريبة، لكل دولة وعملة"
       },
       "subscriptions": {
         "title": "الاشتراكات",

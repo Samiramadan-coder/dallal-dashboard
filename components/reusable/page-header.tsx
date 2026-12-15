@@ -2,13 +2,6 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import type { NavigationKey } from "@/types/dashboard-layout";
 import PageGuide from "./page-guide";
 
@@ -55,35 +48,5 @@ export default async function PageHeader({
         {actions}
       </div>
     </header>
-  );
-}
-
-// Labelled dropdown for page controls. Not wired up yet
-export function HeaderSelect({
-  label,
-  options,
-  defaultValue,
-}: {
-  label: string;
-  options: { value: string; label: string }[];
-  defaultValue?: string;
-}) {
-  return (
-    // The label wraps the trigger button, so it names it for screen readers
-    <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-      {label}
-      <Select defaultValue={defaultValue}>
-        <SelectTrigger className="min-w-36 border-border bg-card text-[13px] font-medium text-foreground focus-visible:border-secondary focus-visible:ring-secondary/20">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </label>
   );
 }

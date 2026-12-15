@@ -418,14 +418,153 @@
       }
     }
   },
-  "pageHeaders": {
+  "Insights": {
     "filters": {
       "country": "Country",
-      "period": "Period",
       "allCountries": "All countries",
-      "countryName": "{en}",
-      "lastDays": "Last {days} days"
+      "period": "Period",
+      "ranges": {
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "90d": "Last 90 days",
+        "12m": "Last 12 months"
+      },
+      "loading": "Loading"
     },
+    "updatedAt": "Figures as of {time}",
+    "forbidden": {
+      "title": "Nothing to show here",
+      "description": "Your role can’t see these figures for this country. Ask a super admin if you need access."
+    }
+  },
+  "Analytics": {
+    "none": "—",
+    "ofFirst": "{count} · {share}",
+    "funnel": {
+      "title": "Sign-up funnel",
+      "description": "People who signed up in the period, and how far they got",
+      "empty": "No sign-ups in this period."
+    },
+    "sellRequests": {
+      "title": "Sell-request conversion",
+      "conversion": "{percent} of sell requests ended in a deal",
+      "noConversion": "No sell requests in this period",
+      "empty": "No sell requests in this period.",
+      "steps": {
+        "created": "Created",
+        "with_offers": "Got at least one offer",
+        "offer_chosen": "Offer chosen",
+        "completed": "Completed"
+      }
+    },
+    "byCategory": {
+      "title": "Live listings by category",
+      "empty": "No live listings."
+    },
+    "byCountry": {
+      "title": "Live listings by country",
+      "empty": "No live listings."
+    },
+    "search": {
+      "top": "Top searches",
+      "empty": "No searches in this period.",
+      "noResults": "Searches with no results",
+      "noResultsDescription": "What people looked for and didn’t find",
+      "noResultsEmpty": "Every search found something."
+    },
+    "map": {
+      "title": "Map",
+      "impressions": "Map views",
+      "impressionsHint": "Times the store map was opened",
+      "pinTaps": "Pin taps",
+      "ofImpressions": "{share} of map views",
+      "directionsTaps": "Directions taps",
+      "ofPinTaps": "{share} of pin taps"
+    }
+  },
+  "Revenue": {
+    "none": "—",
+    "groups": {
+      "recurring": "Recurring revenue",
+      "period": "In this period"
+    },
+    "stats": {
+      "mrr": "MRR",
+      "mrrHint": "Paid live subscriptions, per month",
+      "arr": "ARR",
+      "arrHint": "MRR × 12",
+      "churn": "Churn",
+      "churnHint": "{ended} of {paying} paying stores ended",
+      "trialConversion": "Trial to paid",
+      "trialConversionHint": "{converted} of {ended} ended trials",
+      "subscriptions": "Subscriptions revenue",
+      "boosts": "Boosts revenue",
+      "beforeVat": "Before VAT",
+      "refunds": "Refunds",
+      "vat": "VAT collected"
+    },
+    "byCountry": {
+      "title": "By country",
+      "description": "Each country in its own currency. Revenue is before VAT",
+      "empty": "No revenue in this period."
+    },
+    "plans": {
+      "title": "Plans",
+      "description": "Paid live subscriptions at each country’s price",
+      "empty": "No paid subscriptions yet."
+    },
+    "columns": {
+      "country": "Country",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "subscriptions": "Subscriptions",
+      "boosts": "Boosts",
+      "sold": "{count, plural, one {# sold} other {# sold}}",
+      "refunds": "Refunds",
+      "refundCount": "{count, plural, =0 {none} one {# refund} other {# refunds}}",
+      "vat": "VAT collected",
+      "plan": "Plan",
+      "cycle": "Billing",
+      "activeSubscriptions": "Subscriptions"
+    }
+  },
+  "Overview": {
+    "attention": {
+      "title": "Needs attention",
+      "open": "{count, number} open",
+      "clear": "All clear"
+    },
+    "queues": {
+      "verifications": "Identity verifications",
+      "store_applications": "Store applications",
+      "listings": "Listings in review",
+      "branches": "New branches to approve",
+      "sell_requests": "Sell requests in review",
+      "reports": "Open reports"
+    },
+    "groups": {
+      "growth": "Growth",
+      "marketplace": "Marketplace",
+      "money": "Money"
+    },
+    "stats": {
+      "newUsersToday": "New users today",
+      "newUsersWeek": "New users, last 7 days",
+      "activeListings": "Active listings",
+      "openSellRequests": "Open sell requests",
+      "openSellRequestsHint": "Waiting for offers",
+      "trialsEnding": "Trials ending",
+      "trialsEndingHint": "Within 3 days",
+      "mrr": "MRR",
+      "mrrHint": "Monthly recurring revenue"
+    },
+    "quickLinks": "Quick links",
+    "forbidden": {
+      "title": "Nothing to show here",
+      "description": "The overview counts the queues your role reads. Ask a super admin if you need access to one of them."
+    }
+  },
+  "pageHeaders": {
     "pages": {
       "overview": {
         "title": "Overview",
@@ -433,7 +572,7 @@
       },
       "analytics": {
         "title": "Analytics",
-        "subtitle": "Platform-wide insights · auto-refreshed every 6h"
+        "subtitle": "Sign-up funnel, listings, search, sell requests and map use"
       },
       "listings": {
         "title": "Listings",
@@ -481,7 +620,7 @@
       },
       "revenue": {
         "title": "Revenue",
-        "subtitle": "Money per country and currency, payments, invoices and provider costs"
+        "subtitle": "Recurring revenue, plans, boosts, refunds and VAT, per country and currency"
       },
       "subscriptions": {
         "title": "Subscriptions",
