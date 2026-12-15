@@ -1,0 +1,356 @@
+"use client";
+
+import { useEffect, useId, useState } from "react";
+import Image from "next/image";
+import { toast } from "sonner";
+import {
+  CircleCheckIcon,
+  ExternalLinkIcon,
+  SendIcon,
+  UserCheckIcon,
+} from "lucide-react";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
+
+import { cn } from "@/lib/utils";
+import { Link } from "@/i18n/navigation";
+import { getSupportTicket, replyToTicket } from "@/lib/actions/support";
+import type { Locale } from "@/types/shared";
+import type {
+  SupportMessage,
+  SupportTicket,
+  SupportTicketDetail,
+  SupportTicketRow,
+} from "@/types/support";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Spinner } from "@/components/ui/spinner";
+import { Textarea } from "@/components/ui/textarea";
+import DetailsDrawer, {
+  DrawerDetail as Detail,
+  DrawerDetails,
+  DrawerSection as Section,
+} from "@/components/reusable/details-drawer";
+import { isClosed, PriorityBadge, ReplyDue, TicketStatusBadge } from "./cells";
+
+type State =
+  | { status: "loading" }
+  | { status: "ready"; detail: SupportTicketDetail }
+  | { status: "error" };
+
+const DATE_TIME = {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+} as const;
+
+// The API's limit is not in Apidog yet; a generous one keeps a paste from
+// running away
+const REPLY_MAX = 5000;
+
+// Loaded on open (GET /support/tickets/{id}); the row fills the header
+// meanwhile. Reply, Assign and Close until it's closed
+export default function SupportDetailsDrawer({
+  item,
+  version,
+  open,
+  onOpenChange,
+  canReply,
+  onAssign,
+  onClose,
+  onReplied,
+}: {
+  item: SupportTicketRow;
+  // A change reloads the ticket
+  version: number;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  // support.reply
+  canReply: boolean;
+  onAssign: (ticket: SupportTicket) => void;
+  onClose: (ticket: SupportTicket) => void;
+  // After a reply went out: the table and this drawer reload
+  onReplied: () => void;
+}) {
+  const [state, setState] = useState<State>({ status: "loading" });
+  // Bumped by "Try again"
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getSupportTicket(item.id).then((result) => {
+      if (cancelled) return;
+      setState(
+        result.ok
+          ? { status: "ready", detail: result.data }
+          : { status: "error" },
+      );
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [item.id, version, attempt]);
+
+  const current: SupportTicketRow | undefined =
+    state.status === "ready" ? { ...item, ...state.detail } : undefined;
+  const shown = current ?? item;
+
+  return (
+    <DetailsDrawer
+      size="lg"
+      trigger={null}
+      open={open}
+      onOpenChange={onOpenChange}
+      title={shown.subject}
+      description={
+        <span>
+          <span className="font-mono">{shown.reference}</span> ·{" "}
+          {shown.category_label}
+        </span>
+      }
+      headerActions={
+        <>
+          <PriorityBadge ticket={shown} />
+          <TicketStatusBadge ticket={shown} />
+        </>
+      }
+      status={state.status}
+      onRetry={() => {
+        setState({ status: "loading" });
+        setAttempt((n) => n + 1);
+      }}
+      footer={
+        current &&
+        canReply &&
+        !isClosed(current) && (
+          <ReplyForm
+            ticket={current}
+            onAssign={() => onAssign(current)}
+            onClose={() => onClose(current)}
+            onReplied={onReplied}
+          />
+        )
+      }
+    >
+      {state.status === "ready" && current && (
+        <Body ticket={current} messages={state.detail.messages} />
+      )}
+    </DetailsDrawer>
+  );
+}
+
+function Body({
+  ticket,
+  messages,
+}: {
+  ticket: SupportTicketRow;
+  messages: SupportMessage[];
+}) {
+  const locale = useLocale() as Locale;
+  const format = useFormatter();
+  const t = useTranslations("Support.details");
+  const tSupport = useTranslations("Support");
+
+  const empty = <span className="text-muted-foreground">—</span>;
+  const date = (value: string | null) =>
+    value ? format.dateTime(new Date(value), DATE_TIME) : empty;
+
+  const { user, store, countryInfo: country } = ticket;
+
+  return (
+    <>
+      <Section title={t("conversation")}>
+        <ol className="flex flex-col gap-3">
+          {messages.map((message) => (
+            <Message key={message.id} message={message} />
+          ))}
+        </ol>
+      </Section>
+
+      <Section title={t("user")}>
+        {user ? (
+          <>
+            <DrawerDetails>
+              <Detail label={t("name")}>{user.name}</Detail>
+              <Detail label={t("email")}>
+                <span dir="ltr" className="break-all">
+                  {user.email}
+                </span>
+              </Detail>
+              {store && <Detail label={t("store")}>{store.name}</Detail>}
+              <Detail label={t("country")}>
+                <span className="flex items-center gap-1.5">
+                  {country && (
+                    <Image
+                      src={country.flag}
+                      alt=""
+                      width={20}
+                      height={14}
+                      className="h-3.5 w-5 rounded-xs object-cover"
+                    />
+                  )}
+                  {country?.name[locale] ?? ticket.country ?? empty}
+                </span>
+              </Detail>
+            </DrawerDetails>
+            <div>
+              <Button asChild variant="outline" size="sm">
+                <Link href={`/users?q=${user.id}`}>
+                  <ExternalLinkIcon />
+                  {t("openUser")}
+                </Link>
+              </Button>
+            </div>
+          </>
+        ) : (
+          <p className="text-xs text-muted-foreground">{t("noUser")}</p>
+        )}
+      </Section>
+
+      <Section title={t("handling")}>
+        <DrawerDetails>
+          <Detail label={t("assignedTo")}>
+            {ticket.assigned_to?.name ?? tSupport("unassigned")}
+          </Detail>
+          <Detail label={t("replyDue")}>
+            {isClosed(ticket) ? empty : <ReplyDue ticket={ticket} />}
+          </Detail>
+          <Detail label={t("opened")}>{date(ticket.created_at)}</Detail>
+          <Detail label={t("firstReply")}>
+            {date(ticket.first_replied_at)}
+          </Detail>
+          <Detail label={t("lastMessage")}>
+            {date(ticket.last_message_at)}
+          </Detail>
+          {isClosed(ticket) && (
+            <Detail label={t("closedAt")}>{date(ticket.closed_at)}</Detail>
+          )}
+          {ticket.related_id && (
+            <Detail label={t("related")}>
+              <span className="font-mono">#{ticket.related_id}</span>
+            </Detail>
+          )}
+        </DrawerDetails>
+      </Section>
+    </>
+  );
+}
+
+// The user's messages sit at the start, the team's at the end
+function Message({ message }: { message: SupportMessage }) {
+  const format = useFormatter();
+  const t = useTranslations("Support.details");
+  const fromSupport = message.from === "support";
+
+  return (
+    <li
+      className={cn(
+        "flex max-w-[85%] flex-col gap-1",
+        fromSupport ? "items-end self-end" : "items-start self-start",
+      )}
+    >
+      <p
+        className={cn(
+          "rounded-xl px-3 py-2 text-[13px] leading-relaxed text-pretty whitespace-pre-line text-foreground",
+          fromSupport ? "bg-primary/10" : "bg-muted",
+        )}
+      >
+        {message.body}
+      </p>
+      <span className="text-[11px] text-muted-foreground">
+        {fromSupport ? (message.author ?? t("support")) : t("userMessage")} ·{" "}
+        {format.dateTime(new Date(message.created_at), DATE_TIME)}
+      </span>
+    </li>
+  );
+}
+
+// Pinned under the thread: the answer, with the option to close with it
+function ReplyForm({
+  ticket,
+  onAssign,
+  onClose,
+  onReplied,
+}: {
+  ticket: SupportTicketRow;
+  onAssign: () => void;
+  onClose: () => void;
+  onReplied: () => void;
+}) {
+  const t = useTranslations("Support.reply");
+  const tCommon = useTranslations("Common");
+  const id = useId();
+  const [body, setBody] = useState("");
+  const [close, setClose] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const text = body.trim();
+
+  async function send() {
+    if (!text || sending) return;
+
+    setSending(true);
+    const result = await replyToTicket(ticket.id, text, close);
+    setSending(false);
+
+    if (!result.ok) {
+      toast.error(result.message || tCommon("ErrorOccurred"));
+      return;
+    }
+    toast.success(result.data.message || t("success"));
+    onReplied();
+  }
+
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <Textarea
+        aria-label={t("label")}
+        placeholder={t("placeholder")}
+        value={body}
+        maxLength={REPLY_MAX}
+        rows={3}
+        disabled={sending}
+        onChange={(event) => setBody(event.target.value)}
+        className="max-h-40 min-h-20 bg-card text-[13px]"
+      />
+      <p className="text-[11px] text-muted-foreground">{t("hint")}</p>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label
+          htmlFor={id}
+          className="flex cursor-pointer items-center gap-2 text-xs text-foreground"
+        >
+          <Checkbox
+            id={id}
+            checked={close}
+            onCheckedChange={(checked) => setClose(checked === true)}
+          />
+          {t("closeAfter")}
+        </label>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={onAssign}>
+            <UserCheckIcon />
+            {t("assign")}
+          </Button>
+          <Button type="button" variant="outline" size="sm" onClick={onClose}>
+            <CircleCheckIcon />
+            {t("close")}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            disabled={!text || sending}
+            onClick={() => void send()}
+          >
+            {sending ? <Spinner /> : <SendIcon className="rtl:-scale-x-100" />}
+            {t("send")}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

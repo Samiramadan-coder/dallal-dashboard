@@ -2740,5 +2740,101 @@
       "sanction": "العقوبة",
       "note": "ملاحظة"
     }
+  },
+  "Support": {
+    "tabs": {
+      "open": "بانتظار الرد",
+      "answered": "تم الرد",
+      "closed": "مغلقة",
+      "all": "الكل"
+    },
+    "filters": {
+      "priority": "الأولوية",
+      "allPriorities": "كل الأولويات",
+      "category": "التصنيف",
+      "allCategories": "كل التصنيفات",
+      "assigned": "الإسناد",
+      "anyAssignee": "أي مشرف",
+      "overdue": "المتأخرة",
+      "clear": "مسح الفلاتر",
+      "loading": "جارٍ تحميل النتائج"
+    },
+    "priorities": {
+      "vip": "الماس VIP",
+      "high": "الذهب",
+      "normal": "عادية"
+    },
+    "categories": {
+      "account": "الحساب",
+      "verification": "التوثيق",
+      "payments": "المدفوعات والباقات",
+      "listing": "الإعلانات",
+      "report_follow_up": "متابعة بلاغ",
+      "other": "أخرى"
+    },
+    "assignments": {
+      "me": "المسندة إليّ",
+      "none": "غير مسندة"
+    },
+    "table": {
+      "ticket": "التذكرة",
+      "user": "المستخدم",
+      "category": "التصنيف",
+      "priority": "الأولوية",
+      "country": "الدولة",
+      "status": "الحالة",
+      "assigned": "مسند إلى",
+      "lastMessage": "آخر رسالة",
+      "replyDue": "موعد الرد"
+    },
+    "overdue": "متأخرة",
+    "unassigned": "غير مسندة",
+    "empty": "لا توجد تذاكر هنا",
+    "emptyQueue": "لا توجد تذاكر في الانتظار",
+    "assign": {
+      "button": "إسناد",
+      "buttonMine": "إسناد إليّ",
+      "title": "إسناد هذه التذكرة",
+      "description": "تنتقل التذكرة إلى المشرف الذي تختاره.",
+      "admin": "المشرف",
+      "me": "أنا",
+      "success": "تم إسناد التذكرة"
+    },
+    "close": {
+      "button": "إغلاق",
+      "title": "إغلاق هذه التذكرة",
+      "description": "تُغلق التذكرة دون رد. للرد والإغلاق معًا، أرسل الرد مع «إغلاق التذكرة بعد الرد».",
+      "success": "تم إغلاق التذكرة"
+    },
+    "reply": {
+      "label": "ردّك",
+      "placeholder": "اكتب ردّك",
+      "hint": "يصل الرد إلى المستخدم داخل التطبيق وبإشعار وبالبريد الإلكتروني.",
+      "closeAfter": "إغلاق التذكرة بعد الرد",
+      "assign": "إسناد",
+      "close": "إغلاق",
+      "send": "إرسال الرد",
+      "success": "تم إرسال الرد"
+    },
+    "details": {
+      "conversation": "المحادثة",
+      "userMessage": "المستخدم",
+      "support": "الدعم",
+      "user": "المستخدم",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "store": "المتجر",
+      "country": "الدولة",
+      "openUser": "فتح في المستخدمين",
+      "noUser": "لا يوجد حساب مسجَّل.",
+      "handling": "المعالجة",
+      "assignedTo": "مسند إلى",
+      "replyDue": "موعد الرد",
+      "opened": "تاريخ الفتح",
+      "firstReply": "أول رد",
+      "lastMessage": "آخر رسالة",
+      "closedAt": "تاريخ الإغلاق",
+      "related": "بخصوص"
+    }
   }
 }

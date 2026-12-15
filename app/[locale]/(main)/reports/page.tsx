@@ -2,7 +2,8 @@ import type { SearchParams } from "nuqs/server";
 
 import { getAdminCountries } from "@/lib/admin";
 import { requirePageAccess } from "@/lib/permissions";
-import { getAssigneeOptions, getReports } from "@/lib/reports";
+import { getAssigneeOptions } from "@/lib/audit-log";
+import { getReports } from "@/lib/reports";
 import DataPreview from "@/components/reports/data-preview";
 import { ReportsFilters } from "@/components/reports/filters";
 import {

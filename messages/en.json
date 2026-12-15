@@ -2740,5 +2740,101 @@
       "sanction": "Sanction",
       "note": "Note"
     }
+  },
+  "Support": {
+    "tabs": {
+      "open": "Waiting",
+      "answered": "Answered",
+      "closed": "Closed",
+      "all": "All"
+    },
+    "filters": {
+      "priority": "Priority",
+      "allPriorities": "All priorities",
+      "category": "Category",
+      "allCategories": "All categories",
+      "assigned": "Assignment",
+      "anyAssignee": "Anyone",
+      "overdue": "Overdue",
+      "clear": "Clear filters",
+      "loading": "Loading results"
+    },
+    "priorities": {
+      "vip": "Diamond VIP",
+      "high": "Gold",
+      "normal": "Standard"
+    },
+    "categories": {
+      "account": "Account",
+      "verification": "Verification",
+      "payments": "Payments and plans",
+      "listing": "Listing",
+      "report_follow_up": "Report follow-up",
+      "other": "Other"
+    },
+    "assignments": {
+      "me": "Assigned to me",
+      "none": "Unassigned"
+    },
+    "table": {
+      "ticket": "Ticket",
+      "user": "User",
+      "category": "Category",
+      "priority": "Priority",
+      "country": "Country",
+      "status": "Status",
+      "assigned": "Assigned to",
+      "lastMessage": "Last message",
+      "replyDue": "Reply due"
+    },
+    "overdue": "Overdue",
+    "unassigned": "Unassigned",
+    "empty": "No tickets here",
+    "emptyQueue": "No tickets waiting",
+    "assign": {
+      "button": "Assign",
+      "buttonMine": "Assign to me",
+      "title": "Assign this ticket",
+      "description": "The ticket goes to the admin you pick.",
+      "admin": "Admin",
+      "me": "Me",
+      "success": "Ticket assigned"
+    },
+    "close": {
+      "button": "Close",
+      "title": "Close this ticket",
+      "description": "The ticket closes without a reply. To answer and close together, reply with “Close after replying”.",
+      "success": "Ticket closed"
+    },
+    "reply": {
+      "label": "Your reply",
+      "placeholder": "Write your reply",
+      "hint": "The user is notified in the app, by push and by email.",
+      "closeAfter": "Close after replying",
+      "assign": "Assign",
+      "close": "Close",
+      "send": "Send reply",
+      "success": "Reply sent"
+    },
+    "details": {
+      "conversation": "Conversation",
+      "userMessage": "User",
+      "support": "Support",
+      "user": "User",
+      "name": "Name",
+      "email": "Email",
+      "store": "Store",
+      "country": "Country",
+      "openUser": "Open in Users",
+      "noUser": "No account on record.",
+      "handling": "Handling",
+      "assignedTo": "Assigned to",
+      "replyDue": "Reply due",
+      "opened": "Opened",
+      "firstReply": "First reply",
+      "lastMessage": "Last message",
+      "closedAt": "Closed",
+      "related": "About"
+    }
   }
 }

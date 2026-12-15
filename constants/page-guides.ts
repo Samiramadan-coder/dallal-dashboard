@@ -759,24 +759,20 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
     whoUses: ["support_agent", "admin", "super_admin"],
     steps: [
       {
-        en: "Gold and Diamond VIP tickets come first.",
-        ar: "تذاكر الذهب والماس VIP أولًا.",
+        en: "Gold and Diamond VIP tickets are marked: answer them first.",
+        ar: "تذاكر الذهب والماس VIP مميّزة: ابدأ بها.",
       },
       {
-        en: "Use the ready replies and edit them.",
-        ar: "استخدم الردود الجاهزة وعدّل عليها.",
+        en: "Take a ticket, then reply. The user gets the reply in the app, by push and by email.",
+        ar: "استلم التذكرة ثم رد عليها. يصل الرد إلى المستخدم داخل التطبيق وبإشعار وبالبريد الإلكتروني.",
       },
       {
-        en: "Internal notes are never shown to the user.",
-        ar: "الملاحظات الداخلية لا يراها المستخدم.",
+        en: "Close the ticket with your reply, or on its own when no answer is needed.",
+        ar: "أغلق التذكرة مع الرد، أو وحدها إن لم تحتج إلى رد.",
       },
       {
-        en: "Merge duplicate tickets.",
-        ar: "دمج التذاكر المكررة.",
-      },
-      {
-        en: "Turn a ticket into a report when there is a violation.",
-        ar: "تحويل التذكرة لبلاغ عند وجود مخالفة.",
+        en: "Filter the overdue ones to see what missed its 24 hours.",
+        ar: "فلتر المتأخرة لترى ما فات مهلة الـ24 ساعة.",
       },
     ],
     rules: [

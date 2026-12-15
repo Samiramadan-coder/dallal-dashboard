@@ -1,0 +1,52 @@
+"use server";
+
+import { updateTag } from "next/cache";
+
+import { api } from "@/lib/api/client";
+import { runAction, type ActionResult } from "@/lib/api/errors";
+import type { ApiResponse } from "@/types/shared";
+import type { SupportTicketDetail } from "@/types/support";
+
+type Result = Promise<ActionResult<{ message?: string }>>;
+
+async function send(path: string, body: object): Result {
+  return runAction(async () => {
+    const response = await api.post<ApiResponse<unknown>>(
+      `/api/v1/admin/support/tickets/${path}`,
+      body,
+    );
+
+    for (const tag of ["support", "audit-logs"]) updateTag(tag);
+
+    return { message: response.message ?? undefined };
+  });
+}
+
+// One ticket with its messages, for the drawer. support.view
+export async function getSupportTicket(
+  id: number,
+): Promise<ActionResult<SupportTicketDetail>> {
+  return runAction(async () => {
+    const response = await api.get<ApiResponse<SupportTicketDetail>>(
+      `/api/v1/admin/support/tickets/${id}`,
+    );
+    return response.data;
+  });
+}
+
+// The user is told in the app, by push and by email. `close` closes the
+// ticket with the reply. Audited. support.reply
+export async function replyToTicket(id: number, body: string, close: boolean) {
+  return send(`${id}/reply`, { body, close });
+}
+
+// To the named admin, or to the signed-in one without. Audited.
+// support.reply
+export async function assignTicket(id: number, adminId?: number) {
+  return send(`${id}/assign`, adminId ? { admin_id: adminId } : {});
+}
+
+// Audited. support.reply
+export async function closeTicket(id: number) {
+  return send(`${id}/close`, {});
+}
