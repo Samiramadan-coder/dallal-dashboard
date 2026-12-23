@@ -2,11 +2,20 @@ import type { SearchParams } from "nuqs/server";
 
 import { getAdminCountries } from "@/lib/admin";
 import { getCategoryOptions } from "@/lib/listings";
-import { requirePageAccess } from "@/lib/permissions";
-import { getCityOptions, getSellRequests } from "@/lib/sell-requests";
-import DataPreview from "@/components/sell-requests/data-preview";
-import { SellRequestsFilters } from "@/components/sell-requests/filters";
+import { hasPermission, requirePageAccess } from "@/lib/permissions";
 import {
+  getCityOptions,
+  getFlaggedSellers,
+  getSellRequests,
+} from "@/lib/sell-requests";
+import DataPreview from "@/components/sell-requests/data-preview";
+import {
+  FlaggedSellersFilters,
+  SellRequestsFilters,
+} from "@/components/sell-requests/filters";
+import FlaggedSellers from "@/components/sell-requests/flagged-sellers";
+import {
+  flaggedSellersApiQuery,
   hasSellRequestFilters,
   loadSellRequestsSearchParams,
   sellRequestsApiQuery,
@@ -23,6 +32,26 @@ export default async function Page({
     loadSellRequestsSearchParams(searchParams),
     requirePageAccess("listings"),
   ]);
+
+  const canConvert = hasPermission(admin.permissions, "users.edit");
+
+  // Not requests but the people behind them
+  if (params.status === "flagged_sellers") {
+    const [{ sellers, pagination }, countries] = await Promise.all([
+      getFlaggedSellers(flaggedSellersApiQuery(params)),
+      getAdminCountries(admin),
+    ]);
+
+    return (
+      <FlaggedSellers
+        sellers={sellers}
+        meta={pagination}
+        filtered={hasSellRequestFilters(params)}
+        toolbar={<FlaggedSellersFilters countries={countries} />}
+        canConvert={canConvert}
+      />
+    );
+  }
 
   const [{ sellRequests, pagination }, countries, categories] =
     await Promise.all([
@@ -50,6 +79,7 @@ export default async function Page({
         />
       }
       canReview={can.review}
+      canConvert={canConvert}
     />
   );
 }

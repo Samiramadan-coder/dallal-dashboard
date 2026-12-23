@@ -152,9 +152,7 @@ export default function DataPreview({
         id: "rating",
         header: t("table.rating"),
         cell: ({ row }) => {
-          const { rating } = row.original;
-          const average =
-            typeof rating === "number" ? rating : (rating?.average ?? null);
+          const average = row.original.rating?.average ?? null;
           return average === null ? (
             <span className="text-muted-foreground">—</span>
           ) : (

@@ -17,16 +17,23 @@ import {
 // page (loader) and the client filters (useQueryStates)
 
 // GET /api/v1/admin/sell-requests?status=. The review queue comes first;
-// "all" sends no status
+// "all" sends no status. "flagged_sellers" isn't a status: it lists people
+// (GET /sell-requests/flagged-sellers) instead of requests
 export const SELL_REQUEST_STATUS_TABS = [
   "under_review",
   "open",
+  "offer_chosen",
+  "completed",
+  "expired",
   "rejected",
   "cancelled",
-  "expired",
   "all",
+  "flagged_sellers",
 ] as const;
 export type SellRequestStatusTab = (typeof SELL_REQUEST_STATUS_TABS)[number];
+
+// GET /sell-requests/flagged-sellers?flag=
+export const SELLER_FLAGS = ["frequent_seller", "new_piece"] as const;
 
 export const sellRequestsSearchParams = {
   status: parseAsStringLiteral(SELL_REQUEST_STATUS_TABS).withDefault(
@@ -41,6 +48,8 @@ export const sellRequestsSearchParams = {
   flagged: parseAsBoolean.withDefault(false),
   // One seller's requests
   user: parseAsInteger,
+  // The flagged sellers' one flag
+  flag: parseAsStringLiteral(SELLER_FLAGS),
   ...paginationSearchParams,
 };
 
@@ -58,6 +67,7 @@ export const CLEAR_FILTERS = {
   category: null,
   flagged: null,
   user: null,
+  flag: null,
   page: null,
 } as const;
 
@@ -65,10 +75,14 @@ export const loadSellRequestsSearchParams = createLoader(
   sellRequestsSearchParams,
 );
 
-// Whether a filter narrows the tab, for the empty state
+// Whether a filter narrows the tab, for the empty state. The flagged
+// sellers take the country and the flag only
 export function hasSellRequestFilters(
   params: SellRequestsSearchParams,
 ): boolean {
+  if (params.status === "flagged_sellers") {
+    return params.country !== null || params.flag !== null;
+  }
   return (
     params.country !== null ||
     params.city !== null ||
@@ -88,6 +102,15 @@ export function sellRequestsApiQuery(params: SellRequestsSearchParams) {
     // Sent as 1
     flagged: params.flagged || undefined,
     user_id: params.user ?? undefined,
+    ...paginationQuery(params),
+  };
+}
+
+// URL state → GET /api/v1/admin/sell-requests/flagged-sellers query
+export function flaggedSellersApiQuery(params: SellRequestsSearchParams) {
+  return {
+    flag: params.flag ?? undefined,
+    country_id: params.country ?? undefined,
     ...paginationQuery(params),
   };
 }

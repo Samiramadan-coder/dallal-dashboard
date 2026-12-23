@@ -60,6 +60,13 @@ export const STATUS_TONES = {
   expired: "neutral",
   sold: "success",
   draft: "neutral",
+  // Sell requests (open, under_review, rejected, expired, closed above)
+  offer_chosen: "warning",
+  completed: "success",
+  // Offers on a sell request (active above)
+  selected: "success",
+  not_selected: "neutral",
+  withdrawn: "neutral",
   // Waitlist account type
   user: "neutral",
   merchant: "warning",

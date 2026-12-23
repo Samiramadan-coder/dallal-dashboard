@@ -19,6 +19,9 @@ import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
 import { WaitingTime } from "@/components/listings/cells";
 import { useVerificationLabels } from "@/components/verifications/use-verification-labels";
+import UserActionDialog, {
+  USER_ACTION_ICONS,
+} from "@/components/users/user-action-dialog";
 import SellRequestActionDialog, {
   SELL_REQUEST_ACTION_ICONS,
   type ActionTarget,
@@ -44,6 +47,7 @@ export default function DataPreview({
   filtered,
   toolbar,
   canReview,
+  canConvert = false,
 }: {
   sellRequests: SellRequestRow[];
   meta: Pagination;
@@ -53,10 +57,13 @@ export default function DataPreview({
   filtered: boolean;
   // The filters, rendered by the page
   toolbar: ReactNode;
-  // listings.review: Approve / Reject
+  // listings.review: Approve / Reject, Extend / Close
   canReview: boolean;
+  // users.edit: ask a seller to open a store
+  canConvert?: boolean;
 }) {
   const t = useTranslations("SellRequests");
+  const tUsers = useTranslations("Users");
   const tCommon = useTranslations("Common");
   const format = useFormatter();
   const { label } = useVerificationLabels();
@@ -65,6 +72,11 @@ export default function DataPreview({
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<SellRequestRow>();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Bumped after an action that keeps the request in view: the drawer
+  // loads it again
+  const [version, setVersion] = useState(0);
+  // The seller being asked to open a store
+  const [converting, setConverting] = useState<{ id: number; name: string }>();
   const [acting, setActing] = useState<{
     action: SellRequestAction;
     target: ActionTarget;
@@ -253,10 +265,35 @@ export default function DataPreview({
           onSelect: (item) =>
             setActing({ action: "reject", target: targetOf(item) }),
         },
+        {
+          label: t("extend.button"),
+          icon: SELL_REQUEST_ACTION_ICONS.extend,
+          separatorBefore: true,
+          hidden: (row) => row.status !== "open",
+          onSelect: (item) =>
+            setActing({ action: "extend", target: targetOf(item) }),
+        },
+        {
+          label: t("close.button"),
+          icon: SELL_REQUEST_ACTION_ICONS.close,
+          variant: "destructive",
+          hidden: (row) => !["open", "offer_chosen"].includes(row.status),
+          onSelect: (item) =>
+            setActing({ action: "close", target: targetOf(item) }),
+        },
       );
     }
+    if (canConvert) {
+      actions.push({
+        label: tUsers("convert.button"),
+        icon: USER_ACTION_ICONS.convert,
+        separatorBefore: true,
+        hidden: (row) => !row.user,
+        onSelect: (item) => setConverting(item.user ?? undefined),
+      });
+    }
     return actions;
-  }, [canReview, setParams, t, tCommon]);
+  }, [canReview, canConvert, setParams, t, tCommon, tUsers]);
 
   return (
     <>
@@ -288,9 +325,19 @@ export default function DataPreview({
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           canReview={canReview}
+          version={version}
           onAction={(action, item) =>
             setActing({ action, target: targetOf(item) })
           }
+          onConvert={canConvert ? setConverting : undefined}
+        />
+      )}
+
+      {canConvert && (
+        <UserActionDialog
+          action={converting ? "convert" : undefined}
+          user={converting}
+          onOpenChange={(next) => !next && setConverting(undefined)}
         />
       )}
 
@@ -298,8 +345,13 @@ export default function DataPreview({
         action={acting?.action}
         target={acting?.target}
         onOpenChange={(next) => !next && setActing(undefined)}
-        // Reviewed, it leaves the queue: nothing left to show in the drawer
-        onDone={() => setDrawerOpen(false)}
+        onDone={(action) =>
+          // Reviewed, it leaves the queue: nothing left to show in the
+          // drawer. Extended or closed, it shows its new state
+          action === "extend" || action === "close"
+            ? setVersion((n) => n + 1)
+            : setDrawerOpen(false)
+        }
       />
     </>
   );

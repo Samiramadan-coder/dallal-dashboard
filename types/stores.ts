@@ -34,8 +34,8 @@ export type Store = {
   followers_count: number;
   // YYYY-MM-DD
   licence_expires_at: string | null;
-  // Not in the Apidog example: read it either way it could come
-  rating?: number | { average: number | null; count: number } | null;
+  // average is null until the store has a review
+  rating: { average: number | null; count: number } | null;
   // ISO 8601
   created_at: string;
 };

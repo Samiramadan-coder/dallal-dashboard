@@ -88,7 +88,12 @@
       "expired": "منتهي",
       "sold": "مُباع",
       "draft": "مسودة",
-      "pending_review": "قيد المراجعة"
+      "pending_review": "قيد المراجعة",
+      "offer_chosen": "تم اختيار عرض",
+      "completed": "مكتملة",
+      "selected": "تم اختياره",
+      "not_selected": "لم يُختر",
+      "withdrawn": "مسحوب"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -2715,10 +2720,13 @@
     "tabs": {
       "under_review": "قيد المراجعة",
       "open": "لدى التجار",
+      "offer_chosen": "تم اختيار عرض",
+      "completed": "مكتملة",
+      "expired": "منتهية",
       "rejected": "مرفوضة",
       "cancelled": "ملغاة",
-      "expired": "منتهية",
-      "all": "الكل"
+      "all": "الكل",
+      "flagged_sellers": "بائعون مشتبه بهم"
     },
     "filters": {
       "country": "الدولة",
@@ -2731,7 +2739,9 @@
       "sellerChip": "البائع #{id}",
       "clearSeller": "عرض كل البائعين",
       "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج"
+      "loading": "جارٍ تحميل النتائج",
+      "flag": "المؤشر",
+      "allFlags": "كل المؤشرات"
     },
     "table": {
       "item": "القطعة",
@@ -2794,7 +2804,52 @@
       "expires": "ينتهي في",
       "widened": "تاريخ توسيع النطاق",
       "storesReached": "المتاجر التي وصلها",
-      "offers": "العروض"
+      "offers": "العروض",
+      "closeReason": "أغلقته الإدارة",
+      "deal": "الصفقة",
+      "dealStore": "المتجر",
+      "dealStatus": "حالة الصفقة",
+      "acceptedAmount": "العرض المقبول",
+      "finalPrice": "السعر النهائي",
+      "priceChange": "تغيّر السعر",
+      "appointment": "الموعد",
+      "cancelReason": "سبب الإلغاء",
+      "purchasedAt": "تاريخ الشراء",
+      "completedAt": "تاريخ الاكتمال",
+      "recipients": "المتاجر التي وصلها الطلب",
+      "noRecipients": "لم يُرسل إلى أي متجر بعد.",
+      "widenedBadge": "توسيع النطاق",
+      "visibleFrom": "يظهر من",
+      "notifiedAt": "تاريخ الإشعار",
+      "offersList": "العروض",
+      "noOffers": "لا توجد عروض بعد."
+    },
+    "extend": {
+      "button": "تمديد",
+      "title": "تمديد طلب البيع؟",
+      "description": "يبقى {name} مفتوحًا للمتاجر لمدة أطول، وتُحسب المدة الجديدة من وقت انتهائه الحالي.",
+      "success": "تم تمديد طلب البيع",
+      "hours": "عدد الساعات",
+      "hoursRange": "أدخل عددًا صحيحًا من {min} إلى {max}.",
+      "reasonLabel": "السبب",
+      "reasonHint": "يُسجَّل في سجل التدقيق."
+    },
+    "close": {
+      "button": "إغلاق",
+      "title": "إغلاق طلب البيع؟",
+      "description": "يُغلق {name}، وإن كانت هناك صفقة جارية فتُلغى. يُبلَّغ البائع ومتجر الصفقة بالسبب.",
+      "success": "تم إغلاق طلب البيع",
+      "reasonLabel": "السبب (يظهر للبائع والمتجر)",
+      "reasonHint": "يصل هذا السبب إليهما، ويُسجَّل أيضًا في سجل التدقيق."
+    },
+    "flaggedSellers": {
+      "seller": "البائع",
+      "flags": "مؤشرات",
+      "asked": "طُلب منه فتح متجر",
+      "requests30": "الطلبات خلال 30 يومًا",
+      "lastRequest": "آخر طلب",
+      "viewRequests": "عرض طلباته",
+      "empty": "لا يوجد بائعون مشتبه بهم"
     }
   },
   "Reviews": {

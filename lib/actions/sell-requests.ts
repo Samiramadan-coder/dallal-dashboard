@@ -46,3 +46,20 @@ export async function approveSellRequest(id: number) {
 export async function rejectSellRequest(id: number, reason: string) {
   return send(`${id}/reject`, { reason });
 }
+
+// Adds 1–168 hours to an open request (422 not_open otherwise). Audited.
+// listings.review
+export async function extendSellRequest(
+  id: number,
+  hours: number,
+  reason: string,
+) {
+  return send(`${id}/extend`, { hours, reason });
+}
+
+// Closes an open request, or cancels a chosen offer's deal; the seller and
+// the deal's store are told the reason. 422 not_closable once completed.
+// Audited. listings.review
+export async function closeSellRequest(id: number, reason: string) {
+  return send(`${id}/close`, { reason });
+}

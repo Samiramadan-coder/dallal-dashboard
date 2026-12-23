@@ -2,13 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon, StoreIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { getSellRequest } from "@/lib/actions/sell-requests";
 import type { Locale } from "@/types/shared";
-import type { SellRequest, SellRequestRow } from "@/types/sell-requests";
+import type {
+  SellRequest,
+  SellRequestDeal,
+  SellRequestOffer,
+  SellRequestRecipient,
+  SellRequestRow,
+} from "@/types/sell-requests";
 import { Button } from "@/components/ui/button";
 import DetailsDrawer, {
   DrawerDetail as Detail,
@@ -17,6 +23,7 @@ import DetailsDrawer, {
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
 import { useVerificationLabels } from "@/components/verifications/use-verification-labels";
+import { USER_ACTION_ICONS } from "@/components/users/user-action-dialog";
 import {
   SELL_REQUEST_ACTION_ICONS,
   type SellRequestAction,
@@ -36,21 +43,31 @@ const DATE_TIME = {
   minute: "2-digit",
 } as const;
 
+// The states an admin can still close: open, or a chosen offer's deal
+const CLOSABLE = ["open", "offer_chosen"];
+
 // Loaded on open (GET /sell-requests/{id}); the row fills the header
-// meanwhile. Approve / Reject while under review
+// meanwhile. Approve / Reject while under review; Extend / Close while it's
+// with the stores, Close while a deal is running
 export default function SellRequestDetailsDrawer({
   item,
   open,
   onOpenChange,
   canReview,
+  version,
   onAction,
+  onConvert,
 }: {
   item: SellRequestRow;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   // listings.review
   canReview: boolean;
+  // Bumped after an action that keeps the request in view: loads it again
+  version: number;
   onAction: (action: SellRequestAction, item: SellRequestRow) => void;
+  // users.edit: ask the seller to open a store
+  onConvert?: (user: { id: number; name: string }) => void;
 }) {
   const t = useTranslations("SellRequests");
   const [state, setState] = useState<State>({ status: "loading" });
@@ -72,7 +89,7 @@ export default function SellRequestDetailsDrawer({
     return () => {
       cancelled = true;
     };
-  }, [item.id, attempt]);
+  }, [item.id, attempt, version]);
 
   const current: SellRequestRow | undefined =
     state.status === "ready" ? { ...item, ...state.detail } : undefined;
@@ -99,9 +116,7 @@ export default function SellRequestDetailsDrawer({
         setAttempt((n) => n + 1);
       }}
       footer={
-        current &&
-        canReview &&
-        current.status === "under_review" && (
+        current && canReview && current.status === "under_review" ? (
           <>
             <Button
               variant="outline"
@@ -116,18 +131,42 @@ export default function SellRequestDetailsDrawer({
               {t("approve.button")}
             </Button>
           </>
-        )
+        ) : current && canReview && CLOSABLE.includes(current.status) ? (
+          <>
+            <Button
+              variant="outline"
+              className="text-destructive hover:text-destructive"
+              onClick={() => onAction("close", current)}
+            >
+              <SELL_REQUEST_ACTION_ICONS.close />
+              {t("close.button")}
+            </Button>
+            {current.status === "open" && (
+              <Button onClick={() => onAction("extend", current)}>
+                <SELL_REQUEST_ACTION_ICONS.extend />
+                {t("extend.button")}
+              </Button>
+            )}
+          </>
+        ) : undefined
       }
     >
-      {current && <Body item={current} />}
+      {current && <Body item={current} onConvert={onConvert} />}
     </DetailsDrawer>
   );
 }
 
-function Body({ item }: { item: SellRequestRow }) {
+function Body({
+  item,
+  onConvert,
+}: {
+  item: SellRequestRow;
+  onConvert?: (user: { id: number; name: string }) => void;
+}) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const t = useTranslations("SellRequests.details");
+  const tUsers = useTranslations("Users");
   const { label } = useVerificationLabels();
 
   const empty = <span className="text-muted-foreground">—</span>;
@@ -143,6 +182,19 @@ function Body({ item }: { item: SellRequestRow }) {
           <p className="rounded-lg bg-destructive/10 px-3 py-2 text-[13px] leading-relaxed text-pretty text-foreground">
             {item.reject_reason}
           </p>
+        </Section>
+      )}
+
+      {item.close_reason && (
+        <Section title={t("closeReason")}>
+          <p className="rounded-lg bg-destructive/10 px-3 py-2 text-[13px] leading-relaxed text-pretty text-foreground">
+            {item.close_reason}
+          </p>
+          {item.closed_at && (
+            <p className="text-xs text-muted-foreground">
+              {date(item.closed_at)}
+            </p>
+          )}
         </Section>
       )}
 
@@ -246,6 +298,17 @@ function Body({ item }: { item: SellRequestRow }) {
                   {t("openUser")}
                 </Link>
               </Button>
+              {onConvert && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onConvert(item.user!)}
+                >
+                  <USER_ACTION_ICONS.convert />
+                  {tUsers("convert.button")}
+                </Button>
+              )}
             </div>
           </>
         ) : (
@@ -274,6 +337,178 @@ function Body({ item }: { item: SellRequestRow }) {
           </Detail>
         </DrawerDetails>
       </Section>
+
+      {item.deal && <Deal deal={item.deal} date={date} empty={empty} />}
+
+      {item.recipients && (
+        <Recipients recipients={item.recipients} date={date} />
+      )}
+
+      {item.offers && <Offers offers={item.offers} date={date} />}
     </>
+  );
+}
+
+type DateCell = (value: string | null) => React.ReactNode;
+
+// The offer the seller chose: store, amounts, appointment and where it stands
+function Deal({
+  deal,
+  date,
+  empty,
+}: {
+  deal: SellRequestDeal;
+  date: DateCell;
+  empty: React.ReactNode;
+}) {
+  const t = useTranslations("SellRequests.details");
+  const appointment = deal.appointment;
+  const change = deal.price_change;
+
+  return (
+    <Section title={t("deal")}>
+      <DrawerDetails>
+        <Detail label={t("dealStore")}>{deal.store?.name ?? empty}</Detail>
+        <Detail label={t("dealStatus")}>
+          <StatusBadge status={deal.status} label={deal.status_label} />
+        </Detail>
+        <Detail label={t("acceptedAmount")}>
+          {deal.offer_amount?.formatted ?? empty}
+        </Detail>
+        <Detail label={t("finalPrice")}>
+          {deal.final_amount?.formatted ?? empty}
+        </Detail>
+        {change && change.difference && Number(change.difference.amount) > 0 && (
+          <Detail label={t("priceChange")} className="col-span-2">
+            <span className="tabular-nums">
+              {change.lowered ? "−" : "+"}
+              {change.difference.formatted}
+              {change.percent !== null && ` (${change.percent}%)`}
+            </span>
+            {change.reason_label && (
+              <span className="text-muted-foreground">
+                {" "}
+                · {change.reason_label}
+              </span>
+            )}
+          </Detail>
+        )}
+        <Detail label={t("appointment")} className="col-span-2">
+          {appointment ? (
+            <span className="flex flex-col gap-0.5">
+              <span>{date(appointment.at)}</span>
+              <span className="text-xs text-muted-foreground">
+                {[appointment.branch?.address, appointment.note]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
+            </span>
+          ) : (
+            empty
+          )}
+        </Detail>
+        {deal.cancel_reason && (
+          <Detail label={t("cancelReason")} className="col-span-2">
+            {deal.cancel_reason}
+          </Detail>
+        )}
+        <Detail label={t("purchasedAt")}>{date(deal.purchased_at ?? null)}</Detail>
+        <Detail label={t("completedAt")}>{date(deal.completed_at ?? null)}</Detail>
+      </DrawerDetails>
+    </Section>
+  );
+}
+
+// Every store the request reached, and when each could see it: VIP stores
+// first (the head start)
+function Recipients({
+  recipients,
+  date,
+}: {
+  recipients: SellRequestRecipient[];
+  date: DateCell;
+}) {
+  const t = useTranslations("SellRequests.details");
+
+  return (
+    <Section title={t("recipients")}>
+      {recipients.length === 0 ? (
+        <p className="text-xs text-muted-foreground">{t("noRecipients")}</p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {recipients.map((recipient) => (
+            <li
+              key={recipient.store.id}
+              className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2"
+            >
+              <span className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-foreground">
+                <StoreIcon aria-hidden className="size-3.5 shrink-0" />
+                <span className="truncate">{recipient.store.name}</span>
+                {recipient.widened && (
+                  <StatusBadge status="pending" label={t("widenedBadge")} />
+                )}
+              </span>
+              <span className="flex flex-col items-end gap-0.5 text-[11px] text-muted-foreground">
+                <span>
+                  {t("visibleFrom")}: {date(recipient.visible_from)}
+                </span>
+                <span>
+                  {t("notifiedAt")}: {date(recipient.notified_at)}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+// The stores' offers: amount, note and where each one stands
+function Offers({
+  offers,
+  date,
+}: {
+  offers: SellRequestOffer[];
+  date: DateCell;
+}) {
+  const t = useTranslations("SellRequests.details");
+
+  return (
+    <Section title={t("offersList")}>
+      {offers.length === 0 ? (
+        <p className="text-xs text-muted-foreground">{t("noOffers")}</p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {offers.map((offer) => (
+            <li
+              key={offer.id}
+              className="flex flex-col gap-1.5 rounded-lg border border-border px-3 py-2"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-[13px] font-medium text-foreground">
+                  {offer.store.name}
+                </span>
+                <StatusBadge
+                  status={offer.status}
+                  label={offer.status_label}
+                />
+              </div>
+              <span className="text-sm font-semibold text-foreground tabular-nums">
+                {offer.amount.formatted}
+              </span>
+              {offer.note && (
+                <p className="text-xs leading-relaxed text-pretty text-muted-foreground">
+                  {offer.note}
+                </p>
+              )}
+              <span className="text-[11px] text-muted-foreground">
+                {date(offer.sent_at)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
   );
 }

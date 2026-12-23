@@ -25,6 +25,7 @@ import {
   hasSellRequestFilters,
   RESET_PAGE,
   SELL_REQUEST_STATUS_TABS,
+  SELLER_FLAGS,
   sellRequestsSearchParams,
 } from "./search-params";
 
@@ -221,6 +222,102 @@ export function SellRequestsFilters({
           <XIcon />
         </Button>
       )}
+
+      {hasSellRequestFilters(params) && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => void setParams(CLEAR_FILTERS)}
+        >
+          <XIcon />
+          {t("clear")}
+        </Button>
+      )}
+
+      {pending && (
+        <Spinner
+          aria-label={t("loading")}
+          className="size-3.5 text-muted-foreground"
+        />
+      )}
+    </>
+  );
+}
+
+// Country and flag, for the flagged sellers' toolbar
+export function FlaggedSellersFilters({ countries }: { countries: Country[] }) {
+  const locale = useLocale() as Locale;
+  const t = useTranslations("SellRequests.filters");
+  const tFlags = useTranslations("SellRequests.flags");
+  const [params, setParams, pending] = useSellRequestsParams();
+  const country = countries.find((item) => item.id === params.country);
+
+  return (
+    <>
+      {countries.length > 1 && (
+        <Select
+          value={params.country !== null ? String(params.country) : ALL}
+          onValueChange={(v) =>
+            void setParams({
+              country: v === ALL ? null : Number(v),
+              ...RESET_PAGE,
+            })
+          }
+        >
+          <SelectTrigger
+            aria-label={t("country")}
+            className={`${TRIGGER} w-40`}
+          >
+            <SelectValue>
+              {params.country !== null
+                ? (country?.name[locale] ?? String(params.country))
+                : t("allCountries")}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
+            {countries.map((item) => (
+              <SelectItem key={item.id} value={String(item.id)}>
+                <span className="flex items-center gap-1.5">
+                  <Image
+                    src={item.flag}
+                    alt=""
+                    width={20}
+                    height={14}
+                    className="h-3.5 w-5 rounded-xs object-cover"
+                  />
+                  {item.name[locale]}
+                </span>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+
+      <Select
+        value={params.flag ?? ALL}
+        onValueChange={(v) =>
+          void setParams({
+            flag: v === ALL ? null : (v as (typeof SELLER_FLAGS)[number]),
+            ...RESET_PAGE,
+          })
+        }
+      >
+        <SelectTrigger aria-label={t("flag")} className={`${TRIGGER} w-44`}>
+          <SelectValue>
+            {params.flag !== null ? tFlags(params.flag) : t("allFlags")}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL}>{t("allFlags")}</SelectItem>
+          {SELLER_FLAGS.map((flag) => (
+            <SelectItem key={flag} value={flag}>
+              {tFlags(flag)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
       {hasSellRequestFilters(params) && (
         <Button

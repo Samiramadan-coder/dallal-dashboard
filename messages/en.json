@@ -88,7 +88,12 @@
       "expired": "Expired",
       "sold": "Sold",
       "draft": "Draft",
-      "pending_review": "Pending review"
+      "pending_review": "Pending review",
+      "offer_chosen": "Offer chosen",
+      "completed": "Completed",
+      "selected": "Selected",
+      "not_selected": "Not selected",
+      "withdrawn": "Withdrawn"
     },
     "moreInfo": "More info",
     "empty": {
@@ -2715,10 +2720,13 @@
     "tabs": {
       "under_review": "Under review",
       "open": "With stores",
+      "offer_chosen": "Offer chosen",
+      "completed": "Completed",
+      "expired": "Expired",
       "rejected": "Rejected",
       "cancelled": "Cancelled",
-      "expired": "Expired",
-      "all": "All"
+      "all": "All",
+      "flagged_sellers": "Flagged sellers"
     },
     "filters": {
       "country": "Country",
@@ -2731,7 +2739,9 @@
       "sellerChip": "Seller #{id}",
       "clearSeller": "Show all sellers",
       "clear": "Clear filters",
-      "loading": "Loading results"
+      "loading": "Loading results",
+      "flag": "Flag",
+      "allFlags": "All flags"
     },
     "table": {
       "item": "Item",
@@ -2794,7 +2804,52 @@
       "expires": "Expires",
       "widened": "Widened",
       "storesReached": "Stores reached",
-      "offers": "Offers"
+      "offers": "Offers",
+      "closeReason": "Closed by an admin",
+      "deal": "Deal",
+      "dealStore": "Store",
+      "dealStatus": "Deal status",
+      "acceptedAmount": "Accepted offer",
+      "finalPrice": "Final price",
+      "priceChange": "Price change",
+      "appointment": "Appointment",
+      "cancelReason": "Cancellation reason",
+      "purchasedAt": "Purchased",
+      "completedAt": "Completed",
+      "recipients": "Stores reached",
+      "noRecipients": "Not sent to any store yet.",
+      "widenedBadge": "Widened",
+      "visibleFrom": "Visible from",
+      "notifiedAt": "Notified",
+      "offersList": "Offers",
+      "noOffers": "No offers yet."
+    },
+    "extend": {
+      "button": "Extend",
+      "title": "Extend this sell request?",
+      "description": "{name} stays open to the stores for longer. The new time starts from its current expiry.",
+      "success": "Sell request extended",
+      "hours": "Hours to add",
+      "hoursRange": "Enter a whole number from {min} to {max}.",
+      "reasonLabel": "Reason",
+      "reasonHint": "Written to the audit log."
+    },
+    "close": {
+      "button": "Close",
+      "title": "Close this sell request?",
+      "description": "{name} is closed. If a deal is running, it is cancelled. The seller and the deal's store are told your reason.",
+      "success": "Sell request closed",
+      "reasonLabel": "Reason (shown to the seller and the store)",
+      "reasonHint": "They receive this. It's also written to the audit log."
+    },
+    "flaggedSellers": {
+      "seller": "Seller",
+      "flags": "Flags",
+      "asked": "Asked to open a store",
+      "requests30": "Requests in 30 days",
+      "lastRequest": "Last request",
+      "viewRequests": "View their requests",
+      "empty": "No flagged sellers"
     }
   },
   "Reviews": {

@@ -104,6 +104,8 @@ export async function convertToMerchant(
     );
 
     updateTag("users");
+    // The flagged sellers list shows who was already asked
+    updateTag("sell-requests");
     updateTag("audit-logs");
 
     return { message: response.message ?? undefined };

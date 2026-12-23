@@ -6,6 +6,7 @@ import { getCountryCities } from "@/lib/countries";
 import { ForbiddenError } from "@/lib/api/errors";
 import { completePagination } from "@/lib/api/pagination";
 import type {
+  FlaggedSellersResponse,
   SellRequestRow,
   SellRequestsResponse,
 } from "@/types/sell-requests";
@@ -50,4 +51,22 @@ export async function getSellRequests(query: QueryParams) {
   );
 
   return { sellRequests, pagination };
+}
+
+// One page of people whose requests look like a merchant's. `query` comes
+// from flaggedSellersApiQuery (components/sell-requests/search-params)
+export async function getFlaggedSellers(query: QueryParams) {
+  const response = await api.get<FlaggedSellersResponse>(
+    "/api/v1/admin/sell-requests/flagged-sellers",
+    { query, next: { tags: ["sell-requests"] } },
+  );
+
+  const sellers = response.data.data;
+  const pagination = completePagination(
+    response.data.meta,
+    sellers.length,
+    query.per_page,
+  );
+
+  return { sellers, pagination };
 }
