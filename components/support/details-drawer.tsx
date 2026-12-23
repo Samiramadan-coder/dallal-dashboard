@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import {
   CircleCheckIcon,
   ExternalLinkIcon,
+  LockIcon,
+  MessageSquareIcon,
   SendIcon,
   UserCheckIcon,
 } from "lucide-react";
@@ -13,7 +15,11 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
-import { getSupportTicket, replyToTicket } from "@/lib/actions/support";
+import {
+  addTicketNote,
+  getSupportTicket,
+  replyToTicket,
+} from "@/lib/actions/support";
 import type { Locale } from "@/types/shared";
 import type {
   SupportMessage,
@@ -239,11 +245,13 @@ function Body({
   );
 }
 
-// The user's messages sit at the start, the team's at the end
+// The user's messages sit at the start, the team's at the end. An internal
+// note is the team's too, framed so it can't pass for a reply
 function Message({ message }: { message: SupportMessage }) {
   const format = useFormatter();
   const t = useTranslations("Support.details");
   const fromSupport = message.from === "support";
+  const internal = message.internal === true;
 
   return (
     <li
@@ -252,10 +260,20 @@ function Message({ message }: { message: SupportMessage }) {
         fromSupport ? "items-end self-end" : "items-start self-start",
       )}
     >
+      {internal && (
+        <span className="flex items-center gap-1 text-[11px] font-semibold text-primary">
+          <LockIcon aria-hidden className="size-3" />
+          {t("internalNote")}
+        </span>
+      )}
       <p
         className={cn(
           "rounded-xl px-3 py-2 text-[13px] leading-relaxed text-pretty whitespace-pre-line text-foreground",
-          fromSupport ? "bg-primary/10" : "bg-muted",
+          internal
+            ? "border border-dashed border-primary/50 bg-card"
+            : fromSupport
+              ? "bg-primary/10"
+              : "bg-muted",
         )}
       >
         {message.body}
@@ -268,7 +286,10 @@ function Message({ message }: { message: SupportMessage }) {
   );
 }
 
-// Pinned under the thread: the answer, with the option to close with it
+type Mode = "reply" | "note";
+
+// Pinned under the thread: the answer, with the option to close with it, or
+// a note only the team sees
 function ReplyForm({
   ticket,
   onAssign,
@@ -283,53 +304,98 @@ function ReplyForm({
   const t = useTranslations("Support.reply");
   const tCommon = useTranslations("Common");
   const id = useId();
+  const [mode, setMode] = useState<Mode>("reply");
   const [body, setBody] = useState("");
   const [close, setClose] = useState(false);
   const [sending, setSending] = useState(false);
 
   const text = body.trim();
+  const note = mode === "note";
 
   async function send() {
     if (!text || sending) return;
 
     setSending(true);
-    const result = await replyToTicket(ticket.id, text, close);
+    const result = note
+      ? await addTicketNote(ticket.id, text)
+      : await replyToTicket(ticket.id, text, close);
     setSending(false);
 
     if (!result.ok) {
       toast.error(result.message || tCommon("ErrorOccurred"));
       return;
     }
-    toast.success(result.data.message || t("success"));
+    toast.success(
+      result.data.message || (note ? t("noteSuccess") : t("success")),
+    );
     onReplied();
   }
 
+  const modes = [
+    { value: "reply", label: t("modeReply"), icon: MessageSquareIcon },
+    { value: "note", label: t("modeNote"), icon: LockIcon },
+  ] as const;
+
   return (
     <div className="flex w-full flex-col gap-2">
+      {/* The draft carries over between the two, so a reply started in the
+          wrong mode isn't lost */}
+      <div role="group" aria-label={t("mode")} className="flex gap-1">
+        {modes.map(({ value, label, icon: Icon }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={mode === value}
+            onClick={() => setMode(value)}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors [&_svg]:size-3.5",
+              mode === value
+                ? value === "note"
+                  ? "bg-primary/15 text-primary"
+                  : "bg-secondary text-primary-foreground"
+                : "bg-muted text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <Icon aria-hidden />
+            {label}
+          </button>
+        ))}
+      </div>
+
       <Textarea
-        aria-label={t("label")}
-        placeholder={t("placeholder")}
+        aria-label={note ? t("noteLabel") : t("label")}
+        placeholder={note ? t("notePlaceholder") : t("placeholder")}
         value={body}
         maxLength={REPLY_MAX}
         rows={3}
         disabled={sending}
         onChange={(event) => setBody(event.target.value)}
-        className="max-h-40 min-h-20 bg-card text-[13px]"
+        className={cn(
+          "max-h-40 min-h-20 bg-card text-[13px]",
+          note && "border-dashed border-primary/50",
+        )}
       />
-      <p className="text-[11px] text-muted-foreground">{t("hint")}</p>
+      <p className="text-[11px] text-muted-foreground">
+        {note ? t("noteHint") : t("hint")}
+      </p>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label
-          htmlFor={id}
-          className="flex cursor-pointer items-center gap-2 text-xs text-foreground"
-        >
-          <Checkbox
-            id={id}
-            checked={close}
-            onCheckedChange={(checked) => setClose(checked === true)}
-          />
-          {t("closeAfter")}
-        </label>
+        {note ? (
+          // Keeps the buttons on the end side
+          <span />
+        ) : (
+          <label
+            htmlFor={id}
+            className="flex cursor-pointer items-center gap-2 text-xs text-foreground"
+          >
+            <Checkbox
+              id={id}
+              checked={close}
+              onCheckedChange={(checked) => setClose(checked === true)}
+            />
+            {t("closeAfter")}
+          </label>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="outline" size="sm" onClick={onAssign}>
@@ -346,8 +412,14 @@ function ReplyForm({
             disabled={!text || sending}
             onClick={() => void send()}
           >
-            {sending ? <Spinner /> : <SendIcon className="rtl:-scale-x-100" />}
-            {t("send")}
+            {sending ? (
+              <Spinner />
+            ) : note ? (
+              <LockIcon />
+            ) : (
+              <SendIcon className="rtl:-scale-x-100" />
+            )}
+            {note ? t("addNote") : t("send")}
           </Button>
         </div>
       </div>

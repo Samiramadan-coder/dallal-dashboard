@@ -1247,32 +1247,36 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
   },
   site: {
     purpose: {
-      en: "Control what visitors see on the public site: home page, banners, SEO, contact details and message templates.",
-      ar: "تحكم بما يراه الزوار في الموقع: الصفحة الرئيسية واللافتات والسيو وبيانات التواصل وقوالب الرسائل.",
+      en: "Control what visitors see on the home page of each country, and make campaign links whose sign-ups are counted.",
+      ar: "تحكم بما يراه الزوار في الصفحة الرئيسية لكل دولة، وأنشئ روابط حملات تُحسب التسجيلات القادمة منها.",
     },
     whoUses: ["admin", "super_admin"],
     steps: [
       {
-        en: "Edit a tab. Changes stay in a draft and visitors do not see them yet.",
-        ar: "عدّل أي تبويب. التغييرات تبقى مسودة ولا يراها الزوار بعد.",
+        en: "Pick the country at the top of the tab.",
+        ar: "اختر الدولة في أعلى التبويب.",
       },
       {
-        en: "Check the preview and fix any issue shown at the top.",
-        ar: "راجع المعاينة وأصلح أي ملاحظة تظهر في الأعلى.",
+        en: "Home page and Featured categories: drag to reorder, switch or remove items, then press Save.",
+        ar: "الصفحة الرئيسية والتصنيفات المميزة: اسحب لتغيير الترتيب، وأوقف أو أزل ما تريد، ثم اضغط حفظ.",
       },
       {
-        en: "Press Publish now, or schedule it for later.",
-        ar: "اضغط انشر الآن، أو حدد موعداً لاحقاً.",
+        en: "Banners: add an image with a link and optional dates. Dragging a banner saves its new place right away.",
+        ar: "البانرات: أضف صورة برابط وتاريخين اختياريين. سحب البانر يحفظ مكانه الجديد مباشرة.",
+      },
+      {
+        en: "Campaigns: add a code, then copy its query into the ad or post link.",
+        ar: "الحملات: أضف رمزًا، ثم انسخ استعلامه إلى رابط الإعلان أو المنشور.",
       },
     ],
     rules: [
       {
-        en: "Every text needs Arabic and English.",
-        ar: "كل نص يحتاج العربية والإنجليزية.",
+        en: "Saved changes reach visitors right away; there is no draft.",
+        ar: "تصل التغييرات المحفوظة إلى الزوار مباشرة، ولا توجد مسودة.",
       },
       {
-        en: "Publishing is recorded in the Audit Log.",
-        ar: "يُسجَّل النشر في سجل العمليات.",
+        en: "Every change is recorded in the Audit Log.",
+        ar: "يُسجَّل كل تغيير في سجل العمليات.",
       },
     ],
     terms: [],

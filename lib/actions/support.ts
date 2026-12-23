@@ -40,6 +40,12 @@ export async function replyToTicket(id: number, body: string, close: boolean) {
   return send(`${id}/reply`, { body, close });
 }
 
+// A note only the team sees: not in the user's thread, no notification,
+// the status stays. Audited. support.reply
+export async function addTicketNote(id: number, body: string) {
+  return send(`${id}/notes`, { body });
+}
+
 // To the named admin, or to the signed-in one without. Audited.
 // support.reply
 export async function assignTicket(id: number, adminId?: number) {

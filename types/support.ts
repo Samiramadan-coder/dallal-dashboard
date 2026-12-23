@@ -60,6 +60,9 @@ export type SupportMessage = {
   author: string | null;
   body: string;
   created_at: string;
+  // A note for the team (POST …/notes): never shown to the user, never
+  // notified. Missing on tickets from before DH-159
+  internal?: boolean;
 };
 
 // GET /admin/support/tickets/{id}: the ticket with its thread, oldest first

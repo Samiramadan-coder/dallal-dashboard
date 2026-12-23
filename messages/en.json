@@ -670,7 +670,7 @@
       },
       "site": {
         "title": "Site and marketing",
-        "subtitle": "Homepage, banners, SEO, contact details and message templates"
+        "subtitle": "Home page sections, banners, featured categories and campaign links, per country"
       },
       "roles": {
         "title": "Roles & Permissions",
@@ -3068,9 +3068,18 @@
       "assign": "Assign",
       "close": "Close",
       "send": "Send reply",
-      "success": "Reply sent"
+      "success": "Reply sent",
+      "mode": "Message type",
+      "modeReply": "Reply to user",
+      "modeNote": "Internal note",
+      "noteLabel": "Your note",
+      "notePlaceholder": "Write a note for the support team",
+      "noteHint": "Only the support team sees it. The user doesn’t get it and isn’t notified.",
+      "addNote": "Add note",
+      "noteSuccess": "Note added"
     },
     "details": {
+      "internalNote": "Internal note",
       "conversation": "Conversation",
       "userMessage": "User",
       "support": "Support",
@@ -3089,6 +3098,125 @@
       "lastMessage": "Last message",
       "closedAt": "Closed",
       "related": "About"
+    }
+  },
+  "Site": {
+    "noCountries": "No countries to manage yet",
+    "switcher": {
+      "label": "Site and marketing pages",
+      "homeBlocks": "Home page",
+      "banners": "Banners",
+      "featuredCategories": "Featured categories",
+      "campaigns": "Campaigns"
+    },
+    "homeBlocks": {
+      "title": "Home page sections",
+      "usingDefault": "Using the default order",
+      "custom": "Custom order for this country",
+      "shown": "{count} of {total} shown",
+      "discard": "Discard changes",
+      "dragHandle": "Move {name}",
+      "toggle": "Show {name}",
+      "unsaved": "You have unsaved changes. Visitors see them once you save."
+    },
+    "banners": {
+      "title": "Home page banners",
+      "description": "Shown in the slider in this order. Only banners within their dates are shown.",
+      "add": "Add banner",
+      "empty": "No banners for this country yet",
+      "dragHandle": "Move the banner for {link}",
+      "arabicOnly": "Arabic image for both languages",
+      "always": "No end date",
+      "from": "From {date}",
+      "until": "Until {date}",
+      "form": {
+        "addTitle": "Add a banner",
+        "editTitle": "Edit banner",
+        "description": "Visitors see the image in their language and open the link when they tap it.",
+        "imageAr": {
+          "label": "Arabic image",
+          "required": "Add the Arabic image"
+        },
+        "imageEn": {
+          "label": "English image",
+          "hint": "Optional. Without it, English visitors see the Arabic image. PNG, JPG or WebP, up to 2 MB"
+        },
+        "image": {
+          "hint": "PNG, JPG or WebP, up to 2 MB",
+          "tooLarge": "The image is larger than 2 MB"
+        },
+        "link": {
+          "label": "Link",
+          "required": "Add the link",
+          "hint": "A full URL, a site path like /market, or an app link like dallal://market"
+        },
+        "startsAt": {
+          "label": "Starts"
+        },
+        "endsAt": {
+          "label": "Ends",
+          "beforeStart": "The end must be after the start"
+        },
+        "datesHint": "Both are optional and in your local time. Without a start it shows now; without an end it stays."
+      }
+    },
+    "featuredCategories": {
+      "title": "Featured categories",
+      "description": "Shown on the home page in this order, up to {max}.",
+      "discard": "Discard changes",
+      "empty": "No featured categories for this country yet",
+      "dragHandle": "Move {name}",
+      "remove": "Remove {name}",
+      "add": "Add a category",
+      "full": "The list is full ({max}). Remove one to add another.",
+      "unsaved": "You have unsaved changes. Visitors see them once you save."
+    },
+    "campaigns": {
+      "title": "Campaigns",
+      "description": "Add the query to an ad or post link. Sign-ups that arrive through it are counted.",
+      "add": "Add campaign",
+      "empty": "No campaigns yet",
+      "allCountries": "Every country",
+      "truncated": "Showing the newest {shown} of {total} campaigns.",
+      "copy": "Copy the query",
+      "copied": "Copied",
+      "copyFailed": "Couldn’t copy. Select the text and copy it instead.",
+      "table": {
+        "campaign": "Campaign",
+        "sourceMedium": "Source / medium",
+        "country": "Country",
+        "signups": "Sign-ups",
+        "created": "Created",
+        "query": "Link query"
+      },
+      "form": {
+        "title": "Add a campaign",
+        "description": "The code becomes utm_campaign in the link. It can’t be changed later.",
+        "name": {
+          "label": "Name",
+          "placeholder": "Ramadan on Instagram",
+          "required": "Add a name"
+        },
+        "code": {
+          "label": "Code",
+          "hint": "Lowercase letters, numbers, - and _. Must be unique.",
+          "required": "Add a code",
+          "invalid": "Use lowercase letters, numbers, - and _ only"
+        },
+        "source": {
+          "label": "Source (utm_source)",
+          "required": "Add the source"
+        },
+        "medium": {
+          "label": "Medium (utm_medium)",
+          "required": "Add the medium"
+        },
+        "country": {
+          "label": "Country",
+          "all": "Every country",
+          "required": "Choose a country"
+        }
+      }
     }
   },
   "Help": {

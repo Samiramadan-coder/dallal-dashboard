@@ -1,0 +1,103 @@
+import "server-only";
+
+import { api } from "@/lib/api/client";
+import { getAdminCountries, getCurrentAdmin } from "@/lib/admin";
+import { ForbiddenError } from "@/lib/api/errors";
+import { getCategories } from "@/lib/categories";
+import type { Category } from "@/types/categories";
+import type { ApiResponse } from "@/types/shared";
+import type {
+  Banner,
+  CampaignsResponse,
+  FeaturedCategories,
+  FeaturedCategory,
+  HomeBlocks,
+} from "@/types/site";
+
+// Reads of the Site & marketing module. marketing.view
+
+// The API sends images as "/storage/…" paths on its own host
+function absolute(url: string): string;
+function absolute(url: string | null): string | null;
+function absolute(url: string | null) {
+  if (!url || /^https?:\/\//.test(url)) return url;
+  const base = process.env.NEXT_PUBLIC_API_URL ?? "";
+  return `${base.replace(/\/+$/, "")}/${url.replace(/^\/+/, "")}`;
+}
+
+const bySort = <T extends { sort: number }>(a: T, b: T) => a.sort - b.sort;
+
+// The countries the admin works on, and the one the tab shows: ?country=
+// when it is one of them, else the first. `country` is undefined when the
+// admin has none
+export async function getSiteCountry(param: string | undefined) {
+  const countries = await getAdminCountries(await getCurrentAdmin());
+  const country =
+    countries.find((c) => c.code.toUpperCase() === param?.toUpperCase()) ??
+    countries[0];
+  return { countries, country };
+}
+
+export async function getHomeBlocks(country: string): Promise<HomeBlocks> {
+  const response = await api.get<ApiResponse<HomeBlocks>>(
+    "/api/v1/admin/site/blocks",
+    { query: { country }, next: { tags: ["site-blocks"] } },
+  );
+  return {
+    ...response.data,
+    blocks: response.data.blocks.toSorted(bySort),
+  };
+}
+
+export async function getBanners(country: string): Promise<Banner[]> {
+  const response = await api.get<ApiResponse<Banner[]>>(
+    "/api/v1/admin/site/banners",
+    { query: { country }, next: { tags: ["site-banners"] } },
+  );
+  return response.data.toSorted(bySort).map((banner) => ({
+    ...banner,
+    image_url: absolute(banner.image_url),
+    image_ar_url: absolute(banner.image_ar_url),
+    image_en_url: absolute(banner.image_en_url),
+  }));
+}
+
+export async function getFeaturedCategories(
+  country: string,
+): Promise<FeaturedCategory[]> {
+  const response = await api.get<ApiResponse<FeaturedCategories>>(
+    "/api/v1/admin/site/featured-categories",
+    { query: { country }, next: { tags: ["site-featured-categories"] } },
+  );
+  return response.data.categories.toSorted(bySort).map((category) => ({
+    ...category,
+    image_url: absolute(category.image_url),
+  }));
+}
+
+// The categories that can be featured: active ones only, since the API
+// refuses the rest. Empty without catalog.view, so the tab can still
+// reorder or remove the current ones
+export async function getFeaturableCategories(): Promise<
+  Pick<Category, "key" | "name">[]
+> {
+  try {
+    const categories = await getCategories();
+    return categories
+      .filter((category) => category.is_active)
+      .map(({ key, name }) => ({ key, name }));
+  } catch (error) {
+    if (error instanceof ForbiddenError) return [];
+    throw error;
+  }
+}
+
+// Apidog documents no filters or page size; the first 100 are plenty for
+// now and the page says when there are more
+export async function getCampaigns() {
+  const response = await api.get<CampaignsResponse>(
+    "/api/v1/admin/marketing/campaigns",
+    { query: { per_page: 100 }, next: { tags: ["campaigns"] } },
+  );
+  return { campaigns: response.data.data, total: response.data.meta.total };
+}
