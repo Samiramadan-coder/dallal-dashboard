@@ -27,6 +27,8 @@ const toForm = (detail: StoreDetail) => ({
   ar: detail.names.ar ?? "",
   en: detail.names.en ?? "",
   description: detail.description ?? "",
+  aboutAr: detail.abouts.ar ?? "",
+  aboutEn: detail.abouts.en ?? "",
   founded: detail.founded_year?.toString() ?? "",
   specialities: (detail.specialities ?? []).join(", "),
   brands: (detail.brands ?? []).join(", "),
@@ -69,6 +71,10 @@ export default function EditStoreDialog({
   }
   if (form.description !== initial.description) {
     changes.description = form.description.trim() || null;
+  }
+  // The API takes both languages together
+  if (form.aboutAr !== initial.aboutAr || form.aboutEn !== initial.aboutEn) {
+    changes.about = { ar: form.aboutAr.trim(), en: form.aboutEn.trim() };
   }
   if (form.founded !== initial.founded) changes.founded_year = year;
   if (form.specialities !== initial.specialities) {
@@ -117,7 +123,28 @@ export default function EditStoreDialog({
         <LabeledField id={`${id}-en`} label={t("nameEn")}>
           <Input {...field("en")} dir="ltr" />
         </LabeledField>
-        <LabeledField id={`${id}-description`} label={t("about")}>
+        <LabeledField id={`${id}-aboutAr`} label={t("aboutAr")}>
+          <Textarea
+            {...fieldA11yProps(`${id}-aboutAr`)}
+            value={form.aboutAr}
+            onChange={(event) => set("aboutAr", event.target.value)}
+            dir="rtl"
+            rows={3}
+            className="min-h-20 bg-background"
+          />
+        </LabeledField>
+        <LabeledField id={`${id}-aboutEn`} label={t("aboutEn")}>
+          <Textarea
+            {...fieldA11yProps(`${id}-aboutEn`)}
+            value={form.aboutEn}
+            onChange={(event) => set("aboutEn", event.target.value)}
+            dir="ltr"
+            rows={3}
+            className="min-h-20 bg-background"
+          />
+          <p className="text-xs text-muted-foreground">{t("aboutHint")}</p>
+        </LabeledField>
+        <LabeledField id={`${id}-description`} label={t("internalDescription")}>
           <Textarea
             {...fieldA11yProps(`${id}-description`)}
             value={form.description}
@@ -125,6 +152,9 @@ export default function EditStoreDialog({
             rows={3}
             className="min-h-20 bg-background"
           />
+          <p className="text-xs text-muted-foreground">
+            {t("internalDescriptionHint")}
+          </p>
         </LabeledField>
         <LabeledField id={`${id}-founded`} label={t("founded")}>
           <Input

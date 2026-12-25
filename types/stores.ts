@@ -126,7 +126,12 @@ export type StoreDetail = {
   status_label: string;
   founded_year: number | null;
   joined_at: string;
+  // Internal description; customers read `about`
   description: string | null;
+  // What the public page shows, in the request's language
+  about: string | null;
+  // `about` in both languages: getStore reads the detail twice
+  abouts: { ar: string | null; en: string | null };
   specialities: string[] | null;
   brands: string[] | null;
   delivers_in_country: boolean;
@@ -215,12 +220,12 @@ export type StoreReport = Pick<
 // A page of rows and how many there are in all
 export type StoreRecords<T> = { data: T[]; total: number };
 
-// PUT /api/v1/admin/stores/{id}: only what changes, plus the reason. "about"
-// and "policies" also exist, but need both languages, which the detail
-// doesn't send
+// PUT /api/v1/admin/stores/{id}: only what changes, plus the reason.
+// "policies" also exists, but the detail sends it in one language only
 export type StoreUpdate = Partial<{
   name: { ar: string; en: string };
   description: string | null;
+  about: { ar: string; en: string };
   founded_year: number | null;
   specialities: string[];
   brands: string[];

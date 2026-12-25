@@ -4,7 +4,8 @@ import { updateTag } from "next/cache";
 
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
-import type { ApiResponse } from "@/types/shared";
+import { resolveLocale } from "@/lib/api/locale";
+import type { ApiResponse, Locale } from "@/types/shared";
 import type {
   StoreDetail,
   StoreRecords,
@@ -16,13 +17,26 @@ import type {
 type Result = Promise<ActionResult<{ message?: string }>>;
 
 // One store with its owner, subscription and every branch. A Server Action
-// so the drawer can load it on open without the token leaving the server
+// so the drawer can load it on open without the token leaving the server.
+// The API sends `about` in the request's language only, so it is read in
+// the other language too: the edit form needs both (DH-54)
 export async function getStore(id: number): Promise<ActionResult<StoreDetail>> {
   return runAction(async () => {
-    const response = await api.get<ApiResponse<StoreDetail>>(
-      `/api/v1/admin/stores/${id}`,
-    );
-    return response.data;
+    const locale = await resolveLocale();
+    const other: Locale = locale === "ar" ? "en" : "ar";
+    const path = `/api/v1/admin/stores/${id}`;
+    const [response, translated] = await Promise.all([
+      api.get<ApiResponse<StoreDetail>>(path),
+      api.get<ApiResponse<StoreDetail>>(path, { locale: other }),
+    ]);
+    const detail = response.data;
+    return {
+      ...detail,
+      abouts: {
+        [locale]: detail.about ?? null,
+        [other]: translated.data.about ?? null,
+      } as StoreDetail["abouts"],
+    };
   });
 }
 
