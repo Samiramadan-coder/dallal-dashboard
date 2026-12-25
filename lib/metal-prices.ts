@@ -236,24 +236,31 @@ export function historyToUnit(
   };
 }
 
-// Reads a test reading (DH-128). The response shape is a guess from the
-// ticket: when the endpoint ships, fix the names here and in
-// SourceTestResponse. Numbers may come as strings, like elsewhere in the API
+// A price as Money, or a bare number
+const amountOrNull = (value: unknown) =>
+  numberOrNull(
+    value && typeof value === "object" && "amount" in value
+      ? value.amount
+      : value,
+  );
+
+// Reads a test reading (DH-128). Numbers may come as strings, like
+// elsewhere in the API
 export function toSourceTest(
   data: NonNullable<SourceTestResponse["data"]> | null,
 ): SourceTest {
   return {
     responseMs: numberOrNull(data?.response_ms),
     error: typeof data?.error === "string" && data.error ? data.error : null,
-    grades: (data?.grades ?? []).map((grade) => {
-      const finalPrice = numberOrNull(grade.final_price);
-      const currentPrice = numberOrNull(grade.current_price);
+    grades: (data?.prices ?? []).map((grade) => {
+      const finalPrice = amountOrNull(grade.final_price);
+      const currentPrice = amountOrNull(grade.current_price);
       return {
         key: gradeKey(grade.metal, grade.karat),
         metal: grade.metal,
         karat: String(grade.karat),
         label: grade.label ?? null,
-        sourcePrice: numberOrNull(grade.source_price),
+        sourcePrice: amountOrNull(grade.source_price),
         margin: numberOrNull(grade.margin),
         finalPrice,
         currentPrice,
@@ -263,6 +270,8 @@ export function toSourceTest(
           (finalPrice !== null && currentPrice !== null
             ? finalPrice - currentPrice
             : null),
+        differencePercent: numberOrNull(grade.difference_percent),
+        valid: grade.valid !== false,
       };
     }),
   };

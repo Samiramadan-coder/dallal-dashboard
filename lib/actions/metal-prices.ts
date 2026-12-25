@@ -106,13 +106,16 @@ export async function endManualPrice(
 
 // Fetches one reading from a country's source without saving or
 // publishing it (DH-128). Rate limited per admin: a 429 comes back as a
-// failure with the API's message. Nothing changes, so no tags to refresh
+// failure with the API's message. Nothing changes, so no tags to refresh.
+// The body is an empty object: the production server answers 405 to a
+// POST without one
 export async function testMetalSource(
   countryId: number,
 ): Promise<ActionResult<SourceTest>> {
   return runAction(async () => {
     const response = await api.post<SourceTestResponse>(
       `/api/v1/admin/metal-sources/${countryId}/test`,
+      {},
     );
     return toSourceTest(response.data);
   });

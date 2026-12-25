@@ -2,6 +2,7 @@ import z from "zod";
 import type { Country } from "./countries";
 import type { AuditLogRow } from "./audit-log";
 import type { ApiResponse, Pagination, T } from "./shared";
+import type { Money } from "./subscriptions";
 
 export type Metal = "gold" | "silver" | "platinum";
 
@@ -71,8 +72,25 @@ export type MetalSource = {
   // ISO 8601; null if the feed never answered
   last_fetched_at: string | null;
   last_error: string | null;
-  // Manual prices in force; shape unknown until one is set
-  overrides: unknown[];
+  // Manual prices in force
+  overrides: MetalOverride[];
+};
+
+// A manual price (POST /admin/prices/override), in force until it expires
+// or is lifted
+export type MetalOverride = {
+  id: number;
+  country: { id: number; code: string };
+  metal: Metal;
+  karat: string;
+  label: string;
+  price_per_gram: Money;
+  previous_price: Money | null;
+  reason: string;
+  admin: { id: number; name: string } | null;
+  expires_at: string | null;
+  lifted_at: string | null;
+  created_at: string;
 };
 
 // A source ready for the margins table: the flag and both names come from
@@ -247,25 +265,31 @@ export type MetalSourcePayload = {
 // Field names follow the ticket; the API isn't built, so they are a guess.
 // lib/metal-prices toSourceTest reads the response, the one place to fix
 export type SourceTestResponse = ApiResponse<{
+  // false when the provider failed; `error` says why
+  ok?: boolean;
   // How long the source took to answer
   response_ms?: number | null;
   // In the request language; set when the source failed
   error?: string | null;
-  // One per grade (the ticket says "per karat")
-  grades?: {
+  priced_at?: string | null;
+  // One per grade
+  prices?: {
     metal: Metal;
     karat: string;
     label?: string;
-    // What the source gives, before the margin
-    source_price?: number | null;
+    // The world price in the country currency, before the margin
+    source_price?: Money | number | null;
     // Amount per gram added on top, in the country currency
     margin?: number | null;
     // source_price + margin: what the site would show
-    final_price?: number | null;
+    final_price?: Money | number | null;
+    // false when the margin brings the price to zero or less
+    valid?: boolean;
     // What the site shows now
-    current_price?: number | null;
+    current_price?: Money | number | null;
     // final_price - current_price
     difference?: number | null;
+    difference_percent?: number | null;
   }[];
 } | null>;
 
@@ -283,5 +307,7 @@ export type SourceTest = {
     finalPrice: number | null;
     currentPrice: number | null;
     difference: number | null;
+    differencePercent: number | null;
+    valid: boolean;
   }[];
 };

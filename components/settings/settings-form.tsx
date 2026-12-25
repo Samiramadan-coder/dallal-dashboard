@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
@@ -43,6 +44,8 @@ export default function SettingsForm({
     control,
     register,
     reset,
+    setValue,
+    getValues,
     setError,
     handleSubmit,
     formState: { errors, dirtyFields, isDirty, isSubmitting },
@@ -52,10 +55,30 @@ export default function SettingsForm({
     ),
   });
 
+  // Keys the admin sent back to the every-country value. Saved as null,
+  // which removes the country's own value, unless edited again since
+  const [backToGlobal, setBackToGlobal] = useState<Set<string>>(new Set());
+
+  const applyGlobal = (setting: PlatformSetting) => {
+    setValue(setting.key, setting.global_value, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+    setBackToGlobal((keys) => new Set(keys).add(setting.key));
+  };
+
   const onSubmit: SubmitHandler<FormValues> = async (values) => {
+    const byKey = new Map(settings.map((setting) => [setting.key, setting]));
     // Only what changed, so untouched keys don't become country overrides
     const changed = Object.fromEntries(
-      Object.keys(dirtyFields).map((key) => [key, values[key]]),
+      [...new Set([...Object.keys(dirtyFields), ...backToGlobal])].map(
+        (key) => [
+          key,
+          backToGlobal.has(key) && values[key] === byKey.get(key)?.global_value
+            ? null
+            : values[key],
+        ],
+      ),
     );
 
     const result = await updateSettings(country, changed);
@@ -71,21 +94,40 @@ export default function SettingsForm({
     }
 
     toast.success(result.data.message || tCommon("UpdatedSuccessfully"));
+    setBackToGlobal(new Set());
     reset(values);
   };
 
-  // Shown when this country's value isn't the one every country gets
-  const globalHint = (setting: PlatformSetting, unit: string | null) =>
-    setting.value !== setting.global_value && (
-      <p className="text-xs text-muted-foreground">
-        {t("globalHint", {
-          value:
-            typeof setting.global_value === "boolean"
-              ? t(setting.global_value ? "on" : "off")
-              : `${setting.global_value} ${unit ?? ""}`.trim(),
-        })}
+  // Shown when the country has a value of its own, even one equal to the
+  // every-country value: it doesn't follow later changes to that one
+  const globalHint = (setting: PlatformSetting, unit: string | null) => {
+    if (setting.source !== "country") return null;
+    const pending =
+      backToGlobal.has(setting.key) &&
+      getValues(setting.key) === setting.global_value;
+
+    return (
+      <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+        {pending
+          ? t("backToGlobal")
+          : t("globalHint", {
+              value:
+                typeof setting.global_value === "boolean"
+                  ? t(setting.global_value ? "on" : "off")
+                  : `${setting.global_value} ${unit ?? ""}`.trim(),
+            })}
+        {canEdit && !pending && (
+          <button
+            type="button"
+            onClick={() => applyGlobal(setting)}
+            className="font-medium text-secondary underline-offset-2 hover:underline"
+          >
+            {t("useGlobal")}
+          </button>
+        )}
       </p>
     );
+  };
 
   const numberField = (setting: PlatformSetting) => {
     const id = `setting-${setting.key}`;
@@ -213,7 +255,10 @@ export default function SettingsForm({
             type="button"
             variant="outline"
             disabled={!isDirty || isSubmitting}
-            onClick={() => reset()}
+            onClick={() => {
+              setBackToGlobal(new Set());
+              reset();
+            }}
           >
             {t("discard")}
           </Button>

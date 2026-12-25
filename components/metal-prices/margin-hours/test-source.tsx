@@ -166,6 +166,14 @@ export default function TestSource({
                             dir="ltr"
                           >
                             {money(grade.finalPrice)}
+                            {!grade.valid && (
+                              <span
+                                dir="auto"
+                                className="block text-[11px] font-normal text-destructive"
+                              >
+                                {t("invalid")}
+                              </span>
+                            )}
                           </TableCell>
                           <TableCell className="tabular-nums" dir="ltr">
                             {money(grade.currentPrice)}
@@ -188,6 +196,15 @@ export default function TestSource({
                                   currency,
                                   signDisplay: "exceptZero",
                                 })}
+                            {grade.differencePercent !== null && (
+                              <span className="block text-[11px]">
+                                {format.number(grade.differencePercent / 100, {
+                                  style: "percent",
+                                  maximumFractionDigits: 2,
+                                  signDisplay: "exceptZero",
+                                })}
+                              </span>
+                            )}
                           </TableCell>
                         </TableRow>
                       ))}

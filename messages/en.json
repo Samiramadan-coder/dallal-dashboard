@@ -1679,7 +1679,8 @@
           "current": "On the site now",
           "difference": "Difference"
         },
-        "close": "Close"
+        "close": "Close",
+        "invalid": "The margin takes it to zero or less"
       }
     },
     "historyLogs": {
@@ -2220,7 +2221,9 @@
         "description": "More settings for this country."
       },
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "useGlobal": "Use the all-countries value",
+      "backToGlobal": "Goes back to the all-countries value when you save."
     },
     "reviewRules": {
       "sections": {
