@@ -72,7 +72,7 @@ export default function PaginationBar({
     : [...pageSizeOptions, pageSize].sort((a, b) => a - b);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-5 py-3">
       <p className="text-xs text-muted-foreground">
         {t.rich("showing", {
           from: format.number(from),

@@ -312,7 +312,7 @@ export default function MerchantsDataPreview({
         meta={meta}
         columns={columns}
         getRowId={(application) => String(application.id)}
-        header={<MerchantTabs />}
+        tabs={<MerchantTabs />}
         rowActions={rowActions}
         onRowClick={open}
         emptyState={

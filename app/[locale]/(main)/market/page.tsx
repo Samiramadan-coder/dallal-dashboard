@@ -4,7 +4,7 @@ import { getAdminCountries } from "@/lib/admin";
 import { getCategoryOptions, getListings } from "@/lib/listings";
 import { hasPermission, requirePageAccess } from "@/lib/permissions";
 import DataPreview from "@/components/listings/data-preview";
-import { ListingsFilters } from "@/components/listings/filters";
+import { ListingsFilters, ListingsSearch } from "@/components/listings/filters";
 import {
   hasListingFilters,
   listingsApiQuery,
@@ -37,6 +37,7 @@ export default async function Page({
       meta={pagination}
       status={params.status}
       filtered={hasListingFilters(params)}
+      search={<ListingsSearch />}
       toolbar={
         <ListingsFilters
           countries={countries}

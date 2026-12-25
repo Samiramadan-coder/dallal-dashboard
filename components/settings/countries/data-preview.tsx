@@ -16,7 +16,7 @@ import CreateEdit from "./create-edit";
 import type { Can } from "@/types/roles";
 import { useRouter } from "@/i18n/navigation";
 import ActivateDialog from "./activate-dialog";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { deleteCountry } from "@/lib/actions/countries";
 import type { Locale, Pagination } from "@/types/shared";
@@ -36,6 +36,7 @@ export default function DataPreview({
   meta,
   can,
   priceSources,
+  buttons,
 }: {
   countries: Country[];
   meta: Pagination;
@@ -44,6 +45,8 @@ export default function DataPreview({
   priceSources: PriceSourceOption[];
   // Hides actions the admin may not use; the API rejects them anyway
   can: Can<"countries">;
+  // "Add country", in the table's top row
+  buttons?: ReactNode;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -266,6 +269,7 @@ export default function DataPreview({
         columns={columns}
         getRowId={(country) => String(country.id)}
         rowActions={rowActions}
+        buttons={buttons}
         defaultHidden={HIDDEN_COLUMNS}
         header={
           <div className="px-5 py-4">

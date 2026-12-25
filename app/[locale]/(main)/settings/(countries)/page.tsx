@@ -38,19 +38,14 @@ export default async function Page({
     : [];
 
   return (
-    <div className="flex flex-col gap-3">
-      {can.create && (
-        <div className="flex justify-end">
-          <CreateEdit priceSources={priceSources} />
-        </div>
-      )}
-
-      <DataPreview
-        countries={countries}
-        meta={pagination}
-        can={can}
-        priceSources={priceSources}
-      />
-    </div>
+    <DataPreview
+      countries={countries}
+      meta={pagination}
+      can={can}
+      priceSources={priceSources}
+      buttons={
+        can.create ? <CreateEdit priceSources={priceSources} /> : undefined
+      }
+    />
   );
 }

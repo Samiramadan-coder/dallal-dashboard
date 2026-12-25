@@ -243,7 +243,7 @@ export default function PaymentsTable({
         meta={meta}
         columns={columns}
         getRowId={(payment) => String(payment.id)}
-        header={<PaymentTabs />}
+        tabs={<PaymentTabs />}
         toolbar={toolbar}
         rowActions={rowActions}
         emptyState={

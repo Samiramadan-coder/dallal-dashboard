@@ -6,7 +6,7 @@ import { hasPermission, requirePageAccess } from "@/lib/permissions";
 import { getStores } from "@/lib/stores";
 import { getPlans } from "@/lib/subscriptions";
 import DataPreview from "@/components/stores/data-preview";
-import { StoresFilters } from "@/components/stores/filters";
+import { StoresFilters, StoresSearch } from "@/components/stores/filters";
 import {
   hasStoreFilters,
   loadStoresSearchParams,
@@ -47,6 +47,7 @@ export default async function Page({
       stores={stores}
       meta={pagination}
       filtered={hasStoreFilters(params)}
+      search={<StoresSearch />}
       toolbar={<StoresFilters countries={countries} cities={cities} />}
       planNames={planNames}
       canSuspend={can.suspend}

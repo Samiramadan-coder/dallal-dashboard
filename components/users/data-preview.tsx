@@ -26,6 +26,7 @@ export default function DataPreview({
   users,
   meta,
   filtered,
+  search,
   toolbar,
   canSanction,
   canEdit,
@@ -34,6 +35,8 @@ export default function DataPreview({
   meta: Pagination;
   // Some filter is on: the empty state offers to clear them
   filtered: boolean;
+  // The search box above the table; left out when the page can't search
+  search?: ReactNode;
   // The filters, rendered by the page
   toolbar: ReactNode;
   // users.sanction: Warn / Suspend / Ban / Lift
@@ -247,7 +250,8 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(user) => String(user.id)}
-        header={<UsersStatusTabs />}
+        tabs={<UsersStatusTabs />}
+        search={search}
         toolbar={toolbar}
         rowActions={rowActions}
         onRowClick={open}

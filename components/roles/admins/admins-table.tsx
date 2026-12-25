@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -31,6 +32,7 @@ export default function AdminsTable({
   countries,
   can,
   focused,
+  actions,
 }: {
   admins: AdminRow[];
   meta: Pagination;
@@ -43,6 +45,8 @@ export default function AdminsTable({
   can: Can<"admins">;
   // The admin in ?id= (an audit log link): their edit dialog starts open
   focused?: AdminRow;
+  // "Add admin", in the table's top row
+  actions?: ReactNode;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
@@ -226,8 +230,9 @@ export default function AdminsTable({
         meta={meta}
         columns={columns}
         getRowId={(admin) => String(admin.id)}
-        header={<AdminsStatusTabs />}
-        toolbar={<AdminsSearch />}
+        tabs={<AdminsStatusTabs />}
+        search={<AdminsSearch />}
+        buttons={actions}
         rowActions={rowActions}
         selectable
         bulkActions={(selected, clear) => (

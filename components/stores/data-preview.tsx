@@ -23,6 +23,7 @@ export default function DataPreview({
   stores,
   meta,
   filtered,
+  search,
   toolbar,
   planNames,
   canSuspend,
@@ -34,6 +35,8 @@ export default function DataPreview({
   meta: Pagination;
   // Some filter is on: the empty state offers to clear them
   filtered: boolean;
+  // The search box above the table; left out when the page can't search
+  search?: ReactNode;
   // The filters, rendered by the page
   toolbar: ReactNode;
   // Plan key → its name, from GET /admin/plans: the list sends the key only
@@ -145,9 +148,10 @@ export default function DataPreview({
                   className="text-[11px] font-medium text-destructive"
                   title={sanction.reason ?? undefined}
                 >
-                  {sanction.note || t("ownerSanction", {
-                    status: sanction.status_label,
-                  })}
+                  {sanction.note ||
+                    t("ownerSanction", {
+                      status: sanction.status_label,
+                    })}
                 </span>
               )}
             </span>
@@ -294,7 +298,8 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(store) => String(store.id)}
-        header={<StoresStatusTabs />}
+        tabs={<StoresStatusTabs />}
+        search={search}
         toolbar={toolbar}
         rowActions={rowActions}
         onRowClick={open}

@@ -360,7 +360,7 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(verification) => String(verification.id)}
-        header={<VerificationsTabs />}
+        tabs={<VerificationsTabs />}
         rowActions={rowActions}
         onRowClick={open}
         emptyState={

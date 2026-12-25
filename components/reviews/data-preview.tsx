@@ -24,6 +24,7 @@ export default function DataPreview({
   reviews,
   meta,
   filtered,
+  search,
   toolbar,
   canHandle,
   canWarn,
@@ -32,6 +33,8 @@ export default function DataPreview({
   meta: Pagination;
   // Some filter is on: the empty state offers to clear them
   filtered: boolean;
+  // The search box above the table; left out when the page can't search
+  search?: ReactNode;
   // The filters, rendered by the page
   toolbar: ReactNode;
   // reports.handle: Hide / Show again
@@ -263,7 +266,8 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(review) => String(review.id)}
-        header={<ReviewsVisibilityTabs />}
+        tabs={<ReviewsVisibilityTabs />}
+        search={search}
         toolbar={toolbar}
         rowActions={rowActions}
         emptyState={

@@ -208,7 +208,7 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(ticket) => String(ticket.id)}
-        header={<SupportStatusTabs />}
+        tabs={<SupportStatusTabs />}
         toolbar={toolbar}
         rowActions={rowActions}
         onRowClick={open}

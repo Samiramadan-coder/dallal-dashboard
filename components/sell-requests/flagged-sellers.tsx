@@ -144,7 +144,7 @@ export default function FlaggedSellers({
         meta={meta}
         columns={columns}
         getRowId={(row) => String(row.user.id)}
-        header={<SellRequestsStatusTabs />}
+        tabs={<SellRequestsStatusTabs />}
         toolbar={toolbar}
         rowActions={rowActions}
         emptyState={

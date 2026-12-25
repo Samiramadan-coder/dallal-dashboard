@@ -4,7 +4,7 @@ import { getAllCountries } from "@/lib/admin";
 import { requirePageAccess } from "@/lib/permissions";
 import { getUsers } from "@/lib/users";
 import DataPreview from "@/components/users/data-preview";
-import { UsersFilters } from "@/components/users/filters";
+import { UsersFilters, UsersSearch } from "@/components/users/filters";
 import {
   hasUserFilters,
   loadUsersSearchParams,
@@ -35,6 +35,7 @@ export default async function Page({
       users={users}
       meta={pagination}
       filtered={hasUserFilters(params)}
+      search={<UsersSearch />}
       toolbar={<UsersFilters countries={countries} />}
       canSanction={can.sanction}
       canEdit={can.edit}

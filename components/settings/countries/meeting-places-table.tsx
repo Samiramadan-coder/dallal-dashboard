@@ -146,17 +146,16 @@ export default function MeetingPlacesTable({
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      {canEdit && (
-        <div className="flex justify-end">
-          <CreateEditMeetingPlace
-            cityId={city.id}
-            mapCenter={cityLocation(city)}
-          />
-        </div>
-      )}
-
+    <>
       <DataTable
+        buttons={
+          canEdit ? (
+            <CreateEditMeetingPlace
+              cityId={city.id}
+              mapCenter={cityLocation(city)}
+            />
+          ) : undefined
+        }
         data={meetingPlaces}
         columns={columns}
         getRowId={(place) => String(place.id)}
@@ -192,7 +191,7 @@ export default function MeetingPlacesTable({
         confirmLabel={tCommon("Delete")}
         onConfirm={remove}
       />
-    </div>
+    </>
   );
 }
 

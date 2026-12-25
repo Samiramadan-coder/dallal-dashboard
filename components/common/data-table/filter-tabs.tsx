@@ -12,8 +12,9 @@ export type FilterTab<T extends string> = {
   count?: number;
 };
 
-// Pill tabs for the table's `header` slot (e.g. All / Active / Inactive).
-// Look only: the caller keeps the value (usually in the URL)
+// Underlined tabs for the table's `tabs` slot (e.g. All / Active /
+// Inactive), above its card. Look only: the caller keeps the value (usually
+// in the URL)
 export default function FilterTabs<T extends string>({
   tabs,
   value,
@@ -32,25 +33,18 @@ export default function FilterTabs<T extends string>({
       value={value}
       onValueChange={(next) => onValueChange(next as T)}
       // Scrolls sideways on phones instead of wrapping onto two lines
-      className={cn("overflow-x-auto px-4 py-2.5", className)}
+      className={cn("overflow-x-auto", className)}
     >
-      <TabsList className="h-auto gap-1 bg-transparent p-0">
+      <TabsList className="h-auto w-max group-data-horizontal/tabs:h-auto justify-start gap-6 rounded-none bg-transparent p-0">
         {tabs.map((tab) => (
           <TabsTrigger
             key={tab.value}
             value={tab.value}
-            className="h-8 flex-none gap-1.5 rounded-full border-0 px-3 text-xs font-semibold text-muted-foreground shadow-none transition-colors after:hidden hover:bg-muted hover:text-foreground data-active:bg-primary data-active:text-primary-foreground data-active:shadow-none data-active:hover:bg-primary dark:data-active:border-transparent dark:data-active:bg-primary dark:data-active:text-primary-foreground"
+            className="h-10 flex-none gap-2 focus-visible:border-b-primary focus-visible:ring-0 focus-visible:outline-none rounded-none border-0 border-b-2 border-transparent bg-transparent px-0.5 text-sm font-medium text-muted-foreground shadow-none transition-colors after:hidden hover:bg-transparent hover:text-foreground data-active:border-primary data-active:bg-transparent data-active:font-semibold data-active:text-foreground data-active:shadow-none group-data-[variant=default]/tabs-list:data-active:shadow-none dark:data-active:border-primary dark:data-active:bg-transparent dark:data-active:text-foreground"
           >
             {tab.label}
             {tab.count !== undefined && (
-              <span
-                className={cn(
-                  "min-w-5 rounded-full px-1.5 py-px text-[10px] tabular-nums",
-                  tab.value === value
-                    ? "bg-primary-foreground/20"
-                    : "bg-muted text-muted-foreground",
-                )}
-              >
+              <span className="min-w-5 rounded-full bg-muted px-1.5 py-px text-[10px] text-muted-foreground tabular-nums">
                 {format.number(tab.count)}
               </span>
             )}

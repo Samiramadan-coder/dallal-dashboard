@@ -129,30 +129,29 @@ export default function MetalTable({
   );
 
   return (
-    <section className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-baseline gap-x-2">
-          <h3 className="text-sm font-bold text-foreground">
-            {t(`metals.${metal}`)}
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            {t("feedPrice", {
-              price: money(pure.baseAmount, pure.currency),
-              unit: t(`units.${unit}`),
-            })}
-          </p>
+    <DataTable
+      data={prices}
+      columns={columns}
+      getRowId={(price) => price.karat}
+      paginated={false}
+      settings={false}
+      header={
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <h3 className="text-sm font-bold text-foreground">
+              {t(`metals.${metal}`)}
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              {t("feedPrice", {
+                price: money(pure.baseAmount, pure.currency),
+                unit: t(`units.${unit}`),
+              })}
+            </p>
+          </div>
+
+          {action}
         </div>
-
-        {action}
-      </div>
-
-      <DataTable
-        data={prices}
-        columns={columns}
-        getRowId={(price) => price.karat}
-        paginated={false}
-        settings={false}
-      />
-    </section>
+      }
+    />
   );
 }

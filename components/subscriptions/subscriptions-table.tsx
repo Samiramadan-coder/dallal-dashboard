@@ -220,7 +220,7 @@ export default function SubscriptionsTable({
         meta={meta}
         columns={columns}
         getRowId={(subscription) => String(subscription.id)}
-        header={<SubscriptionStatusTabs />}
+        tabs={<SubscriptionStatusTabs />}
         toolbar={toolbar}
         rowActions={rowActions}
         emptyState={

@@ -275,7 +275,7 @@ export default function DataPreview(props: Props) {
     toast.success(result.data.message || t("end.success"));
   }
 
-  const header = (
+  const tabs = (
     <FilterTabs<PriceLogView>
       value={props.view}
       onValueChange={(view) => setParams({ view, page: null })}
@@ -302,7 +302,7 @@ export default function DataPreview(props: Props) {
           meta={props.meta}
           columns={overrideColumns}
           getRowId={(log) => String(log.id)}
-          header={header}
+          tabs={tabs}
           rowActions={overrideActions}
           emptyState={emptyState}
         />
@@ -313,7 +313,7 @@ export default function DataPreview(props: Props) {
           meta={props.meta}
           columns={reviewColumns}
           getRowId={(log) => String(log.id)}
-          header={header}
+          tabs={tabs}
           rowActions={rowActions}
           emptyState={emptyState}
         />

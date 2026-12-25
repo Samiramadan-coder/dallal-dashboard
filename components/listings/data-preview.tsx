@@ -39,6 +39,7 @@ export default function DataPreview({
   meta,
   status,
   filtered,
+  search,
   toolbar,
   categories,
   canReview,
@@ -51,6 +52,8 @@ export default function DataPreview({
   status: ListingStatusTab;
   // Some filter is on: the empty state offers to clear them
   filtered: boolean;
+  // The search box above the table; left out when the page can't search
+  search?: ReactNode;
   // The filters, rendered by the page
   toolbar: ReactNode;
   // The catalog's categories, to label each listing's attributes
@@ -323,7 +326,8 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(listing) => String(listing.id)}
-        header={<ListingsStatusTabs />}
+        tabs={<ListingsStatusTabs />}
+        search={search}
         toolbar={toolbar}
         rowActions={rowActions}
         onRowClick={open}

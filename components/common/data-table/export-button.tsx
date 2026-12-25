@@ -90,7 +90,7 @@ export default function ExportButton({
     <Button
       type="button"
       variant="outline"
-      size="sm"
+      size="lg"
       onClick={download}
       disabled={loading}
       aria-busy={loading || undefined}

@@ -11,7 +11,7 @@ import {
   searchReviews,
 } from "@/lib/reviews";
 import DataPreview from "@/components/reviews/data-preview";
-import { ReviewsFilters } from "@/components/reviews/filters";
+import { ReviewsFilters, ReviewsSearch } from "@/components/reviews/filters";
 import RatingsTable from "@/components/reviews/ratings-table";
 import {
   hasReviewFilters,
@@ -83,6 +83,8 @@ export default async function Page({
         reviews={rows}
         meta={pagination}
         filtered={hasReviewFilters(params)}
+        // Off when there are too many reviews to search in the dashboard
+        search={complete ? <ReviewsSearch /> : undefined}
         toolbar={
           <ReviewsFilters
             countries={countries}

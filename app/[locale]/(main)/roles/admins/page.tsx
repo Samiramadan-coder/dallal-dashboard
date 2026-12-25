@@ -42,22 +42,19 @@ export default async function Page({
         undefined);
 
   return (
-    <div className="flex flex-col gap-3">
-      {can.create && (
-        <div className="flex justify-end">
+    <AdminsTable
+      admins={admins}
+      meta={pagination}
+      currentAdminId={me.id}
+      roles={roles}
+      countries={countries}
+      can={can}
+      focused={focused}
+      actions={
+        can.create ? (
           <CreateAdmin roles={roles} countries={countries} />
-        </div>
-      )}
-
-      <AdminsTable
-        admins={admins}
-        meta={pagination}
-        currentAdminId={me.id}
-        roles={roles}
-        countries={countries}
-        can={can}
-        focused={focused}
-      />
-    </div>
+        ) : undefined
+      }
+    />
   );
 }

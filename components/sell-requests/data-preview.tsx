@@ -302,7 +302,7 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(item) => String(item.id)}
-        header={<SellRequestsStatusTabs />}
+        tabs={<SellRequestsStatusTabs />}
         toolbar={toolbar}
         rowActions={rowActions}
         onRowClick={open}

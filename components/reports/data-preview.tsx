@@ -291,7 +291,7 @@ export default function DataPreview({
         meta={meta}
         columns={columns}
         getRowId={(report) => String(report.id)}
-        header={<ReportsStatusTabs />}
+        tabs={<ReportsStatusTabs />}
         toolbar={toolbar}
         rowActions={rowActions}
         onRowClick={open}

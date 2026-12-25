@@ -130,17 +130,18 @@ export default function CitiesTable({
   }, [canEdit, t, tCommon, openEdit, router, countryId]);
 
   return (
-    <div className="flex flex-col gap-3">
-      {canEdit && (
-        <div className="flex justify-end">
-          <CreateEditCity
-            countryId={countryId}
-            mapCenter={cities[0] ? locationOf(cities[0]) : FALLBACK_MAP_CENTER}
-          />
-        </div>
-      )}
-
+    <>
       <DataTable
+        buttons={
+          canEdit ? (
+            <CreateEditCity
+              countryId={countryId}
+              mapCenter={
+                cities[0] ? locationOf(cities[0]) : FALLBACK_MAP_CENTER
+              }
+            />
+          ) : undefined
+        }
         data={cities}
         columns={columns}
         getRowId={(city) => String(city.id)}
@@ -159,7 +160,7 @@ export default function CitiesTable({
           onOpenChange={setEditOpen}
         />
       )}
-    </div>
+    </>
   );
 }
 

@@ -1,15 +1,14 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import Image from "next/image";
-import { SearchIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import { debounce, useQueryStates } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -19,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
+import TableSearch from "@/components/common/data-table/table-search";
 import {
   CLEAR_FILTERS,
   RESET_PAGE,
@@ -63,30 +63,33 @@ export function UsersStatusTabs() {
   );
 }
 
+// The search box above the table, outside its card
+export function UsersSearch() {
+  const t = useTranslations("Users.filters");
+  const [params, setParams, pending] = useUsersParams();
+
+  return (
+    <TableSearch
+      value={params.q}
+      pending={pending}
+      placeholder={t("search")}
+      clearLabel={t("clearSearch")}
+      onSearch={(next) =>
+        void setParams(
+          { q: next || null, ...RESET_PAGE },
+          // Clearing applies at once; typing waits until it pauses
+          { limitUrlUpdates: next ? debounce(300) : undefined },
+        )
+      }
+    />
+  );
+}
+
 // Search, level, country and sort, for the table's toolbar
 export function UsersFilters({ countries }: { countries: Country[] }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Users.filters");
   const [params, setParams, pending] = useUsersParams();
-
-  // The input answers every keystroke; the URL (and the server request it
-  // triggers) waits until typing pauses
-  const [value, setValue] = useState(params.q);
-  // Follow the URL when it changes from elsewhere ("Clear filters", back)
-  const [lastQ, setLastQ] = useState(params.q);
-  if (params.q !== lastQ) {
-    setLastQ(params.q);
-    setValue(params.q);
-  }
-
-  function search(next: string) {
-    setValue(next);
-    void setParams(
-      { q: next || null, ...RESET_PAGE },
-      // Clearing applies at once: no reason to keep stale results around
-      { limitUrlUpdates: next ? debounce(300) : undefined },
-    );
-  }
 
   const country = params.country?.toUpperCase() ?? null;
   // The labels are SelectValue's children so the server HTML already shows
@@ -102,31 +105,6 @@ export function UsersFilters({ countries }: { countries: Country[] }) {
 
   return (
     <>
-      <div className="relative w-full max-w-64">
-        <SearchIcon
-          aria-hidden
-          className="pointer-events-none absolute inset-s-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
-        />
-        <Input
-          type="search"
-          value={value}
-          onChange={(event) => search(event.target.value)}
-          placeholder={t("search")}
-          aria-label={t("search")}
-          className="h-8 ps-8 pe-8 text-xs [&::-webkit-search-cancel-button]:hidden"
-        />
-        {value && (
-          <button
-            type="button"
-            onClick={() => search("")}
-            aria-label={t("clearSearch")}
-            className="absolute inset-e-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <XIcon className="size-3.5" />
-          </button>
-        )}
-      </div>
-
       <Select
         value={params.level ?? ALL}
         onValueChange={(v) =>
