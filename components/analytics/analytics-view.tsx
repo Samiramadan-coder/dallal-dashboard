@@ -94,10 +94,10 @@ export default async function AnalyticsView({
             sell.conversion_percent === null
               ? t("sellRequests.noConversion")
               : t("sellRequests.conversion", {
-                  percent: format.number(sell.conversion_percent / 100, {
-                    style: "percent",
-                    maximumFractionDigits: 1,
-                  }),
+                  percent: format.number(
+                    Number(sell.conversion_percent) / 100,
+                    { style: "percent", maximumFractionDigits: 1 },
+                  ),
                 })
           }
         >

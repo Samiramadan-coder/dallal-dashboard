@@ -540,6 +540,11 @@
       "description": "Paid live subscriptions at each country’s price",
       "empty": "No paid subscriptions yet."
     },
+    "sources": {
+      "title": "By payment source",
+      "description": "Website, App Store and Google Play. Gross includes VAT; net is after VAT and the store's fee",
+      "empty": "No payments in this period."
+    },
     "exportCsv": "Export CSV",
     "columns": {
       "country": "Country",
@@ -556,7 +561,12 @@
       "vat": "VAT collected",
       "plan": "Plan",
       "cycle": "Billing",
-      "activeSubscriptions": "Subscriptions"
+      "activeSubscriptions": "Subscriptions",
+      "source": "Source",
+      "payments": "Payments",
+      "gross": "Gross",
+      "storeFee": "Store fee",
+      "net": "Net"
     }
   },
   "Overview": {

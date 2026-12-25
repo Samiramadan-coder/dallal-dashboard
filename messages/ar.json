@@ -540,6 +540,11 @@
       "description": "الاشتراكات المدفوعة النشطة بسعر كل دولة",
       "empty": "لا اشتراكات مدفوعة بعد."
     },
+    "sources": {
+      "title": "حسب مصدر الدفع",
+      "description": "الموقع وApp Store وGoogle Play. الإجمالي شامل الضريبة، والصافي بعد الضريبة وعمولة المتجر",
+      "empty": "لا مدفوعات في هذه الفترة."
+    },
     "exportCsv": "تصدير CSV",
     "columns": {
       "country": "الدولة",
@@ -556,7 +561,12 @@
       "vat": "الضريبة المحصّلة",
       "plan": "الباقة",
       "cycle": "الفوترة",
-      "activeSubscriptions": "الاشتراكات"
+      "activeSubscriptions": "الاشتراكات",
+      "source": "المصدر",
+      "payments": "المدفوعات",
+      "gross": "الإجمالي",
+      "storeFee": "عمولة المتجر",
+      "net": "الصافي"
     }
   },
   "Overview": {

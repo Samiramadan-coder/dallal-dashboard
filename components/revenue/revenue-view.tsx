@@ -126,7 +126,15 @@ export default async function RevenueView({
     })),
   );
 
-  // The two tables as CSV: plain amounts with a currency column, so a
+  // Payments per channel. Countries without the breakdown (an API before
+  // DH-153) and channels with no payments are left out
+  const sourceRows = byCountry.flatMap((row) =>
+    (row.by_source ?? [])
+      .filter((source) => source.payments > 0 || source.gross.amount !== 0)
+      .map((source) => ({ country: row.country, ...source })),
+  );
+
+  // The tables as CSV: plain amounts with a currency column, so a
   // spreadsheet can add them up. Named after the country and period shown,
   // e.g. revenue-by-country-ae-30d.csv
   const scope =
@@ -177,6 +185,28 @@ export default async function RevenueView({
       cycleName(row.cycle),
       row.subscriptions,
       row.mrr.amount,
+    ]),
+  ];
+  const sourcesCsv: CsvCell[][] = [
+    [
+      t("columns.country"),
+      t("columns.currency"),
+      t("columns.source"),
+      t("columns.payments"),
+      t("columns.gross"),
+      t("columns.vat"),
+      t("columns.storeFee"),
+      t("columns.net"),
+    ],
+    ...sourceRows.map((row) => [
+      countryName(row.country),
+      row.gross.currency,
+      row.source_label,
+      row.payments,
+      row.gross.amount,
+      row.vat.amount,
+      row.store_fee.amount,
+      row.net.amount,
     ]),
   ];
 
@@ -350,6 +380,69 @@ export default async function RevenueView({
                   </TableCell>
                   <TableCell className="text-end">
                     {row.mrr.formatted}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+      </Panel>
+
+      <Panel
+        title={t("sources.title")}
+        description={t("sources.description")}
+        action={
+          sourceRows.length > 0 && (
+            <CsvDownloadButton
+              rows={sourcesCsv}
+              filename={filename("by-source")}
+              label={t("exportCsv")}
+            />
+          )
+        }
+      >
+        {sourceRows.length === 0 ? (
+          <p className="py-4 text-xs text-muted-foreground">
+            {t("sources.empty")}
+          </p>
+        ) : (
+          <Table className="text-[13px]">
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                {manyCountries && <TableHead>{t("columns.country")}</TableHead>}
+                <TableHead>{t("columns.source")}</TableHead>
+                <TableHead className="text-end">
+                  {t("columns.payments")}
+                </TableHead>
+                <TableHead className="text-end">{t("columns.gross")}</TableHead>
+                <TableHead className="text-end">{t("columns.vat")}</TableHead>
+                <TableHead className="text-end">
+                  {t("columns.storeFee")}
+                </TableHead>
+                <TableHead className="text-end">{t("columns.net")}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody className="tabular-nums">
+              {sourceRows.map((row) => (
+                <TableRow key={`${row.country}-${row.source}`}>
+                  {manyCountries && (
+                    <TableCell>{countryName(row.country)}</TableCell>
+                  )}
+                  <TableCell className="font-medium">
+                    {row.source_label}
+                  </TableCell>
+                  <TableCell className="text-end">
+                    {number(row.payments)}
+                  </TableCell>
+                  <TableCell className="text-end">
+                    {row.gross.formatted}
+                  </TableCell>
+                  <TableCell className="text-end">{row.vat.formatted}</TableCell>
+                  <TableCell className="text-end">
+                    {row.store_fee.formatted}
+                  </TableCell>
+                  <TableCell className="text-end font-medium">
+                    {row.net.formatted}
                   </TableCell>
                 </TableRow>
               ))}

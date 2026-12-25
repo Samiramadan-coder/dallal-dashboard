@@ -59,8 +59,9 @@ export type DashboardAnalytics = {
     with_offers: number;
     offer_chosen: number;
     completed: number;
-    // null when none were created
-    conversion_percent: number | null;
+    // null when none were created. Apidog types it as a string
+    // (a decimal, e.g. "12.5"); read it with Number()
+    conversion_percent: number | string | null;
   };
   map: { impressions: number; pin_taps: number; directions_taps: number };
   generated_at: string;
@@ -76,6 +77,21 @@ export type RevenuePlan = {
   mrr: Money;
 };
 
+// Payments through one channel in the period (DH-153).
+// gross = vat + store_fee + net
+export type RevenueBySource = {
+  // "web" | "apple" | "google"
+  source: string;
+  // Localized by the API, e.g. "App Store"
+  source_label: string;
+  payments: number;
+  gross: Money;
+  vat: Money;
+  // The app store's cut; zero on the web
+  store_fee: Money;
+  net: Money;
+};
+
 // Revenue amounts are before VAT
 export type RevenueByCountry = {
   // ISO code
@@ -88,6 +104,7 @@ export type RevenueByCountry = {
   boosts_sold: number;
   refunds: { count: number; amount: Money };
   vat_collected: Money;
+  by_source?: RevenueBySource[];
 };
 
 export type RevenueTotals = {
