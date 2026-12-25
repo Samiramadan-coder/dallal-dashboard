@@ -2332,7 +2332,14 @@
       "status": "الحالة",
       "allStatuses": "كل الحالات",
       "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج"
+      "loading": "جارٍ تحميل النتائج",
+      "source": "المصدر",
+      "allSources": "كل المصادر",
+      "sources": {
+        "web": "الموقع",
+        "apple": "App Store",
+        "google": "Google Play"
+      }
     },
     "subscriptions": {
       "tabs": {
@@ -2377,6 +2384,7 @@
         "source": "المصدر"
       },
       "refundableTip": "يمكن استرجاع المبلغ للمتجر خلال 7 أيام من أول دفعة فقط.",
+      "refundByStore": "يُسترد عبر {store}",
       "refundRequested": "طلب استرجاع",
       "empty": "لا توجد مدفوعات بعد",
       "emptyQueue": "لا توجد طلبات استرجاع",
@@ -2644,7 +2652,11 @@
       "description": "تعديل المعلومات العامة لمتجر {name}.",
       "nameAr": "الاسم بالعربية",
       "nameEn": "الاسم بالإنجليزية",
-      "about": "الوصف",
+      "aboutAr": "النبذة (بالعربية)",
+      "aboutEn": "النبذة (بالإنجليزية)",
+      "aboutHint": "يقرؤها العملاء في صفحة المتجر.",
+      "internalDescription": "وصف داخلي",
+      "internalDescriptionHint": "لا يظهر في صفحة المتجر.",
       "founded": "سنة التأسيس",
       "specialities": "التخصصات",
       "brands": "العلامات التجارية",

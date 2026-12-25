@@ -21,6 +21,7 @@ import { Spinner } from "@/components/ui/spinner";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
 import {
   CLEAR_SUBSCRIPTION_FILTERS,
+  PAYMENT_SOURCES,
   PAYMENT_STATUSES,
   PAYMENT_TABS,
   RESET_PAGE,
@@ -200,7 +201,7 @@ export function PaymentTabs() {
   );
 }
 
-// Payment status, for the payments table's toolbar
+// Payment status and source, for the payments table's toolbar
 export function PaymentsFilters() {
   const t = useTranslations("Subscriptions.filters");
   const tStatus = useTranslations("Common.status");
@@ -212,8 +213,7 @@ export function PaymentsFilters() {
         value={params.status ?? ALL}
         onValueChange={(v) =>
           void setParams({
-            status:
-              v === ALL ? null : (v as (typeof PAYMENT_STATUSES)[number]),
+            status: v === ALL ? null : (v as (typeof PAYMENT_STATUSES)[number]),
             ...RESET_PAGE,
           })
         }
@@ -233,12 +233,38 @@ export function PaymentsFilters() {
         </SelectContent>
       </Select>
 
-      {params.status !== null && (
+      <Select
+        value={params.source ?? ALL}
+        onValueChange={(v) =>
+          void setParams({
+            source: v === ALL ? null : (v as (typeof PAYMENT_SOURCES)[number]),
+            ...RESET_PAGE,
+          })
+        }
+      >
+        <SelectTrigger aria-label={t("source")} className={`${TRIGGER} w-40`}>
+          <SelectValue>
+            {params.source ? t(`sources.${params.source}`) : t("allSources")}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL}>{t("allSources")}</SelectItem>
+          {PAYMENT_SOURCES.map((source) => (
+            <SelectItem key={source} value={source}>
+              {t(`sources.${source}`)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      {(params.status !== null || params.source !== null) && (
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => void setParams({ status: null, ...RESET_PAGE })}
+          onClick={() =>
+            void setParams({ status: null, source: null, ...RESET_PAGE })
+          }
         >
           <XIcon />
           {t("clear")}

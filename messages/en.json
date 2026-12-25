@@ -2332,7 +2332,14 @@
       "status": "Status",
       "allStatuses": "All statuses",
       "clear": "Clear filters",
-      "loading": "Loading results"
+      "loading": "Loading results",
+      "source": "Source",
+      "allSources": "All sources",
+      "sources": {
+        "web": "Website",
+        "apple": "App Store",
+        "google": "Google Play"
+      }
     },
     "subscriptions": {
       "tabs": {
@@ -2377,6 +2384,7 @@
         "source": "Source"
       },
       "refundableTip": "A store can be refunded within 7 days of its first payment only.",
+      "refundByStore": "Refunded through {store}",
       "refundRequested": "Refund requested",
       "empty": "No payments yet",
       "emptyQueue": "No refund requests",
@@ -2644,7 +2652,11 @@
       "description": "Changes the public information of {name}.",
       "nameAr": "Name (Arabic)",
       "nameEn": "Name (English)",
-      "about": "Description",
+      "aboutAr": "About (Arabic)",
+      "aboutEn": "About (English)",
+      "aboutHint": "Customers read this on the store's page.",
+      "internalDescription": "Internal description",
+      "internalDescriptionHint": "Not shown on the store's page.",
       "founded": "Founded",
       "specialities": "Specialities",
       "brands": "Brands",

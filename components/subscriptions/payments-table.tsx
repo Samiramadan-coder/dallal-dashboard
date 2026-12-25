@@ -19,9 +19,16 @@ import { CountryCell, DateCell, StoreCell } from "./cells";
 import { PaymentTabs } from "./filters";
 import type { PaymentTab } from "./search-params";
 
+// Bought through App Store or Google Play: Apple and Google refund those,
+// not us (DH-155)
+function isStorePurchase(payment: PaymentRow): boolean {
+  return payment.source === "apple" || payment.source === "google";
+}
+
 // Whether the Refund action shows. The API has the final say (only within
 // 7 days of the store's first payment); this only hides what surely fails
 function canBeRefunded(payment: PaymentRow): boolean {
+  if (isStorePurchase(payment)) return false;
   if (payment.status !== "paid" || payment.refunded_at) return false;
   if (!payment.refundable_until) return true;
   return new Date(payment.refundable_until).getTime() > Date.now();
@@ -161,7 +168,16 @@ export default function PaymentsTable({
         id: "refundable",
         header: t("table.refundableUntil"),
         meta: { tip: t("refundableTip") },
-        cell: ({ row }) => <DateCell value={row.original.refundable_until} />,
+        cell: ({ row }) =>
+          isStorePurchase(row.original) ? (
+            <span className="text-xs text-muted-foreground">
+              {t("refundByStore", {
+                store: row.original.source_label || row.original.source || "",
+              })}
+            </span>
+          ) : (
+            <DateCell value={row.original.refundable_until} />
+          ),
       },
       {
         id: "invoice",

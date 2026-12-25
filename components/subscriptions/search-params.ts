@@ -87,9 +87,14 @@ export const PAYMENT_STATUSES = [
   "refunded",
 ] as const;
 
+// GET /api/v1/admin/payments?source= (DH-153)
+export const PAYMENT_SOURCES = ["web", "apple", "google"] as const;
+export type PaymentSource = (typeof PAYMENT_SOURCES)[number];
+
 export const paymentsSearchParams = {
   tab: parseAsStringLiteral(PAYMENT_TABS).withDefault("all"),
   status: parseAsStringLiteral(PAYMENT_STATUSES),
+  source: parseAsStringLiteral(PAYMENT_SOURCES),
   ...paginationSearchParams,
 };
 
@@ -97,10 +102,10 @@ export type PaymentsSearchParams = inferParserType<typeof paymentsSearchParams>;
 
 export const loadPaymentsSearchParams = createLoader(paymentsSearchParams);
 
-// The status filter alone: an empty refund queue is good news, not a
-// filter to clear
+// Status and source: an empty refund queue is good news, not a filter
+// to clear
 export function hasPaymentFilters(params: PaymentsSearchParams): boolean {
-  return params.status !== null;
+  return params.status !== null || params.source !== null;
 }
 
 // URL state → GET /api/v1/admin/payments query
@@ -108,6 +113,7 @@ export function paymentsApiQuery(params: PaymentsSearchParams) {
   return {
     refund_requested: params.tab === "refund_requests" ? 1 : undefined,
     status: params.status ?? undefined,
+    source: params.source ?? undefined,
     ...paginationQuery(params),
   };
 }
