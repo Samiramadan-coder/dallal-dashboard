@@ -16,7 +16,6 @@ import type {
   UserRow,
   UserVerification,
 } from "@/types/users";
-import { cityName } from "@/types/users";
 import { Button } from "@/components/ui/button";
 import DetailsDrawer, {
   DrawerDetail as Detail,
@@ -222,7 +221,7 @@ function Body({
           </Detail>
           <Detail label={t("level")}>
             <span className="flex flex-col">
-              {user.level_label}
+              {user.level_label ?? empty}
               {user.public_name && (
                 <span className="text-[11px] text-muted-foreground">
                   {t("publicName", { name: user.public_name })}
@@ -249,7 +248,7 @@ function Body({
           <Detail label={t("browseCountry")}>
             {displayName("region", user.browse_country)}
           </Detail>
-          <Detail label={t("city")}>{cityName(user.city) ?? empty}</Detail>
+          <Detail label={t("city")}>{user.city?.name ?? empty}</Detail>
           <Detail label={t("language")}>
             {displayName("language", user.locale)}
           </Detail>

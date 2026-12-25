@@ -139,7 +139,10 @@ export default function DataPreview({
       {
         id: "level",
         header: t("table.level"),
-        cell: ({ row }) => row.original.level_label,
+        cell: ({ row }) =>
+          row.original.level_label ?? (
+            <span className="text-muted-foreground">—</span>
+          ),
       },
       {
         id: "status",

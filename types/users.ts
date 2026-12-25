@@ -19,10 +19,11 @@ export type User = {
   email: string | null;
   // E.164
   phone: string | null;
-  // "phone_verified", "individual_verified", "merchant_verified"
-  level: string;
+  // "phone_verified", "individual_verified", "merchant_verified"; null
+  // before the phone is verified
+  level: string | null;
   // Translated by the API (Accept-Language)
-  level_label: string;
+  level_label: string | null;
   status: UserStatus;
   status_label: string;
   // The reason of the sanction in force, shown to the user
@@ -32,9 +33,9 @@ export type User = {
   // ISO codes ("SA", "AE")
   primary_country: string | null;
   browse_country: string | null;
-  // Apidog types it as a string; every example is null, so an object with
-  // a translated name is read too. Read it with cityName()
-  city: string | { id: number; name: string } | null;
+  // Its name is translated by the API. Apidog's schema says a string; the
+  // API sends this object (checked against a real user)
+  city: { id: number; name: string } | null;
   locale: string | null;
   // ISO 8601
   phone_verified_at: string | null;
@@ -127,12 +128,6 @@ export type UserDetail = {
   sanctions: UserAuditEntry[];
   audit: UserAuditEntry[];
 };
-
-// The city's name, whichever shape the API sends it in
-export function cityName(city: User["city"]): string | null {
-  if (!city) return null;
-  return typeof city === "string" ? city : city.name;
-}
 
 // POST /api/v1/admin/users/{id}/view-as: a read-only token for the user's
 // account (30 minutes), for the website's view-as page
