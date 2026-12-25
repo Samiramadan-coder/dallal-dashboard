@@ -27,7 +27,9 @@ import type { ApiResponse } from "@/types/shared";
 import { unstable_rethrow } from "next/navigation";
 import { getServerTranslator } from "@/lib/api/messages";
 
-const TOKEN_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
+// The API's admin token lasts 12 hours (ADMIN_TOKEN_HOURS); the cookie
+// shouldn't outlive it
+const TOKEN_MAX_AGE = 60 * 60 * 12;
 
 type LoginResponse = ApiResponse<{
   token: string;
@@ -156,20 +158,6 @@ export async function resetPassword(
       "/api/v1/admin/auth/reset",
       input,
       PUBLIC,
-    );
-    return { message: response.message ?? undefined };
-  });
-}
-
-// For the signed-in user's account settings
-export async function disableTwoFactor(input: {
-  password: string;
-  code: string;
-}): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<null>>(
-      "/api/v1/admin/auth/2fa/disable",
-      input,
     );
     return { message: response.message ?? undefined };
   });

@@ -18,15 +18,15 @@ import {
 
 export default function AccountMenu({ admin }: { admin: CurrentAdmin }) {
   const t = useTranslations("layout.header");
-  // Role names come from the API
+  // The API's label (custom roles too), else our own, else the slug
+  // humanized. Role names come from the API
   const tRoles = dynamicMessages(useTranslations("layout.header.roles"));
   const [isSigningOut, startSignOut] = useTransition();
 
   const role = admin.roles[0];
   const roleLabel = role
-    ? tRoles.has(role)
-      ? tRoles(role)
-      : humanizeRole(role)
+    ? (admin.role_labels?.[role] ??
+      (tRoles.has(role) ? tRoles(role) : humanizeRole(role)))
     : null;
 
   return (

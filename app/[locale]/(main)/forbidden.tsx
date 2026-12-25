@@ -1,27 +1,24 @@
 import { ShieldOff } from "lucide-react";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 
 import { Link } from "@/i18n/navigation";
 import { getCurrentAdmin } from "@/lib/admin";
-import { getRoleLabels } from "@/lib/roles";
 import { humanizeRole } from "@/lib/utils";
-import type { Locale } from "@/types/shared";
 import ForbiddenSection from "@/components/reusable/forbidden-section";
 
 // Shown when a page calls forbidden() (see lib/permissions), with a 403
 export default async function Forbidden() {
-  const locale = (await getLocale()) as Locale;
-  const [t, rolesT, format, admin, labels] = await Promise.all([
+  const [t, rolesT, format, admin] = await Promise.all([
     getTranslations("forbidden"),
     getTranslations("layout.header.roles"),
     getFormatter(),
     getCurrentAdmin(),
-    getRoleLabels(locale),
   ]);
 
-  // The API's label (custom roles too), else our own, else the slug
-  // humanized. Role names come from the API
+  // The API's label from auth/me (custom roles too, and without roles.view),
+  // else our own, else the slug humanized. Role names come from the API
+  const labels = admin.role_labels ?? {};
   const tRoles = dynamicMessages(rolesT);
   const roles = format.list(
     admin.roles.map(

@@ -17,4 +17,6 @@ export type CurrentAdmin = {
   all_countries: boolean;
   two_factor_enabled: boolean;
   last_login_at: string | null;
+  // Role slug → its name in the request language, custom roles too (DH-130)
+  role_labels?: Record<string, string>;
 };
