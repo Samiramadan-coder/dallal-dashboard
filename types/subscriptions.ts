@@ -146,6 +146,17 @@ export type Payment = {
   paid_at?: string | null;
   created_at?: string;
   invoice?: Invoice | null;
+  // DH-153: where the store paid. "web" | "apple" | "google"
+  source?: string;
+  source_label?: string;
+  // What the store paid, the app store's cut (store_fee_rate %, zero on
+  // the web) and what's left after it and the VAT
+  gross?: Money | null;
+  store_fee?: Money | null;
+  store_fee_rate?: number | null;
+  net?: Money | null;
+  // A test purchase on App Store / Google Play
+  is_sandbox?: boolean;
 };
 
 export type PaymentsResponse = ApiResponse<{

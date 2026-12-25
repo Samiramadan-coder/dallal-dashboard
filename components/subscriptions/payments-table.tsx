@@ -97,12 +97,39 @@ export default function PaymentsTable({
         header: t("table.amount"),
         cell: ({ row }) => {
           const total = row.original.invoice?.total ?? row.original.amount;
-          return total ? (
-            <span className="font-medium tabular-nums">{total.formatted}</span>
-          ) : (
-            <span className="text-muted-foreground">—</span>
+          if (!total) return <span className="text-muted-foreground">—</span>;
+          const { store_fee: fee, net } = row.original;
+          return (
+            <span className="flex flex-col">
+              <span className="font-medium tabular-nums">
+                {total.formatted}
+              </span>
+              {fee && fee.amount > 0 && net && (
+                <span className="text-[11px] text-muted-foreground tabular-nums">
+                  {t("afterStoreFee", {
+                    net: net.formatted,
+                    fee: fee.formatted,
+                  })}
+                </span>
+              )}
+            </span>
           );
         },
+      },
+      {
+        id: "source",
+        header: t("table.source"),
+        cell: ({ row }) =>
+          row.original.source_label || row.original.source ? (
+            <span className="flex flex-col items-start gap-1">
+              <span>{row.original.source_label || row.original.source}</span>
+              {row.original.is_sandbox && (
+                <StatusBadge status="sandbox" label={t("sandbox")} />
+              )}
+            </span>
+          ) : (
+            <span className="text-muted-foreground">—</span>
+          ),
       },
       {
         id: "status",

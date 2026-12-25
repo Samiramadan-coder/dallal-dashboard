@@ -15,12 +15,35 @@ import type {
 
 type Result = Promise<ActionResult<{ message?: string }>>;
 
+// DH-153: a new price is queued to App Store Connect / Google Play. `sync`
+// says how each platform stands, e.g. "App Store: Queued · Google Play: Queued"
+type PriceResult = Promise<ActionResult<{ message?: string; sync?: string }>>;
+
+type StoreSync = { platform: string; status: string; status_label: string };
+
+// Product names, the same in both languages
+const PLATFORMS: Record<string, string> = {
+  apple: "App Store",
+  google: "Google Play",
+};
+
+function describeSync(data: unknown): string | undefined {
+  const sync = (data as { store_sync?: StoreSync[] } | null)?.store_sync;
+  if (!Array.isArray(sync) || sync.length === 0) return undefined;
+  return sync
+    .map(
+      (item) =>
+        `${PLATFORMS[item.platform] ?? item.platform}: ${item.status_label}`,
+    )
+    .join(" · ");
+}
+
 // Sets one price of a plan: a country and a cycle, in that country's
 // currency. Applies to new subscriptions only. Audited
 export async function setPlanPrice(
   planId: number,
   payload: PlanPriceInput,
-): Result {
+): PriceResult {
   return runAction(async () => {
     const response = await api.put<ApiResponse<unknown>>(
       `/api/v1/admin/plans/${planId}/prices`,
@@ -30,7 +53,10 @@ export async function setPlanPrice(
     updateTag("plans");
     updateTag("audit-logs");
 
-    return { message: response.message ?? undefined };
+    return {
+      message: response.message ?? undefined,
+      sync: describeSync(response.data),
+    };
   });
 }
 
@@ -108,7 +134,7 @@ export async function cancelSubscription(id: number, payload: CancelInput) {
 
 // Sets what a boost costs in a country; duration_days is null for a bump.
 // Audited
-export async function setBoostPrice(payload: BoostPriceInput): Result {
+export async function setBoostPrice(payload: BoostPriceInput): PriceResult {
   return runAction(async () => {
     const response = await api.put<ApiResponse<unknown>>(
       "/api/v1/admin/boost-prices",
@@ -118,6 +144,9 @@ export async function setBoostPrice(payload: BoostPriceInput): Result {
     updateTag("boost-prices");
     updateTag("audit-logs");
 
-    return { message: response.message ?? undefined };
+    return {
+      message: response.message ?? undefined,
+      sync: describeSync(response.data),
+    };
   });
 }

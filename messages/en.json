@@ -2366,7 +2366,8 @@
         "status": "Status",
         "paid": "Date",
         "refundableUntil": "Refundable until",
-        "invoice": "Invoice"
+        "invoice": "Invoice",
+        "source": "Source"
       },
       "refundableTip": "A store can be refunded within 7 days of its first payment only.",
       "refundRequested": "Refund requested",
@@ -2377,7 +2378,9 @@
         "title": "Refund this payment?",
         "description": "{store} gets {amount} back. Its plan is cancelled and the store is paused.",
         "success": "Payment refunded"
-      }
+      },
+      "afterStoreFee": "Net {net} after {fee} store fee",
+      "sandbox": "Test purchase"
     },
     "actions": {
       "when": {

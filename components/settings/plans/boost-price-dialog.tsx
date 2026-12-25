@@ -102,7 +102,9 @@ export default function BoostPriceDialog({
       return;
     }
 
-    toast.success(result.data.message || tCommon("UpdatedSuccessfully"));
+    toast.success(result.data.message || tCommon("UpdatedSuccessfully"), {
+      description: result.data.sync,
+    });
     // The action's updateTag re-renders the page with the new price
     onOpenChange(false);
   };
