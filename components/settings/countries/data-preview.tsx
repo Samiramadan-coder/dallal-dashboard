@@ -96,7 +96,6 @@ export default function DataPreview({
         id: "name",
         accessorFn: (country) => country.name[locale],
         header: t("Table.country"),
-        enableSorting: true,
         enableHiding: false,
         meta: { className: "min-w-48" },
         cell: ({ row }) => (
@@ -171,7 +170,6 @@ export default function DataPreview({
       {
         accessorKey: "code",
         header: t("Table.code"),
-        enableSorting: true,
       },
       {
         accessorKey: "dial_code",
@@ -185,7 +183,6 @@ export default function DataPreview({
       {
         accessorKey: "cities_count",
         header: t("Table.cities"),
-        enableSorting: true,
         meta: { className: "tabular-nums" },
         cell: ({ row }) => row.original.cities_count ?? "—",
       },

@@ -820,7 +820,7 @@
     "roles": {
       "list": "Roles",
       "admins": "{count, plural, =0 {No admins} one {# admin} other {# admins}}",
-      "systemNote": "System roles are read-only.",
+      "systemNote": "Super Admin always has every permission.",
       "section": "Section",
       "notAvailable": "Not available for this section",
       "empty": "No roles yet.",
@@ -831,14 +831,15 @@
       "minOne": "Keep at least one permission.",
       "deleted": "Role deleted.",
       "permissions": "{count, plural, =0 {No permissions} one {# permission} other {# permissions}}",
-      "system": "System role",
+      "system": "Fixed role",
       "toggleColumn": "{action} for every section",
       "toggleRow": "Every action in {section}",
       "viewHint": "Other actions need View, so ticking one also ticks View.",
       "leaveTitle": "Discard unsaved changes?",
       "leaveDescription": "Your changes to {role}’s permissions haven’t been saved.",
       "deleteTitle": "Delete {role}?",
-      "deleteDescription": "{count, plural, =0 {No admins have this role.} one {# admin has this role and will lose its permissions.} other {# admins have this role and will lose its permissions.}} This can’t be undone."
+      "deleteDescription": "{count, plural, =0 {No admins have this role.} one {# admin has this role and will lose its permissions.} other {# admins have this role and will lose its permissions.}} This can’t be undone.",
+      "builtInNote": "A built-in role: its permissions can change, but it can't be deleted."
     },
     "create": {
       "button": "Add role",

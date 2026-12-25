@@ -8,8 +8,6 @@ import {
 import {
   paginationQuery,
   paginationSearchParams,
-  sortQuery,
-  sortSearchParams,
 } from "@/components/common/data-table/search-params";
 import type { AuditLogFilters } from "@/types/audit-log";
 
@@ -30,7 +28,6 @@ export const auditLogSearchParams = {
   from: parseAsString,
   to: parseAsString,
   ...paginationSearchParams,
-  ...sortSearchParams,
 };
 
 export type AuditLogSearchParams = inferParserType<typeof auditLogSearchParams>;
@@ -75,8 +72,9 @@ export function hasAuditLogFilters(filters: AuditLogFilters): boolean {
   return Object.values(filters).some((value) => value !== undefined);
 }
 
-// URL state → GET /api/v1/admin/audit-logs/export query: the filters and
-// sort, every matching entry rather than one page
+// URL state → GET /api/v1/admin/audit-logs/export query: the filters,
+// every matching entry rather than one page. Newest first, like the list:
+// the API takes no sort
 export function auditLogExportQuery(params: AuditLogSearchParams) {
   const filters = auditLogFilters(params);
   return {
@@ -84,7 +82,6 @@ export function auditLogExportQuery(params: AuditLogSearchParams) {
     // The API reads a bare date as midnight, which would leave the chosen
     // day out
     to: filters.to && `${filters.to} 23:59:59`,
-    ...sortQuery(params),
   };
 }
 

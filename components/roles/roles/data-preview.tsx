@@ -140,7 +140,7 @@ export default function DataPreview({
                       <span className="sr-only">{t("unsaved")}</span>
                     </span>
                   )}
-                  {role.is_system && (
+                  {role.is_system && role.name === "super_admin" && (
                     <LockIcon
                       aria-label={t("system")}
                       className="size-3.5 text-muted-foreground/70"

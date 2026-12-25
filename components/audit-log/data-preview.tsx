@@ -56,7 +56,6 @@ export default function DataPreview({
         accessorKey: "created_at",
         header: t("table.when"),
         // Newest first is the API's default; this flips it
-        enableSorting: true,
         enableHiding: false,
         cell: ({ row }) => (
           <time
@@ -144,7 +143,8 @@ export default function DataPreview({
   // below
   const index = viewing ? logs.findIndex((log) => log.id === viewing.id) : -1;
   const previous = index > 0 ? logs[index - 1] : undefined;
-  const next = index >= 0 && index < logs.length - 1 ? logs[index + 1] : undefined;
+  const next =
+    index >= 0 && index < logs.length - 1 ? logs[index + 1] : undefined;
 
   return (
     <>

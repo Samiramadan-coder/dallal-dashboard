@@ -23,10 +23,6 @@ import { AdminsSearch, AdminsStatusTabs } from "./admins-filters";
 import { adminsSearchParams } from "./search-params";
 import { EditAdminDialog } from "./edit-admin-dialog";
 
-// Params the export keeps: the filters and sort, not the page, so the file
-// has every matching admin (nor ?id=, which only opens a dialog)
-const EXPORT_SKIPS = new Set(["page", "per_page", "id"]);
-
 export default function AdminsTable({
   admins,
   meta,
@@ -77,7 +73,6 @@ export default function AdminsTable({
       {
         accessorKey: "name",
         header: t("table.admin"),
-        enableSorting: true,
         enableHiding: false,
         meta: { className: "min-w-44" },
         cell: ({ row }) => (
@@ -96,7 +91,6 @@ export default function AdminsTable({
       {
         accessorKey: "email",
         header: t("table.email"),
-        enableSorting: true,
         meta: { className: "min-w-48" },
       },
       {
@@ -135,7 +129,6 @@ export default function AdminsTable({
       {
         accessorKey: "is_active",
         header: t("table.status"),
-        enableSorting: true,
         cell: ({ row }) => (
           <StatusBadge
             status={row.original.is_active ? "active" : "inactive"}
@@ -145,7 +138,6 @@ export default function AdminsTable({
       {
         accessorKey: "last_login_at",
         header: t("table.lastLogin"),
-        enableSorting: true,
         meta: { className: "min-w-36" },
         cell: ({ row }) =>
           row.original.last_login_at ? (
@@ -200,10 +192,6 @@ export default function AdminsTable({
     return actions;
   }, [can.edit, can.delete, currentAdminId, tCommon, openEdit]);
 
-  const exportQuery = new URLSearchParams(
-    [...searchParams.entries()].filter(([key]) => !EXPORT_SKIPS.has(key)),
-  ).toString();
-
   const filtered =
     searchParams.has("status") || Boolean(searchParams.get("search"));
 
@@ -240,7 +228,6 @@ export default function AdminsTable({
         getRowId={(admin) => String(admin.id)}
         header={<AdminsStatusTabs />}
         toolbar={<AdminsSearch />}
-        exportUrl={`/api/admins/export${exportQuery ? `?${exportQuery}` : ""}`}
         rowActions={rowActions}
         selectable
         bulkActions={(selected, clear) => (

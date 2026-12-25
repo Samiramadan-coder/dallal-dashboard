@@ -37,8 +37,10 @@ export default function RolePanel({
   const tCommon = useTranslations("Common");
   const [saving, setSaving] = useState(false);
 
-  // System roles are fixed; custom ones need roles.edit
-  const editable = can.edit && !role.is_system;
+  // Every role but super_admin (which always has every permission) can be
+  // edited with roles.edit. System roles can't be deleted
+  const locked = role.is_system && role.name === "super_admin";
+  const editable = can.edit && !locked;
 
   const value = draft ?? role.permissions;
   const empty = value.length === 0;
@@ -88,7 +90,7 @@ export default function RolePanel({
             {" · "}
             {t("permissions", { count: value.length })}
           </p>
-          {role.is_system ? (
+          {locked ? (
             <p className="flex items-center gap-1.5 pt-1 text-xs text-primary">
               <LockIcon aria-hidden className="size-3" />
               {t("systemNote")}
@@ -96,6 +98,7 @@ export default function RolePanel({
           ) : (
             editable && (
               <p className="pt-1 text-xs text-muted-foreground">
+                {role.is_system && `${t("builtInNote")} `}
                 {t("viewHint")}
               </p>
             )
