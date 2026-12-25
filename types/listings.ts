@@ -52,10 +52,15 @@ export type ListingAttributes = {
   [key: string]: unknown;
 };
 
+// Jewellery sends gold_value, making and stones; bullion sends metal_value
+// and premium instead (seen on the live API; Apidog documents only the
+// first). Only the parts present are shown
 export type PriceBreakdown = {
-  gold_value: Money | null;
-  making: Money | null;
-  stones: Money | null;
+  gold_value?: Money | null;
+  making?: Money | null;
+  stones?: Money | null;
+  metal_value?: Money | null;
+  premium?: Money | null;
   vat: Money | null;
   total: Money | null;
   // ISO 8601
@@ -142,6 +147,41 @@ export type AttributeDetail = {
 export type ListingDetail = Listing & {
   attribute_details: AttributeDetail[];
   created_at: string | null;
+  // Reports filed against this listing, in every status
+  reports?: ListingReport[];
+  // The seller's record, for the review
+  seller_history?: SellerHistory | null;
+};
+
+export type ListingReport = {
+  id: number;
+  reason: string;
+  // Translated by the API
+  reason_label: string;
+  status: string;
+  status_label: string;
+  // ISO 8601
+  created_at: string;
+};
+
+export type SellerHistory = {
+  user_id: number;
+  status: string;
+  status_label: string;
+  confirmed_reports: number;
+  // Newest first
+  sanctions: {
+    action: string;
+    label: string;
+    reason: string | null;
+    // ISO 8601; set on a suspension
+    until: string | null;
+    at: string;
+  }[];
+  rejected_listings: number;
+  removed_listings: number;
+  account_created_at: string;
+  account_age_days: number;
 };
 
 // GET /admin/listings?seller_type=

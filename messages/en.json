@@ -2709,7 +2709,9 @@
         "making": "Making",
         "stones": "Stones",
         "vat": "VAT",
-        "total": "Total"
+        "total": "Total",
+        "metal_value": "Metal value",
+        "premium": "Premium"
       },
       "priceUpdated": "Price as of {date}",
       "seller": "Seller",
@@ -2723,7 +2725,22 @@
       "expires": "Expires",
       "views": "Views",
       "saves": "Saves",
-      "offers": "Offers"
+      "offers": "Offers",
+      "sellerHistory": {
+        "title": "Seller history",
+        "status": "Account status",
+        "accountAge": "Account age",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "confirmedReports": "Confirmed reports",
+        "rejectedListings": "Rejected listings",
+        "removedListings": "Removed listings",
+        "noSanctions": "No sanctions.",
+        "until": "Until {date}"
+      },
+      "reports": {
+        "title": "Reports on this listing",
+        "empty": "No reports."
+      }
     }
   },
   "SellRequests": {

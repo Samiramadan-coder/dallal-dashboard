@@ -59,6 +59,17 @@ type State =
 const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 const DATE_TIME = { ...DATE, hour: "numeric", minute: "2-digit" } as const;
 
+// The price parts in order. Jewellery has gold value, making and stones;
+// bullion has metal value and premium. VAT always shows
+const BREAKDOWN_PARTS = [
+  "gold_value",
+  "metal_value",
+  "making",
+  "stones",
+  "premium",
+  "vat",
+] as const;
+
 // Attributes the drawer shows elsewhere: the title in the header, the
 // description under the item, the city in Location
 const SHOWN_ELSEWHERE = new Set(["title", "description", "city_id"]);
@@ -330,6 +341,7 @@ function Body({
   const country = listing.countryInfo;
   const seller = listing.seller;
   const user = listing.user;
+  const history = listing.seller_history;
   const ConvertIcon = USER_ACTION_ICONS.convert;
   const tUsers = useTranslations("Users");
 
@@ -505,7 +517,9 @@ function Body({
 
         {listing.price_breakdown ? (
           <dl className="flex flex-col gap-1.5 rounded-lg border border-border p-3 text-[13px]">
-            {(["gold_value", "making", "stones", "vat"] as const).map((key) => (
+            {BREAKDOWN_PARTS.filter(
+              (key) => key === "vat" || listing.price_breakdown?.[key],
+            ).map((key) => (
               <div key={key} className="flex items-center justify-between">
                 <dt className="text-muted-foreground">
                   {t(`breakdown.${key}`)}
@@ -616,6 +630,101 @@ function Body({
           <p className="text-xs text-muted-foreground">{t("noSeller")}</p>
         )}
       </Section>
+
+      {history && (
+        <Section title={t("sellerHistory.title")}>
+          <DrawerDetails>
+            <Detail label={t("sellerHistory.status")}>
+              {history.status_label}
+            </Detail>
+            <Detail label={t("sellerHistory.accountAge")}>
+              {t("sellerHistory.days", { count: history.account_age_days })}
+            </Detail>
+            <Detail label={t("sellerHistory.confirmedReports")}>
+              <span className="tabular-nums">
+                {format.number(history.confirmed_reports)}
+              </span>
+            </Detail>
+            <Detail label={t("sellerHistory.rejectedListings")}>
+              <span className="tabular-nums">
+                {format.number(history.rejected_listings)}
+              </span>
+            </Detail>
+            <Detail label={t("sellerHistory.removedListings")}>
+              <span className="tabular-nums">
+                {format.number(history.removed_listings)}
+              </span>
+            </Detail>
+          </DrawerDetails>
+          {history.sanctions.length > 0 ? (
+            <ul className="flex flex-col gap-2">
+              {history.sanctions.map((sanction) => (
+                <li
+                  key={`${sanction.action}-${sanction.at}`}
+                  className="rounded-lg border border-border px-3 py-2 text-[13px]"
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-foreground">
+                      {sanction.label}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      {date(sanction.at)}
+                    </span>
+                  </span>
+                  {sanction.reason && (
+                    <span className="mt-0.5 block text-muted-foreground text-pretty">
+                      {sanction.reason}
+                    </span>
+                  )}
+                  {sanction.until && (
+                    <span className="mt-0.5 block text-[11px] text-muted-foreground">
+                      {t("sellerHistory.until", {
+                        date: format.dateTime(new Date(sanction.until), DATE),
+                      })}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              {t("sellerHistory.noSanctions")}
+            </p>
+          )}
+        </Section>
+      )}
+
+      {listing.reports && (
+        <Section title={t("reports.title")}>
+          {listing.reports.length > 0 ? (
+            <ul className="flex flex-col gap-2">
+              {listing.reports.map((report) => (
+                <li
+                  key={report.id}
+                  className="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-[13px]"
+                >
+                  <span className="flex flex-col">
+                    <span className="font-medium text-foreground">
+                      {report.reason_label}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      #{report.id} · {date(report.created_at)}
+                    </span>
+                  </span>
+                  <StatusBadge
+                    status={report.status}
+                    label={report.status_label}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              {t("reports.empty")}
+            </p>
+          )}
+        </Section>
+      )}
 
       <Section title={t("activity")}>
         <DrawerDetails>

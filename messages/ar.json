@@ -2709,7 +2709,9 @@
         "making": "المصنعية",
         "stones": "الأحجار",
         "vat": "ضريبة القيمة المضافة",
-        "total": "الإجمالي"
+        "total": "الإجمالي",
+        "metal_value": "قيمة المعدن",
+        "premium": "العلاوة"
       },
       "priceUpdated": "السعر حتى {date}",
       "seller": "البائع",
@@ -2723,7 +2725,22 @@
       "expires": "ينتهي في",
       "views": "المشاهدات",
       "saves": "الحفظ",
-      "offers": "العروض"
+      "offers": "العروض",
+      "sellerHistory": {
+        "title": "سجل البائع",
+        "status": "حالة الحساب",
+        "accountAge": "عمر الحساب",
+        "days": "{count, plural, zero {أقل من يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+        "confirmedReports": "بلاغات مؤكدة",
+        "rejectedListings": "إعلانات مرفوضة",
+        "removedListings": "إعلانات محذوفة",
+        "noSanctions": "لا عقوبات.",
+        "until": "حتى {date}"
+      },
+      "reports": {
+        "title": "البلاغات على هذا الإعلان",
+        "empty": "لا بلاغات."
+      }
     }
   },
   "SellRequests": {
