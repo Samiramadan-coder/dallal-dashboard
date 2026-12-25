@@ -143,7 +143,11 @@ export default function Banners({
                   )}
                 </div>
                 {banner.title && (
-                  <p className="truncate text-[13px] font-medium text-foreground">
+                  // The API falls back to the Arabic title on English pages
+                  <p
+                    dir="auto"
+                    className="truncate text-start text-[13px] font-medium text-foreground"
+                  >
                     {banner.title}
                   </p>
                 )}

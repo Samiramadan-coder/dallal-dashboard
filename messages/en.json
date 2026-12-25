@@ -3373,7 +3373,7 @@
           "tooLarge": "The image is larger than 2 MB"
         },
         "empty": "Write a title or description, or add an image",
-        "fallbackHint": "Empty fields show the every-country values, grayed out. Visitors here see them until this country has its own."
+        "fallbackHint": "Empty fields show the every-country values, grayed out."
       }
     }
   },
