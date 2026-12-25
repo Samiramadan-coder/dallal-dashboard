@@ -252,6 +252,12 @@ function Body({
           </Detail>
           <Detail label={t("city")}>{detail.city?.name ?? empty}</Detail>
 
+          {detail.description && (
+            <Detail label={t("storeDescription")} className="col-span-2">
+              <span className="text-pretty">{detail.description}</span>
+            </Detail>
+          )}
+
           <Detail label={t("categories")} className="col-span-2">
             {detail.categories.length > 0 ? (
               <ul className="flex flex-wrap gap-1.5">

@@ -1134,7 +1134,8 @@
         "reviewer": "المراجع",
         "decided": "تاريخ القرار",
         "createdStore": "المتجر المُنشأ",
-        "timeline": "السجل الزمني"
+        "timeline": "السجل الزمني",
+        "storeDescription": "الوصف"
       }
     }
   },

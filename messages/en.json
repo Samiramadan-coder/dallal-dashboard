@@ -1134,7 +1134,8 @@
         "reviewer": "Reviewer",
         "decided": "Decided",
         "createdStore": "Store created",
-        "timeline": "Timeline"
+        "timeline": "Timeline",
+        "storeDescription": "Description"
       }
     }
   },

@@ -17,6 +17,9 @@ export type StoreApplication = {
   // The store's name in the request's language, and both
   name: string;
   names: { ar: string | null; en: string | null };
+  // The store's short description, as the applicant wrote it. Not in
+  // Apidog; seen on the live API
+  description?: string | null;
   // ISO code ("AE")
   country: string;
   city: { id: number; name: string } | null;
