@@ -27,7 +27,7 @@ import { Input } from "@/components/ui/input";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import {
-  CONVERT_REASON_MIN,
+  USER_REASON_MIN,
   SUSPEND_MAX_DAYS,
   SUSPEND_MIN_DAYS,
   type UserAction,
@@ -162,7 +162,9 @@ export default function UserActionDialog({
       description={t(`${shown}.description`, { name })}
       confirmLabel={t(`${shown}.button`)}
       confirmDisabled={shown === "suspend" && !daysValid}
-      reasonMin={shown === "convert" ? CONVERT_REASON_MIN : undefined}
+      reasonMin={
+        shown === "convert" || shown === "warn" ? USER_REASON_MIN : undefined
+      }
       reasonText={
         shown === "convert"
           ? {

@@ -32,8 +32,9 @@ export type User = {
   // ISO codes ("SA", "AE")
   primary_country: string | null;
   browse_country: string | null;
-  // Its name is translated by the API
-  city: { id: number; name: string } | null;
+  // Apidog types it as a string; every example is null, so an object with
+  // a translated name is read too. Read it with cityName()
+  city: string | { id: number; name: string } | null;
   locale: string | null;
   // ISO 8601
   phone_verified_at: string | null;
@@ -51,6 +52,12 @@ export type UserRow = User & {
   countryInfo: Country | null;
 };
 
+type UserAuditState = {
+  status?: UserStatus;
+  suspended_until?: string | null;
+  merchant_required?: boolean;
+};
+
 // A sanction or another admin action on the user, newest first
 export type UserAuditEntry = {
   id: number;
@@ -60,8 +67,10 @@ export type UserAuditEntry = {
   label: string;
   admin: { id: number; name: string } | null;
   reason: string | null;
-  before: { status: UserStatus; suspended_until: string | null } | null;
-  after: { status: UserStatus; suspended_until: string | null } | null;
+  // Sanctions carry the status; a conversion to merchant carries
+  // merchant_required instead
+  before: UserAuditState | null;
+  after: UserAuditState | null;
   // ISO 8601
   at: string;
 };
@@ -119,11 +128,18 @@ export type UserDetail = {
   audit: UserAuditEntry[];
 };
 
+// The city's name, whichever shape the API sends it in
+export function cityName(city: User["city"]): string | null {
+  if (!city) return null;
+  return typeof city === "string" ? city : city.name;
+}
+
 // POST /api/v1/admin/users/{id}/view-as: a read-only token for the user's
 // account (30 minutes), for the website's view-as page
 export type ViewAsSession = {
   token: string;
-  // Seconds, or an ISO 8601 time, depending on how the API answers
-  expires_in?: number;
-  expires_at?: string;
+  // ISO 8601
+  expires_at: string;
+  // Always true: every write answers 403 read_only
+  read_only: boolean;
 };

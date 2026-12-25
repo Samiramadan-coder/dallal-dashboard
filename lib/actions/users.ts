@@ -68,25 +68,17 @@ export async function viewAsUser(
   reason: string,
 ): Promise<ActionResult<ViewAsSession>> {
   return runAction(async () => {
-    const response = await api.post<ApiResponse<Record<string, unknown>>>(
+    const response = await api.post<ApiResponse<ViewAsSession>>(
       `/api/v1/admin/users/${id}/view-as`,
       { reason },
     );
 
     updateTag("audit-logs");
 
-    const data = response.data ?? {};
-    const token = data.token ?? data.access_token;
-    if (typeof token !== "string" || !token) {
+    if (!response.data?.token) {
       throw new Error("The API answered view-as without a token");
     }
-    return {
-      token,
-      expires_in:
-        typeof data.expires_in === "number" ? data.expires_in : undefined,
-      expires_at:
-        typeof data.expires_at === "string" ? data.expires_at : undefined,
-    };
+    return response.data;
   });
 }
 

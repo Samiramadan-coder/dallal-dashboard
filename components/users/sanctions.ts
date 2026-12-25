@@ -10,8 +10,9 @@ export type UserAction = Sanction | "viewAs" | "convert";
 export const SUSPEND_MIN_DAYS = 1;
 export const SUSPEND_MAX_DAYS = 365;
 
-// Convert to merchant: the reason is emailed to the user, 3–500 characters
-export const CONVERT_REASON_MIN = 3;
+// Warn and convert to merchant: the reason is shown or emailed to the
+// user, 3–500 characters
+export const USER_REASON_MIN = 3;
 
 // Which sanctions a user in this status takes. Each step goes up from
 // where the user is; anything sanctioned can be lifted back to active
