@@ -2551,7 +2551,11 @@
       "loadFailed": "تعذّر التحميل.",
       "retry": "إعادة المحاولة",
       "showing": "المعروض {shown} من {total}",
-      "allReviews": "عرض كل التقييمات"
+      "allReviews": "عرض كل التقييمات",
+      "ownerSanction": {
+        "title": "حساب المالك",
+        "until": "حتى {date}"
+      }
     },
     "edit": {
       "button": "تعديل البيانات",
@@ -2567,7 +2571,8 @@
       "delivers": "يوصّل داخل الدولة",
       "invalidYear": "أدخل سنة من 1800 حتى {max}.",
       "success": "تم حفظ المتجر"
-    }
+    },
+    "ownerSanction": "المالك: {status}"
   },
   "Listings": {
     "tabs": {

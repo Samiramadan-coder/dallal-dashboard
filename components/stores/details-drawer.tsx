@@ -254,6 +254,29 @@ function Body({
 
   return (
     <>
+      {detail.owner_sanction && (
+        <Section title={t("ownerSanction.title")}>
+          <div className="flex flex-col gap-1 rounded-lg bg-destructive/10 px-3 py-2 text-[13px] leading-relaxed text-pretty text-foreground">
+            <span className="font-semibold">
+              {detail.owner_sanction.note || detail.owner_sanction.status_label}
+            </span>
+            {detail.owner_sanction.reason && (
+              <span>{detail.owner_sanction.reason}</span>
+            )}
+            {detail.owner_sanction.until && (
+              <span className="text-[12px] text-muted-foreground">
+                {t("ownerSanction.until", {
+                  date: format.dateTime(
+                    new Date(detail.owner_sanction.until),
+                    { day: "numeric", month: "short", year: "numeric" },
+                  ),
+                })}
+              </span>
+            )}
+          </div>
+        </Section>
+      )}
+
       {detail.status === "suspended" && (
         <Section title={t("suspension")}>
           <p className="rounded-lg bg-destructive/10 px-3 py-2 text-[13px] leading-relaxed text-pretty text-foreground">

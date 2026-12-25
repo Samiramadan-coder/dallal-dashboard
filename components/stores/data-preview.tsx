@@ -132,12 +132,27 @@ export default function DataPreview({
       {
         id: "status",
         header: t("table.status"),
-        cell: ({ row }) => (
-          <StatusBadge
-            status={row.original.status}
-            label={row.original.status_label}
-          />
-        ),
+        cell: ({ row }) => {
+          const sanction = row.original.owner_sanction;
+          return (
+            <span className="flex flex-col items-start gap-1">
+              <StatusBadge
+                status={row.original.status}
+                label={row.original.status_label}
+              />
+              {sanction && (
+                <span
+                  className="text-[11px] font-medium text-destructive"
+                  title={sanction.reason ?? undefined}
+                >
+                  {sanction.note || t("ownerSanction", {
+                    status: sanction.status_label,
+                  })}
+                </span>
+              )}
+            </span>
+          );
+        },
       },
       {
         id: "listings",

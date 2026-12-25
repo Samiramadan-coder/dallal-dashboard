@@ -12,6 +12,19 @@ import type { Money, PlanLimits } from "./subscriptions";
 export type StoreStatus = string;
 
 // One row of GET /api/v1/admin/stores
+// The owner's account sanction while suspended or banned (DH-150). The
+// store itself may still be open: the owner can't sign in to run it
+export type OwnerSanction = {
+  // "suspended" | "banned"
+  status: string;
+  status_label: string;
+  // ISO 8601; set on a suspension
+  until: string | null;
+  reason: string | null;
+  // Translated by the API, e.g. "The owner is banned."
+  note: string | null;
+};
+
 export type Store = {
   id: number;
   // In the request's language
@@ -36,6 +49,8 @@ export type Store = {
   licence_expires_at: string | null;
   // average is null until the store has a review
   rating: { average: number | null; count: number } | null;
+  // null unless the owner is suspended or banned
+  owner_sanction?: OwnerSanction | null;
   // ISO 8601
   created_at: string;
 };
@@ -134,6 +149,8 @@ export type StoreDetail = {
   owner: { id: number; name: string; email: string | null } | null;
   // Set while suspended; shown to the store
   suspended_reason: string | null;
+  // null unless the owner is suspended or banned
+  owner_sanction?: OwnerSanction | null;
   subscription: StoreSubscription | null;
   // Approved branches only (what the public sees)
   branches: StoreBranch[];

@@ -2551,7 +2551,11 @@
       "loadFailed": "Couldn’t load this.",
       "retry": "Try again",
       "showing": "Showing {shown} of {total}",
-      "allReviews": "View all reviews"
+      "allReviews": "View all reviews",
+      "ownerSanction": {
+        "title": "Owner's account",
+        "until": "Until {date}"
+      }
     },
     "edit": {
       "button": "Edit info",
@@ -2567,7 +2571,8 @@
       "delivers": "Delivers within the country",
       "invalidYear": "Enter a year from 1800 to {max}.",
       "success": "Store saved"
-    }
+    },
+    "ownerSanction": "Owner {status}"
   },
   "Listings": {
     "tabs": {
