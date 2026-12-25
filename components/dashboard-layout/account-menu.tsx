@@ -2,12 +2,11 @@
 
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { dynamicMessages } from "@/lib/dynamic-messages";
 import { ChevronDown, Repeat } from "lucide-react";
 
 import { logout } from "@/lib/actions/auth";
-import { humanizeRole } from "@/lib/utils";
 import type { CurrentAdmin } from "@/types/admin";
+import { useRoleLabel } from "./use-role-label";
 import { Spinner } from "../ui/spinner";
 import {
   DropdownMenu,
@@ -18,16 +17,8 @@ import {
 
 export default function AccountMenu({ admin }: { admin: CurrentAdmin }) {
   const t = useTranslations("layout.header");
-  // The API's label (custom roles too), else our own, else the slug
-  // humanized. Role names come from the API
-  const tRoles = dynamicMessages(useTranslations("layout.header.roles"));
+  const roleLabel = useRoleLabel(admin);
   const [isSigningOut, startSignOut] = useTransition();
-
-  const role = admin.roles[0];
-  const roleLabel = role
-    ? (admin.role_labels?.[role] ??
-      (tRoles.has(role) ? tRoles(role) : humanizeRole(role)))
-    : null;
 
   return (
     <DropdownMenu>

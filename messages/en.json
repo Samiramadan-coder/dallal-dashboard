@@ -235,6 +235,7 @@
       "brandSubtitle": "Admin Panel",
       "toggleExpand": "Expand sidebar",
       "toggleCollapse": "Collapse sidebar",
+      "signOut": "Sign out",
       "navigation": {
         "sections": {
           "main": "Main",

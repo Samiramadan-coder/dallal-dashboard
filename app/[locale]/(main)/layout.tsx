@@ -1,6 +1,7 @@
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarProvider,
@@ -12,6 +13,7 @@ import { getSidebarCounts } from "@/lib/sidebar-counts";
 import { navigationGroupsFor } from "@/constants/dashboard-layout";
 import { getAdminCountries, getCurrentAdmin } from "@/lib/admin";
 import SidebarLogo from "@/components/dashboard-layout/sidebar-logo";
+import SidebarAccount from "@/components/dashboard-layout/sidebar-account";
 import DashboardHeader from "@/components/dashboard-layout/dashboard-header";
 import SidebarNavSection from "@/components/dashboard-layout/sidebar-nav-section";
 
@@ -51,6 +53,9 @@ export default async function MainLayout({
             ))}
           </SidebarGroup>
         </SidebarContent>
+        <SidebarFooter className="border-t border-sidebar-border bg-secondary p-2.5">
+          <SidebarAccount admin={admin} />
+        </SidebarFooter>
       </Sidebar>
 
       <SidebarInset className="h-full min-h-0 min-w-0 flex-1 flex flex-col overflow-hidden bg-background">
