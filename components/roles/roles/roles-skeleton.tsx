@@ -16,16 +16,16 @@ export default function RolesSkeleton() {
       <div className="flex flex-col gap-2">
         {/* "Roles (n)" and the Add role button */}
         <div className="mb-1 flex h-8 items-center justify-between">
-          <Skeleton className="h-3.5 w-20 bg-muted-foreground/15" />
-          <Skeleton className="h-8 w-24 rounded-lg bg-muted-foreground/10" />
+          <Skeleton className="h-3.5 w-20" />
+          <Skeleton className="h-8 w-24 rounded-lg" />
         </div>
         {Array.from({ length: 5 }, (_, i) => (
           <div
             key={i}
             className="space-y-2 rounded-xl border border-border bg-card px-4 py-3.5"
           >
-            <Skeleton className="h-3.5 w-28 bg-muted-foreground/15" />
-            <Skeleton className="h-2.5 w-14 bg-muted-foreground/10" />
+            <Skeleton className="h-3.5 w-28" />
+            <Skeleton className="h-2.5 w-14" />
           </div>
         ))}
       </div>
@@ -34,22 +34,19 @@ export default function RolesSkeleton() {
         {/* Role name, description and buttons */}
         <div className="flex items-start justify-between gap-4 px-5 py-4">
           <div className="space-y-2">
-            <Skeleton className="h-4 w-36 bg-muted-foreground/15" />
-            <Skeleton className="h-2.5 w-56 max-w-full bg-muted-foreground/10" />
+            <Skeleton className="h-4 w-36" />
+            <Skeleton className="h-2.5 w-56 max-w-full" />
           </div>
-          <Skeleton className="h-8 w-24 rounded-lg bg-muted-foreground/10" />
+          <Skeleton className="h-8 w-24 rounded-lg" />
         </div>
 
         {/* Matrix: header row, then one row per section */}
         <div className="overflow-hidden">
           <div className="flex items-center gap-4 border-y border-border/60 bg-muted/60 px-4 py-3">
-            <Skeleton className="h-2.5 w-20 shrink-0 bg-muted-foreground/15" />
+            <Skeleton className="h-2.5 w-20 shrink-0" />
             <div className="flex flex-1 justify-around gap-4">
               {Array.from({ length: ACTION_COLUMNS }, (_, i) => (
-                <Skeleton
-                  key={i}
-                  className="h-2.5 w-10 bg-muted-foreground/15"
-                />
+                <Skeleton key={i} className="h-2.5 w-10" />
               ))}
             </div>
           </div>
@@ -59,13 +56,10 @@ export default function RolesSkeleton() {
               key={row}
               className="flex items-center gap-4 border-b border-border/50 px-4 py-3 last:border-b-0"
             >
-              <Skeleton className="h-3 w-28 shrink-0 bg-muted-foreground/10" />
+              <Skeleton className="h-3 w-28 shrink-0" />
               <div className="flex flex-1 justify-around gap-4">
                 {Array.from({ length: ACTION_COLUMNS }, (_, col) => (
-                  <Skeleton
-                    key={col}
-                    className="size-4 rounded-lg bg-muted-foreground/10"
-                  />
+                  <Skeleton key={col} className="size-4 rounded-lg" />
                 ))}
               </div>
             </div>

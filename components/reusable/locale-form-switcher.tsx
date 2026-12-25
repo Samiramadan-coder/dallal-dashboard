@@ -21,9 +21,9 @@ export default function LocaleFormSwitcher({
         type="button"
         onClick={() => onChange("en")}
         className={cn(
-          "h-10 hover:bg-primary hover:text-primary-foreground order-2 text-xs font-normal",
+          "h-10 hover:bg-secondary hover:text-card order-2 text-xs font-normal",
           locale === "en"
-            ? "bg-primary text-primary-foreground"
+            ? "bg-secondary text-card"
             : "text-foreground",
           versionLocale === "ar" ? "order-2" : "order-1",
         )}
@@ -37,9 +37,9 @@ export default function LocaleFormSwitcher({
         type="button"
         onClick={() => onChange("ar")}
         className={cn(
-          "h-10 hover:bg-primary hover:text-primary-foreground order-1 text-xs font-normal",
+          "h-10 hover:bg-secondary hover:text-card order-1 text-xs font-normal",
           locale === "ar"
-            ? "bg-primary text-primary-foreground"
+            ? "bg-secondary text-card"
             : "text-foreground",
           versionLocale === "en" ? "order-2" : "order-1",
         )}
