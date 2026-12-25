@@ -12,8 +12,8 @@ export const HELP_TOPICS = [
 ] as const;
 export type HelpTopic = (typeof HELP_TOPICS)[number];
 
-// The admin list's response isn't documented in Apidog yet; this is the
-// shape of the create body plus the id and timestamp
+// GET /admin/help-articles (catalog.view): published and drafts. The
+// topic is translated here, so the API's `topic_label` isn't read
 export type HelpArticle = {
   id: number;
   slug: string;

@@ -1888,7 +1888,9 @@
           "max": "At most {value}",
           "lteField": "Can’t be more than “{field}”",
           "mimes": "Files: {types}",
-          "maxFiles": "{count, plural, one {Up to # file} other {Up to # files}}"
+          "minFiles": "{count, plural, one {At least # file} other {At least # files}}",
+          "maxFiles": "{count, plural, one {Up to # file} other {Up to # files}}",
+          "maxLength": "{count, plural, one {Up to # character} other {Up to # characters}}"
         },
         "unsaved": "Unsaved changes",
         "discard": "Discard",
@@ -3209,7 +3211,8 @@
       "homeBlocks": "Home page",
       "banners": "Banners",
       "featuredCategories": "Featured categories",
-      "campaigns": "Campaigns"
+      "campaigns": "Campaigns",
+      "seo": "SEO"
     },
     "homeBlocks": {
       "title": "Home page sections",
@@ -3246,6 +3249,16 @@
         "image": {
           "hint": "PNG, JPG or WebP, up to 2 MB",
           "tooLarge": "The image is larger than 2 MB"
+        },
+        "titleAr": {
+          "label": "Arabic title"
+        },
+        "titleEn": {
+          "label": "English title"
+        },
+        "title": {
+          "hint": "Optional. Read aloud to visitors who can't see the image, up to 150 characters.",
+          "tooLong": "Use at most 150 characters"
         },
         "link": {
           "label": "Link",
@@ -3318,6 +3331,49 @@
           "all": "Every country",
           "required": "Choose a country"
         }
+      }
+    },
+    "seo": {
+      "everyCountry": "Every country",
+      "title": "Share titles and descriptions",
+      "descriptionAll": "What search engines and shared links show for each page, in every country unless a country has its own.",
+      "descriptionCountry": "What search engines and shared links show for each page in this country.",
+      "source": {
+        "own": "This country's own",
+        "everyCountry": "From every country",
+        "none": "Not written"
+      },
+      "notWritten": "Nothing written yet: the page uses the site's default.",
+      "missingLanguage": "No title in this language",
+      "noDescription": "No description",
+      "reset": {
+        "title": "Use the every-country values on {page}?",
+        "description": "{country}'s own title, description and image are deleted, and the values for every country show there again.",
+        "confirm": "Use every-country values"
+      },
+      "form": {
+        "heading": "SEO of {page}",
+        "forCountry": "For {country} only.",
+        "forEveryCountry": "For every country without its own.",
+        "title": {
+          "ar": "Arabic title",
+          "en": "English title",
+          "hint": "Up to {max} characters each. A language left empty is removed.",
+          "tooLong": "Use at most 70 characters"
+        },
+        "description": {
+          "ar": "Arabic description",
+          "en": "English description",
+          "hint": "Up to {max} characters each.",
+          "tooLong": "Use at most 300 characters"
+        },
+        "image": {
+          "label": "Share image",
+          "hint": "Optional. Shown when the link is shared. PNG, JPG or WebP, up to 2 MB",
+          "tooLarge": "The image is larger than 2 MB"
+        },
+        "empty": "Write a title or description, or add an image",
+        "fallbackHint": "Empty fields show the every-country values, grayed out. Visitors here see them until this country has its own."
       }
     }
   },

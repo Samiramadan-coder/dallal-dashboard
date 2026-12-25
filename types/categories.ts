@@ -102,7 +102,10 @@ export type FieldValidation = {
   lte_field?: string;
   // Allowed file extensions, for "file" fields
   mimes?: string[];
+  min_files?: number;
   max_files?: number;
+  // For text fields
+  max_length?: number;
   [key: string]: unknown;
 };
 

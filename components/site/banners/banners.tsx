@@ -123,7 +123,7 @@ export default function Banners({
               <div className="relative aspect-[16/7] w-32 shrink-0 overflow-hidden rounded-md border border-border/60 bg-muted sm:w-40">
                 <Image
                   src={banner.image_ar_url}
-                  alt=""
+                  alt={banner.title ?? ""}
                   fill
                   sizes="160px"
                   className="object-cover"
@@ -142,9 +142,19 @@ export default function Banners({
                     </span>
                   )}
                 </div>
+                {banner.title && (
+                  <p className="truncate text-[13px] font-medium text-foreground">
+                    {banner.title}
+                  </p>
+                )}
                 <p
                   dir="ltr"
-                  className="truncate text-start text-[13px] font-medium text-foreground"
+                  className={cn(
+                    "truncate text-start",
+                    banner.title
+                      ? "text-[11px] text-muted-foreground"
+                      : "text-[13px] font-medium text-foreground",
+                  )}
                 >
                   {banner.link}
                 </p>

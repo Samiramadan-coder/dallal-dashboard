@@ -12,6 +12,8 @@ import type {
   FeaturedCategories,
   FeaturedCategory,
   HomeBlocks,
+  SeoMeta,
+  SeoPage,
 } from "@/types/site";
 
 // Reads of the Site & marketing module. marketing.view
@@ -100,4 +102,21 @@ export async function getCampaigns() {
     { query: { per_page: 100 }, next: { tags: ["campaigns"] } },
   );
   return { campaigns: response.data.data, total: response.data.meta.total };
+}
+
+// Every page with its meta, for every country and per country
+export async function getSeoPages(): Promise<SeoPage[]> {
+  const response = await api.get<ApiResponse<SeoPage[]>>(
+    "/api/v1/admin/site/seo",
+    { next: { tags: ["site-seo"] } },
+  );
+  const withImage = (meta: SeoMeta): SeoMeta => ({
+    ...meta,
+    og_image_url: absolute(meta.og_image_url),
+  });
+  return response.data.map((page) => ({
+    ...page,
+    global: page.global && withImage(page.global),
+    countries: page.countries.map(withImage),
+  }));
 }

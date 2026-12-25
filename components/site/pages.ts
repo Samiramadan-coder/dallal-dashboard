@@ -2,6 +2,7 @@ import {
   GalleryHorizontal,
   LayoutList,
   Megaphone,
+  Search,
   Shapes,
   type LucideIcon,
 } from "lucide-react";
@@ -10,10 +11,10 @@ export type SitePageLabel =
   | "homeBlocks"
   | "banners"
   | "featuredCategories"
-  | "campaigns";
+  | "campaigns"
+  | "seo";
 
-// The Site & marketing tabs. SEO joins once its save contract is fixed
-// (DH-159, reopened)
+// The Site & marketing tabs
 export const SITE_PAGES: {
   href: string;
   label: SitePageLabel;
@@ -27,4 +28,5 @@ export const SITE_PAGES: {
     icon: Shapes,
   },
   { href: "/site/campaigns", label: "campaigns", icon: Megaphone },
+  { href: "/site/seo", label: "seo", icon: Search },
 ];

@@ -176,8 +176,14 @@ function useFieldNotes(
   if (Array.isArray(rules.mimes) && rules.mimes.length > 0) {
     notes.push(t("mimes", { types: rules.mimes.join(", ").toUpperCase() }));
   }
+  if (typeof rules.min_files === "number") {
+    notes.push(t("minFiles", { count: rules.min_files }));
+  }
   if (typeof rules.max_files === "number") {
     notes.push(t("maxFiles", { count: rules.max_files }));
+  }
+  if (typeof rules.max_length === "number") {
+    notes.push(t("maxLength", { count: rules.max_length }));
   }
 
   return notes;

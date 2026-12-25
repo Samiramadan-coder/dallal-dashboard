@@ -10,6 +10,7 @@ import { toFormData } from "@/lib/api/form-data";
 import { saveBanner } from "@/lib/actions/site";
 import {
   BANNER_IMAGE_TYPES,
+  BANNER_TITLE_MAX,
   bannerSchema,
   type Banner,
   type BannerFormValues,
@@ -21,7 +22,15 @@ import Header from "@/components/form/header";
 import SingleFormImageUploader from "@/components/form/single-image-uploader";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 
-const FIELDS = ["image_ar", "image_en", "link", "starts_at", "ends_at"] as const;
+const FIELDS = [
+  "image_ar",
+  "image_en",
+  "title_ar",
+  "title_en",
+  "link",
+  "starts_at",
+  "ends_at",
+] as const;
 
 // ISO → the admin's local "2026-12-22T09:00", what datetime-local shows
 function toLocalInput(iso: string | null) {
@@ -61,6 +70,8 @@ export default function BannerForm({
     defaultValues: {
       image_ar: banner?.image_ar_url ?? "",
       image_en: banner?.image_en_url ?? "",
+      title_ar: banner?.title_ar ?? "",
+      title_en: banner?.title_en ?? "",
       link: banner?.link ?? "",
       starts_at: toLocalInput(banner?.starts_at ?? null),
       ends_at: toLocalInput(banner?.ends_at ?? null),
@@ -82,6 +93,10 @@ export default function BannerForm({
         ...(banner ? {} : { country }),
         ...files,
         remove_image_en: removeEnglish,
+        // Sent empty on an edit, a title is removed; a new banner just
+        // goes without it
+        title_ar: values.title_ar || (banner ? "" : undefined),
+        title_en: values.title_en || (banner ? "" : undefined),
         link: values.link.trim(),
         starts_at: toIso(values.starts_at),
         ends_at: toIso(values.ends_at),
@@ -138,6 +153,39 @@ export default function BannerForm({
             hint={t("imageEn.hint")}
             accept={BANNER_IMAGE_TYPES}
           />
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <LabeledField
+              id="banner-title-ar"
+              label={t("titleAr.label")}
+              error={errors.title_ar}
+            >
+              <Input
+                {...register("title_ar")}
+                {...fieldA11yProps("banner-title-ar", errors.title_ar)}
+                dir="rtl"
+                maxLength={BANNER_TITLE_MAX}
+                className="h-10 bg-background"
+              />
+            </LabeledField>
+
+            <LabeledField
+              id="banner-title-en"
+              label={t("titleEn.label")}
+              error={errors.title_en}
+            >
+              <Input
+                {...register("title_en")}
+                {...fieldA11yProps("banner-title-en", errors.title_en)}
+                dir="ltr"
+                maxLength={BANNER_TITLE_MAX}
+                className="h-10 bg-background"
+              />
+            </LabeledField>
+          </div>
+          <p className="-mt-3 text-xs text-muted-foreground">
+            {t("title.hint")}
+          </p>
 
           <LabeledField
             required

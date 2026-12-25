@@ -1268,6 +1268,10 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
         en: "Campaigns: add a code, then copy its query into the ad or post link.",
         ar: "الحملات: أضف رمزًا، ثم انسخ استعلامه إلى رابط الإعلان أو المنشور.",
       },
+      {
+        en: "SEO: write each page's share title, description and image for every country, or for one country that needs its own.",
+        ar: "تحسين محركات البحث: اكتب عنوان المشاركة ووصفها وصورتها لكل صفحة لكل الدول، أو لدولة تحتاج قيمًا خاصة بها.",
+      },
     ],
     rules: [
       {

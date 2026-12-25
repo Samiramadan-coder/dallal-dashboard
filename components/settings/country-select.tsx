@@ -21,9 +21,12 @@ import type { Locale } from "@/types/shared";
 export default function CountrySelect({
   countries,
   country,
+  all,
 }: {
   countries: Pick<Country, "id" | "code" | "name">[];
   country: string;
+  // An option before the countries, e.g. the values for every country
+  all?: { value: string; label: string };
 }) {
   const id = useId();
   const t = useTranslations("Settings.countrySelect");
@@ -47,6 +50,7 @@ export default function CountrySelect({
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
+          {all && <SelectItem value={all.value}>{all.label}</SelectItem>}
           {countries.map((c) => (
             <SelectItem key={c.id} value={c.code}>
               {c.name[locale]}

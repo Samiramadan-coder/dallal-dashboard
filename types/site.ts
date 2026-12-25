@@ -25,11 +25,15 @@ export const BANNER_STATES = ["active", "scheduled", "ended"] as const;
 export type BannerState = (typeof BANNER_STATES)[number];
 
 // GET /admin/site/banners?country=, in order. Images are "/storage/…"
-// paths on the API host (made absolute by lib/site). The API has no title
-// yet (QA on DH-159 asks for one, for the alt text)
+// paths on the API host (made absolute by lib/site)
 export type Banner = {
   id: number;
   country: string;
+  // The alt text of the image: `title` in the language of the request,
+  // the other two as saved
+  title: string | null;
+  title_ar: string | null;
+  title_en: string | null;
   // The Arabic image; the English one falls back to it
   image_url: string;
   image_ar_url: string;
@@ -47,6 +51,7 @@ export type Banner = {
 // Banners take at most this much per image (PNG / JPG / WebP)
 export const BANNER_IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 export const BANNER_IMAGE_TYPES = "image/png,image/jpeg,image/webp";
+export const BANNER_TITLE_MAX = 150;
 
 // An image field: the current URL, a newly picked file, or "" for none
 const bannerImage = z.union([z.string(), z.instanceof(Blob)]);
@@ -58,6 +63,8 @@ export const bannerSchema = (t: T) =>
     .object({
       image_ar: bannerImage,
       image_en: bannerImage,
+      title_ar: z.string().trim().max(BANNER_TITLE_MAX, t("title.tooLong")),
+      title_en: z.string().trim().max(BANNER_TITLE_MAX, t("title.tooLong")),
       link: z.string().trim().min(1, t("link.required")),
       starts_at: z.string(),
       ends_at: z.string(),
@@ -166,3 +173,31 @@ export type CampaignsResponse = ApiResponse<{
   data: Campaign[];
   meta: PartialPagination;
 }>;
+
+export const SEO_TITLE_MAX = 70;
+export const SEO_DESCRIPTION_MAX = 300;
+// The share image takes at most this much (PNG / JPG / WebP)
+export const SEO_IMAGE_MAX_BYTES = 2 * 1024 * 1024;
+
+// One page's meta, either for every country (`country` null) or for one.
+// A language not written is missing or ""
+export type SeoMeta = {
+  id: number;
+  page: string;
+  page_label: string;
+  country: string | null;
+  title: Partial<Record<"ar" | "en", string>> | null;
+  description: Partial<Record<"ar" | "en", string>> | null;
+  og_image_url: string | null;
+  updated_at: string;
+};
+
+// GET /admin/site/seo: every page, its meta for every country (null when
+// not written) and the countries that have their own
+export type SeoPage = {
+  page: string;
+  page_label: string;
+  global: SeoMeta | null;
+  countries: SeoMeta[];
+};
+

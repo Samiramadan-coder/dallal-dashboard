@@ -73,3 +73,18 @@ export async function createCampaign(input: CampaignInput) {
     api.post("/api/v1/admin/marketing/campaigns", input),
   );
 }
+
+// Saves a page's meta for one country, or for every country without
+// `country`. FormData (the API's multipart POST), so a share image can go
+// with the texts; the form builds it with toFormData
+export async function saveSeo(page: string, formData: FormData) {
+  return run("site-seo", () =>
+    api.post(`/api/v1/admin/site/seo/${encodeURIComponent(page)}`, formData),
+  );
+}
+
+// Removes a country's own meta, so the values for every country apply
+// again there
+export async function deleteSeo(id: number) {
+  return run("site-seo", () => api.delete(`/api/v1/admin/site/seo/${id}`));
+}
