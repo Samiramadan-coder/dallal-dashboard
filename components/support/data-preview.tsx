@@ -33,6 +33,7 @@ export default function DataPreview({
   filtered,
   toolbar,
   canReply,
+  canLiftSanction = false,
   adminId,
   assignees,
 }: {
@@ -46,6 +47,8 @@ export default function DataPreview({
   toolbar: ReactNode;
   // support.reply: Reply / Assign / Close
   canReply: boolean;
+  // users.sanction: a reply to an appeal may lift the sanction
+  canLiftSanction?: boolean;
   // The signed-in admin
   adminId: number;
   assignees: AuditLogAdminOption[];
@@ -229,6 +232,7 @@ export default function DataPreview({
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           canReply={canReply}
+          canLiftSanction={canLiftSanction}
           onAssign={setAssigning}
           onClose={setClosing}
           onReplied={reload}

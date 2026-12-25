@@ -2,7 +2,7 @@ import type { Country } from "./countries";
 import type { ApiResponse, PartialPagination } from "./shared";
 
 // Shapes of the admin Support inbox, as GET /api/v1/admin/support/tickets
-// answers them (the examples saved in Apidog)
+// answers them (the examples saved in Apidog, checked against real tickets)
 
 export const SUPPORT_STATUSES = ["open", "answered", "closed"] as const;
 export type SupportStatus = (typeof SUPPORT_STATUSES)[number];
@@ -13,13 +13,15 @@ export const SUPPORT_CATEGORIES = [
   "payments",
   "listing",
   "report_follow_up",
+  // DH-150: a suspended or banned user contesting the sanction in force
+  "appeal",
   "other",
 ] as const;
 export type SupportCategory = (typeof SUPPORT_CATEGORIES)[number];
 
-// The store's plan sets it: Diamond VIP → vip, Gold → high. "normal" is the
-// rest, not in the Apidog examples yet: check against a real ticket
-export const SUPPORT_PRIORITIES = ["vip", "high", "normal"] as const;
+// The store's plan sets it: Diamond VIP → vip, Gold → high, the rest
+// normal. An appeal is always "appeal" (DH-150)
+export const SUPPORT_PRIORITIES = ["vip", "high", "appeal", "normal"] as const;
 export type SupportPriority = (typeof SUPPORT_PRIORITIES)[number];
 
 type Person = { id: number; name: string };
@@ -51,6 +53,22 @@ export type SupportTicket = {
   country: string | null;
   assigned_to: Person | null;
   first_replied_at: string | null;
+  // DH-150: on an appeal, the sanction being contested
+  sanction?: TicketSanction | null;
+};
+
+export type TicketSanction = {
+  // "suspended" | "banned"
+  status: string;
+  status_label: string;
+  // ISO 8601; set on a suspension
+  until: string | null;
+  reason: string | null;
+  decided_at: string | null;
+  // The report that led to it, when there was one
+  report_id: number | null;
+  // false once it was lifted or ran out
+  in_force: boolean;
 };
 
 export type SupportMessage = {

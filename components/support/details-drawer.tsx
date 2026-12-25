@@ -63,6 +63,7 @@ export default function SupportDetailsDrawer({
   open,
   onOpenChange,
   canReply,
+  canLiftSanction = false,
   onAssign,
   onClose,
   onReplied,
@@ -74,6 +75,8 @@ export default function SupportDetailsDrawer({
   onOpenChange: (open: boolean) => void;
   // support.reply
   canReply: boolean;
+  // users.sanction: may lift the sanction an appeal contests
+  canLiftSanction?: boolean;
   onAssign: (ticket: SupportTicket) => void;
   onClose: (ticket: SupportTicket) => void;
   // After a reply went out: the table and this drawer reload
@@ -134,6 +137,7 @@ export default function SupportDetailsDrawer({
         !isClosed(current) && (
           <ReplyForm
             ticket={current}
+            canLiftSanction={canLiftSanction}
             onAssign={() => onAssign(current)}
             onClose={() => onClose(current)}
             onReplied={onReplied}
@@ -166,8 +170,60 @@ function Body({
 
   const { user, store, countryInfo: country } = ticket;
 
+  const sanction = ticket.sanction;
+
   return (
     <>
+      {sanction && (
+        <Section title={t("sanction.title")}>
+          <div
+            className={cn(
+              "flex flex-col gap-1 rounded-lg px-3 py-2 text-[13px] leading-relaxed text-pretty text-foreground",
+              sanction.in_force ? "bg-destructive/10" : "bg-muted",
+            )}
+          >
+            <span className="flex flex-wrap items-center gap-x-2 font-semibold">
+              {sanction.status_label}
+              <span className="text-[11px] font-medium text-muted-foreground">
+                {sanction.in_force
+                  ? t("sanction.inForce")
+                  : t("sanction.lifted")}
+              </span>
+            </span>
+            {sanction.reason && <span>{sanction.reason}</span>}
+            <span className="text-[12px] text-muted-foreground">
+              {[
+                sanction.decided_at &&
+                  t("sanction.decided", {
+                    date: format.dateTime(
+                      new Date(sanction.decided_at),
+                      DATE_TIME,
+                    ),
+                  }),
+                sanction.until &&
+                  t("sanction.until", {
+                    date: format.dateTime(new Date(sanction.until), DATE_TIME),
+                  }),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          </div>
+          {sanction.report_id && (
+            <div>
+              <Button asChild variant="outline" size="sm">
+                <Link
+                  href={`/reports?status=all${ticket.user ? `&user=${ticket.user.id}` : ""}`}
+                >
+                  <ExternalLinkIcon />
+                  {t("sanction.openReport", { id: sanction.report_id })}
+                </Link>
+              </Button>
+            </div>
+          )}
+        </Section>
+      )}
+
       <Section title={t("conversation")}>
         <ol className="flex flex-col gap-3">
           {messages.map((message) => (
@@ -292,11 +348,13 @@ type Mode = "reply" | "note";
 // a note only the team sees
 function ReplyForm({
   ticket,
+  canLiftSanction,
   onAssign,
   onClose,
   onReplied,
 }: {
   ticket: SupportTicketRow;
+  canLiftSanction: boolean;
   onAssign: () => void;
   onClose: () => void;
   onReplied: () => void;
@@ -307,6 +365,12 @@ function ReplyForm({
   const [mode, setMode] = useState<Mode>("reply");
   const [body, setBody] = useState("");
   const [close, setClose] = useState(false);
+  const [lift, setLift] = useState(false);
+  // An appeal whose sanction still holds: the reply may lift it
+  const canLift =
+    canLiftSanction &&
+    ticket.category === "appeal" &&
+    ticket.sanction?.in_force === true;
   const [sending, setSending] = useState(false);
 
   const text = body.trim();
@@ -318,7 +382,7 @@ function ReplyForm({
     setSending(true);
     const result = note
       ? await addTicketNote(ticket.id, text)
-      : await replyToTicket(ticket.id, text, close);
+      : await replyToTicket(ticket.id, text, close, canLift && lift);
     setSending(false);
 
     if (!result.ok) {
@@ -394,6 +458,19 @@ function ReplyForm({
               onCheckedChange={(checked) => setClose(checked === true)}
             />
             {t("closeAfter")}
+          </label>
+        )}
+        {!note && canLift && (
+          <label
+            htmlFor={`${id}-lift`}
+            className="flex cursor-pointer items-center gap-2 text-xs font-medium text-destructive"
+          >
+            <Checkbox
+              id={`${id}-lift`}
+              checked={lift}
+              onCheckedChange={(checked) => setLift(checked === true)}
+            />
+            {t("liftSanction", { status: ticket.sanction?.status_label ?? "" })}
           </label>
         )}
 

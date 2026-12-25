@@ -3107,6 +3107,7 @@
     "priorities": {
       "vip": "الماس VIP",
       "high": "الذهب",
+      "appeal": "تظلّم",
       "normal": "عادية"
     },
     "categories": {
@@ -3115,6 +3116,7 @@
       "payments": "المدفوعات والباقات",
       "listing": "الإعلانات",
       "report_follow_up": "متابعة بلاغ",
+      "appeal": "تظلّم",
       "other": "أخرى"
     },
     "assignments": {
@@ -3167,7 +3169,8 @@
       "notePlaceholder": "اكتب ملاحظة لفريق الدعم",
       "noteHint": "يراها فريق الدعم فقط. لا تصل إلى المستخدم ولا يُرسل عنها إشعار.",
       "addNote": "إضافة الملاحظة",
-      "noteSuccess": "تمت إضافة الملاحظة"
+      "noteSuccess": "تمت إضافة الملاحظة",
+      "liftSanction": "رفع الإجراء ({status})"
     },
     "details": {
       "internalNote": "ملاحظة داخلية",
@@ -3188,7 +3191,15 @@
       "firstReply": "أول رد",
       "lastMessage": "آخر رسالة",
       "closedAt": "تاريخ الإغلاق",
-      "related": "بخصوص"
+      "related": "بخصوص",
+      "sanction": {
+        "title": "القرار المتظلَّم منه",
+        "inForce": "ساري",
+        "lifted": "لم يعد ساريًا",
+        "decided": "صدر {date}",
+        "until": "حتى {date}",
+        "openReport": "البلاغات على هذا المستخدم (البلاغ #{id})"
+      }
     }
   },
   "Site": {

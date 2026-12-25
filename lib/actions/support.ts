@@ -9,14 +9,14 @@ import type { SupportTicketDetail } from "@/types/support";
 
 type Result = Promise<ActionResult<{ message?: string }>>;
 
-async function send(path: string, body: object): Result {
+async function send(path: string, body: object, tags: string[] = []): Result {
   return runAction(async () => {
     const response = await api.post<ApiResponse<unknown>>(
       `/api/v1/admin/support/tickets/${path}`,
       body,
     );
 
-    for (const tag of ["support", "audit-logs"]) updateTag(tag);
+    for (const tag of ["support", "audit-logs", ...tags]) updateTag(tag);
 
     return { message: response.message ?? undefined };
   });
@@ -35,9 +35,21 @@ export async function getSupportTicket(
 }
 
 // The user is told in the app, by push and by email. `close` closes the
-// ticket with the reply. Audited. support.reply
-export async function replyToTicket(id: number, body: string, close: boolean) {
-  return send(`${id}/reply`, { body, close });
+// ticket with the reply. `liftSanction` on an appeal lifts the sanction in
+// force (users.sanction too; 422 not_appeal, ticket_closed,
+// sanction_changed). Audited. support.reply
+export async function replyToTicket(
+  id: number,
+  body: string,
+  close: boolean,
+  liftSanction = false,
+) {
+  return send(
+    `${id}/reply`,
+    { body, close, ...(liftSanction ? { lift_sanction: true } : {}) },
+    // The account's status changes: the users and reports pages show it
+    liftSanction ? ["users", "reports"] : [],
+  );
 }
 
 // A note only the team sees: not in the user's thread, no notification,

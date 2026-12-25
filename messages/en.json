@@ -3107,6 +3107,7 @@
     "priorities": {
       "vip": "Diamond VIP",
       "high": "Gold",
+      "appeal": "Appeal",
       "normal": "Standard"
     },
     "categories": {
@@ -3115,6 +3116,7 @@
       "payments": "Payments and plans",
       "listing": "Listing",
       "report_follow_up": "Report follow-up",
+      "appeal": "Appeal",
       "other": "Other"
     },
     "assignments": {
@@ -3167,7 +3169,8 @@
       "notePlaceholder": "Write a note for the support team",
       "noteHint": "Only the support team sees it. The user doesn’t get it and isn’t notified.",
       "addNote": "Add note",
-      "noteSuccess": "Note added"
+      "noteSuccess": "Note added",
+      "liftSanction": "Lift the sanction ({status})"
     },
     "details": {
       "internalNote": "Internal note",
@@ -3188,7 +3191,15 @@
       "firstReply": "First reply",
       "lastMessage": "Last message",
       "closedAt": "Closed",
-      "related": "About"
+      "related": "About",
+      "sanction": {
+        "title": "Decision under appeal",
+        "inForce": "In force",
+        "lifted": "No longer in force",
+        "decided": "Decided {date}",
+        "until": "Until {date}",
+        "openReport": "Reports on this user (report #{id})"
+      }
     }
   },
   "Site": {

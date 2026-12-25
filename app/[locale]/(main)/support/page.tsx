@@ -36,6 +36,7 @@ export default async function Page({
       filtered={hasSupportFilters(params)}
       toolbar={<SupportFilters />}
       canReply={can.reply}
+      canLiftSanction={admin.permissions.includes("users.sanction")}
       adminId={admin.id}
       assignees={assignees}
     />

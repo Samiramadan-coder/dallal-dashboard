@@ -31,6 +31,7 @@ export function TicketStatusBadge({
 const PRIORITY_CLASSES: Record<SupportPriority, string> = {
   vip: "bg-primary text-primary-foreground",
   high: "bg-primary/15 text-primary",
+  appeal: "bg-destructive/10 text-destructive",
   normal: "bg-muted text-muted-foreground",
 };
 
