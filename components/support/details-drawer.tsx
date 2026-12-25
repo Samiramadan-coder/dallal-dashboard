@@ -392,6 +392,10 @@ function ReplyForm({
     toast.success(
       result.data.message || (note ? t("noteSuccess") : t("success")),
     );
+    // The form stays on screen for the next message
+    setBody("");
+    setClose(false);
+    setLift(false);
     onReplied();
   }
 
