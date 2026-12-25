@@ -2316,7 +2316,8 @@
     "switcher": {
       "label": "صفحات الاشتراكات",
       "subscriptions": "الاشتراكات",
-      "payments": "المدفوعات"
+      "payments": "المدفوعات",
+      "appStores": "متاجر التطبيقات"
     },
     "cycles": {
       "monthly": "شهري",
@@ -2419,6 +2420,76 @@
         "nowHint": "يُلغى فورًا ويصبح المتجر غير متاح.",
         "periodEndHint": "يستمر حتى نهاية الفترة المدفوعة ثم ينتهي.",
         "success": "تم إلغاء الاشتراك"
+      }
+    },
+    "appStores": {
+      "platform": {
+        "ready": "جاهز",
+        "notSet": "غير مُعد",
+        "purchases": "التحقق من المشتريات",
+        "prices": "إرسال الأسعار",
+        "notifications": "رابط إشعارات الخادم، لإعدادات المتجر",
+        "copy": "نسخ الرابط",
+        "copied": "تم النسخ",
+        "copyFailed": "تعذر نسخ الرابط",
+        "linked": "{count, plural, =0 {لا توجد منتجات مربوطة} one {منتج واحد مربوط} two {منتجان مربوطان} few {# منتجات مربوطة} many {# منتجًا مربوطًا} other {# منتج مربوط}}"
+      },
+      "products": {
+        "title": "منتجات المتاجر",
+        "description": "أي منتج في App Store أو Google Play يبيع كل باقة وكل ترويج. الباقة أو الترويج بلا منتج لا يمكن شراؤه من التطبيقات.",
+        "add": "ربط منتج",
+        "empty": "لم يُربط أي منتج بعد"
+      },
+      "syncs": {
+        "title": "الأسعار في المتاجر",
+        "description": "آخر سعر أُرسل لكل متجر، لكل منتج ودولة. تغيير السعر من الباقات والأسعار يرسله من جديد.",
+        "empty": "لم تُرسل أي أسعار بعد",
+        "resend": "إرسال مجددًا",
+        "sent": "أُرسل إلى المتجر مجددًا"
+      },
+      "table": {
+        "store": "المتجر",
+        "sells": "يبيع",
+        "productId": "معرّف المنتج",
+        "status": "الحالة",
+        "item": "العنصر",
+        "country": "الدولة",
+        "price": "السعر",
+        "updated": "آخر تحديث"
+      },
+      "form": {
+        "addTitle": "ربط منتج من المتجر",
+        "editTitle": "تعديل منتج المتجر",
+        "description": "استخدم معرّف المنتج كما هو في App Store Connect أو Google Play Console.",
+        "platform": "المتجر",
+        "platforms": {
+          "apple": "App Store",
+          "google": "Google Play"
+        },
+        "item": "يبيع",
+        "items": {
+          "plan": "باقة",
+          "boost": "ترويج"
+        },
+        "plan": {
+          "label": "الباقة",
+          "required": "اختر الباقة"
+        },
+        "cycle": "دورة الفوترة",
+        "boostKind": "الترويج",
+        "productId": {
+          "label": "معرّف المنتج",
+          "required": "أضف معرّف المنتج",
+          "hint": {
+            "apple": "مثال: com.dallalhoolee.gold.monthly",
+            "google": "معرّف الاشتراك أو المنتج داخل التطبيق، مثال: gold"
+          }
+        },
+        "basePlan": {
+          "label": "معرّف الخطة الأساسية",
+          "hint": "الخطة الأساسية لهذه الدورة في Google Play، مثال: monthly."
+        },
+        "active": "مفعّل"
       }
     }
   },

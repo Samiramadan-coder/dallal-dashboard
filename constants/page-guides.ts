@@ -821,6 +821,10 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
         en: "States: free trial, active, grace period, suspended (plan lowered), cancelled, expired, refunded.",
         ar: "الحالات: فترة تجريبية، نشط، فترة سماح، موقوف (تخفيض الباقة)، ملغي، منتهي، مسترجع.",
       },
+      {
+        en: "App stores: link each plan and boost to its App Store and Google Play product, so it can be bought in the apps, and check that its prices reached the stores.",
+        ar: "متاجر التطبيقات: اربط كل باقة وترويج بمنتجه في App Store و Google Play ليمكن شراؤه من التطبيقات، وتأكد من وصول أسعاره إلى المتاجر.",
+      },
     ],
     rules: [
       {

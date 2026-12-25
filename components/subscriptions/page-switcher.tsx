@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Receipt, type LucideIcon } from "lucide-react";
+import { CreditCard, Receipt, Store, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/navigation";
@@ -8,14 +8,15 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const PAGES: {
   href: string;
-  label: "subscriptions" | "payments";
+  label: "subscriptions" | "payments" | "appStores";
   icon: LucideIcon;
 }[] = [
   { href: "/subscriptions", label: "subscriptions", icon: CreditCard },
   { href: "/subscriptions/payments", label: "payments", icon: Receipt },
+  { href: "/subscriptions/app-stores", label: "appStores", icon: Store },
 ];
 
-// Store plans and the payments they made: two lists, two pages
+// Store plans, the payments they made and the app store links, one page each
 export default function SubscriptionsPageSwitcher() {
   const t = useTranslations("Subscriptions.switcher");
   const pathname = usePathname();

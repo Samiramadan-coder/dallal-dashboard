@@ -2316,7 +2316,8 @@
     "switcher": {
       "label": "Subscription pages",
       "subscriptions": "Subscriptions",
-      "payments": "Payments"
+      "payments": "Payments",
+      "appStores": "App stores"
     },
     "cycles": {
       "monthly": "Monthly",
@@ -2419,6 +2420,76 @@
         "nowHint": "Cancelled at once, and the store becomes unavailable.",
         "periodEndHint": "Runs until the end of the paid period, then ends.",
         "success": "Subscription cancelled"
+      }
+    },
+    "appStores": {
+      "platform": {
+        "ready": "Ready",
+        "notSet": "Not set up",
+        "purchases": "Checks purchases",
+        "prices": "Sends prices",
+        "notifications": "Server notifications URL, for the store's settings",
+        "copy": "Copy URL",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy the URL",
+        "linked": "{count, plural, =0 {No products linked} one {# product linked} other {# products linked}}"
+      },
+      "products": {
+        "title": "Store products",
+        "description": "Which App Store or Google Play product sells each plan and boost. A plan or boost with no product can't be bought in the apps.",
+        "add": "Link a product",
+        "empty": "No store products linked yet"
+      },
+      "syncs": {
+        "title": "Prices in the stores",
+        "description": "The last price sent to each store, per product and country. A price change on Plans & pricing sends it again.",
+        "empty": "No prices sent yet",
+        "resend": "Send again",
+        "sent": "Sent to the store again"
+      },
+      "table": {
+        "store": "Store",
+        "sells": "Sells",
+        "productId": "Product id",
+        "status": "Status",
+        "item": "Item",
+        "country": "Country",
+        "price": "Price",
+        "updated": "Updated"
+      },
+      "form": {
+        "addTitle": "Link a store product",
+        "editTitle": "Edit store product",
+        "description": "Use the product id exactly as it is in App Store Connect or Google Play Console.",
+        "platform": "Store",
+        "platforms": {
+          "apple": "App Store",
+          "google": "Google Play"
+        },
+        "item": "Sells",
+        "items": {
+          "plan": "A plan",
+          "boost": "A boost"
+        },
+        "plan": {
+          "label": "Plan",
+          "required": "Choose the plan"
+        },
+        "cycle": "Billing cycle",
+        "boostKind": "Boost",
+        "productId": {
+          "label": "Product id",
+          "required": "Add the product id",
+          "hint": {
+            "apple": "e.g. com.dallalhoolee.gold.monthly",
+            "google": "The subscription or in-app product id, e.g. gold"
+          }
+        },
+        "basePlan": {
+          "label": "Base plan id",
+          "hint": "The base plan of this cycle in Google Play, e.g. monthly."
+        },
+        "active": "Active"
       }
     }
   },

@@ -13,6 +13,8 @@ import type {
   SubscriptionsResponse,
   SubscriptionStore,
 } from "@/types/subscriptions";
+import type { IapPriceSync, IapProductsResponse } from "@/types/iap";
+import type { ApiResponse } from "@/types/shared";
 
 // Matches each row's country code to the country list (flag, name). The
 // row's own country, else its store's
@@ -88,6 +90,24 @@ export async function getBoostPrices() {
   const response = await api.get<BoostPricesResponse>(
     "/api/v1/admin/boost-prices",
     { next: { tags: ["boost-prices"] } },
+  );
+  return response.data;
+}
+
+// App Store and Google Play products, and whether the API can reach them
+export async function getIapProducts() {
+  const response = await api.get<IapProductsResponse>(
+    "/api/v1/admin/iap/products",
+    { next: { tags: ["iap-products"] } },
+  );
+  return response.data;
+}
+
+// The last price sent for each product in each country
+export async function getIapPriceSyncs() {
+  const response = await api.get<ApiResponse<IapPriceSync[]>>(
+    "/api/v1/admin/iap/price-syncs",
+    { next: { tags: ["iap-price-syncs"] } },
   );
   return response.data;
 }

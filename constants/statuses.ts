@@ -70,6 +70,11 @@ export const STATUS_TONES = {
   // Waitlist account type
   user: "neutral",
   merchant: "warning",
+  // App store price sync (pending, failed above)
+  synced: "success",
+  no_price_point: "danger",
+  not_configured: "neutral",
+  not_mapped: "neutral",
 } as const satisfies Record<string, StatusTone>;
 
 export type KnownStatus = keyof typeof STATUS_TONES;
