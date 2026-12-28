@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useTranslations } from "next-intl";
@@ -21,6 +20,8 @@ import Footer from "@/components/form/footer";
 import Header from "@/components/form/header";
 import SingleFormImageUploader from "@/components/form/single-image-uploader";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 const FIELDS = [
   "image_ar",
@@ -57,6 +58,7 @@ export default function BannerForm({
 }) {
   const t = useTranslations("Site.banners.form");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const form = useRef<HTMLFormElement>(null);
 
   const {
@@ -104,19 +106,15 @@ export default function BannerForm({
       banner?.id,
     );
 
-    if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        const key = FIELDS.find((name) => name === field);
-        if (key) setError(key, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(
-      result.data.message ||
-        tCommon(banner ? "UpdatedSuccessfully" : "CreatedSuccessfully"),
+    if (!result.ok)
+      setServerErrors(setError, result, (key) =>
+        FIELDS.find((name) => name === key),
+      );
+    const success = tCommon(
+      banner ? "UpdatedSuccessfully" : "CreatedSuccessfully",
     );
+    if (!showResult(result, success)) return;
+
     onClose();
   };
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 import { ArrowLeftRightIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -24,6 +23,7 @@ import {
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { LabeledField } from "@/components/form/labeled-field";
 import WhenField from "./when-field";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 function isCycle(value: string | null): value is BillingCycle {
   return (BILLING_CYCLES as readonly string[]).includes(value ?? "");
@@ -47,7 +47,7 @@ export default function ChangePlanDialog({
 }) {
   const t = useTranslations("Subscriptions.actions.changePlan");
   const tCycle = useTranslations("Subscriptions.cycles");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const locale = useLocale() as Locale;
   const id = useId();
 
@@ -71,11 +71,7 @@ export default function ChangePlanDialog({
       when,
       reason,
     });
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("success"));
+    if (!showResult(result, t("success"))) return false;
   }
 
   const planId = `${id}-plan`;

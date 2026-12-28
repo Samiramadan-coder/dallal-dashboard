@@ -3,7 +3,6 @@
 import { useId, useState } from "react";
 import { PlusIcon, ZapIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { giveBoost } from "@/lib/actions/boosts";
 import { BOOST_TYPES, type BoostType } from "@/types/boosts";
@@ -18,11 +17,12 @@ import {
 } from "@/components/ui/select";
 import { LabeledField } from "@/components/form/labeled-field";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // A free boost from the team, for one listing
 export default function GiveBoostDialog() {
   const t = useTranslations("Boosts");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
   const [open, setOpen] = useState(false);
   const [listing, setListing] = useState("");
@@ -34,11 +34,7 @@ export default function GiveBoostDialog() {
       type,
       reason,
     });
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("give.success"));
+    if (!showResult(result, t("give.success"))) return false;
     setListing("");
   }
 

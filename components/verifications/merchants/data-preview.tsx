@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
   CheckIcon,
@@ -48,6 +47,7 @@ import {
 import MerchantApplicationDrawer from "./details-drawer";
 import { isQueueTab, type MerchantTab } from "./search-params";
 import MerchantTabs from "./status-tabs";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // "2027-09-30" is a calendar day: formatted in UTC so it doesn't shift
 const DAY = {
@@ -77,6 +77,7 @@ export default function MerchantsDataPreview({
   const t = useTranslations("Verifications.merchants");
   const tReview = useTranslations("Verifications");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
 
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<StoreApplicationRow>();
@@ -108,11 +109,7 @@ export default function MerchantsDataPreview({
     const { decision, application } = deciding;
     const result = await action(application);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t(`${decision}.success`));
+    if (!showResult(result, t(`${decision}.success`))) return false;
     // Its status changed: the drawer would show the old one
     setDrawerOpen(false);
   }

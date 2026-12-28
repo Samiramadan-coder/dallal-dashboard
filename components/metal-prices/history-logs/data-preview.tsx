@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import { CircleStopIcon, ScrollTextIcon } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
@@ -24,6 +23,7 @@ import StatusBadge from "@/components/reusable/status-badge";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { endManualPrice } from "@/lib/actions/metal-prices";
 import { priceLogSearchParams } from "./search-params";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The audit action a new manual price is logged under; any other action on
 // the same override (its id is the subject_id) means it was ended
@@ -47,7 +47,7 @@ export default function DataPreview(props: Props) {
   const now = useNow({ updateInterval: 60_000 });
   const router = useRouter();
   const t = useTranslations("MetalPrices.historyLogs");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const [ending, setEnding] = useState<ManualPriceLog>();
 
   const [, setParams] = useUrlParams(priceLogSearchParams);
@@ -257,12 +257,7 @@ export default function DataPreview(props: Props) {
     if (!ending || ending.subject_id === null) return false;
     const result = await endManualPrice(Number(ending.subject_id), reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-
-    toast.success(result.data.message || t("end.success"));
+    if (!showResult(result, t("end.success"))) return false;
   }
 
   const tabs = (

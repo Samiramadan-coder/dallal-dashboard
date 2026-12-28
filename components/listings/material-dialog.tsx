@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 import { FileCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -15,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { LabeledField } from "@/components/form/labeled-field";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // After opening the certificate: is the material what the seller says?
 // Mounted per listing (key)
@@ -30,7 +30,7 @@ export default function MaterialDialog({
   onDone?: () => void;
 }) {
   const t = useTranslations("Listings.material");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
 
   const [verdict, setVerdict] = useState<"certified" | "uncertified">();
@@ -42,11 +42,7 @@ export default function MaterialDialog({
       verdict === "certified",
       reason,
     );
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("success"));
+    if (!showResult(result, t("success"))) return false;
     onDone?.();
   }
 

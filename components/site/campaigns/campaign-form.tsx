@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useLocale, useTranslations } from "next-intl";
@@ -20,14 +19,10 @@ import Footer from "@/components/form/footer";
 import Header from "@/components/form/header";
 import NormalFormSelect from "@/components/form/select";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
-const FIELDS = [
-  "code",
-  "name",
-  "utm_source",
-  "utm_medium",
-  "country",
-] as const;
+const FIELDS = ["code", "name", "utm_source", "utm_medium", "country"] as const;
 
 // A new campaign code. Opened by the list, which unmounts it on close
 export default function CampaignForm({
@@ -42,6 +37,7 @@ export default function CampaignForm({
 }) {
   const t = useTranslations("Site.campaigns.form");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const locale = useLocale() as Locale;
   const form = useRef<HTMLFormElement>(null);
 
@@ -71,16 +67,11 @@ export default function CampaignForm({
       ...(country === ALL_COUNTRIES ? {} : { country }),
     });
 
-    if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        const key = FIELDS.find((name) => name === field);
-        if (key) setError(key, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(result.data.message || tCommon("CreatedSuccessfully"));
+    if (!result.ok)
+      setServerErrors(setError, result, (key) =>
+        FIELDS.find((name) => name === key),
+      );
+    if (!showResult(result, tCommon("CreatedSuccessfully"))) return;
     onClose();
   };
 

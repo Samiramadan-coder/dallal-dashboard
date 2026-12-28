@@ -31,6 +31,7 @@ import DeleteBtn from "@/components/reusable/delete-btn";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import ProductForm from "./product-form";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 const DATE = {
   day: "numeric",
@@ -58,6 +59,7 @@ export default function AppStores({
 }) {
   const t = useTranslations("Subscriptions.appStores");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const format = useFormatter();
   const locale = useLocale() as Locale;
   const [editing, setEditing] = useState<IapProduct | "new" | null>(null);
@@ -69,11 +71,7 @@ export default function AppStores({
 
   const remove = async (product: IapProduct) => {
     const result = await deleteIapProduct(product.id);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || tCommon("DeletedSuccessfully"));
+    if (!showResult(result, tCommon("DeletedSuccessfully"))) return false;
   };
 
   const what = (product: IapProduct) =>
@@ -368,7 +366,7 @@ function PlatformCard({
 // fixing a price the store refused
 function ResendButton({ sync }: { sync: IapPriceSync }) {
   const t = useTranslations("Subscriptions.appStores.syncs");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const [pending, start] = useTransition();
 
   const resend = () =>
@@ -378,11 +376,7 @@ function ResendButton({ sync }: { sync: IapPriceSync }) {
         sku: sync.sku,
         country_id: sync.country_id,
       });
-      if (!result.ok) {
-        toast.error(result.message || tCommon("ErrorOccurred"));
-        return;
-      }
-      toast.success(result.data.message || t("sent"));
+      if (!showResult(result, t("sent"))) return;
     });
 
   return (

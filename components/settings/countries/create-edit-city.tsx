@@ -1,22 +1,22 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { toast } from "sonner";
+import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
-import { Input } from "@/components/ui/input";
+import { useDialogOpen } from "@/components/reusable/use-dialog-open";
+import BilingualInputs from "@/components/form/bilingual-inputs";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
 import Switch from "@/components/form/switch";
 import AddButton from "@/components/form/add-button";
-import LocationPicker, {
-  type LocationValue,
-} from "@/components/form/location-picker";
-import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import type { LocationValue } from "@/components/form/location-picker";
 import { createCity, updateCity } from "@/lib/actions/cities";
 import { City, CityFormValues, citySchema } from "@/types/countries";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
+import LocationFields from "./location-fields";
 
 const EMPTY = {
   name: { en: "", ar: "" },
@@ -34,11 +34,6 @@ function toFormValues(city?: City): CityFormValues {
     lng: Number(city.lng),
     is_active: city.is_active,
   };
-}
-
-// Six decimals is ~10 cm; map clicks give far more digits than that
-function round(value: number) {
-  return Math.round(value * 1e6) / 1e6;
 }
 
 type CreateEditCityProps = {
@@ -65,14 +60,9 @@ export default function CreateEditCity({
   const t = useTranslations("Countries.Cities");
   const tCountries = useTranslations("Countries");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const form = useRef<HTMLFormElement>(null);
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const open = controlledOpen ?? uncontrolledOpen;
-
-  function setOpen(next: boolean) {
-    setUncontrolledOpen(next);
-    onOpenChange?.(next);
-  }
+  const [open, setOpen] = useDialogOpen(controlledOpen, onOpenChange);
   const isEdit = Boolean(city);
 
   const {
@@ -89,29 +79,18 @@ export default function CreateEditCity({
   });
 
   const [lat, lng] = useWatch({ control, name: ["lat", "lng"] });
-  const hasPoint =
-    Number.isFinite(lat) &&
-    Number.isFinite(lng) &&
-    Math.abs(lat) <= 90 &&
-    Math.abs(lng) <= 180;
 
   const onSubmit: SubmitHandler<CityFormValues> = async (values) => {
     const result = city
       ? await updateCity(city.id, values)
       : await createCity(countryId, values);
 
-    if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof CityFormValues, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(
-      result.data.message ||
-        tCommon(isEdit ? "UpdatedSuccessfully" : "CreatedSuccessfully"),
+    if (!result.ok) setServerErrors(setError, result);
+    const success = tCommon(
+      isEdit ? "UpdatedSuccessfully" : "CreatedSuccessfully",
     );
+    if (!showResult(result, success)) return;
+
     // The action's updateTag re-renders the cities page with the saved city
     setOpen(false);
   };
@@ -146,94 +125,41 @@ export default function CreateEditCity({
           onSubmit={handleSubmit(onSubmit)}
           className="flex-1 space-y-5 overflow-y-auto px-5 py-5"
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <LabeledField
-              required
-              id="city-name-en"
-              label={t("Fields.Name.labelEn")}
-              error={errors.name?.en}
-            >
-              <Input
-                {...register("name.en")}
-                {...fieldA11yProps("city-name-en", errors.name?.en)}
-                type="text"
-                dir="ltr"
-                placeholder={t("Fields.Name.placeholderEn")}
-                className="h-10 bg-background font-inter"
-              />
-            </LabeledField>
+          <BilingualInputs
+            id="city-name"
+            fields={{
+              en: register("name.en"),
+              ar: register("name.ar"),
+            }}
+            labels={{
+              en: t("Fields.Name.labelEn"),
+              ar: t("Fields.Name.labelAr"),
+            }}
+            placeholders={{
+              en: t("Fields.Name.placeholderEn"),
+              ar: t("Fields.Name.placeholderAr"),
+            }}
+            errors={errors.name}
+            fonts
+          />
 
-            <LabeledField
-              required
-              id="city-name-ar"
-              label={t("Fields.Name.labelAr")}
-              error={errors.name?.ar}
-            >
-              <Input
-                {...register("name.ar")}
-                {...fieldA11yProps("city-name-ar", errors.name?.ar)}
-                type="text"
-                dir="rtl"
-                placeholder={t("Fields.Name.placeholderAr")}
-                className="h-10 bg-background font-cairo"
-              />
-            </LabeledField>
-          </div>
-
-          <div className="space-y-2">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <LabeledField
-                required
-                id="city-lat"
-                label={t("Fields.Lat.label")}
-                error={errors.lat}
-              >
-                <Input
-                  {...register("lat", { valueAsNumber: true })}
-                  {...fieldA11yProps("city-lat", errors.lat)}
-                  type="number"
-                  step="any"
-                  dir="ltr"
-                  placeholder="25.3392"
-                  className="h-10 bg-background tabular-nums"
-                />
-              </LabeledField>
-
-              <LabeledField
-                required
-                id="city-lng"
-                label={t("Fields.Lng.label")}
-                error={errors.lng}
-              >
-                <Input
-                  {...register("lng", { valueAsNumber: true })}
-                  {...fieldA11yProps("city-lng", errors.lng)}
-                  type="number"
-                  step="any"
-                  dir="ltr"
-                  placeholder="56.35"
-                  className="h-10 bg-background tabular-nums"
-                />
-              </LabeledField>
-            </div>
-
-            <p className="text-xs text-muted-foreground">{t("mapHint")}</p>
-
-            {open && (
-              <div className="overflow-hidden rounded-md border border-border">
-                <LocationPicker
-                  value={
-                    hasPoint ? { latitude: lat, longitude: lng } : mapCenter
-                  }
-                  onChange={({ latitude, longitude }) => {
-                    const options = { shouldValidate: true, shouldDirty: true };
-                    setValue("lat", round(latitude), options);
-                    setValue("lng", round(longitude), options);
-                  }}
-                />
-              </div>
-            )}
-          </div>
+          <LocationFields
+            id="city"
+            fields={{
+              lat: register("lat", { valueAsNumber: true }),
+              lng: register("lng", { valueAsNumber: true }),
+            }}
+            values={{ lat, lng }}
+            errors={errors}
+            placeholders={{ lat: "25.3392", lng: "56.35" }}
+            mapCenter={mapCenter}
+            showMap={open}
+            onPick={(point) => {
+              const options = { shouldValidate: true, shouldDirty: true };
+              setValue("lat", point.lat, options);
+              setValue("lng", point.lng, options);
+            }}
+          />
 
           <Switch<CityFormValues>
             name="is_active"

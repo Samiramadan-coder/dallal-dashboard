@@ -3,7 +3,6 @@
 import { useId, useState } from "react";
 import { RotateCcwIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { resetTemplate, saveTemplate } from "@/lib/actions/notifications";
 import type { ActionResult } from "@/lib/api/errors";
@@ -21,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { LabeledField } from "@/components/form/labeled-field";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The API's limits
 const TITLE_MAX = 120;
@@ -39,6 +39,7 @@ export default function TemplateDialog({
 }) {
   const t = useTranslations("Notifications");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
   const [form, setForm] = useState({
     titleAr: template.title.ar,
@@ -61,11 +62,7 @@ export default function TemplateDialog({
     setPending(true);
     const result = await action();
     setPending(false);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-    toast.success(result.data.message || t("templates.saved"));
+    if (!showResult(result, t("templates.saved"))) return;
     onClose();
   }
 

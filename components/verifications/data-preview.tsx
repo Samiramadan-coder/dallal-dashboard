@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { useQueryStates } from "nuqs";
-import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
   BadgeCheckIcon,
@@ -49,6 +48,7 @@ import {
 } from "./search-params";
 import VerificationsTabs from "./status-tabs";
 import { useVerificationLabels } from "./use-verification-labels";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // "2029-05-19" is a calendar day: formatted in UTC so it doesn't shift
 const DAY = {
@@ -77,6 +77,7 @@ export default function DataPreview({
   const format = useFormatter();
   const t = useTranslations("Verifications");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const { label } = useVerificationLabels();
 
   // Kept after closing, so the drawer can animate out with its content
@@ -123,19 +124,15 @@ export default function DataPreview({
   // Runs the chosen decision. Returns false on failure, so the dialog stays
   // open to retry
   async function run(
-    action: (verification: Verification) => Promise<
-      Awaited<ReturnType<typeof approveVerification>>
-    >,
+    action: (
+      verification: Verification,
+    ) => Promise<Awaited<ReturnType<typeof approveVerification>>>,
   ) {
     if (!deciding) return false;
     const { decision, verification } = deciding;
     const result = await action(verification);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t(`${decision}.success`));
+    if (!showResult(result, t(`${decision}.success`))) return false;
     // Its status changed: the drawer would show the old one
     setDrawerOpen(false);
   }

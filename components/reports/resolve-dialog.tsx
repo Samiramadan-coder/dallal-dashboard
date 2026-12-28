@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 import { GavelIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -22,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 const OUTCOMES = ["confirmed", "dismissed"] as const;
 
@@ -58,7 +58,7 @@ export default function ResolveReportDialog({
   onDone?: () => void;
 }) {
   const t = useTranslations("Reports");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
   const [outcome, setOutcome] = useState<ReportResolution["outcome"]>();
   const [violation, setViolation] = useState<ReportViolation>();
@@ -96,11 +96,7 @@ export default function ResolveReportDialog({
         remove_listing: removable && removeListing,
       }),
     });
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("resolve.success"));
+    if (!showResult(result, t("resolve.success"))) return false;
     onDone?.();
   }
 
@@ -121,9 +117,7 @@ export default function ResolveReportDialog({
           ? t("resolve.noteLabelDismiss")
           : t("resolve.noteLabel"),
         placeholder: t("resolve.notePlaceholder"),
-        hint: dismissing
-          ? t("resolve.noteHintDismiss")
-          : t("resolve.noteHint"),
+        hint: dismissing ? t("resolve.noteHintDismiss") : t("resolve.noteHint"),
       }}
       onConfirm={confirm}
     >

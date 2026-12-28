@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { toast } from "sonner";
 import { RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -15,6 +14,7 @@ import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import StatusBadge from "@/components/reusable/status-badge";
 import SeoForm from "./seo-form";
 import { seoText } from "./seo-text";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // Where a page's meta comes from in the chosen scope
 type Source = "own" | "everyCountry" | "none";
@@ -35,6 +35,7 @@ export default function SeoPages({
 }) {
   const t = useTranslations("Site.seo");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const locale = useLocale() as Locale;
   const [editing, setEditing] = useState<SeoPage | null>(null);
 
@@ -47,11 +48,7 @@ export default function SeoPages({
 
   const reset = async (meta: SeoMeta) => {
     const result = await deleteSeo(meta.id);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || tCommon("DeletedSuccessfully"));
+    if (!showResult(result, tCommon("DeletedSuccessfully"))) return false;
   };
 
   return (

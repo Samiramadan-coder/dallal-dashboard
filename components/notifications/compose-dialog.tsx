@@ -3,7 +3,6 @@
 import { useEffect, useId, useState } from "react";
 import { PlusIcon, SendIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { getAudience, sendBroadcast } from "@/lib/actions/notifications";
 import type { Country } from "@/types/countries";
@@ -44,6 +43,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { LabeledField } from "@/components/form/labeled-field";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The API's limits
 const TITLE_MAX = 80;
@@ -77,6 +77,7 @@ export default function ComposeDialog({
   const locale = useLocale() as Locale;
   const t = useTranslations("Notifications");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
   const [open, setOpen] = useState(false);
   const [country, setCountry] = useState(countries[0]?.id ?? 0);
@@ -143,11 +144,7 @@ export default function ComposeDialog({
       scheduled_at: form.scheduledAt.replace("T", " ") || undefined,
     });
     setPending(false);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-    toast.success(result.data.message || t("compose.success"));
+    if (!showResult(result, t("compose.success"))) return;
     setForm(EMPTY);
     setOpen(false);
   }

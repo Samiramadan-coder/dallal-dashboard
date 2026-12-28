@@ -32,6 +32,7 @@ import {
   SUSPEND_MIN_DAYS,
   type UserAction,
 } from "./sanctions";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export const USER_ACTION_ICONS: Record<UserAction, LucideIcon> = {
   warn: TriangleAlertIcon,
@@ -67,6 +68,7 @@ export default function UserActionDialog({
 }) {
   const t = useTranslations("Users");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const locale = useLocale() as Locale;
   const daysId = `${useId()}-days`;
   const [days, setDays] = useState(String(suspendDays));
@@ -138,11 +140,7 @@ export default function UserActionDialog({
               ? await convertToMerchant(user.id, reason)
               : await liftUserSanction(user.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t(`${action}.success`));
+    if (!showResult(result, t(`${action}.success`))) return false;
     setDays(String(suspendDays));
     onDone?.();
   }

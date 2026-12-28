@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
 import {
   CheckIcon,
   CirclePauseIcon,
@@ -22,6 +21,7 @@ import {
   unsuspendStore,
 } from "@/lib/actions/stores";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // suspend / unsuspend and unavailable / available act on a store, approve /
 // reject on one of its branches
@@ -68,7 +68,7 @@ export default function StoreActionDialog({
   onDone?: () => void;
 }) {
   const t = useTranslations("Stores");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
 
   // Returns false on failure, so the dialog stays open to retry
   async function confirm(reason: string) {
@@ -76,11 +76,7 @@ export default function StoreActionDialog({
 
     const result = await RUN[action](target.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t(`${action}.success`));
+    if (!showResult(result, t(`${action}.success`))) return false;
     onDone?.();
   }
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { toast } from "sonner";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
@@ -25,6 +24,8 @@ import Header from "@/components/form/header";
 import SingleFormImageUploader from "@/components/form/single-image-uploader";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import { seoText } from "./seo-text";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 const TEXTS = [
   "title_ar",
@@ -101,6 +102,7 @@ export default function SeoForm({
 }) {
   const t = useTranslations("Site.seo.form");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const form = useRef<HTMLFormElement>(null);
 
   const {
@@ -137,16 +139,8 @@ export default function SeoForm({
       }),
     );
 
-    if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        const key = fieldOf(field);
-        if (key) setError(key, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(result.data.message || tCommon("UpdatedSuccessfully"));
+    if (!result.ok) setServerErrors(setError, result, fieldOf);
+    if (!showResult(result, tCommon("UpdatedSuccessfully"))) return;
     onClose();
   };
 

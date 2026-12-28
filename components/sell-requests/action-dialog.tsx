@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 import {
   CheckIcon,
   CircleOffIcon,
@@ -20,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export type SellRequestAction = "approve" | "reject" | "extend" | "close";
 
@@ -54,7 +54,7 @@ export default function SellRequestActionDialog({
   onDone?: (action: SellRequestAction) => void;
 }) {
   const t = useTranslations("SellRequests");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const hoursId = `${useId()}-hours`;
   const [hours, setHours] = useState(String(DEFAULT_HOURS));
 
@@ -77,11 +77,7 @@ export default function SellRequestActionDialog({
             ? await extendSellRequest(target.id, parsedHours, reason)
             : await closeSellRequest(target.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t(`${action}.success`));
+    if (!showResult(result, t(`${action}.success`))) return false;
     setHours(String(DEFAULT_HOURS));
     onDone?.(action);
   }

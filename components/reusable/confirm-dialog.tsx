@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { useDialogOpen } from "./use-dialog-open";
 
 // Same limit as the other audit-log reasons (types/roles, types/metal-prices)
 const REASON_MAX = 500;
@@ -75,12 +76,7 @@ export default function ConfirmDialog({
   const id = useId();
   const reasonId = `${id}-reason`;
 
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const open = controlledOpen ?? uncontrolledOpen;
-  const setOpen = (next: boolean) => {
-    if (controlledOpen === undefined) setUncontrolledOpen(next);
-    onOpenChange?.(next);
-  };
+  const [open, setOpen] = useDialogOpen(controlledOpen, onOpenChange);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);

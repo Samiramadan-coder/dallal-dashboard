@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 import { FolderInputIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -19,6 +18,7 @@ import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { LabeledField } from "@/components/form/labeled-field";
 import type { CategoryOption } from "./filters";
 import { useCategory } from "./use-category";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // Moves a listing to another category / type of the same audience (store
 // listings stay in the merchant categories). Mounted per listing (key), so
@@ -37,7 +37,7 @@ export default function ChangeCategoryDialog({
   onDone?: () => void;
 }) {
   const t = useTranslations("Listings.changeCategory");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const locale = useLocale() as Locale;
   const id = useId();
 
@@ -70,11 +70,7 @@ export default function ChangeCategoryDialog({
       type: needsType ? (type ?? null) : null,
       reason,
     });
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("success"));
+    if (!showResult(result, t("success"))) return false;
     onDone?.();
   }
 

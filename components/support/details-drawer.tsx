@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { toast } from "sonner";
 import {
   CircleCheckIcon,
   ExternalLinkIcon,
@@ -37,6 +36,7 @@ import DetailsDrawer, {
   DrawerSection as Section,
 } from "@/components/reusable/details-drawer";
 import { isClosed, PriorityBadge, ReplyDue, TicketStatusBadge } from "./cells";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 type State =
   | { status: "loading" }
@@ -245,9 +245,7 @@ function Body({
               {store && <Detail label={t("store")}>{store.name}</Detail>}
               <Detail label={t("country")}>
                 <span className="flex items-center gap-1.5">
-                  {country && (
-                    <CountryFlag src={country.flag} />
-                  )}
+                  {country && <CountryFlag src={country.flag} />}
                   {country?.name[locale] ?? ticket.country ?? empty}
                 </span>
               </Detail>
@@ -354,7 +352,7 @@ function ReplyForm({
   onReplied: () => void;
 }) {
   const t = useTranslations("Support.reply");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
   const [mode, setMode] = useState<Mode>("reply");
   const [body, setBody] = useState("");
@@ -379,13 +377,7 @@ function ReplyForm({
       : await replyToTicket(ticket.id, text, close, canLift && lift);
     setSending(false);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-    toast.success(
-      result.data.message || (note ? t("noteSuccess") : t("success")),
-    );
+    if (!showResult(result, note ? t("noteSuccess") : t("success"))) return;
     // The form stays on screen for the next message
     setBody("");
     setClose(false);

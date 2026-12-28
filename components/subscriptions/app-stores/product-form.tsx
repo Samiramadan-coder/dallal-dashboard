@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { toast } from "sonner";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -29,6 +28,8 @@ import Footer from "@/components/form/footer";
 import Header from "@/components/form/header";
 import NormalFormSelect from "@/components/form/select";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // `t` gets keys under Subscriptions.appStores.form
 const productSchema = (t: T) =>
@@ -88,6 +89,7 @@ export default function ProductForm({
   const tCommon = useTranslations("Common");
   const tCycles = useTranslations("Subscriptions.cycles");
   const tKinds = useTranslations("Settings.plansPricing.boost.kinds");
+  const showResult = useResultToast();
   const locale = useLocale() as Locale;
   const dir = locale === "ar" ? "rtl" : "ltr";
   const form = useRef<HTMLFormElement>(null);
@@ -132,19 +134,15 @@ export default function ProductForm({
 
     const result = await saveIapProduct(input, product?.id);
 
-    if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        const key = FIELDS.find((name) => name === field);
-        if (key) setError(key, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(
-      result.data.message ||
-        tCommon(product ? "UpdatedSuccessfully" : "CreatedSuccessfully"),
+    if (!result.ok)
+      setServerErrors(setError, result, (key) =>
+        FIELDS.find((name) => name === key),
+      );
+    const success = tCommon(
+      product ? "UpdatedSuccessfully" : "CreatedSuccessfully",
     );
+    if (!showResult(result, success)) return;
+
     onClose();
   };
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import { FileTextIcon, ReceiptIcon, Undo2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -18,6 +17,7 @@ import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell, StoreCell } from "./cells";
 import { PaymentTabs } from "./filters";
 import type { PaymentTab } from "./search-params";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // Bought through App Store or Google Play: Apple and Google refund those,
 // not us (DH-155)
@@ -52,7 +52,7 @@ export default function PaymentsTable({
   canEdit: boolean;
 }) {
   const t = useTranslations("Subscriptions.payments");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const tCycle = dynamicMessages(useTranslations("Subscriptions.cycles"));
 
   // The payment whose refund dialog is open
@@ -225,11 +225,7 @@ export default function PaymentsTable({
     if (!refunding) return false;
     const result = await refundPayment(refunding.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("refund.success"));
+    if (!showResult(result, t("refund.success"))) return false;
   }
 
   const storeName = refunding?.store?.name ?? `#${refunding?.id ?? ""}`;

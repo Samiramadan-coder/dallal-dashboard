@@ -23,6 +23,7 @@ import StatusBadge from "@/components/reusable/status-badge";
 import { AdminsSearch, AdminsStatusTabs } from "./admins-filters";
 import { adminsSearchParams } from "./search-params";
 import { EditAdminDialog } from "./edit-admin-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export default function AdminsTable({
   admins,
@@ -52,6 +53,7 @@ export default function AdminsTable({
   const format = useFormatter();
   const t = useTranslations("Roles.admins");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const searchParams = useSearchParams();
 
   // The row whose dialog is open. `opening` bumps on every open, so each
@@ -197,12 +199,7 @@ export default function AdminsTable({
     if (!deleting) return false;
     const result = await deleteAdmin(deleting.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-
-    toast.success(result.data.message || t("deleted"));
+    if (!showResult(result, t("deleted"))) return false;
   }
 
   async function copyEmails(selected: AdminRow[], clear: () => void) {

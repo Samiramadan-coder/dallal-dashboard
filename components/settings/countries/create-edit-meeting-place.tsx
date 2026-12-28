@@ -1,21 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { toast } from "sonner";
+import { useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
-import { Input } from "@/components/ui/input";
+import { useDialogOpen } from "@/components/reusable/use-dialog-open";
+import BilingualInputs from "@/components/form/bilingual-inputs";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
 import Switch from "@/components/form/switch";
 import NormalFormSelect from "@/components/form/select";
 import AddButton from "@/components/form/add-button";
-import LocationPicker, {
-  type LocationValue,
-} from "@/components/form/location-picker";
-import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import type { LocationValue } from "@/components/form/location-picker";
 import {
   createMeetingPlace,
   updateMeetingPlace,
@@ -28,6 +25,9 @@ import {
 } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import { useMeetingPlaceTypeLabel } from "./meeting-place-type";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
+import LocationFields from "./location-fields";
 
 const EMPTY = {
   type: "",
@@ -51,11 +51,6 @@ function toFormValues(place?: MeetingPlace): MeetingPlaceFormValues {
     lng: toNumber(place.lng),
     is_active: place.is_active,
   };
-}
-
-// Six decimals is ~10 cm; map clicks give far more digits than that
-function round(value: number) {
-  return Math.round(value * 1e6) / 1e6;
 }
 
 type CreateEditMeetingPlaceProps = {
@@ -83,15 +78,10 @@ export default function CreateEditMeetingPlace({
   const t = useTranslations("Countries.MeetingPlaces");
   const tCountries = useTranslations("Countries");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const typeLabel = useMeetingPlaceTypeLabel();
   const form = useRef<HTMLFormElement>(null);
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const open = controlledOpen ?? uncontrolledOpen;
-
-  function setOpen(next: boolean) {
-    setUncontrolledOpen(next);
-    onOpenChange?.(next);
-  }
+  const [open, setOpen] = useDialogOpen(controlledOpen, onOpenChange);
   const isEdit = Boolean(meetingPlace);
 
   const {
@@ -110,11 +100,6 @@ export default function CreateEditMeetingPlace({
   });
 
   const [lat, lng] = useWatch({ control, name: ["lat", "lng"] });
-  const hasPoint =
-    Number.isFinite(lat) &&
-    Number.isFinite(lng) &&
-    Math.abs(lat) <= 90 &&
-    Math.abs(lng) <= 180;
 
   // A type the API sent that isn't in our list stays selectable
   const types: string[] = [...MEETING_PLACE_TYPES];
@@ -127,21 +112,12 @@ export default function CreateEditMeetingPlace({
       ? await updateMeetingPlace(meetingPlace.id, values)
       : await createMeetingPlace(cityId, values);
 
-    if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof MeetingPlaceFormValues, {
-          type: "server",
-          message,
-        });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(
-      result.data.message ||
-        tCommon(isEdit ? "UpdatedSuccessfully" : "CreatedSuccessfully"),
+    if (!result.ok) setServerErrors(setError, result);
+    const success = tCommon(
+      isEdit ? "UpdatedSuccessfully" : "CreatedSuccessfully",
     );
+    if (!showResult(result, success)) return;
+
     // The action's updateTag re-renders the page with the saved place
     setOpen(false);
   };
@@ -188,96 +164,41 @@ export default function CreateEditMeetingPlace({
             }))}
           />
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <LabeledField
-              required
-              id="meeting-place-name-en"
-              label={t("Fields.Name.labelEn")}
-              error={errors.name?.en}
-            >
-              <Input
-                {...register("name.en")}
-                {...fieldA11yProps("meeting-place-name-en", errors.name?.en)}
-                type="text"
-                dir="ltr"
-                placeholder={t("Fields.Name.placeholderEn")}
-                className="h-10 bg-background font-inter"
-              />
-            </LabeledField>
+          <BilingualInputs
+            id="meeting-place-name"
+            fields={{
+              en: register("name.en"),
+              ar: register("name.ar"),
+            }}
+            labels={{
+              en: t("Fields.Name.labelEn"),
+              ar: t("Fields.Name.labelAr"),
+            }}
+            placeholders={{
+              en: t("Fields.Name.placeholderEn"),
+              ar: t("Fields.Name.placeholderAr"),
+            }}
+            errors={errors.name}
+            fonts
+          />
 
-            <LabeledField
-              required
-              id="meeting-place-name-ar"
-              label={t("Fields.Name.labelAr")}
-              error={errors.name?.ar}
-            >
-              <Input
-                {...register("name.ar")}
-                {...fieldA11yProps("meeting-place-name-ar", errors.name?.ar)}
-                type="text"
-                dir="rtl"
-                placeholder={t("Fields.Name.placeholderAr")}
-                className="h-10 bg-background font-cairo"
-              />
-            </LabeledField>
-          </div>
-
-          <div className="space-y-2">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <LabeledField
-                required
-                id="meeting-place-lat"
-                label={tCountries("Cities.Fields.Lat.label")}
-                error={errors.lat}
-              >
-                <Input
-                  {...register("lat", { valueAsNumber: true })}
-                  {...fieldA11yProps("meeting-place-lat", errors.lat)}
-                  type="number"
-                  step="any"
-                  dir="ltr"
-                  placeholder="25.2697"
-                  className="h-10 bg-background tabular-nums"
-                />
-              </LabeledField>
-
-              <LabeledField
-                required
-                id="meeting-place-lng"
-                label={tCountries("Cities.Fields.Lng.label")}
-                error={errors.lng}
-              >
-                <Input
-                  {...register("lng", { valueAsNumber: true })}
-                  {...fieldA11yProps("meeting-place-lng", errors.lng)}
-                  type="number"
-                  step="any"
-                  dir="ltr"
-                  placeholder="55.2962"
-                  className="h-10 bg-background tabular-nums"
-                />
-              </LabeledField>
-            </div>
-
-            <p className="text-xs text-muted-foreground">
-              {tCountries("Cities.mapHint")}
-            </p>
-
-            {open && (
-              <div className="overflow-hidden rounded-md border border-border">
-                <LocationPicker
-                  value={
-                    hasPoint ? { latitude: lat, longitude: lng } : mapCenter
-                  }
-                  onChange={({ latitude, longitude }) => {
-                    const options = { shouldValidate: true, shouldDirty: true };
-                    setValue("lat", round(latitude), options);
-                    setValue("lng", round(longitude), options);
-                  }}
-                />
-              </div>
-            )}
-          </div>
+          <LocationFields
+            id="meeting-place"
+            fields={{
+              lat: register("lat", { valueAsNumber: true }),
+              lng: register("lng", { valueAsNumber: true }),
+            }}
+            values={{ lat, lng }}
+            errors={errors}
+            placeholders={{ lat: "25.2697", lng: "55.2962" }}
+            mapCenter={mapCenter}
+            showMap={open}
+            onPick={(point) => {
+              const options = { shouldValidate: true, shouldDirty: true };
+              setValue("lat", point.lat, options);
+              setValue("lng", point.lng, options);
+            }}
+          />
 
           <Switch<MeetingPlaceFormValues>
             name="is_active"

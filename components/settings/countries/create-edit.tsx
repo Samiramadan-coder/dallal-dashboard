@@ -9,8 +9,9 @@ import {
   type PriceSourceOption,
 } from "@/types/countries";
 
-import { toast } from "sonner";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { useDialogOpen } from "@/components/reusable/use-dialog-open";
+import BilingualInputs from "@/components/form/bilingual-inputs";
 import { Input } from "@/components/ui/input";
 import Footer from "@/components/form/footer";
 import Header from "@/components/form/header";
@@ -24,6 +25,8 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import SingleFormImageUploader from "@/components/form/single-image-uploader";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 type CreateEditProps = {
   country?: Country;
@@ -47,13 +50,9 @@ export default function CreateEdit({
   const locale = useLocale();
   const t = useTranslations("Countries");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const form = useRef<HTMLFormElement>(null);
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const open = controlledOpen ?? uncontrolledOpen;
-  const setOpen = (next: boolean) => {
-    if (controlledOpen === undefined) setUncontrolledOpen(next);
-    onOpenChange?.(next);
-  };
+  const [open, setOpen] = useDialogOpen(controlledOpen, onOpenChange);
   const isEdit = Boolean(country);
 
   const {
@@ -104,22 +103,12 @@ export default function CreateEdit({
       country?.id,
     );
 
-    if (!result.ok) {
-      // Laravel keys like "name.en" are what setError expects
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof CountrySettingsFormValues, {
-          type: "server",
-          message,
-        });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(
-      result.data.message ||
-        tCommon(isEdit ? "UpdatedSuccessfully" : "CreatedSuccessfully"),
+    if (!result.ok) setServerErrors(setError, result);
+    const success = tCommon(
+      isEdit ? "UpdatedSuccessfully" : "CreatedSuccessfully",
     );
+    if (!showResult(result, success)) return;
+
     // Keep edited values; start a fresh form after adding
     if (!isEdit) reset();
     setOpen(false);
@@ -157,39 +146,23 @@ export default function CreateEdit({
             required
           />
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <LabeledField
-              required
-              id="name-en"
-              label={t("Fields.Name.labelEn")}
-              error={errors.name?.en}
-            >
-              <Input
-                {...register("name.en")}
-                {...fieldA11yProps("name-en", errors.name?.en)}
-                type="text"
-                dir="ltr"
-                placeholder={t("Fields.Name.placeholderEn")}
-                className="h-10 bg-background font-inter"
-              />
-            </LabeledField>
-
-            <LabeledField
-              required
-              id="name-ar"
-              label={t("Fields.Name.labelAr")}
-              error={errors.name?.ar}
-            >
-              <Input
-                {...register("name.ar")}
-                {...fieldA11yProps("name-ar", errors.name?.ar)}
-                type="text"
-                dir="rtl"
-                placeholder={t("Fields.Name.placeholderAr")}
-                className="h-10 bg-background font-cairo"
-              />
-            </LabeledField>
-          </div>
+          <BilingualInputs
+            id="name"
+            fields={{
+              en: register("name.en"),
+              ar: register("name.ar"),
+            }}
+            labels={{
+              en: t("Fields.Name.labelEn"),
+              ar: t("Fields.Name.labelAr"),
+            }}
+            placeholders={{
+              en: t("Fields.Name.placeholderEn"),
+              ar: t("Fields.Name.placeholderAr"),
+            }}
+            errors={errors.name}
+            fonts
+          />
 
           <div className="grid gap-5 sm:grid-cols-2">
             <LabeledField

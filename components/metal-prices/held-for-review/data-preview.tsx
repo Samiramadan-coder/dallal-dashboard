@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import { CheckIcon, CircleCheckIcon, XIcon } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
@@ -15,6 +14,7 @@ import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The live price the held one would replace. The row only has the new
 // price and its move in percent, so: current = new ÷ (1 + move%).
@@ -41,7 +41,7 @@ export default function DataPreview({
   // "Waiting" column stays right
   const now = useNow({ updateInterval: 60_000 });
   const t = useTranslations("MetalPrices.heldForReview");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
 
   // The row whose dialog is open
   const [confirming, setConfirming] = useState<HeldPriceRow>();
@@ -71,21 +71,13 @@ export default function DataPreview({
   async function confirm() {
     if (!confirming) return false;
     const result = await confirmHeldPrice(confirming.id);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("confirm.success"));
+    if (!showResult(result, t("confirm.success"))) return false;
   }
 
   async function reject(reason: string) {
     if (!rejecting) return false;
     const result = await rejectHeldPrice(rejecting.id, reason);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("reject.success"));
+    if (!showResult(result, t("reject.success"))) return false;
   }
 
   // "Gold 21K in UAE" for the dialogs

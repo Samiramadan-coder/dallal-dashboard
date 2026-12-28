@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
 import { UserCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { assignTicket } from "@/lib/actions/support";
+import type { WriteResult } from "@/lib/api/action";
 import type { AuditLogAdminOption } from "@/types/audit-log";
-import type { SupportTicket } from "@/types/support";
 import {
   Select,
   SelectContent,
@@ -15,29 +13,37 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import ConfirmDialog from "./confirm-dialog";
+import { useResultToast } from "./use-result-toast";
 
 // The API takes the signed-in admin when none is named
 const ME = "me";
 
-// Hands a ticket to an admin, the signed-in one unless another is picked
-export default function AssignTicketDialog({
-  ticket,
+// Hands a report or a ticket to an admin, the signed-in one unless another
+// is picked
+export default function AssignDialog({
+  namespace,
+  id,
+  assign,
   adminId,
   assignees,
   onOpenChange,
   onDone,
 }: {
+  // Where the texts are
+  namespace: "Reports.assign" | "Support.assign";
   // undefined: closed
-  ticket: SupportTicket | undefined;
+  id: number | undefined;
+  assign: (id: number, adminId?: number) => Promise<WriteResult>;
+  // The signed-in admin
   adminId: number;
   // Empty when the admin can't list admins: "me" only
   assignees: AuditLogAdminOption[];
   onOpenChange: (open: boolean) => void;
   onDone?: () => void;
 }) {
-  const t = useTranslations("Support.assign");
-  const tCommon = useTranslations("Common");
+  const t = useTranslations(namespace);
+  const showResult = useResultToast();
   const [assignee, setAssignee] = useState(ME);
 
   const others = assignees.filter((admin) => admin.id !== adminId);
@@ -50,20 +56,16 @@ export default function AssignTicketDialog({
 
   // Returns false on failure, so the dialog stays open to retry
   async function confirm() {
-    if (!ticket) return false;
+    if (id === undefined) return false;
 
-    const result = await assignTicket(ticket.id, selected?.id);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("success"));
+    const result = await assign(id, selected?.id);
+    if (!showResult(result, t("success"))) return false;
     onDone?.();
   }
 
   return (
     <ConfirmDialog
-      open={ticket !== undefined}
+      open={id !== undefined}
       onOpenChange={changeOpen}
       icon={UserCheckIcon}
       title={t("title")}

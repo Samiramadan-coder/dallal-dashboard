@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
 import {
   EyeIcon,
   EyeOffIcon,
@@ -13,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { hideReview, unhideReview } from "@/lib/actions/reviews";
 import { warnUser } from "@/lib/actions/users";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export type ReviewAction = "hide" | "unhide" | "warn";
 
@@ -43,7 +43,7 @@ export default function ReviewActionDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslations("Reviews");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
 
   // Returns false on failure, so the dialog stays open to retry
   async function confirm(reason: string) {
@@ -51,11 +51,7 @@ export default function ReviewActionDialog({
 
     const result = await RUN[action](target.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t(`${action}.success`));
+    if (!showResult(result, t(`${action}.success`))) return false;
   }
 
   // Keeps the last action's text while the dialog animates out

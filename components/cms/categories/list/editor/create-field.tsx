@@ -41,6 +41,7 @@ import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
 import ErrorInput from "./error-input";
 import { useAutoKey } from "./use-auto-key";
+import { setServerErrors } from "@/components/form/server-errors";
 
 const FLAGS = ["required", "filterable", "hidden_from_public"] as const;
 
@@ -122,10 +123,7 @@ export default function CreateField({
     const result = await createCategoryField(toPayload(categoryId, data));
 
     if (!result.ok) {
-      // Laravel keys like "label.en" or "options.0.label.en" map onto the form
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof NewFieldValues, { type: "server", message });
-      });
+      setServerErrors(setError, result);
       toast.error(result.message || tCommon("CreationFailed"));
       return;
     }

@@ -4,7 +4,6 @@ import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { BanIcon, ExternalLinkIcon, ZapIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { useRouter } from "@/i18n/navigation";
 import { stopBoost } from "@/lib/actions/boosts";
@@ -18,6 +17,7 @@ import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
 import { BoostsSearch, BoostsTabs } from "./filters";
 import GiveBoostDialog from "./give-boost-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export default function DataPreview({
   boosts,
@@ -36,7 +36,7 @@ export default function DataPreview({
   canEdit: boolean;
 }) {
   const t = useTranslations("Boosts");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const router = useRouter();
   const [stopping, setStopping] = useState<BoostRow>();
 
@@ -159,11 +159,7 @@ export default function DataPreview({
   async function stop(reason: string) {
     if (!stopping) return;
     const result = await stopBoost(stopping.id, reason);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("stop.success"));
+    if (!showResult(result, t("stop.success"))) return false;
   }
 
   return (

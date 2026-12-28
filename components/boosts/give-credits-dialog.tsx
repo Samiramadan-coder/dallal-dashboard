@@ -3,7 +3,6 @@
 import { useId, useState } from "react";
 import { PlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { giveCredits } from "@/lib/actions/boosts";
 import type { CreditKind, StoreCreditsRow } from "@/types/boosts";
@@ -17,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { LabeledField } from "@/components/form/labeled-field";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The API's limit per call
 const AMOUNT_MAX = 100;
@@ -32,7 +32,7 @@ export default function GiveCreditsDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslations("Boosts");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
   const [kind, setKind] = useState<CreditKind>("boost");
   const [amount, setAmount] = useState("");
@@ -44,11 +44,7 @@ export default function GiveCreditsDialog({
       amount: value,
       reason,
     });
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("grant.success"));
+    if (!showResult(result, t("grant.success"))) return false;
     setAmount("");
   }
 

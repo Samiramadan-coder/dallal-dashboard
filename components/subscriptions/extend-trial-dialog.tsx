@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 import { CalendarPlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -9,6 +8,7 @@ import type { ActionResult } from "@/lib/api/errors";
 import { Input } from "@/components/ui/input";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The API takes 1 to 90 days
 const MIN_DAYS = 1;
@@ -36,7 +36,7 @@ export default function ExtendTrialDialog({
   onDone?: () => void;
 }) {
   const t = useTranslations("Subscriptions.actions.extendTrial");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
   const daysId = `${id}-days`;
 
@@ -47,11 +47,7 @@ export default function ExtendTrialDialog({
 
   async function confirm(reason: string) {
     const result = await run(value, reason);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("success"));
+    if (!showResult(result, t("success"))) return false;
     onDone?.();
   }
 

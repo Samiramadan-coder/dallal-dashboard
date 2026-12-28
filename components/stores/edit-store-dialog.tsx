@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 import { PencilIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -12,6 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The API takes 1800 onwards
 const MIN_YEAR = 1800;
@@ -49,6 +49,7 @@ export default function EditStoreDialog({
 }) {
   const t = useTranslations("Stores.edit");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const id = useId();
 
   const [initial] = useState(() => toForm(detail));
@@ -87,11 +88,7 @@ export default function EditStoreDialog({
 
   async function confirm(reason: string) {
     const result = await updateStore(detail.id, changes, reason);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("success"));
+    if (!showResult(result, t("success"))) return false;
     onDone?.();
   }
 

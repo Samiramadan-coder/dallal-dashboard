@@ -6,15 +6,18 @@ import {
   type Control,
   type FieldValues,
 } from "react-hook-form";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId } from "react";
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
-import { ImageUpIcon, RefreshCwIcon, Trash2Icon } from "lucide-react";
+import { ImageUpIcon, RefreshCwIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Field, FieldError, FieldLabel } from "../ui/field";
-
-type ImageValue = string | Blob | null | undefined;
+import {
+  useImagePicker,
+  type ImagePickerProps,
+  type ImageValue,
+} from "./use-image-picker";
 
 type SingleFormImageUploaderProps<T extends FieldValues> = {
   name: Path<T>;
@@ -82,38 +85,11 @@ function ImageDropzone({
   accept,
   hint,
   invalid,
-}: {
-  id: string;
-  value: ImageValue;
-  onChange: (value: string | Blob) => void;
-  onBlur: () => void;
-  accept: string;
-  hint?: string;
-  invalid: boolean;
-}) {
+}: ImagePickerProps) {
   const t = useTranslations("Common.Upload");
   const format = useFormatter();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [dragging, setDragging] = useState(false);
-
-  // Object URLs are revoked when the file changes or the form unmounts
-  const previewUrl = useMemo(() => {
-    if (typeof value === "string") return value || null;
-    if (value instanceof Blob) return URL.createObjectURL(value);
-    return null;
-  }, [value]);
-
-  useEffect(() => {
-    if (!(value instanceof Blob) || !previewUrl) return;
-    return () => URL.revokeObjectURL(previewUrl);
-  }, [value, previewUrl]);
-
-  const pick = () => inputRef.current?.click();
-
-  const acceptFile = (file: File | undefined) => {
-    if (!file || !file.type.startsWith("image/")) return;
-    onChange(file);
-  };
+  const { previewUrl, dragging, input, removeButton, pick, dropProps } =
+    useImagePicker({ id, value, onChange, onBlur, accept });
 
   const fileName =
     value instanceof File
@@ -124,18 +100,7 @@ function ImageDropzone({
 
   return (
     <>
-      <input
-        ref={inputRef}
-        id={id}
-        type="file"
-        accept={accept}
-        className="sr-only"
-        tabIndex={-1}
-        onChange={(event) => {
-          acceptFile(event.target.files?.[0]);
-          event.target.value = "";
-        }}
-      />
+      {input}
 
       {previewUrl ? (
         <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-3">
@@ -174,19 +139,7 @@ function ImageDropzone({
               <RefreshCwIcon />
               {t("replace")}
             </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t("remove")}
-              onClick={() => {
-                onChange("");
-                onBlur();
-              }}
-              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-            >
-              <Trash2Icon />
-            </Button>
+            {removeButton}
           </div>
         </div>
       ) : (
@@ -194,16 +147,7 @@ function ImageDropzone({
           type="button"
           onClick={pick}
           onBlur={onBlur}
-          onDragOver={(event) => {
-            event.preventDefault();
-            setDragging(true);
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(event) => {
-            event.preventDefault();
-            setDragging(false);
-            acceptFile(event.dataTransfer.files?.[0]);
-          }}
+          {...dropProps}
           className={cn(
             "group flex w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/40 px-6 py-8 text-center transition-colors outline-none",
             "hover:border-primary/60 hover:bg-primary/5 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25",

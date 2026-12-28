@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { newTypeSchema, type NewTypeValues } from "@/types/categories";
 import { createCategoryType } from "@/lib/actions/categories";
+import BilingualInputs from "@/components/form/bilingual-inputs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
@@ -15,6 +16,7 @@ import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
 import { useAutoKey } from "@/components/cms/categories/list/editor/use-auto-key";
+import { setServerErrors } from "@/components/form/server-errors";
 
 const EMPTY_TYPE: NewTypeValues = { key: "", name: { en: "", ar: "" } };
 
@@ -52,10 +54,7 @@ export default function CreateType({
     const result = await createCategoryType(categoryId, data);
 
     if (!result.ok) {
-      // Laravel keys like "name.en" are what setError expects
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof NewTypeValues, { type: "server", message });
-      });
+      setServerErrors(setError, result);
       toast.error(result.message || tCommon("CreationFailed"));
       return;
     }
@@ -93,41 +92,25 @@ export default function CreateType({
           noValidate
           className="flex-1 space-y-5 overflow-y-auto px-5 py-5"
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <LabeledField
-              required
-              id={`${id}-name-en`}
-              label={t("typeNameEn")}
-              error={errors.name?.en}
-            >
-              <Input
-                {...nameEn}
-                onChange={(event) => {
+          <BilingualInputs
+            id={`${id}-name`}
+            fields={{
+              en: {
+                ...nameEn,
+                onChange: (event) => {
                   autoKey.follow(event.target.value);
                   return nameEn.onChange(event);
-                }}
-                {...fieldA11yProps(`${id}-name-en`, errors.name?.en)}
-                dir="ltr"
-                placeholder={t("typeNamePlaceholderEn")}
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-
-            <LabeledField
-              required
-              id={`${id}-name-ar`}
-              label={t("typeNameAr")}
-              error={errors.name?.ar}
-            >
-              <Input
-                {...register("name.ar")}
-                {...fieldA11yProps(`${id}-name-ar`, errors.name?.ar)}
-                dir="rtl"
-                placeholder={t("typeNamePlaceholderAr")}
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-          </div>
+                },
+              },
+              ar: register("name.ar"),
+            }}
+            labels={{ en: t("typeNameEn"), ar: t("typeNameAr") }}
+            placeholders={{
+              en: t("typeNamePlaceholderEn"),
+              ar: t("typeNamePlaceholderAr"),
+            }}
+            errors={errors.name}
+          />
 
           <LabeledField
             required

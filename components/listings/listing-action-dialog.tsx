@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
 import {
   CheckIcon,
   PauseIcon,
@@ -20,6 +19,7 @@ import {
   resumeListing,
 } from "@/lib/actions/listings";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export type ListingAction =
   "approve" | "reject" | "pause" | "resume" | "remove";
@@ -66,7 +66,7 @@ export default function ListingActionDialog({
   onDone?: (action: ListingAction) => void;
 }) {
   const t = useTranslations("Listings");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
 
   // Returns false on failure, so the dialog stays open to retry
   async function confirm(reason: string) {
@@ -74,11 +74,7 @@ export default function ListingActionDialog({
 
     const result = await RUN[action](target.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t(`${action}.success`));
+    if (!showResult(result, t(`${action}.success`))) return false;
     onDone?.(action);
   }
 

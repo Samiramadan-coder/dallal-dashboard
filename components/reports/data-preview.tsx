@@ -2,7 +2,6 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { toast } from "sonner";
 import {
   EyeIcon,
   FlagIcon,
@@ -16,6 +15,7 @@ import { assignReport } from "@/lib/actions/reports";
 import type { AuditLogAdminOption } from "@/types/audit-log";
 import type { Report, ReportRow } from "@/types/reports";
 import type { Pagination } from "@/types/shared";
+import AssignDialog from "@/components/reusable/assign-dialog";
 import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
@@ -26,7 +26,6 @@ import { WaitingTime } from "@/components/listings/cells";
 import UserActionDialog, {
   USER_ACTION_ICONS,
 } from "@/components/users/user-action-dialog";
-import AssignReportDialog from "./assign-dialog";
 import {
   ConfirmedCount,
   isResolved,
@@ -43,6 +42,7 @@ import {
   type ReportSanction,
 } from "./sanctions";
 import { type ReportStatusTab } from "./search-params";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export default function DataPreview({
   reports,
@@ -77,6 +77,7 @@ export default function DataPreview({
   const t = useTranslations("Reports");
   const tCommon = useTranslations("Common");
   const tUsers = useTranslations("Users");
+  const showResult = useResultToast();
   const [, setParams] = useReportsParams();
 
   // Kept after closing, so the drawer can animate out with its content
@@ -224,11 +225,7 @@ export default function DataPreview({
     // One click, no dialog: a report taken by mistake can be assigned on
     async function take(report: ReportRow) {
       const result = await assignReport(report.id);
-      if (!result.ok) {
-        toast.error(result.message || tCommon("ErrorOccurred"));
-        return;
-      }
-      toast.success(result.data.message || t("assign.success"));
+      if (!showResult(result, t("assign.success"))) return;
       setVersion((n) => n + 1);
     }
 
@@ -278,7 +275,8 @@ export default function DataPreview({
           icon: USER_ACTION_ICONS[action],
           variant: action === "warn" ? undefined : "destructive",
           separatorBefore: index === 0,
-          hidden: (row) => !reportSanctionsFor(row.target_user).includes(action),
+          hidden: (row) =>
+            !reportSanctionsFor(row.target_user).includes(action),
           onSelect: (report) =>
             report.target_user &&
             setSanctioning({ action, user: report.target_user }),
@@ -286,7 +284,16 @@ export default function DataPreview({
       );
     }
     return actions;
-  }, [canHandle, canSanction, adminId, setParams, t, tCommon, tUsers]);
+  }, [
+    canHandle,
+    canSanction,
+    adminId,
+    setParams,
+    showResult,
+    t,
+    tCommon,
+    tUsers,
+  ]);
 
   return (
     <>
@@ -337,8 +344,10 @@ export default function DataPreview({
         />
       )}
 
-      <AssignReportDialog
-        report={assigning}
+      <AssignDialog
+        namespace="Reports.assign"
+        id={assigning?.id}
+        assign={assignReport}
         adminId={adminId}
         assignees={assignees}
         onOpenChange={(next) => !next && setAssigning(undefined)}

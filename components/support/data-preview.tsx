@@ -2,7 +2,6 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { toast } from "sonner";
 import {
   CircleCheckIcon,
   EyeIcon,
@@ -15,16 +14,17 @@ import { assignTicket } from "@/lib/actions/support";
 import type { AuditLogAdminOption } from "@/types/audit-log";
 import type { Pagination } from "@/types/shared";
 import type { SupportTicket, SupportTicketRow } from "@/types/support";
+import AssignDialog from "@/components/reusable/assign-dialog";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
-import AssignTicketDialog from "./assign-dialog";
 import { isClosed, PriorityBadge, ReplyDue, TicketStatusBadge } from "./cells";
 import CloseTicketDialog from "./close-dialog";
 import SupportDetailsDrawer from "./details-drawer";
 import type { SupportStatusTab } from "./search-params";
 import { SupportStatusTabs } from "./filters";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export default function DataPreview({
   tickets,
@@ -55,6 +55,7 @@ export default function DataPreview({
 }) {
   const t = useTranslations("Support");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
 
   // Kept after closing, so the drawer can animate out with its content
   const [viewing, setViewing] = useState<SupportTicketRow>();
@@ -163,11 +164,7 @@ export default function DataPreview({
     // One click, no dialog: a ticket taken by mistake can be assigned on
     async function take(ticket: SupportTicketRow) {
       const result = await assignTicket(ticket.id);
-      if (!result.ok) {
-        toast.error(result.message || tCommon("ErrorOccurred"));
-        return;
-      }
-      toast.success(result.data.message || t("assign.success"));
+      if (!showResult(result, t("assign.success"))) return;
       setVersion((n) => n + 1);
     }
 
@@ -199,7 +196,7 @@ export default function DataPreview({
       );
     }
     return actions;
-  }, [canReply, adminId, t, tCommon]);
+  }, [canReply, adminId, showResult, t, tCommon]);
 
   return (
     <>
@@ -239,8 +236,10 @@ export default function DataPreview({
         />
       )}
 
-      <AssignTicketDialog
-        ticket={assigning}
+      <AssignDialog
+        namespace="Support.assign"
+        id={assigning?.id}
+        assign={assignTicket}
         adminId={adminId}
         assignees={assignees}
         onOpenChange={(next) => !next && setAssigning(undefined)}

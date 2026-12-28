@@ -4,7 +4,6 @@ import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { BanIcon, BellIcon, EyeIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { cancelBroadcast } from "@/lib/actions/notifications";
 import type { BroadcastRow } from "@/types/notifications";
@@ -17,6 +16,7 @@ import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell } from "@/components/subscriptions/cells";
 import BroadcastDrawer from "./broadcast-drawer";
 import { NotificationsTabs } from "./filters";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 export default function MessagesTable({
   broadcasts,
@@ -36,7 +36,7 @@ export default function MessagesTable({
   canSend: boolean;
 }) {
   const t = useTranslations("Notifications");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const format = useFormatter();
   const locale = useLocale() as Locale;
   const [viewing, setViewing] = useState<BroadcastRow>();
@@ -154,11 +154,7 @@ export default function MessagesTable({
   async function cancel() {
     if (!cancelling) return;
     const result = await cancelBroadcast(cancelling.id);
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-    toast.success(result.data.message || t("cancel.success"));
+    if (!showResult(result, t("cancel.success"))) return false;
   }
 
   return (

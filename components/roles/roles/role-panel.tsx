@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { deleteRole, updateRole } from "@/lib/actions/roles";
 import type { Can, Permission, PermissionModule, Role } from "@/types/roles";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 // The selected role and its permission table. Custom roles are edited in
 // place; the edits (`draft`) live in the parent so it can warn before
@@ -35,6 +36,7 @@ export default function RolePanel({
   const locale = useLocale();
   const t = useTranslations("Roles.roles");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const [saving, setSaving] = useState(false);
 
   // Every role but super_admin (which always has every permission) can be
@@ -63,12 +65,7 @@ export default function RolePanel({
   const remove = async (reason: string) => {
     const result = await deleteRole(role.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-
-    toast.success(result.data.message || t("deleted"));
+    if (!showResult(result, t("deleted"))) return false;
     onDeleted();
   };
 

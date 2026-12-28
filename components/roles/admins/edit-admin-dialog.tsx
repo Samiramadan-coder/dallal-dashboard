@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
@@ -23,6 +22,8 @@ import {
   type UpdateAdminPayload,
 } from "@/types/roles";
 import OptionGrid from "./option-grid";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 const FIELDS = ["roles", "country_ids", "is_active", "reason"] as const;
 
@@ -49,7 +50,7 @@ export function EditAdminDialog({
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Roles.admins.edit");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const form = useRef<HTMLFormElement>(null);
 
   // An `all_countries` admin starts with every country ticked
@@ -90,24 +91,17 @@ export function EditAdminDialog({
     const result = await updateAdmin(admin.id, payload);
 
     if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        // "roles.0" / "country_ids.1" → the whole list
-        const key = FIELDS.find(
-          (name) => field === name || field.startsWith(`${name}.`),
-        );
-        if (key) setError(key, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
+      // "roles.0" / "country_ids.1" → the whole list
+      setServerErrors(setError, result, (key) =>
+        FIELDS.find((name) => key === name || key.startsWith(`${name}.`)),
+      );
     }
-
-    toast.success(result.data.message || t("success"));
+    if (!showResult(result, t("success"))) return;
     onOpenChange(false);
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-
       <DialogContent
         showCloseButton={false}
         className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 bg-card p-0 sm:max-w-2xl"

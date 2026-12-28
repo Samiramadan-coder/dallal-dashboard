@@ -12,13 +12,13 @@ import {
   type EditTypeValues,
 } from "@/types/categories";
 import { updateCategoryType } from "@/lib/actions/categories";
-import { Input } from "@/components/ui/input";
+import BilingualInputs from "@/components/form/bilingual-inputs";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import EditBtn from "@/components/reusable/edit-btn";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
+import { setServerErrors } from "@/components/form/server-errors";
 
 // Renames a saved type or turns it on/off. Its key can't change
 export default function EditType({
@@ -56,10 +56,7 @@ export default function EditType({
     const result = await updateCategoryType(type.id, data);
 
     if (!result.ok) {
-      // Laravel keys like "name.en" are what setError expects
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof EditTypeValues, { type: "server", message });
-      });
+      setServerErrors(setError, result);
       toast.error(result.message || tCommon("UpdateFailed"));
       return;
     }
@@ -95,35 +92,15 @@ export default function EditType({
           noValidate
           className="flex-1 space-y-5 overflow-y-auto px-5 py-5"
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <LabeledField
-              required
-              id={`${id}-name-en`}
-              label={t("typeNameEn")}
-              error={errors.name?.en}
-            >
-              <Input
-                {...register("name.en")}
-                {...fieldA11yProps(`${id}-name-en`, errors.name?.en)}
-                dir="ltr"
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-
-            <LabeledField
-              required
-              id={`${id}-name-ar`}
-              label={t("typeNameAr")}
-              error={errors.name?.ar}
-            >
-              <Input
-                {...register("name.ar")}
-                {...fieldA11yProps(`${id}-name-ar`, errors.name?.ar)}
-                dir="rtl"
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-          </div>
+          <BilingualInputs
+            id={`${id}-name`}
+            fields={{
+              en: register("name.en"),
+              ar: register("name.ar"),
+            }}
+            labels={{ en: t("typeNameEn"), ar: t("typeNameAr") }}
+            errors={errors.name}
+          />
 
           <Controller
             control={control}
