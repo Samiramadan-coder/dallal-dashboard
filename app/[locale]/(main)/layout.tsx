@@ -64,8 +64,11 @@ export default async function MainLayout({
           countries={countries}
           notificationsCount={counts.notifications}
         />
-        <div className="min-h-0 min-w-0 w-full flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6">
-          <div className="min-w-0 w-full">{children}</div>
+        {/* The padding is on the inner box: on this one it would leave a gap
+            above the sticky page header. The scroll padding keeps a focused
+            field clear of that header */}
+        <div className="min-h-0 min-w-0 w-full flex-1 overflow-y-auto overflow-x-hidden md:scroll-pt-24">
+          <div className="min-w-0 w-full p-4 sm:p-6">{children}</div>
         </div>
       </SidebarInset>
     </SidebarProvider>
