@@ -5,6 +5,7 @@ import { getAllCountries } from "@/lib/admin";
 import { completePagination } from "@/lib/api/pagination";
 import { countryLookup } from "@/lib/country-lookup";
 import type {
+  Boost,
   BoostsResponse,
   BoostSummary,
   StoreCreditsResponse,
@@ -13,6 +14,24 @@ import type { ApiResponse } from "@/types/shared";
 
 // The API pages by 25, whatever per_page asks for
 export const BOOSTS_PAGE_SIZE = 25;
+
+// The API's expiry job can run late: past its end, a boost reads as ended here,
+// as the summary already counts it
+function withEnded(boost: Boost): Boost {
+  const ended =
+    boost.status === "active" &&
+    boost.ends_at !== null &&
+    new Date(boost.ends_at).getTime() <= Date.now();
+
+  return ended
+    ? {
+        ...boost,
+        status: "expired",
+        status_label: undefined,
+        cancellable: false,
+      }
+    : boost;
+}
 
 // One page of boosts, newest first. subscriptions.view
 export async function getBoosts(query: QueryParams) {
@@ -26,7 +45,7 @@ export async function getBoosts(query: QueryParams) {
 
   const countryOf = countryLookup(countries);
   const boosts = response.data.data.map((item) => ({
-    ...item,
+    ...withEnded(item),
     countryInfo: countryOf(item.country),
   }));
 

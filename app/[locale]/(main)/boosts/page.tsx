@@ -3,6 +3,7 @@ import type { SearchParams } from "nuqs/server";
 import { getAdminCountries } from "@/lib/admin";
 import { getBoosts, getBoostSummary, getStoreCredits } from "@/lib/boosts";
 import { hasPermission, requirePageAccess } from "@/lib/permissions";
+import { getPlans } from "@/lib/subscriptions";
 import CreditsTable from "@/components/boosts/credits-table";
 import DataPreview from "@/components/boosts/data-preview";
 import { BoostsFilters } from "@/components/boosts/filters";
@@ -28,9 +29,10 @@ export default async function Page({
   const filtered = hasBoostFilters(params);
 
   if (params.view === "credits") {
-    const [{ rows, pagination }, countries] = await Promise.all([
+    const [{ rows, pagination }, countries, plans] = await Promise.all([
       getStoreCredits(creditsApiQuery(params)),
       getAdminCountries(admin),
+      getPlans(),
     ]);
 
     return (
@@ -39,6 +41,9 @@ export default async function Page({
         meta={pagination}
         filtered={filtered}
         toolbar={<BoostsFilters countries={countries} />}
+        planNames={Object.fromEntries(
+          plans.map((plan) => [plan.key, plan.name]),
+        )}
         canEdit={canEdit}
       />
     );

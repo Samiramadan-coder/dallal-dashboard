@@ -3,7 +3,12 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { PlusIcon, ZapIcon } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import {
+  useFormatter,
+  useLocale,
+  useTranslations,
+  type Locale,
+} from "next-intl";
 
 import type { StoreCreditsRow } from "@/types/boosts";
 import type { Pagination } from "@/types/shared";
@@ -20,17 +25,21 @@ export default function CreditsTable({
   meta,
   filtered,
   toolbar,
+  planNames,
   canEdit,
 }: {
   rows: StoreCreditsRow[];
   meta: Pagination;
   filtered: boolean;
   toolbar: ReactNode;
+  // By plan key
+  planNames: Record<string, Record<Locale, string>>;
   // subscriptions.edit
   canEdit: boolean;
 }) {
   const t = useTranslations("Boosts");
   const format = useFormatter();
+  const locale = useLocale();
   const [granting, setGranting] = useState<StoreCreditsRow>();
 
   const columns = useMemo<ColumnDef<StoreCreditsRow>[]>(() => {
@@ -89,8 +98,8 @@ export default function CreditsTable({
         header: t("table.plan"),
         cell: ({ row }) => (
           <span className="flex flex-col items-start gap-0.5">
-            <span className="text-foreground capitalize">
-              {row.original.plan}
+            <span className="text-foreground">
+              {planNames[row.original.plan]?.[locale] ?? row.original.plan}
             </span>
             <StatusBadge
               status={row.original.subscription_status}
@@ -102,7 +111,7 @@ export default function CreditsTable({
       balance("boost"),
       balance("featured"),
     ];
-  }, [t, format]);
+  }, [t, format, planNames, locale]);
 
   const rowActions: DataTableRowAction<StoreCreditsRow>[] = [
     {

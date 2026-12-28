@@ -28,15 +28,15 @@ export default async function Summary({ summary }: { summary: BoostSummary }) {
     },
     {
       label: t("revenue"),
-      value:
-        revenue
-          .map(
-            (item) =>
-              item.formatted ??
-              `${format.number(item.amount ?? 0)} ${item.currency}`,
-          )
-          .join(" · ") || "—",
-      hint: period,
+      value: revenue.map((item) => item.total.formatted).join(" · ") || "—",
+      hint: [
+        ...revenue.flatMap((item) =>
+          item.by_type
+            .filter((type) => type.count > 0)
+            .map((type) => `${type.type_label} ${type.amount.formatted}`),
+        ),
+        period,
+      ].join(" · "),
     },
     {
       label: t("credits"),

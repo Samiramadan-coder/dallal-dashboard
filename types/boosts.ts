@@ -27,7 +27,8 @@ export type Boost = {
   pay_with_label: string;
   credits_used: number;
   status: string;
-  status_label: string;
+  // Left out for a boost we show as ended before the API does (lib/boosts)
+  status_label?: string;
   expiring: boolean;
   starts_at: string | null;
   // null for a Bump
@@ -56,7 +57,12 @@ export type BoostSummary = {
   // Running now
   active: { total: number; by_type: (ByType & { count: number })[] };
   // One entry per currency, before VAT
-  revenue: { currency: string; amount?: number; formatted?: string }[];
+  revenue: {
+    currency: string;
+    total: Money;
+    count: number;
+    by_type: (ByType & { count: number; amount: Money })[];
+  }[];
   credits: {
     used: number;
     free_featured_used: number;
@@ -79,6 +85,7 @@ type CreditBalance = {
 export type StoreCredits = {
   store: { id: number; name: string; slug: string };
   country: string | null;
+  // The key only ("diamond_vip")
   plan: string;
   subscription_status: string;
   subscription_status_label: string;
