@@ -54,7 +54,7 @@ export default async function RootLayout({
             <DirectionProvider dir={dir}>
               <body className="min-h-full flex flex-col">
                 {children}
-                <Toaster richColors />
+                <Toaster />
               </body>
             </DirectionProvider>
           </TooltipProvider>
