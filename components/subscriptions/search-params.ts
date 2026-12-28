@@ -17,7 +17,7 @@ import {
 // Spread into every filter change: new filters start from page 1
 export const RESET_PAGE = { page: null } as const;
 
-// ---- Subscriptions: ?status=grace&plan=gold&country=1&page=2
+// ---- Subscriptions: ?q=majd&status=grace&plan=gold&country=1&page=2
 
 // GET /api/v1/admin/subscriptions?status=; "all" sends nothing
 export const SUBSCRIPTION_STATUS_TABS = [
@@ -32,6 +32,8 @@ export const SUBSCRIPTION_STATUS_TABS = [
 export type SubscriptionStatusTab = (typeof SUBSCRIPTION_STATUS_TABS)[number];
 
 export const subscriptionsSearchParams = {
+  // The store's name
+  q: parseAsString.withDefault(""),
   status: parseAsStringLiteral(SUBSCRIPTION_STATUS_TABS).withDefault("all"),
   // A plan key, e.g. "gold"
   plan: parseAsString,
@@ -50,6 +52,7 @@ export const loadSubscriptionsSearchParams = createLoader(
 
 // The filters alone (not the status tab): "Clear filters"
 export const CLEAR_SUBSCRIPTION_FILTERS = {
+  q: null,
   plan: null,
   country: null,
   page: null,
@@ -59,13 +62,17 @@ export function hasSubscriptionFilters(
   params: SubscriptionsSearchParams,
 ): boolean {
   return (
-    params.status !== "all" || params.plan !== null || params.country !== null
+    params.q !== "" ||
+    params.status !== "all" ||
+    params.plan !== null ||
+    params.country !== null
   );
 }
 
 // URL state → GET /api/v1/admin/subscriptions query
 export function subscriptionsApiQuery(params: SubscriptionsSearchParams) {
   return {
+    q: params.q.trim() || undefined,
     status: params.status === "all" ? undefined : params.status,
     plan: params.plan || undefined,
     country_id: params.country ?? undefined,
@@ -73,7 +80,7 @@ export function subscriptionsApiQuery(params: SubscriptionsSearchParams) {
   };
 }
 
-// ---- Payments: ?tab=refund_requests&status=paid&page=2
+// ---- Payments: ?tab=refund_requests&status=paid&country=1&page=2
 
 // "refund_requests" is the refund queue (refund_requested=1)
 export const PAYMENT_TABS = ["all", "refund_requests"] as const;
@@ -95,6 +102,8 @@ export const paymentsSearchParams = {
   tab: parseAsStringLiteral(PAYMENT_TABS).withDefault("all"),
   status: parseAsStringLiteral(PAYMENT_STATUSES),
   source: parseAsStringLiteral(PAYMENT_SOURCES),
+  // The country's id
+  country: parseAsInteger,
   ...paginationSearchParams,
 };
 
@@ -102,10 +111,19 @@ export type PaymentsSearchParams = inferParserType<typeof paymentsSearchParams>;
 
 export const loadPaymentsSearchParams = createLoader(paymentsSearchParams);
 
-// Status and source: an empty refund queue is good news, not a filter
-// to clear
+// The filters alone (not the tab): "Clear filters"
+export const CLEAR_PAYMENT_FILTERS = {
+  status: null,
+  source: null,
+  country: null,
+  page: null,
+} as const;
+
+// Not the tab: an empty refund queue is good news, not a filter to clear
 export function hasPaymentFilters(params: PaymentsSearchParams): boolean {
-  return params.status !== null || params.source !== null;
+  return (
+    params.status !== null || params.source !== null || params.country !== null
+  );
 }
 
 // URL state → GET /api/v1/admin/payments query
@@ -114,6 +132,7 @@ export function paymentsApiQuery(params: PaymentsSearchParams) {
     refund_requested: params.tab === "refund_requests" ? 1 : undefined,
     status: params.status ?? undefined,
     source: params.source ?? undefined,
+    country_id: params.country ?? undefined,
     ...paginationQuery(params),
   };
 }

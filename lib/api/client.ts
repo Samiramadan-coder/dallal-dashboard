@@ -230,14 +230,18 @@ async function request<T, R extends ResponseType = "json">(
   });
   if (token) requestHeaders.set("Authorization", `Bearer ${token}`);
 
+  // The production server refuses a POST with no body (405)
+  const payload = body === undefined && method === "POST" ? {} : body;
+
   let requestBody: BodyInit | undefined;
-  if (body !== undefined) {
-    if (isRawBody(body)) {
-      requestBody = body;
+  if (payload !== undefined) {
+    if (isRawBody(payload)) {
+      requestBody = payload;
     } else {
       requestHeaders.set("Content-Type", "application/json");
       // Strings are assumed to be serialized already
-      requestBody = typeof body === "string" ? body : JSON.stringify(body);
+      requestBody =
+        typeof payload === "string" ? payload : JSON.stringify(payload);
     }
   }
 

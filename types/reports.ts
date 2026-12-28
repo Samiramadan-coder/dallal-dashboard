@@ -39,7 +39,10 @@ export type ReportViolation = (typeof REPORT_VIOLATIONS)[number];
 export type ReportTarget = {
   type: ReportTargetType;
   type_label: string;
-  id: number;
+  // null once a reported listing is gone
+  id: number | null;
+  // Accounts: the person's name, or the store's when one was reported
+  name?: string | null;
   // Listings
   title?: string | null;
   removed?: boolean;

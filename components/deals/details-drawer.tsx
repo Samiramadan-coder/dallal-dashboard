@@ -12,6 +12,7 @@ import DetailsDrawer, {
   DrawerDetail as Detail,
   DrawerDetails,
   DrawerSection as Section,
+  DrawerTimeline,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
 
@@ -256,39 +257,14 @@ function Body({
       </Section>
 
       <Section title={t("details.timeline")}>
-        <ol className="flex flex-col gap-3 border-s border-border ps-4">
-          {detail.timeline.map((event, index) => (
-            <li
-              key={`${event.event}-${index}`}
-              className="relative flex flex-col gap-0.5"
-            >
-              <span
-                aria-hidden
-                className="absolute -start-[21px] top-1.5 size-2.5 rounded-full bg-secondary"
-              />
-              <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="text-[13px] font-medium text-foreground">
-                  {event.event_label}
-                </span>
-                {event.amount && (
-                  <span className="text-[13px] text-foreground tabular-nums">
-                    {event.amount.formatted}
-                  </span>
-                )}
-              </span>
-              <span className="text-[11px] text-muted-foreground">
-                {[event.by_label, event.at ? date(event.at) : null]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
-              {event.note && (
-                <span dir="auto" className="text-xs text-muted-foreground">
-                  {event.note}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+        <DrawerTimeline
+          items={detail.timeline.map((event) => ({
+            title: event.event_label,
+            aside: event.amount?.formatted,
+            meta: [event.by_label, event.at ? date(event.at) : null],
+            note: event.note,
+          }))}
+        />
       </Section>
     </>
   );

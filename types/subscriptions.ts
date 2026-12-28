@@ -2,10 +2,7 @@ import type { Country } from "./countries";
 import type { ApiResponse, PartialPagination } from "./shared";
 
 // Shapes of the admin Subscriptions module (DH-55 / DH-56 / DH-59).
-// GET /admin/plans is documented with an example; /admin/subscriptions and
-// /admin/payments are not yet, so their rows are typed from the store's own
-// subscription and invoice endpoints, with every field that may be missing
-// left optional
+// Fields that may be missing are optional
 
 // A sum of money in a country's currency
 export type Money = {

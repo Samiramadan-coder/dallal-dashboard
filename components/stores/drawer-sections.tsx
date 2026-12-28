@@ -181,7 +181,10 @@ export function Reports({ storeId }: { storeId: number }) {
             <StatusBadge status={report.status} label={report.status_label} />
           </div>
           <span className="text-[12px] text-muted-foreground">
-            {[report.target.type_label, report.target.title]
+            {[
+              report.target.type_label,
+              report.target.title ?? report.target.name,
+            ]
               .filter(Boolean)
               .join(" · ")}
           </span>

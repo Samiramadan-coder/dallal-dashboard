@@ -28,6 +28,8 @@ export const getAllCountries = cache(async (): Promise<Country[]> => {
   try {
     const response = await api.get<{ data: { data: Country[] } }>(
       "/api/v1/admin/countries",
+      // The API pages by 15 unless asked; 100 is its cap
+      { query: { per_page: 100 } },
     );
     return response.data.data;
   } catch (error) {

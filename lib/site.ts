@@ -94,14 +94,28 @@ export async function getFeaturableCategories(): Promise<
   }
 }
 
-// Apidog documents no filters or page size; the first 100 are plenty for
-// now and the page says when there are more
+// The API pages campaigns by 25. Reads up to 4 pages; the table says when
+// there are more
+const CAMPAIGNS_MAX_PAGES = 4;
+
 export async function getCampaigns() {
-  const response = await api.get<CampaignsResponse>(
-    "/api/v1/admin/marketing/campaigns",
-    { query: { per_page: 100 }, next: { tags: ["campaigns"] } },
+  const fetchPage = (page: number) =>
+    api.get<CampaignsResponse>("/api/v1/admin/marketing/campaigns", {
+      query: { page },
+      next: { tags: ["campaigns"] },
+    });
+
+  const first = await fetchPage(1);
+  const { last_page, total } = first.data.meta;
+  const pages = Math.max(1, Math.min(last_page, CAMPAIGNS_MAX_PAGES));
+  const rest = await Promise.all(
+    Array.from({ length: pages - 1 }, (_, index) => fetchPage(index + 2)),
   );
-  return { campaigns: response.data.data, total: response.data.meta.total };
+
+  return {
+    campaigns: [first, ...rest].flatMap((response) => response.data.data),
+    total,
+  };
 }
 
 // Every page with its meta, for every country and per country

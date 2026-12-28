@@ -1,5 +1,6 @@
 import type { SearchParams } from "nuqs/server";
 
+import { getAdminCountries } from "@/lib/admin";
 import { requirePageAccess } from "@/lib/permissions";
 import { getPayments } from "@/lib/subscriptions";
 import { PaymentsFilters } from "@/components/subscriptions/filters";
@@ -17,12 +18,15 @@ export default async function Page({
 }) {
   // The layout already required subscriptions.view; `can.edit` decides
   // whether Refund shows
-  const [params, { can }] = await Promise.all([
+  const [params, { admin, can }] = await Promise.all([
     loadPaymentsSearchParams(searchParams),
     requirePageAccess("subscriptions"),
   ]);
 
-  const { payments, pagination } = await getPayments(paymentsApiQuery(params));
+  const [{ payments, pagination }, countries] = await Promise.all([
+    getPayments(paymentsApiQuery(params)),
+    getAdminCountries(admin),
+  ]);
 
   return (
     <PaymentsTable
@@ -30,7 +34,7 @@ export default async function Page({
       meta={pagination}
       tab={params.tab}
       filtered={hasPaymentFilters(params)}
-      toolbar={<PaymentsFilters />}
+      toolbar={<PaymentsFilters countries={countries} />}
       canEdit={can.edit}
     />
   );

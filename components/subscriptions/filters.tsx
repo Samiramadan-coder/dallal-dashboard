@@ -1,9 +1,8 @@
 "use client";
 
 import { useTransition } from "react";
-import Image from "next/image";
 import { XIcon } from "lucide-react";
-import { useQueryStates } from "nuqs";
+import { debounce, useQueryStates } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
@@ -18,9 +17,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
+import CountryFilter from "@/components/common/data-table/country-filter";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
+import TableSearch from "@/components/common/data-table/table-search";
 import {
+  CLEAR_PAYMENT_FILTERS,
   CLEAR_SUBSCRIPTION_FILTERS,
+  hasPaymentFilters,
   PAYMENT_SOURCES,
   PAYMENT_STATUSES,
   PAYMENT_TABS,
@@ -77,6 +80,28 @@ export function SubscriptionStatusTabs() {
   );
 }
 
+// The search box above the table, outside its card
+export function SubscriptionsSearch() {
+  const t = useTranslations("Subscriptions.filters");
+  const [params, setParams, pending] = useSubscriptionsParams();
+
+  return (
+    <TableSearch
+      value={params.q}
+      pending={pending}
+      placeholder={t("search")}
+      clearLabel={t("clearSearch")}
+      onSearch={(next) =>
+        void setParams(
+          { q: next || null, ...RESET_PAGE },
+          // Clearing applies at once; typing waits until it pauses
+          { limitUrlUpdates: next ? debounce(300) : undefined },
+        )
+      }
+    />
+  );
+}
+
 // Plan and country, for the subscriptions table's toolbar
 export function SubscriptionsFilters({
   plans,
@@ -96,13 +121,9 @@ export function SubscriptionsFilters({
   const planName = params.plan
     ? (plan?.name[locale] ?? params.plan)
     : t("allPlans");
-  const country = countries.find((item) => item.id === params.country);
-  const countryName =
-    params.country !== null
-      ? (country?.name[locale] ?? String(params.country))
-      : t("allCountries");
 
-  const filtered = params.plan !== null || params.country !== null;
+  const filtered =
+    params.q !== "" || params.plan !== null || params.country !== null;
 
   return (
     <>
@@ -127,42 +148,13 @@ export function SubscriptionsFilters({
         </Select>
       )}
 
-      {/* One country needs no filter */}
-      {countries.length > 1 && (
-        <Select
-          value={params.country !== null ? String(params.country) : ALL}
-          onValueChange={(v) =>
-            void setParams({
-              country: v === ALL ? null : Number(v),
-              ...RESET_PAGE,
-            })
-          }
-        >
-          <SelectTrigger
-            aria-label={t("country")}
-            className={`${TRIGGER} w-40`}
-          >
-            <SelectValue>{countryName}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
-            {countries.map((item) => (
-              <SelectItem key={item.id} value={String(item.id)}>
-                <span className="flex items-center gap-1.5">
-                  <Image
-                    src={item.flag}
-                    alt=""
-                    width={20}
-                    height={14}
-                    className="h-3.5 w-5 rounded-xs object-cover"
-                  />
-                  {item.name[locale]}
-                </span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      )}
+      <CountryFilter
+        countries={countries}
+        value={params.country}
+        onChange={(country) => void setParams({ country, ...RESET_PAGE })}
+        label={t("country")}
+        allLabel={t("allCountries")}
+      />
 
       {filtered && (
         <Button
@@ -201,8 +193,13 @@ export function PaymentTabs() {
   );
 }
 
-// Payment status and source, for the payments table's toolbar
-export function PaymentsFilters() {
+// Status, source and country, for the payments table's toolbar
+export function PaymentsFilters({
+  countries,
+}: {
+  // The admin's countries
+  countries: Country[];
+}) {
   const t = useTranslations("Subscriptions.filters");
   const tStatus = useTranslations("Common.status");
   const [params, setParams, pending] = usePaymentsParams();
@@ -257,14 +254,20 @@ export function PaymentsFilters() {
         </SelectContent>
       </Select>
 
-      {(params.status !== null || params.source !== null) && (
+      <CountryFilter
+        countries={countries}
+        value={params.country}
+        onChange={(country) => void setParams({ country, ...RESET_PAGE })}
+        label={t("country")}
+        allLabel={t("allCountries")}
+      />
+
+      {hasPaymentFilters(params) && (
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() =>
-            void setParams({ status: null, source: null, ...RESET_PAGE })
-          }
+          onClick={() => void setParams(CLEAR_PAYMENT_FILTERS)}
         >
           <XIcon />
           {t("clear")}

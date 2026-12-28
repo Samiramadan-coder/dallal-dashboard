@@ -49,5 +49,6 @@ export function ConfirmedCount({ count }: { count: number }) {
 export const targetText = ({ target, target_user }: Report) =>
   target.title ||
   target.body ||
+  target.name ||
   (target.type === "user" ? target_user?.name : null) ||
-  `#${target.id}`;
+  (target.id === null ? target.type_label : `#${target.id}`);

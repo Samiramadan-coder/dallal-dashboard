@@ -66,9 +66,21 @@ export type SellRequestAppointment = {
   } | null;
 };
 
-// The deal the chosen offer opened. Its shape follows the deals API
-// (GET /my/deals): the admin example saved in Apidog has none, so the
-// drawer reads every field defensively
+// One thing that happened to the request (DH-184)
+export type SellRequestEvent = {
+  // "sent", "approved", "rejected", "opened", "widened", "extended",
+  // "offer_chosen", "purchased", "completed", "expired", "cancelled",
+  // "closed"
+  event: string;
+  // Translated by the API
+  event_label: string;
+  at: string | null;
+  // "person", "store", "admin" or "system" (which may have no name)
+  actor: { type: string; id?: number | null; name?: string | null } | null;
+  reason: string | null;
+};
+
+// The deal the chosen offer opened
 export type SellRequestDeal = {
   id: number;
   status: string;
@@ -96,7 +108,7 @@ export type SellRequestDeal = {
 
 // One sell request; GET /sell-requests/{id}, approve, reject, extend and
 // close answer with the same shape. The list leaves out the detail's
-// recipients, offers and deal
+// recipients, offers, deal and history
 export type SellRequest = {
   id: number;
   category: string;
@@ -135,6 +147,8 @@ export type SellRequest = {
   deal?: SellRequestDeal | null;
   recipients?: SellRequestRecipient[];
   offers?: SellRequestOffer[];
+  // Oldest first
+  history?: SellRequestEvent[];
 };
 
 export type SellRequestsResponse = ApiResponse<{

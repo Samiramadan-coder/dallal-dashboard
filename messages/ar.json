@@ -2322,6 +2322,8 @@
       "yearly": "سنوي"
     },
     "filters": {
+      "search": "ابحث باسم المتجر",
+      "clearSearch": "مسح البحث",
       "plan": "الباقة",
       "allPlans": "كل الباقات",
       "country": "الدولة",
@@ -2945,7 +2947,8 @@
       "notifiedAt": "تاريخ الإشعار",
       "offersList": "العروض",
       "noOffers": "لا توجد عروض بعد.",
-      "openChat": "فتح المحادثة"
+      "openChat": "فتح المحادثة",
+      "history": "السجل"
     },
     "extend": {
       "button": "تمديد",

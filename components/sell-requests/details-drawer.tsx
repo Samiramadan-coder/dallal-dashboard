@@ -20,6 +20,7 @@ import DetailsDrawer, {
   DrawerDetail as Detail,
   DrawerDetails,
   DrawerSection as Section,
+  DrawerTimeline,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
 import { useVerificationLabels } from "@/components/verifications/use-verification-labels";
@@ -363,6 +364,21 @@ function Body({
       )}
 
       {item.offers && <Offers offers={item.offers} date={date} />}
+
+      {item.history && item.history.length > 0 && (
+        <Section title={t("history")}>
+          <DrawerTimeline
+            items={item.history.map((event) => ({
+              title: event.event_label,
+              meta: [
+                event.actor?.name,
+                event.at && format.dateTime(new Date(event.at), DATE_TIME),
+              ],
+              note: event.reason,
+            }))}
+          />
+        </Section>
+      )}
     </>
   );
 }

@@ -55,8 +55,8 @@ export async function getStoreReviews(
   });
 }
 
-// Reports against the store, in every status. reports.view. Apidog lists no
-// store_id filter, so rows of other stores are dropped here too
+// Reports on the store, its listings and its messages, in every status.
+// reports.view
 export async function getStoreReports(
   id: number,
 ): Promise<ActionResult<StoreRecords<StoreReport>>> {
@@ -65,13 +65,7 @@ export async function getStoreReports(
       query: { store_id: id, status: "all" },
     });
     const { data, meta } = response.data;
-    const own = data.filter((report) => report.store?.id === id);
-    // The API's total only counts if it filtered for us
-    const filtered = own.length === data.length;
-    return {
-      data: own,
-      total: filtered ? (meta?.total ?? own.length) : own.length,
-    };
+    return { data, total: meta?.total ?? data.length };
   });
 }
 

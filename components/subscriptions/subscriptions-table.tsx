@@ -22,7 +22,7 @@ import { CountryCell, DateCell, StoreCell } from "./cells";
 import CancelDialog from "./cancel-dialog";
 import ChangePlanDialog from "./change-plan-dialog";
 import ExtendTrialDialog from "./extend-trial-dialog";
-import { SubscriptionStatusTabs } from "./filters";
+import { SubscriptionsSearch, SubscriptionStatusTabs } from "./filters";
 
 type Action = "extendTrial" | "changePlan" | "cancel";
 
@@ -221,6 +221,7 @@ export default function SubscriptionsTable({
         columns={columns}
         getRowId={(subscription) => String(subscription.id)}
         tabs={<SubscriptionStatusTabs />}
+        search={<SubscriptionsSearch />}
         toolbar={toolbar}
         rowActions={rowActions}
         emptyState={

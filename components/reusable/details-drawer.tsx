@@ -199,6 +199,50 @@ export function DrawerSection({
   );
 }
 
+export type DrawerTimelineItem = {
+  title: string;
+  // At the end of the title's line, e.g. an amount
+  aside?: ReactNode;
+  // Who and when; empty parts are left out
+  meta: (string | null | undefined)[];
+  // Written by a person, so in either language
+  note?: string | null;
+};
+
+// What happened, step by step, on a dotted line
+export function DrawerTimeline({ items }: { items: DrawerTimelineItem[] }) {
+  return (
+    <ol className="flex flex-col gap-3 border-s border-border ps-4">
+      {items.map((item, index) => (
+        <li key={index} className="relative flex flex-col gap-0.5">
+          <span
+            aria-hidden
+            className="absolute -start-[21px] top-1.5 size-2.5 rounded-full bg-secondary"
+          />
+          <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <span className="text-[13px] font-medium text-foreground">
+              {item.title}
+            </span>
+            {item.aside && (
+              <span className="text-[13px] text-foreground tabular-nums">
+                {item.aside}
+              </span>
+            )}
+          </span>
+          <span className="text-[11px] text-muted-foreground">
+            {item.meta.filter(Boolean).join(" · ")}
+          </span>
+          {item.note && (
+            <span dir="auto" className="text-xs text-muted-foreground">
+              {item.note}
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 // Two-column grid of DrawerDetail items
 export function DrawerDetails({
   className,

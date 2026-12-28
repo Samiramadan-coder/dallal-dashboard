@@ -2322,6 +2322,8 @@
       "yearly": "Yearly"
     },
     "filters": {
+      "search": "Search by store name",
+      "clearSearch": "Clear search",
       "plan": "Plan",
       "allPlans": "All plans",
       "country": "Country",
@@ -2945,7 +2947,8 @@
       "notifiedAt": "Notified",
       "offersList": "Offers",
       "noOffers": "No offers yet.",
-      "openChat": "Open chat"
+      "openChat": "Open chat",
+      "history": "History"
     },
     "extend": {
       "button": "Extend",

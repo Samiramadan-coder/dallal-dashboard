@@ -175,7 +175,9 @@ function Body({
         <DrawerDetails>
           <Detail label={target.type_label} className="col-span-2">
             {targetText(report)}{" "}
-            <span className="text-muted-foreground">#{target.id}</span>
+            {target.id !== null && (
+              <span className="text-muted-foreground">#{target.id}</span>
+            )}
           </Detail>
           {target.sender_name && (
             <Detail label={t("sender")}>{target.sender_name}</Detail>
