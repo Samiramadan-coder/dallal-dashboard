@@ -15,7 +15,7 @@ export default function ClearFiltersButton({
 }: {
   keep?: readonly string[];
 }) {
-  const t = useTranslations("Common.empty");
+  const t = useTranslations("Common.filters");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -31,7 +31,7 @@ export default function ClearFiltersButton({
   return (
     <Button variant="outline" size="sm" onClick={clear} disabled={pending}>
       {pending ? <Spinner /> : <XIcon />}
-      {t("clearFilters")}
+      {t("clear")}
     </Button>
   );
 }

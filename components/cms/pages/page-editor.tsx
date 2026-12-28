@@ -47,6 +47,7 @@ export default function PageEditor({
   onBack: () => void;
 }) {
   const t = useTranslations("Cms.staticPages");
+  const tFilters = useTranslations("Common.filters");
   const locale = useLocale() as Locale;
   const [country, setCountry] = useState<string>(ALL);
 
@@ -90,7 +91,7 @@ export default function PageEditor({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
+              <SelectItem value={ALL}>{tFilters("allCountries")}</SelectItem>
               {countries.map((c) => (
                 <SelectItem key={c.code} value={c.code.toUpperCase()}>
                   {byCountry.has(c.code.toUpperCase())

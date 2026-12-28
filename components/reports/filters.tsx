@@ -79,8 +79,6 @@ export function ReportsFilters({
         countries={countries}
         value={params.country}
         onChange={(country) => void setParams({ country, ...RESET_PAGE })}
-        label={t("filters.country")}
-        allLabel={t("filters.allCountries")}
       />
 
       <FilterSwitch
@@ -98,13 +96,10 @@ export function ReportsFilters({
       )}
 
       {hasReportFilters(params) && (
-        <ClearFilters
-          label={t("filters.clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("filters.loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

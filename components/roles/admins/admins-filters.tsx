@@ -33,7 +33,6 @@ export function AdminsSearch() {
       value={params.search}
       pending={pending}
       placeholder={t("searchPlaceholder")}
-      clearLabel={t("clearSearch")}
       onSearch={(search, options) =>
         void setParams({ search, ...RESET_PAGE }, options)
       }

@@ -87,13 +87,10 @@ export function SupportFilters() {
       />
 
       {hasSupportFilters(params) && (
-        <ClearFilters
-          label={t("filters.clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("filters.loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

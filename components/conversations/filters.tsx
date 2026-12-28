@@ -45,7 +45,6 @@ export function ConversationsSearch() {
       value={params.q}
       pending={pending}
       placeholder={t("search")}
-      clearLabel={t("clearSearch")}
       onSearch={(q, options) => void setParams({ q, ...RESET_PAGE }, options)}
     />
   );
@@ -67,8 +66,6 @@ export function ConversationsFilters({
         countries={countries}
         value={params.country}
         onChange={(country) => void setParams({ country, ...RESET_PAGE })}
-        label={t("country")}
-        allLabel={t("allCountries")}
       />
 
       {params.store !== null && (
@@ -80,10 +77,7 @@ export function ConversationsFilters({
       )}
 
       {hasConversationFilters(params) && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
     </>
   );

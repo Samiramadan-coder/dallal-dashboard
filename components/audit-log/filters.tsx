@@ -53,6 +53,7 @@ export default function AuditLogFilters({
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("AuditLog.filters");
+  const tFilters = useTranslations("Common.filters");
   const { actionLabel, subjectLabel } = useAuditLabels();
   const [params, setParams, pending] = useUrlParams(auditLogSearchParams);
   // The validated view, the same one the server queried with
@@ -151,8 +152,8 @@ export default function AuditLogFilters({
       {/* Empty when the role can't list countries: nothing to pick from */}
       {countries.length > 0 && (
         <FilterSelect
-          label={t("country")}
-          allLabel={t("allCountries")}
+          label={tFilters("country")}
+          allLabel={tFilters("allCountries")}
           value={filters.country_id?.toString() ?? null}
           options={countries.map((country) => ({
             value: String(country.id),
@@ -190,13 +191,10 @@ export default function AuditLogFilters({
       )}
 
       {hasAuditLogFilters(filters) && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

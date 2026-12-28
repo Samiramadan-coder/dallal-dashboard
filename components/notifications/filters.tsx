@@ -43,6 +43,7 @@ export function NotificationsFilters({
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Notifications.filters");
+  const tFilters = useTranslations("Common.filters");
   const tStatus = useTranslations("Common.status");
   const [params, setParams] = useNotificationsParams();
 
@@ -64,8 +65,8 @@ export function NotificationsFilters({
         <>
           {countries.length > 1 && (
             <FilterSelect
-              label={t("country")}
-              allLabel={t("allCountries")}
+              label={tFilters("country")}
+              allLabel={tFilters("allCountries")}
               value={params.country === null ? null : String(params.country)}
               options={countries.map((item) => ({
                 value: String(item.id),
@@ -96,10 +97,7 @@ export function NotificationsFilters({
       )}
 
       {hasNotificationFilters(params) && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
     </>
   );

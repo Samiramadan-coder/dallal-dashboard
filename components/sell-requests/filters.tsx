@@ -72,8 +72,6 @@ export function SellRequestsFilters({
           // The old city belongs to the old country
           void setParams({ country, city: null, ...RESET_PAGE })
         }
-        label={t("country")}
-        allLabel={t("allCountries")}
       />
 
       {cities.length > 0 && (
@@ -120,13 +118,10 @@ export function SellRequestsFilters({
       )}
 
       {hasSellRequestFilters(params) && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }
@@ -143,8 +138,6 @@ export function FlaggedSellersFilters({ countries }: { countries: Country[] }) {
         countries={countries}
         value={params.country}
         onChange={(country) => void setParams({ country, ...RESET_PAGE })}
-        label={t("country")}
-        allLabel={t("allCountries")}
       />
 
       <FilterSelect
@@ -160,13 +153,10 @@ export function FlaggedSellersFilters({ countries }: { countries: Country[] }) {
       />
 
       {hasSellRequestFilters(params) && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

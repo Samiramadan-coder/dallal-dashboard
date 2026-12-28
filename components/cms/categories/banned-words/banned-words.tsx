@@ -47,6 +47,7 @@ export default function BannedWords({
   categories: Category[];
 }) {
   const t = useTranslations("Cms.categories.bannedWords");
+  const tFilters = useTranslations("Common.filters");
   const locale = useLocale() as Locale;
   const id = useId();
   const [countryScope, setCountryScope] = useState<Scope>("all");
@@ -98,7 +99,9 @@ export default function BannedWords({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">{t("allCountries")}</SelectItem>
+                  <SelectItem value="all">
+                    {tFilters("allCountries")}
+                  </SelectItem>
                   {countries.map((country) => (
                     <SelectItem key={country.id} value={String(country.id)}>
                       <Image

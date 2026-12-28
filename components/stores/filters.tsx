@@ -47,7 +47,6 @@ export function StoresSearch() {
       value={params.q}
       pending={pending}
       placeholder={t("search")}
-      clearLabel={t("clearSearch")}
       onSearch={(q, options) => void setParams({ q, ...RESET_PAGE }, options)}
     />
   );
@@ -80,8 +79,6 @@ export function StoresFilters({
           // The old city belongs to the old country
           void setParams({ country, city: null, ...RESET_PAGE })
         }
-        label={t("country")}
-        allLabel={t("allCountries")}
       />
 
       {cities.length > 0 && (
@@ -100,13 +97,10 @@ export function StoresFilters({
       )}
 
       {filtered && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

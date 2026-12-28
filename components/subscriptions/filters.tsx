@@ -58,7 +58,6 @@ export function SubscriptionsSearch() {
       value={params.q}
       pending={pending}
       placeholder={t("search")}
-      clearLabel={t("clearSearch")}
       onSearch={(q, options) => void setParams({ q, ...RESET_PAGE }, options)}
     />
   );
@@ -99,18 +98,15 @@ export function SubscriptionsFilters({
         countries={countries}
         value={params.country}
         onChange={(country) => void setParams({ country, ...RESET_PAGE })}
-        label={t("country")}
-        allLabel={t("allCountries")}
       />
 
       {filtered && (
         <ClearFilters
-          label={t("clear")}
           onClear={() => void setParams(CLEAR_SUBSCRIPTION_FILTERS)}
         />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }
@@ -167,18 +163,13 @@ export function PaymentsFilters({
         countries={countries}
         value={params.country}
         onChange={(country) => void setParams({ country, ...RESET_PAGE })}
-        label={t("country")}
-        allLabel={t("allCountries")}
       />
 
       {hasPaymentFilters(params) && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_PAYMENT_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_PAYMENT_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

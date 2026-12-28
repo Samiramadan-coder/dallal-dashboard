@@ -53,7 +53,6 @@ export function ReviewsSearch() {
       value={params.q}
       pending={pending}
       placeholder={t("search")}
-      clearLabel={t("clearSearch")}
       onSearch={(q, options) => void setParams({ q, ...RESET_PAGE }, options)}
     />
   );
@@ -109,8 +108,6 @@ export function ReviewsFilters({
         countries={countries}
         value={params.country}
         onChange={(country) => void setParams({ country, ...RESET_PAGE })}
-        label={t("country")}
-        allLabel={t("allCountries")}
       />
 
       <FilterSelect
@@ -139,13 +136,10 @@ export function ReviewsFilters({
       )}
 
       {hasReviewFilters(params) && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

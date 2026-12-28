@@ -39,6 +39,7 @@ export default function InsightsFilters({
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Insights.filters");
+  const tFilters = useTranslations("Common.filters");
   const [params, setParams, pending] = useUrlParams(insightsSearchParams);
 
   const selected = countries.find((item) => item.code === params.country);
@@ -49,7 +50,7 @@ export default function InsightsFilters({
       {countries.length > 1 && (
         // The label wraps the trigger button, so it names it for screen readers
         <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-          {t("country")}
+          {tFilters("country")}
           <Select
             value={params.country ?? ALL}
             onValueChange={(v) =>
@@ -60,11 +61,11 @@ export default function InsightsFilters({
               <SelectValue>
                 {params.country
                   ? (selected?.name[locale] ?? params.country)
-                  : t("allCountries")}
+                  : tFilters("allCountries")}
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
+              <SelectItem value={ALL}>{tFilters("allCountries")}</SelectItem>
               {countries.map((item) => (
                 <SelectItem key={item.id} value={item.code}>
                   <CountryLabel country={item} />
@@ -100,7 +101,7 @@ export default function InsightsFilters({
         </label>
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

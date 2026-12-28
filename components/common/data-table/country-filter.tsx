@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
@@ -13,24 +13,21 @@ export default function CountryFilter({
   countries,
   value,
   onChange,
-  label,
-  allLabel,
 }: {
   // The admin's countries
   countries: Country[];
   value: number | null;
   onChange: (value: number | null) => void;
-  label: string;
-  allLabel: string;
 }) {
   const locale = useLocale() as Locale;
+  const t = useTranslations("Common.filters");
 
   if (countries.length <= 1) return null;
 
   return (
     <FilterSelect
-      label={label}
-      allLabel={allLabel}
+      label={t("country")}
+      allLabel={t("allCountries")}
       value={value === null ? null : String(value)}
       options={countries.map((item) => ({
         value: String(item.id),

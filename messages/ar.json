@@ -97,8 +97,14 @@
     "empty": {
       "title": "لا توجد بيانات بعد",
       "filteredTitle": "لا توجد نتائج مطابقة",
-      "filteredDescription": "جرّب فلاتر أخرى، أو امسحها لعرض كل شيء.",
-      "clearFilters": "مسح الفلاتر"
+      "filteredDescription": "جرّب فلاتر أخرى، أو امسحها لعرض كل شيء."
+    },
+    "filters": {
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "clear": "مسح الفلاتر",
+      "clearSearch": "مسح البحث",
+      "loading": "جارٍ تحميل النتائج"
     },
     "Confirm": "تأكيد",
     "reason": {
@@ -427,16 +433,13 @@
   },
   "Insights": {
     "filters": {
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "period": "الفترة",
       "ranges": {
         "7d": "آخر 7 أيام",
         "30d": "آخر 30 يومًا",
         "90d": "آخر 90 يومًا",
         "12m": "آخر 12 شهرًا"
-      },
-      "loading": "جارٍ التحميل"
+      }
     },
     "updatedAt": "الأرقام حتى {time}",
     "forbidden": {
@@ -809,7 +812,6 @@
         "inactive": "غير نشط"
       },
       "searchPlaceholder": "ابحث بالاسم أو البريد",
-      "clearSearch": "مسح البحث",
       "copyEmails": "نسخ البريد الإلكتروني",
       "emailsCopied": "{count, plural, one {تم نسخ بريد واحد} two {تم نسخ بريدين} few {تم نسخ # عناوين} many {تم نسخ # عنوانًا} other {تم نسخ # عنوان}}",
       "deleteDescription": "سيفقد {name} الوصول إلى لوحة التحكم. لا يمكن التراجع عن هذا الإجراء."
@@ -1148,7 +1150,6 @@
     },
     "filters": {
       "search": "الاسم أو البريد أو الهاتف أو الرقم",
-      "clearSearch": "مسح البحث",
       "level": "مستوى الحساب",
       "allLevels": "كل المستويات",
       "levels": {
@@ -1156,16 +1157,12 @@
         "individual_verified": "فرد موثّق",
         "merchant_verified": "تاجر موثّق"
       },
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "sort": "الترتيب",
       "sorts": {
         "newest": "الأحدث أولًا",
         "oldest": "الأقدم أولًا",
         "name": "الاسم"
-      },
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج"
+      }
     },
     "table": {
       "user": "المستخدم",
@@ -1417,13 +1414,9 @@
       "allSubjects": "كل الأهداف",
       "action": "الإجراء",
       "allActions": "كل الإجراءات",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
-      "clear": "مسح الفلاتر",
       "dates": "التاريخ",
       "record": "سجل",
-      "removeRecord": "إزالة التصفية: {record}",
-      "loading": "جارٍ التحميل…"
+      "removeRecord": "إزالة التصفية: {record}"
     },
     "emptyFiltered": "لا توجد عمليات تطابق الفلاتر.",
     "details": {
@@ -1432,7 +1425,6 @@
       "system": "النظام",
       "subject": "الهدف",
       "country": "الدولة",
-      "allCountries": "كل الدول",
       "ip": "عنوان IP",
       "reason": "السبب",
       "changes": "التغييرات",
@@ -1949,7 +1941,6 @@
           "flaggedNoWords": "هذا العنوان سيذهب للمراجعة."
         },
         "scope": "تُطبَّق في",
-        "allCountries": "كل الدول",
         "scopeNote": "هذه الكلمات خاصة بهذه الدولة فقط. كلمات كل الدول تُطبَّق هنا أيضًا.",
         "categoryScope": "الفئة",
         "allCategories": "كل الفئات",
@@ -1983,7 +1974,6 @@
         "privacy": "سياسة الخصوصية",
         "about": "من نحن"
       },
-      "allCountries": "كل الدول",
       "notWritten": "لم تُكتب بعد",
       "edit": "تعديل",
       "write": "اكتب",
@@ -2323,15 +2313,10 @@
     },
     "filters": {
       "search": "ابحث باسم المتجر",
-      "clearSearch": "مسح البحث",
       "plan": "الباقة",
       "allPlans": "كل الباقات",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "status": "الحالة",
       "allStatuses": "كل الحالات",
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج",
       "source": "المصدر",
       "allSources": "كل المصادر",
       "sources": {
@@ -2511,13 +2496,8 @@
     },
     "filters": {
       "search": "اسم المتجر أو رقمه",
-      "clearSearch": "مسح البحث",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "city": "المدينة",
-      "allCities": "كل المدن",
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج"
+      "allCities": "كل المدن"
     },
     "table": {
       "store": "المتجر",
@@ -2678,14 +2658,9 @@
       "draft": "مسودات"
     },
     "filters": {
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "category": "الفئة",
       "allCategories": "كل الفئات",
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج",
       "search": "ابحث في العناوين",
-      "clearSearch": "مسح البحث",
       "seller": "البائع",
       "allSellers": "كل البائعين",
       "price": "السعر",
@@ -2853,8 +2828,6 @@
       "flagged_sellers": "بائعون مشتبه بهم"
     },
     "filters": {
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "city": "المدينة",
       "allCities": "كل المدن",
       "category": "الفئة",
@@ -2862,8 +2835,6 @@
       "flagged": "المشتبه بها فقط",
       "sellerChip": "البائع #{id}",
       "clearSeller": "عرض كل البائعين",
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج",
       "flag": "المؤشر",
       "allFlags": "كل المؤشرات"
     },
@@ -2985,18 +2956,13 @@
       "all": "الكل"
     },
     "filters": {
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "rating": "التقييم",
       "allRatings": "كل التقييمات",
       "maxRating": "{rating} نجوم أو أقل",
       "storeChip": "المتجر #{id}",
       "sellerChip": "البائع #{id}",
       "clearSeller": "عرض كل البائعين",
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج",
       "search": "ابحث بالمتجر أو صاحب التقييم أو النص",
-      "clearSearch": "مسح البحث",
       "store": "المتجر",
       "allStores": "كل المتاجر",
       "flag": "المؤشر",
@@ -3069,13 +3035,9 @@
       "allTargetTypes": "كل الأنواع",
       "reason": "السبب",
       "allReasons": "كل الأسباب",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "mine": "المسندة إليّ",
       "accountChip": "الحساب رقم {id}",
-      "clearAccount": "عرض كل الحسابات",
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج"
+      "clearAccount": "عرض كل الحسابات"
     },
     "targets": {
       "listing": "إعلان",
@@ -3185,12 +3147,8 @@
     },
     "filters": {
       "search": "ابحث بالاسم أو المتجر أو الإعلان",
-      "clearSearch": "مسح البحث",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "storeChip": "المتجر رقم {id}",
-      "clearStore": "عرض كل المتاجر",
-      "clear": "مسح الفلاتر"
+      "clearStore": "عرض كل المتاجر"
     },
     "table": {
       "subject": "الموضوع",
@@ -3249,9 +3207,7 @@
       "allCategories": "كل التصنيفات",
       "assigned": "الإسناد",
       "anyAssignee": "أي مشرف",
-      "overdue": "المتأخرة",
-      "clear": "مسح الفلاتر",
-      "loading": "جارٍ تحميل النتائج"
+      "overdue": "المتأخرة"
     },
     "priorities": {
       "vip": "الماس VIP",
@@ -3546,9 +3502,6 @@
     },
     "filters": {
       "search": "ابحث باسم الإعلان أو المتجر أو الشخص",
-      "clearSearch": "مسح البحث",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "source": "المصدر",
       "allSources": "كل المصادر",
       "sources": {
@@ -3560,8 +3513,7 @@
       "allStatuses": "كل الحالات",
       "dates": "التاريخ",
       "storeChip": "المتجر رقم {id}",
-      "clearStore": "عرض كل المتاجر",
-      "clear": "مسح الفلاتر"
+      "clearStore": "عرض كل المتاجر"
     },
     "table": {
       "subject": "القطعة",
@@ -3622,9 +3574,6 @@
     },
     "filters": {
       "search": "بحث",
-      "clearSearch": "مسح البحث",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "type": "النوع",
       "allTypes": "كل الأنواع",
       "types": {
@@ -3644,8 +3593,7 @@
         "google": "Google Play",
         "grant": "منحة من الفريق"
       },
-      "dates": "التاريخ",
-      "clear": "مسح الفلاتر"
+      "dates": "التاريخ"
     },
     "table": {
       "listing": "الإعلان",
@@ -3707,8 +3655,6 @@
       "templates": "الرسائل التلقائية"
     },
     "filters": {
-      "country": "الدولة",
-      "allCountries": "كل الدول",
       "status": "الحالة",
       "allStatuses": "كل الحالات",
       "category": "الفئة",
@@ -3723,8 +3669,7 @@
         "saved": "المحفوظات",
         "sell_requests": "طلبات البيع",
         "account": "الحساب"
-      },
-      "clear": "مسح الفلاتر"
+      }
     },
     "table": {
       "message": "الرسالة",

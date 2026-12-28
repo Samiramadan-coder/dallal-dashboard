@@ -97,8 +97,14 @@
     "empty": {
       "title": "No data yet",
       "filteredTitle": "No matching results",
-      "filteredDescription": "Try other filters, or clear them to see everything.",
-      "clearFilters": "Clear filters"
+      "filteredDescription": "Try other filters, or clear them to see everything."
+    },
+    "filters": {
+      "country": "Country",
+      "allCountries": "All countries",
+      "clear": "Clear filters",
+      "clearSearch": "Clear search",
+      "loading": "Loading results"
     },
     "Confirm": "Confirm",
     "reason": {
@@ -427,16 +433,13 @@
   },
   "Insights": {
     "filters": {
-      "country": "Country",
-      "allCountries": "All countries",
       "period": "Period",
       "ranges": {
         "7d": "Last 7 days",
         "30d": "Last 30 days",
         "90d": "Last 90 days",
         "12m": "Last 12 months"
-      },
-      "loading": "Loading"
+      }
     },
     "updatedAt": "Figures as of {time}",
     "forbidden": {
@@ -809,7 +812,6 @@
         "inactive": "Inactive"
       },
       "searchPlaceholder": "Search by name or email",
-      "clearSearch": "Clear search",
       "copyEmails": "Copy emails",
       "emailsCopied": "{count, plural, one {# email copied} other {# emails copied}}",
       "deleteDescription": "{name} will lose access to the dashboard. This can’t be undone."
@@ -1148,7 +1150,6 @@
     },
     "filters": {
       "search": "Name, email, phone or ID",
-      "clearSearch": "Clear search",
       "level": "Account level",
       "allLevels": "All levels",
       "levels": {
@@ -1156,16 +1157,12 @@
         "individual_verified": "Verified individual",
         "merchant_verified": "Verified merchant"
       },
-      "country": "Country",
-      "allCountries": "All countries",
       "sort": "Sort",
       "sorts": {
         "newest": "Newest first",
         "oldest": "Oldest first",
         "name": "Name"
-      },
-      "clear": "Clear filters",
-      "loading": "Loading results"
+      }
     },
     "table": {
       "user": "User",
@@ -1417,13 +1414,9 @@
       "allSubjects": "All targets",
       "action": "Action",
       "allActions": "All actions",
-      "country": "Country",
-      "allCountries": "All countries",
-      "clear": "Clear filters",
       "dates": "Dates",
       "record": "Record",
-      "removeRecord": "Remove filter: {record}",
-      "loading": "Loading…"
+      "removeRecord": "Remove filter: {record}"
     },
     "emptyFiltered": "No activity matches these filters.",
     "details": {
@@ -1432,7 +1425,6 @@
       "system": "System",
       "subject": "Target",
       "country": "Country",
-      "allCountries": "All countries",
       "ip": "IP address",
       "reason": "Reason",
       "changes": "Changes",
@@ -1949,7 +1941,6 @@
           "flaggedNoWords": "This title would go to review."
         },
         "scope": "Applies in",
-        "allCountries": "All countries",
         "scopeNote": "These words apply in this country only. Words for all countries apply here too.",
         "categoryScope": "Category",
         "allCategories": "All categories",
@@ -1983,7 +1974,6 @@
         "privacy": "Privacy policy",
         "about": "About"
       },
-      "allCountries": "All countries",
       "notWritten": "Not written yet",
       "edit": "Edit",
       "write": "Write",
@@ -2323,15 +2313,10 @@
     },
     "filters": {
       "search": "Search by store name",
-      "clearSearch": "Clear search",
       "plan": "Plan",
       "allPlans": "All plans",
-      "country": "Country",
-      "allCountries": "All countries",
       "status": "Status",
       "allStatuses": "All statuses",
-      "clear": "Clear filters",
-      "loading": "Loading results",
       "source": "Source",
       "allSources": "All sources",
       "sources": {
@@ -2511,13 +2496,8 @@
     },
     "filters": {
       "search": "Store name or ID",
-      "clearSearch": "Clear search",
-      "country": "Country",
-      "allCountries": "All countries",
       "city": "City",
-      "allCities": "All cities",
-      "clear": "Clear filters",
-      "loading": "Loading results"
+      "allCities": "All cities"
     },
     "table": {
       "store": "Store",
@@ -2678,14 +2658,9 @@
       "draft": "Drafts"
     },
     "filters": {
-      "country": "Country",
-      "allCountries": "All countries",
       "category": "Category",
       "allCategories": "All categories",
-      "clear": "Clear filters",
-      "loading": "Loading results",
       "search": "Search titles",
-      "clearSearch": "Clear search",
       "seller": "Seller",
       "allSellers": "All sellers",
       "price": "Price",
@@ -2853,8 +2828,6 @@
       "flagged_sellers": "Flagged sellers"
     },
     "filters": {
-      "country": "Country",
-      "allCountries": "All countries",
       "city": "City",
       "allCities": "All cities",
       "category": "Category",
@@ -2862,8 +2835,6 @@
       "flagged": "Flagged only",
       "sellerChip": "Seller #{id}",
       "clearSeller": "Show all sellers",
-      "clear": "Clear filters",
-      "loading": "Loading results",
       "flag": "Flag",
       "allFlags": "All flags"
     },
@@ -2985,18 +2956,13 @@
       "all": "All"
     },
     "filters": {
-      "country": "Country",
-      "allCountries": "All countries",
       "rating": "Rating",
       "allRatings": "All ratings",
       "maxRating": "{rating} stars or less",
       "storeChip": "Store #{id}",
       "sellerChip": "Seller #{id}",
       "clearSeller": "Show all sellers",
-      "clear": "Clear filters",
-      "loading": "Loading results",
       "search": "Search store, reviewer or text",
-      "clearSearch": "Clear search",
       "store": "Store",
       "allStores": "All stores",
       "flag": "Flag",
@@ -3069,13 +3035,9 @@
       "allTargetTypes": "All types",
       "reason": "Reason",
       "allReasons": "All reasons",
-      "country": "Country",
-      "allCountries": "All countries",
       "mine": "Assigned to me",
       "accountChip": "Account #{id}",
-      "clearAccount": "Show all accounts",
-      "clear": "Clear filters",
-      "loading": "Loading results"
+      "clearAccount": "Show all accounts"
     },
     "targets": {
       "listing": "Listing",
@@ -3185,12 +3147,8 @@
     },
     "filters": {
       "search": "Search by name, store or listing",
-      "clearSearch": "Clear search",
-      "country": "Country",
-      "allCountries": "All countries",
       "storeChip": "Store #{id}",
-      "clearStore": "Show all stores",
-      "clear": "Clear filters"
+      "clearStore": "Show all stores"
     },
     "table": {
       "subject": "About",
@@ -3249,9 +3207,7 @@
       "allCategories": "All categories",
       "assigned": "Assignment",
       "anyAssignee": "Anyone",
-      "overdue": "Overdue",
-      "clear": "Clear filters",
-      "loading": "Loading results"
+      "overdue": "Overdue"
     },
     "priorities": {
       "vip": "Diamond VIP",
@@ -3546,9 +3502,6 @@
     },
     "filters": {
       "search": "Search by listing, store or person",
-      "clearSearch": "Clear search",
-      "country": "Country",
-      "allCountries": "All countries",
       "source": "Source",
       "allSources": "All sources",
       "sources": {
@@ -3560,8 +3513,7 @@
       "allStatuses": "All statuses",
       "dates": "Date",
       "storeChip": "Store #{id}",
-      "clearStore": "Show all stores",
-      "clear": "Clear filters"
+      "clearStore": "Show all stores"
     },
     "table": {
       "subject": "Item",
@@ -3622,9 +3574,6 @@
     },
     "filters": {
       "search": "Search",
-      "clearSearch": "Clear search",
-      "country": "Country",
-      "allCountries": "All countries",
       "type": "Type",
       "allTypes": "All types",
       "types": {
@@ -3644,8 +3593,7 @@
         "google": "Google Play",
         "grant": "Given by the team"
       },
-      "dates": "Date",
-      "clear": "Clear filters"
+      "dates": "Date"
     },
     "table": {
       "listing": "Listing",
@@ -3707,8 +3655,6 @@
       "templates": "Automatic messages"
     },
     "filters": {
-      "country": "Country",
-      "allCountries": "All countries",
       "status": "Status",
       "allStatuses": "All statuses",
       "category": "Category",
@@ -3723,8 +3669,7 @@
         "saved": "Saved items",
         "sell_requests": "Sell requests",
         "account": "Account"
-      },
-      "clear": "Clear filters"
+      }
     },
     "table": {
       "message": "Message",

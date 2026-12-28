@@ -49,7 +49,6 @@ export function UsersSearch() {
       value={params.q}
       pending={pending}
       placeholder={t("search")}
-      clearLabel={t("clearSearch")}
       onSearch={(q, options) => void setParams({ q, ...RESET_PAGE }, options)}
     />
   );
@@ -59,6 +58,7 @@ export function UsersSearch() {
 export function UsersFilters({ countries }: { countries: Country[] }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Users.filters");
+  const tFilters = useTranslations("Common.filters");
   const [params, setParams, pending] = useUsersParams();
 
   const filtered =
@@ -82,8 +82,8 @@ export function UsersFilters({ countries }: { countries: Country[] }) {
           to pick from */}
       {countries.length > 0 && (
         <FilterSelect
-          label={t("country")}
-          allLabel={t("allCountries")}
+          label={tFilters("country")}
+          allLabel={tFilters("allCountries")}
           value={params.country?.toUpperCase() ?? null}
           options={countries.map((item) => ({
             value: item.code.toUpperCase(),
@@ -106,13 +106,10 @@ export function UsersFilters({ countries }: { countries: Country[] }) {
       />
 
       {filtered && (
-        <ClearFilters
-          label={t("clear")}
-          onClear={() => void setParams(CLEAR_FILTERS)}
-        />
+        <ClearFilters onClear={() => void setParams(CLEAR_FILTERS)} />
       )}
 
-      {pending && <FilterSpinner label={t("loading")} />}
+      {pending && <FilterSpinner />}
     </>
   );
 }

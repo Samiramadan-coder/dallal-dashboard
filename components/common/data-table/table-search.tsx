@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SearchIcon, XIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { debounce, type Options } from "nuqs";
 
 import { cn } from "@/lib/utils";
@@ -15,7 +16,6 @@ export default function TableSearch({
   value: urlValue,
   onSearch,
   placeholder,
-  clearLabel,
   pending = false,
   className,
 }: {
@@ -23,11 +23,11 @@ export default function TableSearch({
   // null when the box is empty, so the URL drops the key
   onSearch: (next: string | null, options: Options) => void;
   placeholder: string;
-  clearLabel: string;
   // The new rows are on their way
   pending?: boolean;
   className?: string;
 }) {
+  const t = useTranslations("Common.filters");
   const [value, setValue] = useState(urlValue);
   // Follow the URL when it changes from elsewhere ("Clear filters", back)
   const [lastUrl, setLastUrl] = useState(urlValue);
@@ -68,7 +68,7 @@ export default function TableSearch({
           <button
             type="button"
             onClick={() => change("")}
-            aria-label={clearLabel}
+            aria-label={t("clearSearch")}
             className="absolute inset-e-2 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
           >
             <XIcon className="size-3.5" />

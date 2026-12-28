@@ -43,6 +43,7 @@ export function AuditCountry({
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("AuditLog");
+  const tFilters = useTranslations("Common.filters");
 
   if (log.country) {
     return (
@@ -62,7 +63,7 @@ export function AuditCountry({
 
   return (
     <span className="text-muted-foreground">
-      {full ? t("details.allCountries") : t("allCountries")}
+      {full ? tFilters("allCountries") : t("allCountries")}
     </span>
   );
 }

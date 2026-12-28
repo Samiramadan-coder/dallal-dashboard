@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { XIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
@@ -63,24 +64,23 @@ export function FilterChip({
   );
 }
 
-export function ClearFilters({
-  label,
-  onClear,
-}: {
-  label: string;
-  onClear: () => void;
-}) {
+export function ClearFilters({ onClear }: { onClear: () => void }) {
+  const t = useTranslations("Common.filters");
   return (
     <Button type="button" variant="ghost" size="sm" onClick={onClear}>
       <XIcon />
-      {label}
+      {t("clear")}
     </Button>
   );
 }
 
 // The server is rendering the new filters
-export function FilterSpinner({ label }: { label: string }) {
+export function FilterSpinner() {
+  const t = useTranslations("Common.filters");
   return (
-    <Spinner aria-label={label} className="size-3.5 text-muted-foreground" />
+    <Spinner
+      aria-label={t("loading")}
+      className="size-3.5 text-muted-foreground"
+    />
   );
 }
