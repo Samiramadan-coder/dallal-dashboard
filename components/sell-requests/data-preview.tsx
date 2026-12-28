@@ -32,6 +32,7 @@ import { Flags } from "./cells";
 import SellRequestDetailsDrawer from "./details-drawer";
 import { SellRequestsStatusTabs, useSellRequestsParams } from "./filters";
 import { type SellRequestStatusTab } from "./search-params";
+import Dash from "@/components/reusable/dash";
 
 // What the confirm dialog calls the request: "Ring #12"
 function targetOf(item: SellRequestRow): ActionTarget {
@@ -140,7 +141,7 @@ export default function DataPreview({
               </span>
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
       {

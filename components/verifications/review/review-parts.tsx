@@ -13,14 +13,7 @@ import type {
   ReviewHistoryEntry,
   ReviewRequest,
 } from "@/types/verifications";
-
-const MOMENT = {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-} as const;
+import { MOMENT } from "@/lib/date-formats";
 
 // The open ask for another document or a video call, as the user sees it
 export function OpenRequest({ request }: { request: ReviewRequest }) {

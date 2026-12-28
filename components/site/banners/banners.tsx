@@ -16,6 +16,7 @@ import EmptyState from "@/components/reusable/empty-state";
 import SortableList from "@/components/reusable/sortable-list";
 import StatusBadge from "@/components/reusable/status-badge";
 import BannerForm from "./banner-form";
+import { DATE } from "@/lib/date-formats";
 
 // The API's states, matched to the dashboard's palette; the text is the
 // API's own state_label
@@ -24,8 +25,6 @@ const STATE_TONE: Record<string, string> = {
   scheduled: "pending",
   ended: "expired",
 };
-
-const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 
 // The home page slider of one country, in the order it shows. Rows are
 // dragged to reorder (saved right away) and edited in a dialog

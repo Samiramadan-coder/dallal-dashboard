@@ -4,12 +4,14 @@ import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import type { ReviewReason } from "@/types/listings";
 import StatusBadge from "@/components/reusable/status-badge";
+import { DATE_TIME } from "@/lib/date-formats";
+import Dash from "@/components/reusable/dash";
 
 // Why a listing is in the review queue: one chip per trigger (new store,
 // price drop, banned word…), labelled by the API
 export function ReviewReasons({ reasons }: { reasons: ReviewReason[] }) {
   if (!reasons?.length) {
-    return <span className="text-muted-foreground">—</span>;
+    return <Dash />;
   }
 
   return (
@@ -29,7 +31,7 @@ export function WaitingTime({ since }: { since: string | null }) {
   const now = useNow({ updateInterval: 60_000 });
   const t = useTranslations("Listings");
 
-  if (!since) return <span className="text-muted-foreground">—</span>;
+  if (!since) return <Dash />;
 
   const hours = Math.max(
     0,
@@ -57,11 +59,3 @@ export function WaitingTime({ since }: { since: string | null }) {
     </span>
   );
 }
-
-const DATE_TIME = {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-} as const;

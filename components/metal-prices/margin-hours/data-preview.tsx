@@ -13,6 +13,7 @@ import { useFormatter, useNow, useTranslations } from "next-intl";
 import DataTable from "@/components/common/data-table/data-table";
 import { CoinsIcon, FlaskConicalIcon, PencilIcon } from "lucide-react";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
+import Dash from "@/components/reusable/dash";
 
 // Where each country's prices come from and the margin on every grade.
 // A handful of countries: client mode, one page
@@ -43,9 +44,7 @@ export default function DataPreview({
         enableSorting: true,
         cell: ({ row }) => (
           <span className="flex items-center gap-1.5 font-semibold text-foreground">
-            {row.original.flag && (
-              <CountryFlag src={row.original.flag} />
-            )}
+            {row.original.flag && <CountryFlag src={row.original.flag} />}
             {row.original.country.name}
           </span>
         ),
@@ -75,7 +74,7 @@ export default function DataPreview({
           cell: ({ row }) => {
             const margin = row.original.margins[key];
             return margin === undefined ? (
-              <span className="text-muted-foreground">—</span>
+              <Dash />
             ) : (
               <span dir="ltr">
                 {format.number(margin, {
@@ -124,7 +123,7 @@ export default function DataPreview({
               {row.original.last_error}
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
     ],

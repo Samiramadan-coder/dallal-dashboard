@@ -18,6 +18,7 @@ import UserActionDialog, {
 } from "@/components/users/user-action-dialog";
 import { Flags } from "./cells";
 import { SellRequestsStatusTabs, useSellRequestsParams } from "./filters";
+import Dash from "@/components/reusable/dash";
 
 // The people whose requests look like a merchant's (frequent seller, new
 // pieces), with a way to ask them to open a store
@@ -98,7 +99,7 @@ export default function FlaggedSellers({
               </span>
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
     ],

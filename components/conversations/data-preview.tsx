@@ -22,6 +22,7 @@ import {
   ConversationsTabs,
   useConversationsParams,
 } from "./filters";
+import Dash from "@/components/reusable/dash";
 
 const side = (row: ConversationRow, role: ConversationParticipant["role"]) =>
   row.participants.find((participant) => participant.role === role);
@@ -66,7 +67,7 @@ export default function DataPreview({
       header: t(`table.${role}`),
       cell: ({ row }) => {
         const person = side(row.original, role);
-        if (!person) return <span className="text-muted-foreground">—</span>;
+        if (!person) return <Dash />;
         return (
           <span className="flex flex-col gap-0.5">
             <span className="text-foreground">{person.name}</span>
@@ -92,7 +93,7 @@ export default function DataPreview({
             {format.number(n)}
           </span>
         ) : (
-          <span className="text-muted-foreground">—</span>
+          <Dash />
         );
       },
     });
@@ -141,7 +142,7 @@ export default function DataPreview({
               label={row.original.deal.status_label}
             />
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
       {

@@ -43,6 +43,7 @@ import {
 } from "./sanctions";
 import { type ReportStatusTab } from "./search-params";
 import { useResultToast } from "@/components/reusable/use-result-toast";
+import Dash from "@/components/reusable/dash";
 
 export default function DataPreview({
   reports,
@@ -136,7 +137,7 @@ export default function DataPreview({
         cell: ({ row }) => {
           const account = row.original.target_user;
           if (!account) {
-            return <span className="text-muted-foreground">—</span>;
+            return <Dash />;
           }
           return (
             <span className="flex flex-col items-start gap-0.5">
@@ -178,10 +179,7 @@ export default function DataPreview({
       {
         id: "reporter",
         header: t("table.reporter"),
-        cell: ({ row }) =>
-          row.original.reporter?.name ?? (
-            <span className="text-muted-foreground">—</span>
-          ),
+        cell: ({ row }) => row.original.reporter?.name ?? <Dash />,
       },
       {
         id: "status",

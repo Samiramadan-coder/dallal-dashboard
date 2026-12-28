@@ -14,6 +14,7 @@ import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import type { WaitlistSummary } from "./summarize";
 import WaitlistChart from "./waitlist-chart";
+import { DATE } from "@/lib/date-formats";
 
 // A country's waitlist: its numbers, the last 30 days of sign-ups and
 // everyone on it (the table pages on its own, since the page has them all)
@@ -83,11 +84,7 @@ export default function WaitlistView({
         enableSorting: true,
         meta: { className: "tabular-nums" },
         cell: ({ row }) =>
-          format.dateTime(new Date(row.original.created_at), {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          }),
+          format.dateTime(new Date(row.original.created_at), DATE),
       },
       {
         accessorKey: "type",

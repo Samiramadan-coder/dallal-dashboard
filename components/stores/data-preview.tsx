@@ -18,6 +18,7 @@ import StoreActionDialog, {
   STORE_ACTION_ICONS,
   type StoreAction,
 } from "./store-action-dialog";
+import Dash from "@/components/reusable/dash";
 
 export default function DataPreview({
   stores,
@@ -109,10 +110,7 @@ export default function DataPreview({
       {
         id: "city",
         header: t("table.city"),
-        cell: ({ row }) =>
-          row.original.city?.name ?? (
-            <span className="text-muted-foreground">—</span>
-          ),
+        cell: ({ row }) => row.original.city?.name ?? <Dash />,
       },
       {
         id: "plan",
@@ -173,7 +171,7 @@ export default function DataPreview({
         cell: ({ row }) => {
           const average = row.original.rating?.average ?? null;
           return average === null ? (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ) : (
             <span className="flex items-center gap-1 tabular-nums">
               <StarIcon
@@ -212,7 +210,7 @@ export default function DataPreview({
               })}
             />
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
       {

@@ -20,8 +20,7 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/reusable/empty-state";
 import CampaignForm from "./campaign-form";
-
-const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
+import { DATE } from "@/lib/date-formats";
 
 // Campaign codes for links (utm_campaign), with the sign-ups each brought.
 // The API has no edit or delete yet
@@ -47,9 +46,7 @@ export default function Campaigns({
 
   const countryOf = countryLookup(countries);
   const countryName = (code: string | null) =>
-    code
-      ? (countryOf(code)?.name[locale] ?? code)
-      : t("allCountries");
+    code ? (countryOf(code)?.name[locale] ?? code) : t("allCountries");
 
   const addButton = canEdit && (
     <Button

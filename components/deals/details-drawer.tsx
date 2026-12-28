@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ExternalLinkIcon, MessagesSquareIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { getDeal } from "@/lib/actions/deals";
+import { DATE_TIME } from "@/lib/date-formats";
 import type { DealDetail, DealParty, DealType } from "@/types/deals";
 import { Button } from "@/components/ui/button";
 import DetailsDrawer, {
@@ -15,19 +15,8 @@ import DetailsDrawer, {
   DrawerTimeline,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
-
-type State =
-  | { status: "loading" }
-  | { status: "ready"; detail: DealDetail }
-  | { status: "error" };
-
-const DATE_TIME = {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-} as const;
+import { useDetail } from "@/components/reusable/use-detail";
+import DateText from "@/components/reusable/date-text";
 
 // One offer or deal, read only: nobody changes a deal from the dashboard
 export default function DealDrawer({
@@ -45,28 +34,7 @@ export default function DealDrawer({
   canViewChat: boolean;
 }) {
   const t = useTranslations("Deals");
-  const [state, setState] = useState<State>({ status: "loading" });
-  // Bumped by "Try again"
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    getDeal(type, id).then((result) => {
-      if (cancelled) return;
-      setState(
-        result.ok
-          ? { status: "ready", detail: result.data }
-          : { status: "error" },
-      );
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [type, id, attempt]);
-
-  const detail = state.status === "ready" ? state.detail : undefined;
+  const { status, detail, retry } = useDetail(getDeal, [type, id]);
 
   return (
     <DetailsDrawer
@@ -89,11 +57,8 @@ export default function DealDrawer({
           <StatusBadge status={detail.status} label={detail.status_label} />
         )
       }
-      status={state.status}
-      onRetry={() => {
-        setState({ status: "loading" });
-        setAttempt((n) => n + 1);
-      }}
+      status={status}
+      onRetry={retry}
     >
       {detail && <Body detail={detail} canViewChat={canViewChat} />}
     </DetailsDrawer>
@@ -194,17 +159,17 @@ function Body({
           )}
           {detail.offer_expires_at && (
             <Detail label={t("details.offerExpires")}>
-              {date(detail.offer_expires_at)}
+              <DateText value={detail.offer_expires_at} />
             </Detail>
           )}
           {detail.reserved_until && (
             <Detail label={t("details.reservedUntil")}>
-              {date(detail.reserved_until)}
+              <DateText value={detail.reserved_until} />
             </Detail>
           )}
           {detail.confirm_by && (
             <Detail label={t("details.confirmBy")}>
-              {date(detail.confirm_by)}
+              <DateText value={detail.confirm_by} />
             </Detail>
           )}
         </DrawerDetails>
@@ -214,7 +179,7 @@ function Body({
         <Section title={t("details.appointment")}>
           <DrawerDetails>
             <Detail label={t("details.appointmentAt")}>
-              {date(appointment.at)}
+              <DateText value={appointment.at} />
             </Detail>
             {appointment.branch && (
               <Detail label={t("details.branch")}>
@@ -238,7 +203,9 @@ function Body({
               {end.auto ? t("table.auto") : (end.by_label ?? "—")}
             </Detail>
             {end.at && (
-              <Detail label={t("details.endAt")}>{date(end.at)}</Detail>
+              <Detail label={t("details.endAt")}>
+                <DateText value={end.at} />
+              </Detail>
             )}
             {end.note && (
               <Detail label={t("details.note")}>

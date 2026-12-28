@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import type { DashboardRange } from "@/types/dashboard";
+import { DAY } from "@/lib/date-formats";
 
 // "14 Nov – 13 Dec 2026 · Figures as of 13:11", under a dashboard.
 // The range's days are calendar days, so they're read in UTC
@@ -27,12 +28,7 @@ export default async function PeriodNote({
     <p className="text-xs text-muted-foreground">
       {range && (
         <>
-          {format.dateTimeRange(new Date(range.from), new Date(range.to), {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-            timeZone: "UTC",
-          })}
+          {format.dateTimeRange(new Date(range.from), new Date(range.to), DAY)}
           {" · "}
         </>
       )}

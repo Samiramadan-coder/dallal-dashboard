@@ -9,6 +9,7 @@ import type {
   SupportTicket,
 } from "@/types/support";
 import StatusBadge from "@/components/reusable/status-badge";
+import Dash from "@/components/reusable/dash";
 
 // Each ticket status borrows the tone of a shared one: waiting for us (gold),
 // answered (green) and closed (muted)
@@ -70,7 +71,7 @@ export function ReplyDue({
   const t = useTranslations("Support");
 
   if (!ticket.reply_due_at) {
-    return <span className="text-muted-foreground">—</span>;
+    return <Dash />;
   }
 
   const due = new Date(ticket.reply_due_at);

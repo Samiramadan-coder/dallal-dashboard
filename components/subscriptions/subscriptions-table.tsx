@@ -23,6 +23,7 @@ import CancelDialog from "./cancel-dialog";
 import ChangePlanDialog from "./change-plan-dialog";
 import ExtendTrialDialog from "./extend-trial-dialog";
 import { SubscriptionsSearch, SubscriptionStatusTabs } from "./filters";
+import Dash from "@/components/reusable/dash";
 
 type Action = "extendTrial" | "changePlan" | "cancel";
 
@@ -170,7 +171,7 @@ export default function SubscriptionsTable({
               {row.original.amount.formatted}
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
     ],

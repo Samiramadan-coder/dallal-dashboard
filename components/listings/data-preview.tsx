@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
-import type { ColumnDef } from "@tanstack/react-table";
 import {
   EyeIcon,
   FileCheckIcon,
@@ -21,8 +20,10 @@ import { CountryCell, DateCell } from "@/components/subscriptions/cells";
 import UserActionDialog, {
   USER_ACTION_ICONS,
 } from "@/components/users/user-action-dialog";
+import Dash from "@/components/reusable/dash";
+import type { ColumnDef } from "@tanstack/react-table";
 import ChangeCategoryDialog from "./change-category-dialog";
-import ListingDetailsDrawer, { pauseAction } from "./details-drawer";
+import ListingDetailsDrawer from "./details-drawer";
 import MaterialDialog from "./material-dialog";
 import { ListingsStatusTabs, type CategoryOption } from "./filters";
 import ListingActionDialog, {
@@ -31,6 +32,7 @@ import ListingActionDialog, {
 } from "./listing-action-dialog";
 import type { ListingStatusTab } from "./search-params";
 import { ReviewReasons, WaitingTime } from "./cells";
+import { pauseAction } from "./rules";
 
 type Target = { id: number; title: string };
 
@@ -171,7 +173,7 @@ export default function DataPreview({
               </span>
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
       {
@@ -200,7 +202,7 @@ export default function DataPreview({
               )}
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
     );

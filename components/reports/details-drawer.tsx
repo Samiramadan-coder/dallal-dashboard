@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
   ExternalLinkIcon,
   GavelIcon,
   MessagesSquareIcon,
   UserCheckIcon,
 } from "lucide-react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { getReport } from "@/lib/actions/reports";
@@ -19,9 +18,14 @@ import DetailsDrawer, {
   DrawerDetail as Detail,
   DrawerDetails,
   DrawerSection as Section,
+  DrawerHint,
+  DrawerPhotos,
 } from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
 import { USER_ACTION_ICONS } from "@/components/users/user-action-dialog";
+import Dash from "@/components/reusable/dash";
+import { useDetail } from "@/components/reusable/use-detail";
+import DateText from "@/components/reusable/date-text";
 import { reportSanctionsFor, type ReportSanction } from "./sanctions";
 import {
   ConfirmedCount,
@@ -29,19 +33,6 @@ import {
   ReportStatusBadge,
   targetText,
 } from "./cells";
-
-type State =
-  | { status: "loading" }
-  | { status: "ready"; detail: Report }
-  | { status: "error" };
-
-const DATE_TIME = {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-} as const;
 
 // Loaded on open (GET /reports/{id}); the row fills the header meanwhile.
 // Assign / Resolve until it's resolved
@@ -73,29 +64,13 @@ export default function ReportDetailsDrawer({
   onSanction: (action: ReportSanction, report: Report) => void;
 }) {
   const t = useTranslations("Reports");
-  const [state, setState] = useState<State>({ status: "loading" });
-  // Bumped by "Try again"
-  const [attempt, setAttempt] = useState(0);
+  const { status, detail, retry } = useDetail(getReport, [item.id], {
+    version,
+  });
 
-  useEffect(() => {
-    let cancelled = false;
-
-    getReport(item.id).then((result) => {
-      if (cancelled) return;
-      setState(
-        result.ok
-          ? { status: "ready", detail: result.data }
-          : { status: "error" },
-      );
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [item.id, version, attempt]);
-
-  const current: ReportRow | undefined =
-    state.status === "ready" ? { ...item, ...state.detail } : undefined;
+  const current: ReportRow | undefined = detail
+    ? { ...item, ...detail }
+    : undefined;
   const shown = current ?? item;
 
   return (
@@ -112,11 +87,8 @@ export default function ReportDetailsDrawer({
         </span>
       }
       headerActions={<ReportStatusBadge report={shown} />}
-      status={state.status}
-      onRetry={() => {
-        setState({ status: "loading" });
-        setAttempt((n) => n + 1);
-      }}
+      status={status}
+      onRetry={retry}
       footer={
         current &&
         canHandle &&
@@ -158,14 +130,9 @@ function Body({
   onSanction?: (action: ReportSanction) => void;
 }) {
   const locale = useLocale() as Locale;
-  const format = useFormatter();
   const t = useTranslations("Reports.details");
   const tReports = useTranslations("Reports");
   const tUsers = useTranslations("Users");
-
-  const empty = <span className="text-muted-foreground">—</span>;
-  const date = (value: string | null) =>
-    value ? format.dateTime(new Date(value), DATE_TIME) : empty;
 
   const { target, target_user: account, countryInfo: country } = report;
 
@@ -208,14 +175,16 @@ function Body({
           </p>
         )}
         <DrawerDetails>
-          <Detail label={t("reporter")}>{report.reporter?.name ?? empty}</Detail>
-          <Detail label={t("received")}>{date(report.created_at)}</Detail>
+          <Detail label={t("reporter")}>
+            {report.reporter?.name ?? <Dash />}
+          </Detail>
+          <Detail label={t("received")}>
+            <DateText value={report.created_at} />
+          </Detail>
           <Detail label={t("country")}>
             <span className="flex items-center gap-1.5">
-              {country && (
-                <CountryFlag src={country.flag} />
-              )}
-              {country?.name[locale] ?? report.country ?? empty}
+              {country && <CountryFlag src={country.flag} />}
+              {country?.name[locale] ?? report.country ?? <Dash />}
             </span>
           </Detail>
         </DrawerDetails>
@@ -223,28 +192,13 @@ function Body({
 
       <Section title={t("photos")}>
         {report.photos.length === 0 ? (
-          <p className="text-xs text-muted-foreground">{t("noPhotos")}</p>
+          <DrawerHint>{t("noPhotos")}</DrawerHint>
         ) : (
-          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {report.photos.map((url, index) => (
-              <li key={url}>
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  title={t("openPhoto")}
-                  className="relative block aspect-square overflow-hidden rounded-md border border-border bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- signed photo URLs from the API's host */}
-                  <img
-                    src={url}
-                    alt={t("photo", { n: index + 1 })}
-                    className="size-full object-cover"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <DrawerPhotos
+            photos={report.photos.map((url) => ({ key: url, url }))}
+            openLabel={t("openPhoto")}
+            alt={(n) => t("photo", { n })}
+          />
         )}
       </Section>
 
@@ -287,7 +241,7 @@ function Body({
             </div>
           </>
         ) : (
-          <p className="text-xs text-muted-foreground">{t("noAccount")}</p>
+          <DrawerHint>{t("noAccount")}</DrawerHint>
         )}
       </Section>
 
@@ -296,20 +250,22 @@ function Body({
           <Detail label={t("assignedTo")}>
             {report.assigned_to?.name ?? tReports("unassigned")}
           </Detail>
-          <Detail label={t("assignedAt")}>{date(report.assigned_at)}</Detail>
+          <Detail label={t("assignedAt")}>
+            <DateText value={report.assigned_at} />
+          </Detail>
           {isResolved(report) && (
             <>
               <Detail label={t("resolvedBy")}>
-                {report.resolved_by?.name ?? empty}
+                {report.resolved_by?.name ?? <Dash />}
               </Detail>
               <Detail label={t("resolvedAt")}>
-                {date(report.resolved_at)}
+                <DateText value={report.resolved_at} />
               </Detail>
               <Detail label={t("violation")}>
-                {report.violation_label ?? empty}
+                {report.violation_label ?? <Dash />}
               </Detail>
               <Detail label={t("sanction")}>
-                {report.sanction_label ?? empty}
+                {report.sanction_label ?? <Dash />}
               </Detail>
               {report.resolution_note && (
                 <Detail label={t("note")} className="col-span-2">

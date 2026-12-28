@@ -1,17 +1,19 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import type { ColumnDef } from "@tanstack/react-table";
 import { EyeIcon, UsersIcon } from "lucide-react";
-import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 
-import type { Locale, Pagination } from "@/types/shared";
+import { DATE } from "@/lib/date-formats";
+import type { Pagination } from "@/types/shared";
 import type { User, UserRow } from "@/types/users";
-import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
+import Dash from "@/components/reusable/dash";
+import CountryLabel from "@/components/reusable/country-label";
+import type { ColumnDef } from "@tanstack/react-table";
 import UserDetailsDrawer from "./details-drawer";
 import { UsersStatusTabs } from "./filters";
 import UserActionDialog, { USER_ACTION_ICONS } from "./user-action-dialog";
@@ -44,7 +46,6 @@ export default function DataPreview({
   // users.edit: Convert to merchant
   canEdit: boolean;
 }) {
-  const locale = useLocale() as Locale;
   const format = useFormatter();
   // Same "now" on the server and the client, so "2 hours ago" hydrates
   const now = useNow({ updateInterval: 60_000 });
@@ -104,9 +105,7 @@ export default function DataPreview({
                 {row.original.email}
               </span>
             )}
-            {!row.original.phone && !row.original.email && (
-              <span className="text-muted-foreground">—</span>
-            )}
+            {!row.original.phone && !row.original.email && <Dash />}
           </span>
         ),
       },
@@ -116,30 +115,15 @@ export default function DataPreview({
         cell: ({ row }) => {
           const country = row.original.countryInfo;
           if (country) {
-            return (
-              <span
-                title={country.name[locale]}
-                className="flex items-center gap-1.5"
-              >
-                <CountryFlag src={country.flag} />
-                {country.code}
-              </span>
-            );
+            return <CountryLabel country={country} code />;
           }
-          return (
-            row.original.primary_country ?? (
-              <span className="text-muted-foreground">—</span>
-            )
-          );
+          return row.original.primary_country ?? <Dash />;
         },
       },
       {
         id: "level",
         header: t("table.level"),
-        cell: ({ row }) =>
-          row.original.level_label ?? (
-            <span className="text-muted-foreground">—</span>
-          ),
+        cell: ({ row }) => row.original.level_label ?? <Dash />,
       },
       {
         id: "status",
@@ -155,7 +139,7 @@ export default function DataPreview({
                 {t("until", {
                   date: format.dateTime(
                     new Date(row.original.suspended_until),
-                    { day: "numeric", month: "short", year: "numeric" },
+                    DATE,
                   ),
                 })}
               </span>
@@ -180,16 +164,12 @@ export default function DataPreview({
         header: t("table.joined"),
         cell: ({ row }) => (
           <span className="tabular-nums">
-            {format.dateTime(new Date(row.original.joined_at), {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            })}
+            {format.dateTime(new Date(row.original.joined_at), DATE)}
           </span>
         ),
       },
     ],
-    [t, format, locale, now],
+    [t, format, now],
   );
 
   const rowActions = useMemo<DataTableRowAction<UserRow>[]>(() => {

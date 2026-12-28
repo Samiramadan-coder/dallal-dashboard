@@ -1,20 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ColumnDef } from "@tanstack/react-table";
 import { CheckIcon, CircleCheckIcon, XIcon } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
+import { confirmHeldPrice, rejectHeldPrice } from "@/lib/actions/metal-prices";
 import type { Locale } from "@/types/shared";
 import type { HeldPriceRow } from "@/types/metal-prices";
-import { confirmHeldPrice, rejectHeldPrice } from "@/lib/actions/metal-prices";
-import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { useResultToast } from "@/components/reusable/use-result-toast";
+import CountryLabel from "@/components/reusable/country-label";
+import type { ColumnDef } from "@tanstack/react-table";
 
 // The live price the held one would replace. The row only has the new
 // price and its move in percent, so: current = new ÷ (1 + move%).
@@ -113,10 +113,7 @@ export default function DataPreview({
         header: t("table.market"),
         cell: ({ row }) =>
           row.original.country ? (
-            <span className="flex items-center gap-1.5">
-              <CountryFlag src={row.original.country.flag} />
-              {row.original.country.name[locale]}
-            </span>
+            <CountryLabel country={row.original.country} />
           ) : (
             "—"
           ),
@@ -184,7 +181,7 @@ export default function DataPreview({
         ),
       },
     ];
-  }, [t, format, locale, now]);
+  }, [t, format, now]);
 
   return (
     <div className="flex flex-col gap-3">

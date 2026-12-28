@@ -2,12 +2,12 @@
 
 import { useFormatter, useLocale } from "next-intl";
 
+import { DATE } from "@/lib/date-formats";
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import type { SubscriptionStore } from "@/types/subscriptions";
-import CountryFlag from "@/components/reusable/country-flag";
-
-const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
+import Dash from "@/components/reusable/dash";
+import CountryLabel from "@/components/reusable/country-label";
 
 // Store name with its id; "—" when the API sent no store
 export function StoreCell({
@@ -16,7 +16,7 @@ export function StoreCell({
   store: SubscriptionStore | null | undefined;
 }) {
   const locale = useLocale() as Locale;
-  if (!store) return <span className="text-muted-foreground">—</span>;
+  if (!store) return <Dash />;
 
   return (
     <span className="flex flex-col gap-0.5">
@@ -36,17 +36,11 @@ export function CountryCell({
   country: Country | null;
   code: string | null | undefined;
 }) {
-  const locale = useLocale() as Locale;
   if (!country) {
-    return code ? code : <span className="text-muted-foreground">—</span>;
+    return code ? code : <Dash />;
   }
 
-  return (
-    <span title={country.name[locale]} className="flex items-center gap-1.5">
-      <CountryFlag src={country.flag} />
-      {country.code}
-    </span>
-  );
+  return <CountryLabel country={country} code />;
 }
 
 // A date, or "—"
@@ -59,7 +53,7 @@ export function DateCell({
   hint?: string;
 }) {
   const format = useFormatter();
-  if (!value) return <span className="text-muted-foreground">—</span>;
+  if (!value) return <Dash />;
 
   return (
     <span className="flex flex-col gap-0.5">

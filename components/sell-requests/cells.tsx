@@ -6,13 +6,14 @@ import { humanize } from "@/lib/utils";
 import type { SellRequestFlag } from "@/types/sell-requests";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 import StatusBadge from "@/components/reusable/status-badge";
+import Dash from "@/components/reusable/dash";
 
 // One chip per sign of a hidden merchant
 export function Flags({ flags }: { flags: SellRequestFlag[] }) {
   const t = dynamicMessages(useTranslations("SellRequests.flags"));
 
   if (!flags?.length) {
-    return <span className="text-muted-foreground">—</span>;
+    return <Dash />;
   }
 
   return (

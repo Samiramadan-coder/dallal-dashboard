@@ -7,28 +7,22 @@ import {
   Rocket,
   TriangleAlertIcon,
 } from "lucide-react";
-
 import { toast } from "sonner";
-import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toFormData } from "@/lib/api/form-data";
-import type { Locale } from "@/types/shared";
-import { Skeleton } from "@/components/ui/skeleton";
-import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import { getCountryReadiness, saveCountry } from "@/lib/actions/countries";
+import type { Locale } from "@/types/shared";
 import {
   READINESS_ITEMS,
   type Country,
   type ReadinessItem,
 } from "@/types/countries";
-
-type Readiness =
-  | { status: "loading" }
-  | { status: "error" }
-  | { status: "ready"; items: ReadinessItem[] };
+import { Skeleton } from "@/components/ui/skeleton";
+import { useDetail } from "@/components/reusable/use-detail";
+import ConfirmDialog from "@/components/reusable/confirm-dialog";
 
 // Confirms making a country Live, with a checklist of what it needs first:
 // gold prices, cities, ID types and terms. Missing items only warn: the
@@ -49,37 +43,15 @@ export default function ActivateDialog({
   const tCommon = useTranslations("Common");
   const countryName = country.name[locale];
 
-  const [readiness, setReadiness] = useState<Readiness>({ status: "loading" });
+  const { status, detail: items } = useDetail(getCountryReadiness, [
+    {
+      id: country.id,
+      gold_price_source_id: country.gold_price_source_id,
+      terms_page_id: country.terms_page_id,
+    },
+  ]);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    // useEffect can't take an async callback, so it runs one inside
-    async function load() {
-      const result = await getCountryReadiness({
-        id: country.id,
-        gold_price_source_id: country.gold_price_source_id,
-        terms_page_id: country.terms_page_id,
-      });
-      if (cancelled) return;
-      setReadiness(
-        result.ok
-          ? { status: "ready", items: result.data }
-          : { status: "error" },
-      );
-    }
-
-    load();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [country.id, country.gold_price_source_id, country.terms_page_id]);
-
-  const missing =
-    readiness.status === "ready"
-      ? readiness.items.filter((item) => item.state === "missing").length
-      : 0;
+  const missing = items?.filter((item) => item.state === "missing").length ?? 0;
 
   async function activate() {
     // A full update with the country's current settings, so nothing but
@@ -119,13 +91,13 @@ export default function ActivateDialog({
         count: country.waitlist_count ?? 0,
       })}`}
       confirmLabel={missing > 0 ? t("confirmAnyway") : t("confirm")}
-      confirmDisabled={readiness.status === "loading"}
+      confirmDisabled={status === "loading"}
       requireReason={false}
       onConfirm={activate}
     >
       <section
         aria-labelledby={`readiness-${country.id}`}
-        aria-busy={readiness.status === "loading"}
+        aria-busy={status === "loading"}
         className="flex flex-col gap-3"
       >
         <h3
@@ -135,20 +107,20 @@ export default function ActivateDialog({
           {t("Checklist.title")}
         </h3>
 
-        {readiness.status === "error" ? (
+        {status === "error" ? (
           <p className="rounded-lg bg-muted px-3 py-2.5 text-sm text-muted-foreground">
             {t("Checklist.loadFailed")}
           </p>
         ) : (
           <ul className="flex flex-col divide-y divide-border rounded-lg border border-border">
-            {readiness.status === "loading"
+            {!items
               ? READINESS_ITEMS.map((key) => (
                   <li key={key} className="flex items-center gap-3 px-3 py-2.5">
                     <Skeleton className="size-5 rounded-full" />
                     <Skeleton className="h-4 w-40" />
                   </li>
                 ))
-              : readiness.items.map((item) => (
+              : items.map((item) => (
                   <ChecklistRow
                     key={item.key}
                     item={item}

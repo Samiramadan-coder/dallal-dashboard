@@ -5,15 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import type { AuditLogRow } from "@/types/audit-log";
 import type { Locale } from "@/types/shared";
 import CountryFlag from "@/components/reusable/country-flag";
+import { MOMENT } from "@/lib/date-formats";
 
 // The table's and the drawer's date formats; the drawer adds seconds
-export const LOG_TIME = {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-} as const;
+export const LOG_TIME = MOMENT;
 
 export const LOG_TIME_PRECISE = { ...LOG_TIME, second: "2-digit" } as const;
 

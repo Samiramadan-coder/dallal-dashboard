@@ -21,6 +21,7 @@ import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
 import DealDrawer from "./details-drawer";
 import { DealsSearch, DealsTabs, useDealsParams } from "./filters";
+import Dash from "@/components/reusable/dash";
 
 // Offers and deals have separate ids, so the type is part of the key
 const keyOf = (row: DealRow) => `${row.type}-${row.id}`;
@@ -111,7 +112,7 @@ export default function DataPreview({
           const { offer_amount, final_amount, price_lowered } = row.original;
           const amount = final_amount ?? offer_amount;
           if (!amount) {
-            return <span className="text-muted-foreground">—</span>;
+            return <Dash />;
           }
           return (
             <span className="flex flex-col gap-0.5">
@@ -213,7 +214,7 @@ export default function DataPreview({
 
 function Party({ party }: { party: DealParty | null }) {
   const t = useTranslations("Deals");
-  if (!party) return <span className="text-muted-foreground">—</span>;
+  if (!party) return <Dash />;
 
   return (
     <span className="flex flex-col gap-0.5">

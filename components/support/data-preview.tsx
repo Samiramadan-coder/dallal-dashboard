@@ -25,6 +25,7 @@ import SupportDetailsDrawer from "./details-drawer";
 import type { SupportStatusTab } from "./search-params";
 import { SupportStatusTabs } from "./filters";
 import { useResultToast } from "@/components/reusable/use-result-toast";
+import Dash from "@/components/reusable/dash";
 
 export default function DataPreview({
   tickets,
@@ -98,7 +99,7 @@ export default function DataPreview({
         meta: { className: "min-w-40 max-w-56" },
         cell: ({ row }) => {
           const { user, store } = row.original;
-          if (!user) return <span className="text-muted-foreground">—</span>;
+          if (!user) return <Dash />;
           return (
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="truncate text-foreground">{user.name}</span>

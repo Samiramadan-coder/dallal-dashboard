@@ -1,11 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ColumnDef } from "@tanstack/react-table";
 import { CircleStopIcon, ScrollTextIcon } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
+import { endManualPrice } from "@/lib/actions/metal-prices";
+import { MOMENT } from "@/lib/date-formats";
 import type { AuditLogRow } from "@/types/audit-log";
 import type { Locale, Pagination } from "@/types/shared";
 import {
@@ -13,7 +14,6 @@ import {
   type ManualPriceLog,
   type PriceLogView,
 } from "@/types/metal-prices";
-import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
@@ -21,9 +21,11 @@ import { useUrlParams } from "@/components/common/data-table/use-url-params";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
-import { endManualPrice } from "@/lib/actions/metal-prices";
-import { priceLogSearchParams } from "./search-params";
 import { useResultToast } from "@/components/reusable/use-result-toast";
+import Dash from "@/components/reusable/dash";
+import CountryLabel from "@/components/reusable/country-label";
+import type { ColumnDef } from "@tanstack/react-table";
+import { priceLogSearchParams } from "./search-params";
 
 // The audit action a new manual price is logged under; any other action on
 // the same override (its id is the subject_id) means it was ended
@@ -61,13 +63,7 @@ export default function DataPreview(props: Props) {
         enableHiding: false,
         cell: ({ row }) => (
           <span className="tabular-nums">
-            {format.dateTime(new Date(row.original.created_at), {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
+            {format.dateTime(new Date(row.original.created_at), MOMENT)}
           </span>
         ),
       },
@@ -85,16 +81,13 @@ export default function DataPreview(props: Props) {
         header: t("table.country"),
         cell: ({ row }) =>
           row.original.country ? (
-            <span className="flex items-center gap-1.5">
-              <CountryFlag src={row.original.country.flag} />
-              {row.original.country.name[locale]}
-            </span>
+            <CountryLabel country={row.original.country} />
           ) : (
             "—"
           ),
       },
     ],
-    [t, format, locale],
+    [t, format],
   );
 
   const reasonColumn = useMemo<ColumnDef<AuditLogRow>>(
@@ -102,8 +95,7 @@ export default function DataPreview(props: Props) {
       accessorKey: "reason",
       header: t("table.reason"),
       meta: { className: "min-w-48 max-w-80 whitespace-normal" },
-      cell: ({ row }) =>
-        row.original.reason ?? <span className="text-muted-foreground">—</span>,
+      cell: ({ row }) => row.original.reason ?? <Dash />,
     }),
     [t],
   );

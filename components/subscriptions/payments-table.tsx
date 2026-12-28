@@ -18,6 +18,7 @@ import { CountryCell, DateCell, StoreCell } from "./cells";
 import { PaymentTabs } from "./filters";
 import type { PaymentTab } from "./search-params";
 import { useResultToast } from "@/components/reusable/use-result-toast";
+import Dash from "@/components/reusable/dash";
 
 // Bought through App Store or Google Play: Apple and Google refund those,
 // not us (DH-155)
@@ -83,7 +84,7 @@ export default function PaymentsTable({
         cell: ({ row }) => {
           const { plan, plan_name, cycle, cycle_label } = row.original;
           if (!plan && !plan_name) {
-            return <span className="text-muted-foreground">—</span>;
+            return <Dash />;
           }
           return (
             <span className="flex flex-col gap-0.5">
@@ -104,7 +105,7 @@ export default function PaymentsTable({
         header: t("table.amount"),
         cell: ({ row }) => {
           const total = row.original.invoice?.total ?? row.original.amount;
-          if (!total) return <span className="text-muted-foreground">—</span>;
+          if (!total) return <Dash />;
           const { store_fee: fee, net } = row.original;
           return (
             <span className="flex flex-col">
@@ -135,7 +136,7 @@ export default function PaymentsTable({
               )}
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
       {
@@ -184,7 +185,7 @@ export default function PaymentsTable({
         header: t("table.invoice"),
         cell: ({ row }) => {
           const invoice = row.original.invoice;
-          if (!invoice) return <span className="text-muted-foreground">—</span>;
+          if (!invoice) return <Dash />;
           // The PDF needs the admin's token: app/api/invoices relays it
           return (
             <a

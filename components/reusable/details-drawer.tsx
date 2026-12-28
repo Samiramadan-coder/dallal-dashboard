@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { CircleAlertIcon, Eye, RotateCwIcon, X } from "lucide-react";
+import { CircleAlertIcon, Eye, PlayIcon, RotateCwIcon, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
@@ -273,5 +273,87 @@ export function DrawerDetail({
       <dt className="text-[11px] text-muted-foreground">{label}</dt>
       <dd className="text-[13px] text-foreground">{children}</dd>
     </div>
+  );
+}
+
+// Small print in place of an empty section, or under a list
+export function DrawerHint({ children }: { children: ReactNode }) {
+  return <p className="text-xs text-muted-foreground">{children}</p>;
+}
+
+const NOTE_TONES = {
+  destructive: "bg-destructive/10",
+  muted: "bg-muted",
+  primary: "bg-primary/12",
+  secondary: "bg-secondary/10",
+};
+
+// A reason or a note, boxed so it stands out from the fields
+export function DrawerNote({
+  tone,
+  children,
+}: {
+  tone: keyof typeof NOTE_TONES;
+  children: ReactNode;
+}) {
+  return (
+    <p
+      className={cn(
+        "rounded-lg px-3 py-2 text-[13px] leading-relaxed text-pretty text-foreground",
+        NOTE_TONES[tone],
+      )}
+    >
+      {children}
+    </p>
+  );
+}
+
+export type DrawerPhoto = {
+  key: string | number;
+  // Opens in a new tab
+  url: string;
+  // Shown instead of the full photo
+  thumb?: string | null;
+  video?: boolean;
+};
+
+// A grid of thumbnails
+export function DrawerPhotos({
+  photos,
+  openLabel,
+  alt,
+}: {
+  photos: DrawerPhoto[];
+  openLabel: string;
+  // The n-th photo, from 1
+  alt: (n: number) => string;
+}) {
+  return (
+    <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+      {photos.map((photo, index) => (
+        <li key={photo.key}>
+          <a
+            href={photo.url}
+            target="_blank"
+            rel="noreferrer"
+            title={openLabel}
+            className="relative block aspect-square overflow-hidden rounded-md border border-border bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            {photo.video ? (
+              <span className="flex size-full items-center justify-center text-muted-foreground">
+                <PlayIcon aria-hidden className="size-5" />
+              </span>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element -- photos come from the API's storage host, some by signed URLs
+              <img
+                src={photo.thumb ?? photo.url}
+                alt={alt(index + 1)}
+                className="size-full object-cover"
+              />
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

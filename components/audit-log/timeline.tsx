@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 
 import StatusBadge from "@/components/reusable/status-badge";
 import { useAuditLabels } from "./use-audit-labels";
+import { DATE, MOMENT } from "@/lib/date-formats";
 
 type Snapshot = Record<string, unknown> | null;
 
@@ -18,9 +19,6 @@ export type TimelineEntry = {
   // ISO 8601
   at: string;
 };
-
-const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
-const MOMENT = { ...DATE, hour: "2-digit", minute: "2-digit" } as const;
 
 const text = (snapshot: Snapshot, key: string) => {
   const value = snapshot?.[key];

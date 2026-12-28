@@ -24,6 +24,7 @@ import { AdminsSearch, AdminsStatusTabs } from "./admins-filters";
 import { adminsSearchParams } from "./search-params";
 import { EditAdminDialog } from "./edit-admin-dialog";
 import { useResultToast } from "@/components/reusable/use-result-toast";
+import { MOMENT } from "@/lib/date-formats";
 
 export default function AdminsTable({
   admins,
@@ -142,13 +143,7 @@ export default function AdminsTable({
         cell: ({ row }) =>
           row.original.last_login_at ? (
             <span className="tabular-nums">
-              {format.dateTime(new Date(row.original.last_login_at), {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              {format.dateTime(new Date(row.original.last_login_at), MOMENT)}
             </span>
           ) : (
             <span className="text-muted-foreground">{t("never")}</span>

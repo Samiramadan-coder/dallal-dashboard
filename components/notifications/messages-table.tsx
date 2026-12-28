@@ -17,6 +17,7 @@ import { CountryCell } from "@/components/subscriptions/cells";
 import BroadcastDrawer from "./broadcast-drawer";
 import { NotificationsTabs } from "./filters";
 import { useResultToast } from "@/components/reusable/use-result-toast";
+import Dash from "@/components/reusable/dash";
 
 export default function MessagesTable({
   broadcasts,
@@ -132,7 +133,7 @@ export default function MessagesTable({
           return typeof recipients === "number" ? (
             <span className="tabular-nums">{format.number(recipients)}</span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           );
         },
       },

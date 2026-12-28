@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { FilterSpinner } from "@/components/common/data-table/filter-controls";
 import { useUrlParams } from "@/components/common/data-table/use-url-params";
-import CountryFlag from "@/components/reusable/country-flag";
+import CountryLabel from "@/components/reusable/country-label";
 import {
   DEFAULT_RANGE,
   INSIGHT_RANGES,
@@ -67,10 +67,7 @@ export default function InsightsFilters({
               <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
               {countries.map((item) => (
                 <SelectItem key={item.id} value={item.code}>
-                  <span className="flex items-center gap-1.5">
-                    <CountryFlag src={item.flag} />
-                    {item.name[locale]}
-                  </span>
+                  <CountryLabel country={item} />
                 </SelectItem>
               ))}
             </SelectContent>

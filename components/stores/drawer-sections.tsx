@@ -1,22 +1,25 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ExternalLinkIcon, StarIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { getStoreReports, getStoreReviews } from "@/lib/actions/stores";
 import type { ActionResult } from "@/lib/api/errors";
+import { DATE } from "@/lib/date-formats";
 import type { Listing } from "@/types/listings";
 import type { StoreRecords, StoreTeamMember } from "@/types/stores";
+import { useDetail } from "@/components/reusable/use-detail";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { DrawerSection as Section } from "@/components/reusable/details-drawer";
+import {
+  DrawerHint,
+  DrawerSection as Section,
+} from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
 
 // The store drawer's lists: team, latest listings, reviews and reports
-
-const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 
 const LIST =
   "flex flex-col divide-y divide-border rounded-lg border border-border";
@@ -24,17 +27,13 @@ const ROW = "flex flex-col gap-1 px-3 py-2.5 text-[13px]";
 const HEAD = "flex flex-wrap items-center justify-between gap-2";
 const META = "text-[11px] text-muted-foreground tabular-nums";
 
-function Empty({ children }: { children: ReactNode }) {
-  return <p className="text-xs text-muted-foreground">{children}</p>;
-}
-
 export function Team({ members }: { members: StoreTeamMember[] }) {
   const t = useTranslations("Stores.details");
 
   return (
     <Section title={t("team")}>
       {members.length === 0 ? (
-        <Empty>{t("noTeam")}</Empty>
+        <DrawerHint>{t("noTeam")}</DrawerHint>
       ) : (
         <ul className={LIST}>
           {members.map((member) => (
@@ -72,7 +71,7 @@ export function LatestListings({ listings }: { listings: Listing[] }) {
   return (
     <Section title={t("listings")}>
       {listings.length === 0 ? (
-        <Empty>{t("noListings")}</Empty>
+        <DrawerHint>{t("noListings")}</DrawerHint>
       ) : (
         <ul className={LIST}>
           {listings.map((listing) => (
@@ -228,58 +227,31 @@ function LoadedSection<T>({
   action?: ReactNode;
 }) {
   const t = useTranslations("Stores.details");
-  // null: loading
-  const [result, setResult] = useState<ActionResult<StoreRecords<T>> | null>(
-    null,
-  );
-  // Bumped by "Try again" to rerun the load
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function run() {
-      const next = await load(storeId);
-      if (!cancelled) setResult(next);
-    }
-
-    run();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [load, storeId, attempt]);
+  const { status, detail, message, retry } = useDetail(load, [storeId]);
 
   return (
     <Section title={title}>
-      {result === null ? (
+      {status === "loading" ? (
         <Spinner aria-label={t("loading")} />
-      ) : !result.ok ? (
+      ) : !detail ? (
         <div className="flex flex-wrap items-center gap-2">
-          <Empty>{result.message || t("loadFailed")}</Empty>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setResult(null);
-              setAttempt((n) => n + 1);
-            }}
-          >
+          <DrawerHint>{message || t("loadFailed")}</DrawerHint>
+          <Button variant="outline" size="sm" onClick={retry}>
             {t("retry")}
           </Button>
         </div>
-      ) : result.data.data.length === 0 ? (
-        <Empty>{empty}</Empty>
+      ) : detail.data.length === 0 ? (
+        <DrawerHint>{empty}</DrawerHint>
       ) : (
         <>
-          <ul className={LIST}>{result.data.data.map(children)}</ul>
-          {result.data.total > result.data.data.length && (
-            <Empty>
+          <ul className={LIST}>{detail.data.map(children)}</ul>
+          {detail.total > detail.data.length && (
+            <DrawerHint>
               {t("showing", {
-                shown: result.data.data.length,
-                total: result.data.total,
+                shown: detail.data.length,
+                total: detail.total,
               })}
-            </Empty>
+            </DrawerHint>
           )}
           {action}
         </>

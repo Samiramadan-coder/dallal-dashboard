@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ColumnDef } from "@tanstack/react-table";
 import {
   CheckIcon,
   EyeIcon,
@@ -21,18 +20,22 @@ import {
   startStoreApplicationReview,
 } from "@/lib/actions/store-applications";
 import type { ActionResult } from "@/lib/api/errors";
+import { DATE, DAY, MOMENT } from "@/lib/date-formats";
 import type { Translated } from "@/types/categories";
 import type { Locale, Pagination } from "@/types/shared";
 import type {
   StoreApplication,
   StoreApplicationRow,
 } from "@/types/store-applications";
-import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
+import { useResultToast } from "@/components/reusable/use-result-toast";
+import Dash from "@/components/reusable/dash";
+import CountryLabel from "@/components/reusable/country-label";
+import type { ColumnDef } from "@tanstack/react-table";
 import {
   RequestDocumentDialog,
   RequestVideoCallDialog,
@@ -47,15 +50,6 @@ import {
 import MerchantApplicationDrawer from "./details-drawer";
 import { isQueueTab, type MerchantTab } from "./search-params";
 import MerchantTabs from "./status-tabs";
-import { useResultToast } from "@/components/reusable/use-result-toast";
-
-// "2027-09-30" is a calendar day: formatted in UTC so it doesn't shift
-const DAY = {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-} as const;
 
 export default function MerchantsDataPreview({
   applications,
@@ -142,13 +136,7 @@ export default function MerchantsDataPreview({
           return (
             <span className="flex flex-col gap-0.5">
               {country ? (
-                <span
-                  title={country.name[locale]}
-                  className="flex items-center gap-1.5"
-                >
-                  <CountryFlag src={country.flag} />
-                  {country.code}
-                </span>
+                <CountryLabel country={country} code />
               ) : (
                 row.original.country
               )}
@@ -187,7 +175,7 @@ export default function MerchantsDataPreview({
               {format.dateTime(new Date(row.original.licence_expires_at), DAY)}
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <Dash />
           ),
       },
     ];
@@ -221,11 +209,7 @@ export default function MerchantsDataPreview({
           <span className="flex flex-col gap-0.5">
             <span className="tabular-nums">
               {row.original.decided_at
-                ? format.dateTime(new Date(row.original.decided_at), {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  })
+                ? format.dateTime(new Date(row.original.decided_at), DATE)
                 : "—"}
             </span>
             {row.original.reviewed_by && (
@@ -243,13 +227,7 @@ export default function MerchantsDataPreview({
       header: t("table.submitted"),
       cell: ({ row }) => (
         <span className="tabular-nums">
-          {format.dateTime(new Date(row.original.created_at), {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
+          {format.dateTime(new Date(row.original.created_at), MOMENT)}
         </span>
       ),
     });
