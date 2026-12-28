@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import DetailsDrawer from "@/components/reusable/details-drawer";
 import StatusBadge from "@/components/reusable/status-badge";
+import { useMenuAction } from "@/components/reusable/use-menu-action";
 import { useDetail } from "@/components/reusable/use-detail";
 import type { CategoryOption } from "./filters";
 import {
@@ -62,6 +63,7 @@ export default function ListingDetailsDrawer({
   onConvert?: (user: { id: number; name: string }) => void;
 }) {
   const t = useTranslations("Listings");
+  const menu = useMenuAction();
   const { status, detail, retry } = useDetail(getListing, [listing.id], {
     version,
   });
@@ -103,9 +105,16 @@ export default function ListingDetailsDrawer({
                   <MoreHorizontalIcon />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent
+                align="end"
+                onCloseAutoFocus={menu.onCloseAutoFocus}
+              >
                 {canMove && (
-                  <DropdownMenuItem onSelect={() => onChangeCategory(current)}>
+                  <DropdownMenuItem
+                    onSelect={() =>
+                      menu.choose(() => onChangeCategory(current))
+                    }
+                  >
                     <FolderInputIcon />
                     {t("changeCategory.button")}
                   </DropdownMenuItem>
@@ -113,7 +122,9 @@ export default function ListingDetailsDrawer({
                 {canMove && <DropdownMenuSeparator />}
                 <DropdownMenuItem
                   variant="destructive"
-                  onSelect={() => onAction("remove", current)}
+                  onSelect={() =>
+                    menu.choose(() => onAction("remove", current))
+                  }
                 >
                   <LISTING_ACTION_ICONS.remove />
                   {t("remove.button")}

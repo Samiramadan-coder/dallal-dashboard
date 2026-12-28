@@ -364,7 +364,8 @@ export default function DataPreview({
 
       {editing?.kind === "category" && (
         <ChangeCategoryDialog
-          key={editing.listing.id}
+          // Not the id alone: the open drawer beside it has that key
+          key={`category-${editing.listing.id}`}
           listing={editing.listing}
           categories={categories}
           open={editOpen}
@@ -374,7 +375,7 @@ export default function DataPreview({
       )}
       {editing?.kind === "material" && (
         <MaterialDialog
-          key={editing.listing.id}
+          key={`material-${editing.listing.id}`}
           listing={editing.listing}
           open={editOpen}
           onOpenChange={setEditOpen}

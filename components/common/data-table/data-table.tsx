@@ -66,6 +66,7 @@ import {
   PAGE_SIZE_OPTIONS,
   tableSearchParams,
 } from "./search-params";
+import { useMenuAction } from "@/components/reusable/use-menu-action";
 import type { DataTableMeta, DataTableRowAction } from "./types";
 
 const SELECT_ID = "__select";
@@ -399,7 +400,9 @@ export default function DataTable<T>({
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-4">
-      {search}
+      {/* In its own element: React warns about a missing key when an element from a
+          server page sits directly among siblings */}
+      {search && <div>{search}</div>}
       {tabs}
 
       {/* Filters, above the card */}
@@ -636,6 +639,7 @@ function RowActionsMenu<T>({
   actions: DataTableRowAction<T>[];
 }) {
   const t = useTranslations("DataTable");
+  const menu = useMenuAction();
   const visible = actions.filter((action) => !action.hidden?.(row));
   if (visible.length === 0) return null;
 
@@ -652,7 +656,11 @@ function RowActionsMenu<T>({
           <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-40">
+      <DropdownMenuContent
+        align="end"
+        className="min-w-40"
+        onCloseAutoFocus={menu.onCloseAutoFocus}
+      >
         {visible.map((action, index) => {
           const Icon = action.icon;
           return (
@@ -660,7 +668,7 @@ function RowActionsMenu<T>({
               {action.separatorBefore && index > 0 && <DropdownMenuSeparator />}
               <DropdownMenuItem
                 variant={action.variant}
-                onSelect={() => action.onSelect(row)}
+                onSelect={() => menu.choose(() => action.onSelect(row))}
               >
                 {Icon && <Icon />}
                 {action.label}

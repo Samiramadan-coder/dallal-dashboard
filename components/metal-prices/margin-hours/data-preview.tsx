@@ -188,7 +188,7 @@ export default function DataPreview({
 
       {editing && (
         <EditSource
-          key={`${editing.source.id}-${editing.opening}`}
+          key={`edit-${editing.source.id}-${editing.opening}`}
           source={editing.source}
           open={editOpen}
           onOpenChange={setEditOpen}
@@ -197,7 +197,7 @@ export default function DataPreview({
 
       {testing && (
         <TestSource
-          key={`${testing.source.id}-${testing.opening}`}
+          key={`test-${testing.source.id}-${testing.opening}`}
           source={testing.source}
           open={testOpen}
           onOpenChange={setTestOpen}

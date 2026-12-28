@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -75,6 +75,7 @@ export default function ConfirmDialog({
   const t = useTranslations("Common");
   const id = useId();
   const reasonId = `${id}-reason`;
+  const reasonRef = useRef<HTMLTextAreaElement>(null);
 
   const [open, setOpen] = useDialogOpen(controlledOpen, onOpenChange);
   const [reason, setReason] = useState("");
@@ -124,9 +125,12 @@ export default function ConfirmDialog({
 
       <DialogContent
         showCloseButton={false}
-        // Focus goes to the reason field (autoFocus) instead of the first button
+        // Focus goes to the reason field, or to the dialog itself without one,
+        // instead of the first field or button. Not autoFocus: a drawer open
+        // behind the dialog would take that back
         onOpenAutoFocus={(event) => {
-          if (!requireReason) event.preventDefault();
+          event.preventDefault();
+          (reasonRef.current ?? (event.currentTarget as HTMLElement)).focus();
         }}
         className="gap-5 p-6 ring-0 sm:max-w-md"
       >
@@ -169,7 +173,7 @@ export default function ConfirmDialog({
                   reasonId,
                   error ? { type: "required", message: error } : undefined,
                 )}
-                autoFocus
+                ref={reasonRef}
                 value={reason}
                 onChange={(event) => {
                   setReason(event.target.value);

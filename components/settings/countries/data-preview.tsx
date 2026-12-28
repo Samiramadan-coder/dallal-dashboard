@@ -287,7 +287,7 @@ export default function DataPreview({
       {editing && (
         <CreateEdit
           priceSources={priceSources}
-          key={`${editing.country.id}-${editing.opening}`}
+          key={`edit-${editing.country.id}-${editing.opening}`}
           country={editing.country}
           trigger={null}
           open={editOpen}
@@ -297,7 +297,7 @@ export default function DataPreview({
 
       {activating && (
         <ActivateDialog
-          key={`${activating.country.id}-${activating.opening}`}
+          key={`activate-${activating.country.id}-${activating.opening}`}
           country={activating.country}
           open={activateOpen}
           onOpenChange={setActivateOpen}
