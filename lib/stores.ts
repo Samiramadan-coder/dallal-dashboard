@@ -3,6 +3,7 @@ import "server-only";
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
 import { completePagination } from "@/lib/api/pagination";
+import { countryLookup } from "@/lib/country-lookup";
 import type { StoreRow, StoresResponse } from "@/types/stores";
 
 // One page of stores, with countries resolved. `query` comes from
@@ -16,15 +17,11 @@ export async function getStores(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const stores: StoreRow[] = response.data.data.map((store) => ({
     ...store,
-    countryInfo: store.country
-      ? (byCode.get(store.country.toUpperCase()) ?? null)
-      : null,
+    countryInfo: countryOf(store.country),
   }));
 
   const pagination = completePagination(

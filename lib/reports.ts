@@ -3,6 +3,7 @@ import "server-only";
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
 import { completePagination } from "@/lib/api/pagination";
+import { countryLookup } from "@/lib/country-lookup";
 import type { ReportRow, ReportsResponse } from "@/types/reports";
 
 // One page of reports, oldest first, with countries resolved. `query` comes
@@ -16,15 +17,11 @@ export async function getReports(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const reports: ReportRow[] = response.data.data.map((report) => ({
     ...report,
-    countryInfo: report.country
-      ? (byCode.get(report.country.toUpperCase()) ?? null)
-      : null,
+    countryInfo: countryOf(report.country),
   }));
 
   const pagination = completePagination(

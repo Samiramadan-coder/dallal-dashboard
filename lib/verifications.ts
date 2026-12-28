@@ -3,6 +3,7 @@ import "server-only";
 import { api, type QueryParams } from "@/lib/api/client";
 import { ForbiddenError, NotFoundError } from "@/lib/api/errors";
 import { getAllCountries } from "@/lib/admin";
+import { countryLookup } from "@/lib/country-lookup";
 import type { ApiResponse } from "@/types/shared";
 import type {
   VerificationDetail,
@@ -25,11 +26,7 @@ export async function getLinkedVerification(
     const item = response.data;
     return {
       ...item,
-      countryInfo:
-        countries.find(
-          (country) =>
-            country.code.toUpperCase() === item.country.toUpperCase(),
-        ) ?? null,
+      countryInfo: countryLookup(countries)(item.country),
     };
   } catch (error) {
     if (error instanceof NotFoundError || error instanceof ForbiddenError) {
@@ -50,13 +47,11 @@ export async function getVerifications(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const verifications: VerificationRow[] = response.data.data.map((item) => ({
     ...item,
-    countryInfo: byCode.get(item.country.toUpperCase()) ?? null,
+    countryInfo: countryOf(item.country),
   }));
 
   return { verifications, pagination: response.data.meta };

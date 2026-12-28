@@ -5,6 +5,7 @@ import { getAllCountries } from "@/lib/admin";
 import { getCountryCities } from "@/lib/countries";
 import { ForbiddenError } from "@/lib/api/errors";
 import { completePagination } from "@/lib/api/pagination";
+import { countryLookup } from "@/lib/country-lookup";
 import type {
   FlaggedSellersResponse,
   SellRequestRow,
@@ -33,15 +34,11 @@ export async function getSellRequests(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const sellRequests: SellRequestRow[] = response.data.data.map((item) => ({
     ...item,
-    countryInfo: item.country
-      ? (byCode.get(item.country.toUpperCase()) ?? null)
-      : null,
+    countryInfo: countryOf(item.country),
   }));
 
   const pagination = completePagination(

@@ -3,6 +3,7 @@ import "server-only";
 import { api, type QueryParams } from "@/lib/api/client";
 import { completePagination } from "@/lib/api/pagination";
 import { getAllCountries } from "@/lib/admin";
+import { countryLookup } from "@/lib/country-lookup";
 import type { Country } from "@/types/countries";
 import type {
   BoostPricesResponse,
@@ -21,15 +22,13 @@ import type { ApiResponse } from "@/types/shared";
 function withCountries<
   T extends { country?: string | null; store?: SubscriptionStore | null },
 >(rows: T[], countries: Country[]): (T & { countryInfo: Country | null })[] {
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
   return rows.map((row) => {
     const code = row.country || row.store?.country || null;
     return {
       ...row,
       country: code,
-      countryInfo: code ? (byCode.get(code.toUpperCase()) ?? null) : null,
+      countryInfo: countryOf(code),
     };
   });
 }

@@ -3,6 +3,7 @@ import "server-only";
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
 import { completePagination } from "@/lib/api/pagination";
+import { countryLookup } from "@/lib/country-lookup";
 import type { SupportTicketRow, SupportTicketsResponse } from "@/types/support";
 
 // One page of tickets with countries resolved. `query` comes from
@@ -16,15 +17,11 @@ export async function getSupportTickets(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const tickets: SupportTicketRow[] = response.data.data.map((ticket) => ({
     ...ticket,
-    countryInfo: ticket.country
-      ? (byCode.get(ticket.country.toUpperCase()) ?? null)
-      : null,
+    countryInfo: countryOf(ticket.country),
   }));
 
   const pagination = completePagination(

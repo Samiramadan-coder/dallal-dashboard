@@ -1,13 +1,8 @@
 import { useTranslations } from "next-intl";
+import { humanize } from "@/lib/utils";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 import type { AuditLogRow } from "@/types/audit-log";
 import type { Locale } from "@/types/shared";
-
-// "two_factor_enabled" → "Two factor enabled", for slugs without a label
-function humanize(slug: string): string {
-  const text = slug.replace(/[._-]+/g, " ").trim();
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
 
 // The record's name from its snapshot: a localized label, or a plain name
 export function subjectName(log: AuditLogRow, locale: Locale): string | null {

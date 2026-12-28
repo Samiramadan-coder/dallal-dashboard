@@ -2,6 +2,7 @@ import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
+import { countryLookup } from "@/lib/country-lookup";
 import type { UserRow, UsersResponse } from "@/types/users";
 
 // One page of users, with countries resolved. `query` comes from
@@ -15,15 +16,11 @@ export async function getUsers(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const users: UserRow[] = response.data.data.map((user) => ({
     ...user,
-    countryInfo: user.primary_country
-      ? (byCode.get(user.primary_country.toUpperCase()) ?? null)
-      : null,
+    countryInfo: countryOf(user.primary_country),
   }));
 
   return { users, pagination: response.data.meta };

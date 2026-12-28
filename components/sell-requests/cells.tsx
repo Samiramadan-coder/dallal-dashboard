@@ -2,15 +2,10 @@
 
 import { useTranslations } from "next-intl";
 
+import { humanize } from "@/lib/utils";
 import type { SellRequestFlag } from "@/types/sell-requests";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 import StatusBadge from "@/components/reusable/status-badge";
-
-// "new_piece" → "New piece", for a flag we have no label for yet
-function humanize(key: string) {
-  const text = key.replace(/[_-]+/g, " ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
 
 // One chip per sign of a hidden merchant
 export function Flags({ flags }: { flags: SellRequestFlag[] }) {

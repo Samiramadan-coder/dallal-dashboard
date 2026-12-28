@@ -3,6 +3,7 @@ import type { SearchParams } from "nuqs/server";
 import { getAdminCountries, getAllCountries } from "@/lib/admin";
 import { requirePageAccess } from "@/lib/permissions";
 import { findFlags } from "@/lib/review-flags";
+import { countryLookup } from "@/lib/country-lookup";
 import {
   getAllReviews,
   getReviewBannedWords,
@@ -39,11 +40,9 @@ export default async function Page({
       getReviewBannedWords(),
     ]);
 
-  const byCode = new Map(
-    allCountries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(allCountries);
   const countryIds = new Map(
-    [...byCode].map(([code, country]) => [code, country.id]),
+    allCountries.map((country) => [country.code.toUpperCase(), country.id]),
   );
   const flags = findFlags(all, bannedWords, countryIds);
 
@@ -60,9 +59,7 @@ export default async function Page({
 
   const rows = reviews.map((review) => ({
     ...review,
-    countryInfo: review.country
-      ? (byCode.get(review.country.toUpperCase()) ?? null)
-      : null,
+    countryInfo: countryOf(review.country),
     // A review newer than the full read is flagged on its own
     signs:
       flags.get(review.id) ??

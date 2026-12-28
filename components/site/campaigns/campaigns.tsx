@@ -1,5 +1,6 @@
 "use client";
 
+import { countryLookup } from "@/lib/country-lookup";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Check, Copy, Megaphone, Plus } from "lucide-react";
@@ -44,12 +45,10 @@ export default function Campaigns({
   const locale = useLocale() as Locale;
   const [creating, setCreating] = useState(false);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
   const countryName = (code: string | null) =>
     code
-      ? (byCode.get(code.toUpperCase())?.name[locale] ?? code)
+      ? (countryOf(code)?.name[locale] ?? code)
       : t("allCountries");
 
   const addButton = canEdit && (

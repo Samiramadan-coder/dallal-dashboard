@@ -5,16 +5,9 @@ import { getAllCountries } from "@/lib/admin";
 import { getCategories } from "@/lib/categories";
 import { ForbiddenError } from "@/lib/api/errors";
 import { completePagination } from "@/lib/api/pagination";
+import { countryLookup } from "@/lib/country-lookup";
+import { absoluteUrl } from "@/lib/media";
 import type { Listing, ListingRow, ListingsResponse } from "@/types/listings";
-
-// The API sends media as "/storage/…" paths on its own host
-function absolute(url: string): string;
-function absolute(url: string | null): string | null;
-function absolute(url: string | null) {
-  if (!url || /^https?:\/\//.test(url)) return url;
-  const base = process.env.NEXT_PUBLIC_API_URL ?? "";
-  return `${base.replace(/\/+$/, "")}/${url.replace(/^\/+/, "")}`;
-}
 
 export function withAbsoluteMedia<T extends Pick<Listing, "media">>(
   listing: T,
@@ -23,8 +16,8 @@ export function withAbsoluteMedia<T extends Pick<Listing, "media">>(
     ...listing,
     media: (listing.media ?? []).map((item) => ({
       ...item,
-      url: absolute(item.url),
-      thumb_url: absolute(item.thumb_url),
+      url: absoluteUrl(item.url),
+      thumb_url: absoluteUrl(item.thumb_url),
     })),
   };
 }
@@ -57,15 +50,11 @@ export async function getListings(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const listings: ListingRow[] = response.data.data.map((listing) => ({
     ...withAbsoluteMedia(listing),
-    countryInfo: listing.country
-      ? (byCode.get(listing.country.toUpperCase()) ?? null)
-      : null,
+    countryInfo: countryOf(listing.country),
   }));
 
   const pagination = completePagination(

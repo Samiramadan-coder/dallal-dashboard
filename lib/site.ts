@@ -4,6 +4,7 @@ import { api } from "@/lib/api/client";
 import { getAdminCountries, getCurrentAdmin } from "@/lib/admin";
 import { ForbiddenError } from "@/lib/api/errors";
 import { getCategories } from "@/lib/categories";
+import { absoluteUrl } from "@/lib/media";
 import type { Category } from "@/types/categories";
 import type { ApiResponse } from "@/types/shared";
 import type {
@@ -17,15 +18,6 @@ import type {
 } from "@/types/site";
 
 // Reads of the Site & marketing module. marketing.view
-
-// The API sends images as "/storage/…" paths on its own host
-function absolute(url: string): string;
-function absolute(url: string | null): string | null;
-function absolute(url: string | null) {
-  if (!url || /^https?:\/\//.test(url)) return url;
-  const base = process.env.NEXT_PUBLIC_API_URL ?? "";
-  return `${base.replace(/\/+$/, "")}/${url.replace(/^\/+/, "")}`;
-}
 
 const bySort = <T extends { sort: number }>(a: T, b: T) => a.sort - b.sort;
 
@@ -58,9 +50,9 @@ export async function getBanners(country: string): Promise<Banner[]> {
   );
   return response.data.toSorted(bySort).map((banner) => ({
     ...banner,
-    image_url: absolute(banner.image_url),
-    image_ar_url: absolute(banner.image_ar_url),
-    image_en_url: absolute(banner.image_en_url),
+    image_url: absoluteUrl(banner.image_url),
+    image_ar_url: absoluteUrl(banner.image_ar_url),
+    image_en_url: absoluteUrl(banner.image_en_url),
   }));
 }
 
@@ -73,7 +65,7 @@ export async function getFeaturedCategories(
   );
   return response.data.categories.toSorted(bySort).map((category) => ({
     ...category,
-    image_url: absolute(category.image_url),
+    image_url: absoluteUrl(category.image_url),
   }));
 }
 
@@ -126,7 +118,7 @@ export async function getSeoPages(): Promise<SeoPage[]> {
   );
   const withImage = (meta: SeoMeta): SeoMeta => ({
     ...meta,
-    og_image_url: absolute(meta.og_image_url),
+    og_image_url: absoluteUrl(meta.og_image_url),
   });
   return response.data.map((page) => ({
     ...page,

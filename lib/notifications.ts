@@ -3,6 +3,7 @@ import "server-only";
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
 import { completePagination } from "@/lib/api/pagination";
+import { countryLookup } from "@/lib/country-lookup";
 import type {
   BroadcastRow,
   BroadcastsResponse,
@@ -23,13 +24,11 @@ export async function getBroadcasts(query: QueryParams) {
     getAllCountries(),
   ]);
 
-  const byCode = new Map(
-    countries.map((country) => [country.code.toUpperCase(), country]),
-  );
+  const countryOf = countryLookup(countries);
 
   const broadcasts: BroadcastRow[] = response.data.data.map((item) => ({
     ...item,
-    countryInfo: byCode.get(item.country?.toUpperCase() ?? "") ?? null,
+    countryInfo: countryOf(item.country),
   }));
 
   return {

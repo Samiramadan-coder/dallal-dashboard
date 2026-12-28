@@ -3,14 +3,8 @@
 import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 
+import { humanize } from "@/lib/utils";
 import { dynamicMessages } from "@/lib/dynamic-messages";
-
-// "document_unreadable" → "Document unreadable", for a value we have no
-// label for yet
-function humanize(value: string): string {
-  const words = value.replace(/[_-]+/g, " ").trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
 
 // Labels for the API's slugs (ID types, check flags, purposes, account
 // levels). They come from data, so a new slug falls back to the slug

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
+import { humanize } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { getListing } from "@/lib/actions/listings";
 import type { Locale } from "@/types/shared";
@@ -73,12 +74,6 @@ const BREAKDOWN_PARTS = [
 // Attributes the drawer shows elsewhere: the title in the header, the
 // description under the item, the city in Location
 const SHOWN_ELSEWHERE = new Set(["title", "description", "city_id"]);
-
-// "like_new" → "Like new": for a key the catalog has no name for
-function humanize(key: string) {
-  const text = key.replace(/[_-]+/g, " ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
 
 // Only a live listing can be paused (the API answers not_live), and only
 // one an admin paused can be resumed (not_paused_by_admin)

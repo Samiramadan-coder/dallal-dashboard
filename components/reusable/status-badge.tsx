@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 
-import { cn } from "@/lib/utils";
+import { cn, humanize } from "@/lib/utils";
 import {
   STATUS_TONES,
   type KnownStatus,
@@ -18,11 +18,6 @@ const TONE_CLASSES: Record<StatusTone, { pill: string; dot: string }> = {
     dot: "bg-muted-foreground/60",
   },
 };
-
-function humanize(value: string): string {
-  const words = value.replace(/[_-]+/g, " ").trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
 
 // One pill for every status in the dashboard:
 //   <StatusBadge status={admin.is_active ? "active" : "inactive"} />

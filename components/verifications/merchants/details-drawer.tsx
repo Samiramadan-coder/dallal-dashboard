@@ -12,7 +12,7 @@ import {
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import { getStoreApplication } from "@/lib/actions/store-applications";
-import { cn, regionName } from "@/lib/utils";
+import { cn, regionName, humanize } from "@/lib/utils";
 import type { Translated } from "@/types/categories";
 import type { Locale } from "@/types/shared";
 import type {
@@ -56,12 +56,6 @@ const MOMENT = {
   hour: "2-digit",
   minute: "2-digit",
 } as const;
-
-// "gold" → "Gold", for slugs the API sends without a label
-function humanize(value: string): string {
-  const words = value.replace(/[_-]+/g, " ").trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
 
 // The footer's buttons, in reading order: ask for more, then decide
 const FOOTER: {
