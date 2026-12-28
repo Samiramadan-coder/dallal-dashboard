@@ -160,7 +160,7 @@ export default function CreateRole({
                   {...fieldA11yProps("role-label-ar", errors.label?.ar)}
                   dir="rtl"
                   placeholder={t("Fields.LabelAr.placeholder")}
-                  className="h-10 bg-background font-cairo"
+                  className="h-10 bg-background font-arabic"
                 />
               </LabeledField>
 

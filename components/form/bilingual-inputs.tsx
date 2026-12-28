@@ -49,7 +49,7 @@ export default function BilingualInputs({
             placeholder={placeholders?.[lang]}
             className={cn(
               "h-10 bg-background",
-              fonts && (lang === "en" ? "font-inter" : "font-cairo"),
+              fonts && (lang === "en" ? "font-inter" : "font-arabic"),
             )}
           />
         </LabeledField>
