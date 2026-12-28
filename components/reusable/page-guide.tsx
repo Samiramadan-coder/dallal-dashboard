@@ -3,9 +3,11 @@
 import { Info, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { pageGuides } from "@/constants/page-guides";
+import { pageGuides, type PageGuide as Guide } from "@/constants/page-guides";
+import { loadGuide } from "@/lib/actions/guide";
 import type { PageHeaderKey } from "./page-header";
 import GuideContent from "./guide-content";
+import { useDetail } from "./use-detail";
 import {
   Sheet,
   SheetClose,
@@ -66,12 +68,27 @@ export default function PageGuide({
         </SheetHeader>
 
         <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-5 py-4">
-          <GuideContent
-            guide={guide}
-            wrapLink={(link) => <SheetClose asChild>{link}</SheetClose>}
-          />
+          <GuideBody page={page} guide={guide} />
         </div>
       </SheetContent>
     </Sheet>
+  );
+}
+
+// Mounted with the drawer, so its live parts load only when it opens
+function GuideBody({ page, guide }: { page: PageHeaderKey; guide: Guide }) {
+  const { status, detail } = useDetail(loadGuide, [page]);
+
+  return (
+    <GuideContent
+      guide={guide}
+      roles={
+        status === "loading"
+          ? "loading"
+          : (detail?.roles ?? []).filter((role) => role.pages.includes(page))
+      }
+      figures={status === "loading" ? "loading" : (detail?.figures ?? {})}
+      wrapLink={(link) => <SheetClose asChild>{link}</SheetClose>}
+    />
   );
 }

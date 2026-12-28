@@ -124,22 +124,27 @@ export const helpWorkflows: HelpWorkflow[] = [
       },
       {
         text: {
-          en: "Review by the verification officer.",
-          ar: "مراجعة مسؤول التوثيق.",
+          en: "Review by the verification team.",
+          ar: "مراجعة فريق التوثيق.",
         },
         href: "/verifications",
       },
       {
         text: {
-          en: "Acceptance starts a 14-day free trial.",
-          ar: "قبول يبدأ تجربة مجانية 14 يوم.",
+          en: "Acceptance starts a free trial ({trialDays}).",
+          ar: "القبول يبدأ تجربة مجانية ({trialDays}).",
+          plain: {
+            en: "Acceptance starts a free trial.",
+            ar: "القبول يبدأ تجربة مجانية.",
+          },
         },
         href: "/stores",
       },
       {
         text: {
-          en: "Subscription (Gold or Diamond VIP).",
-          ar: "اشتراك (الذهب / الماس VIP).",
+          en: "Subscription to a plan ({plans}).",
+          ar: "اشتراك في باقة ({plans}).",
+          plain: { en: "Subscription to a plan.", ar: "اشتراك في باقة." },
         },
         href: "/subscriptions",
       },

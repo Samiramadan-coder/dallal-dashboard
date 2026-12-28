@@ -139,6 +139,12 @@ export function canSee(
   return required.some((permission) => permissions.includes(permission));
 }
 
+// The pages these permissions open, in the sidebar's order
+export const pagesFor = (permissions: readonly Permission[]): NavigationKey[] =>
+  navigation().flatMap((item) =>
+    item.type === "link" && canSee(item, permissions) ? [item.key] : [],
+  );
+
 // The sidebar for one admin: each section with the links they may open.
 // Sections left with no links are dropped
 export function navigationGroupsFor(

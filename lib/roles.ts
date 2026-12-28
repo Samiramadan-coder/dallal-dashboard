@@ -4,8 +4,10 @@ import { cache } from "react";
 import { api, type QueryParams } from "@/lib/api/client";
 import { ApiError, ForbiddenError } from "@/lib/api/errors";
 import { getAllCountries, resolveAdminCountries } from "@/lib/admin";
+import { pagesFor } from "@/constants/dashboard-layout";
 import { humanizeRole } from "@/lib/utils";
 import type { Country } from "@/types/countries";
+import type { GuideRole } from "@/types/guide";
 import type {
   Admin,
   AdminRow,
@@ -39,6 +41,22 @@ export const getRoleLabels = cache(
     }
   },
 );
+
+// Every role with the pages its permissions open, for the page guides. null
+// without roles.view: the other roles aren't this admin's to see
+export async function getGuideRoles(): Promise<GuideRole[] | null> {
+  try {
+    const { roles } = await getRoles();
+    return roles.map(({ name, label, permissions }) => ({
+      name,
+      label,
+      pages: pagesFor(permissions),
+    }));
+  } catch (error) {
+    if (error instanceof ForbiddenError) return null;
+    throw error;
+  }
+}
 
 function toAdminRow(
   admin: Admin,

@@ -4,9 +4,12 @@ import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { dynamicMessages } from "@/lib/dynamic-messages";
 import { Link } from "@/i18n/navigation";
 import type { LocalizedText, PageGuide } from "@/constants/page-guides";
+import { guideText } from "@/lib/guide-text";
+import type { GuideFigures, GuideRole } from "@/types/guide";
+import type { Locale } from "@/types/shared";
+import { Skeleton } from "@/components/ui/skeleton";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -24,18 +27,27 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 // the user guide. `wrapLink` lets the drawer close when a link is followed
 export default function GuideContent({
   guide,
+  roles,
+  figures,
   wrapLink = (link) => link,
 }: {
   guide: PageGuide;
+  // The roles that can open the page; none leaves the section out
+  roles: GuideRole[] | "loading";
+  // The numbers and names its texts state
+  figures: GuideFigures | "loading";
   wrapLink?: (link: ReactNode) => ReactNode;
 }) {
   const t = useTranslations("pageHeaders.guide");
-  // Role names come from the API
-  const tRoles = dynamicMessages(useTranslations("layout.header.roles"));
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
 
   const text = (value: LocalizedText) =>
-    locale === "ar" ? value.ar : value.en;
+    // Only texts with figures have a `plain` wording
+    figures === "loading" && value.plain ? (
+      <Skeleton className="inline-block h-4 w-60 max-w-full rounded align-middle" />
+    ) : (
+      guideText(value, locale, figures === "loading" ? {} : figures)
+    );
 
   return (
     <>
@@ -45,18 +57,24 @@ export default function GuideContent({
         </p>
       </Section>
 
-      <Section title={t("whoUses")}>
-        <ul className="flex flex-wrap gap-1.5">
-          {guide.whoUses.map((role) => (
-            <li
-              key={role}
-              className="rounded-full bg-secondary/10 px-2.5 py-1 text-[11px] font-semibold text-secondary"
-            >
-              {tRoles.has(role) ? tRoles(role) : role}
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {roles.length > 0 && (
+        <Section title={t("whoUses")}>
+          {roles === "loading" ? (
+            <Skeleton className="h-6 w-60 rounded-full" />
+          ) : (
+            <ul className="flex flex-wrap gap-1.5">
+              {roles.map((role) => (
+                <li
+                  key={role.name}
+                  className="rounded-full bg-secondary/10 px-2.5 py-1 text-[11px] font-semibold text-secondary"
+                >
+                  {role.label[locale]}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Section>
+      )}
 
       {guide.steps.length > 0 && (
         <Section title={t("steps")}>

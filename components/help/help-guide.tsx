@@ -4,11 +4,12 @@ import { useState } from "react";
 import { ArrowUpRight, ChevronRight, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { dynamicMessages } from "@/lib/dynamic-messages";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { pageGuides, type LocalizedText } from "@/constants/page-guides";
 import { helpWorkflows } from "@/constants/help-workflows";
+import { guideText } from "@/lib/guide-text";
+import type { GuideFigures, GuideRole } from "@/types/guide";
 import type { PageHeaderKey } from "@/components/reusable/page-header";
 import GuideContent from "@/components/reusable/guide-content";
 import EmptyState from "@/components/reusable/empty-state";
@@ -33,23 +34,24 @@ const LINK =
 export default function HelpGuide({
   pages,
   roles,
+  figures,
   currentRoles,
 }: {
   pages: HelpPage[];
-  // Every role the guide explains, in display order
-  roles: string[];
+  // Every role, or the admin's own when they can't see the others
+  roles: GuideRole[];
+  // The numbers and names the texts state
+  figures: GuideFigures;
   // The signed-in admin's roles, marked "Your role"
   currentRoles: string[];
 }) {
   const t = useTranslations("Help");
-  const tRoles = dynamicMessages(useTranslations("layout.header.roles"));
   const locale = useLocale() as "en" | "ar";
   const [tab, setTab] = useState<Tab>("start");
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
 
-  const text = (value: LocalizedText) => value[locale];
-  const roleName = (role: string) => (tRoles.has(role) ? tRoles(role) : role);
+  const text = (value: LocalizedText) => guideText(value, locale, figures);
 
   const empty = <EmptyState variant="filtered" framed title={t("noResults")} />;
 
@@ -93,13 +95,20 @@ export default function HelpGuide({
           roles={roles}
           currentRoles={currentRoles}
           query={query}
-          roleName={roleName}
+          locale={locale}
           empty={empty}
         />
       )}
 
       {tab === "pages" && (
-        <PageGuides pages={pages} query={query} text={text} empty={empty} />
+        <PageGuides
+          pages={pages}
+          roles={roles}
+          figures={figures}
+          query={query}
+          text={text}
+          empty={empty}
+        />
       )}
 
       {tab === "workflows" && (
@@ -124,14 +133,14 @@ function StartHere({
   roles,
   currentRoles,
   query,
-  roleName,
+  locale,
   empty,
 }: {
   pages: HelpPage[];
-  roles: string[];
+  roles: GuideRole[];
   currentRoles: string[];
   query: string;
-  roleName: (role: string) => string;
+  locale: "en" | "ar";
   empty: React.ReactNode;
 }) {
   const t = useTranslations("Help");
@@ -141,8 +150,8 @@ function StartHere({
       role,
       pages: pages.filter(
         (page) =>
-          pageGuides[page.key]!.whoUses.includes(role) &&
-          matches(query, page.label, roleName(role)),
+          role.pages.includes(page.key) &&
+          matches(query, page.label, role.label[locale]),
       ),
     }))
     .filter((column) => column.pages.length > 0);
@@ -154,10 +163,10 @@ function StartHere({
       <p className="text-xs text-muted-foreground">{t("startHint")}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {columns.map(({ role, pages: rolePages }) => {
-          const isYou = currentRoles.includes(role);
+          const isYou = currentRoles.includes(role.name);
           return (
             <article
-              key={role}
+              key={role.name}
               className={cn(
                 "flex flex-col gap-3 rounded-xl border bg-card p-4",
                 isYou ? "border-secondary" : "border-border",
@@ -165,7 +174,7 @@ function StartHere({
             >
               <header className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-foreground">
-                  {roleName(role)}
+                  {role.label[locale]}
                 </h2>
                 {isYou && (
                   <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-[10px] font-semibold text-secondary">
@@ -202,11 +211,15 @@ function StartHere({
 
 function PageGuides({
   pages,
+  roles,
+  figures,
   query,
   text,
   empty,
 }: {
   pages: HelpPage[];
+  roles: GuideRole[];
+  figures: GuideFigures;
   query: string;
   text: (value: LocalizedText) => string;
   empty: React.ReactNode;
@@ -253,7 +266,11 @@ function PageGuides({
           </summary>
 
           <div className="flex flex-col gap-5 border-t border-border px-4 py-4">
-            <GuideContent guide={pageGuides[page.key]!} />
+            <GuideContent
+              guide={pageGuides[page.key]!}
+              roles={roles.filter((role) => role.pages.includes(page.key))}
+              figures={figures}
+            />
           </div>
         </details>
       ))}
