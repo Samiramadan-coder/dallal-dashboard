@@ -79,6 +79,7 @@ export default async function Page({
         />
       }
       canReview={can.review}
+      canOpenChat={hasPermission(admin.permissions, "conversations.view")}
       canConvert={canConvert}
     />
   );

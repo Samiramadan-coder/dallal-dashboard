@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLinkIcon, GavelIcon, UserCheckIcon } from "lucide-react";
+import {
+  ExternalLinkIcon,
+  GavelIcon,
+  MessagesSquareIcon,
+  UserCheckIcon,
+} from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -47,6 +52,7 @@ export default function ReportDetailsDrawer({
   onOpenChange,
   canHandle,
   canSanction,
+  canOpenChat,
   onAssign,
   onResolve,
   onSanction,
@@ -60,6 +66,8 @@ export default function ReportDetailsDrawer({
   canHandle: boolean;
   // users.sanction
   canSanction: boolean;
+  // conversations.view: a reported message links to its chat
+  canOpenChat: boolean;
   onAssign: (report: Report) => void;
   onResolve: (report: Report) => void;
   onSanction: (action: ReportSanction, report: Report) => void;
@@ -129,6 +137,7 @@ export default function ReportDetailsDrawer({
       {current && (
         <Body
           report={current}
+          canOpenChat={canOpenChat}
           onSanction={
             canSanction ? (action) => onSanction(action, current) : undefined
           }
@@ -140,9 +149,11 @@ export default function ReportDetailsDrawer({
 
 function Body({
   report,
+  canOpenChat,
   onSanction,
 }: {
   report: ReportRow;
+  canOpenChat: boolean;
   // Without users.sanction: no sanction buttons
   onSanction?: (action: ReportSanction) => void;
 }) {
@@ -175,6 +186,16 @@ function Body({
         </DrawerDetails>
         {(target.removed || report.listing_removed) && (
           <p className="text-xs text-destructive">{t("listingRemoved")}</p>
+        )}
+        {canOpenChat && target.chat_thread_id && (
+          <div>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/conversations?thread=${target.chat_thread_id}`}>
+                <MessagesSquareIcon />
+                {t("openChat")}
+              </Link>
+            </Button>
+          </div>
         )}
       </Section>
 

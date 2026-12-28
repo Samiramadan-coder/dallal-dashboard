@@ -32,6 +32,7 @@ async function sanction(
     updateTag("users");
     // Report rows show the account's status
     updateTag("reports");
+    updateTag("conversations");
     updateTag("audit-logs");
 
     return { message: response.message ?? undefined };

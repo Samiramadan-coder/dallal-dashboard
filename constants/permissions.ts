@@ -19,6 +19,7 @@ export const PERMISSION_ACTIONS: ActionList = {
   stores: ["view", "edit", "suspend"],
   listings: ["view", "review", "edit"],
   reports: ["view", "handle"],
+  conversations: ["view"],
   metal_prices: ["view", "edit"],
   subscriptions: ["view", "edit"],
   revenue: ["view"],

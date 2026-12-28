@@ -638,7 +638,7 @@
       },
       "conversations": {
         "title": "المحادثات",
-        "subtitle": "محادثات المشترين والبائعين. فتح أي محادثة يتطلب ذكر السبب ويُسجَّل في سجل التدقيق."
+        "subtitle": "محادثات المشترين والبائعين، للقراءة فقط. كل محادثة تُفتح تُسجَّل في سجل التدقيق."
       },
       "reviews": {
         "title": "التقييمات",
@@ -2948,7 +2948,8 @@
       "visibleFrom": "يظهر من",
       "notifiedAt": "تاريخ الإشعار",
       "offersList": "العروض",
-      "noOffers": "لا توجد عروض بعد."
+      "noOffers": "لا توجد عروض بعد.",
+      "openChat": "فتح المحادثة"
     },
     "extend": {
       "button": "تمديد",
@@ -3173,7 +3174,66 @@
       "resolvedAt": "تاريخ الإغلاق",
       "violation": "المخالفة",
       "sanction": "العقوبة",
-      "note": "ملاحظة"
+      "note": "ملاحظة",
+      "openChat": "فتح المحادثة"
+    }
+  },
+  "Conversations": {
+    "tabs": {
+      "all": "الكل",
+      "flagged": "بها تحذيرات",
+      "reported": "مُبلَّغ عنها"
+    },
+    "filters": {
+      "search": "ابحث بالاسم أو المتجر أو الإعلان",
+      "clearSearch": "مسح البحث",
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "storeChip": "المتجر رقم {id}",
+      "clearStore": "عرض كل المتاجر",
+      "clear": "مسح الفلاتر"
+    },
+    "table": {
+      "subject": "الموضوع",
+      "buyer": "المشتري",
+      "seller": "البائع",
+      "country": "الدولة",
+      "deal": "آخر صفقة",
+      "messages": "الرسائل",
+      "flagged": "التحذيرات",
+      "reports": "البلاغات",
+      "last": "آخر رسالة"
+    },
+    "subjects": {
+      "listing": "إعلان",
+      "sell_request": "طلب بيع"
+    },
+    "types": {
+      "person": "فرد",
+      "store": "متجر"
+    },
+    "open": "فتح المحادثة",
+    "storeConversations": "محادثات هذا المتجر",
+    "empty": "لا توجد محادثات",
+    "details": {
+      "title": "المحادثة",
+      "about": "الموضوع",
+      "price": "السعر",
+      "deal": "آخر صفقة",
+      "dealStatus": "الحالة",
+      "dealAmount": "المبلغ",
+      "participants": "الأطراف",
+      "openUser": "فتح المستخدم",
+      "noMembers": "لم يكتب أحد من المتجر بعد",
+      "reports": "البلاغات",
+      "messages": "الرسائل",
+      "readOnly": "للقراءة فقط. كل مرة تُفتح فيها المحادثة تُسجَّل في سجل التدقيق.",
+      "noMessages": "لا توجد رسائل بعد",
+      "loadMore": "تحميل المزيد (المتبقي {count})",
+      "openPhoto": "فتح الصورة",
+      "photo": "الصورة {n}",
+      "location": "الموقع",
+      "reported": "مُبلَّغ عنها"
     }
   },
   "Support": {

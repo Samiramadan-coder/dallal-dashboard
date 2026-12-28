@@ -638,7 +638,7 @@
       },
       "conversations": {
         "title": "Conversations",
-        "subtitle": "Buyer and seller chats. Opening one needs a reason and is written to the audit log."
+        "subtitle": "Buyer and seller chats, read only. Every conversation opened is written to the audit log."
       },
       "reviews": {
         "title": "Reviews",
@@ -2948,7 +2948,8 @@
       "visibleFrom": "Visible from",
       "notifiedAt": "Notified",
       "offersList": "Offers",
-      "noOffers": "No offers yet."
+      "noOffers": "No offers yet.",
+      "openChat": "Open chat"
     },
     "extend": {
       "button": "Extend",
@@ -3173,7 +3174,66 @@
       "resolvedAt": "Resolved",
       "violation": "Violation",
       "sanction": "Sanction",
-      "note": "Note"
+      "note": "Note",
+      "openChat": "Open chat"
+    }
+  },
+  "Conversations": {
+    "tabs": {
+      "all": "All",
+      "flagged": "With warnings",
+      "reported": "Reported"
+    },
+    "filters": {
+      "search": "Search by name, store or listing",
+      "clearSearch": "Clear search",
+      "country": "Country",
+      "allCountries": "All countries",
+      "storeChip": "Store #{id}",
+      "clearStore": "Show all stores",
+      "clear": "Clear filters"
+    },
+    "table": {
+      "subject": "About",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "country": "Country",
+      "deal": "Latest deal",
+      "messages": "Messages",
+      "flagged": "Warnings",
+      "reports": "Reports",
+      "last": "Last message"
+    },
+    "subjects": {
+      "listing": "Listing",
+      "sell_request": "Sell request"
+    },
+    "types": {
+      "person": "Individual",
+      "store": "Store"
+    },
+    "open": "Open conversation",
+    "storeConversations": "This store's conversations",
+    "empty": "No conversations",
+    "details": {
+      "title": "Conversation",
+      "about": "About",
+      "price": "Price",
+      "deal": "Latest deal",
+      "dealStatus": "Status",
+      "dealAmount": "Amount",
+      "participants": "Participants",
+      "openUser": "Open user",
+      "noMembers": "No one has written from the store yet",
+      "reports": "Reports",
+      "messages": "Messages",
+      "readOnly": "Read only. Every time a conversation is opened, it is written to the audit log.",
+      "noMessages": "No messages yet",
+      "loadMore": "Load more ({count} left)",
+      "openPhoto": "Open photo",
+      "photo": "Photo {n}",
+      "location": "Location",
+      "reported": "Reported"
     }
   },
   "Support": {

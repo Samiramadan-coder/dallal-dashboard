@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLinkIcon, StoreIcon } from "lucide-react";
+import { ExternalLinkIcon, MessagesSquareIcon, StoreIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -54,6 +54,7 @@ export default function SellRequestDetailsDrawer({
   open,
   onOpenChange,
   canReview,
+  canOpenChat,
   version,
   onAction,
   onConvert,
@@ -63,6 +64,8 @@ export default function SellRequestDetailsDrawer({
   onOpenChange: (open: boolean) => void;
   // listings.review
   canReview: boolean;
+  // conversations.view: the deal links to its chat
+  canOpenChat: boolean;
   // Bumped after an action that keeps the request in view: loads it again
   version: number;
   onAction: (action: SellRequestAction, item: SellRequestRow) => void;
@@ -151,16 +154,24 @@ export default function SellRequestDetailsDrawer({
         ) : undefined
       }
     >
-      {current && <Body item={current} onConvert={onConvert} />}
+      {current && (
+        <Body
+          item={current}
+          canOpenChat={canOpenChat}
+          onConvert={onConvert}
+        />
+      )}
     </DetailsDrawer>
   );
 }
 
 function Body({
   item,
+  canOpenChat,
   onConvert,
 }: {
   item: SellRequestRow;
+  canOpenChat: boolean;
   onConvert?: (user: { id: number; name: string }) => void;
 }) {
   const locale = useLocale() as Locale;
@@ -338,7 +349,14 @@ function Body({
         </DrawerDetails>
       </Section>
 
-      {item.deal && <Deal deal={item.deal} date={date} empty={empty} />}
+      {item.deal && (
+        <Deal
+          deal={item.deal}
+          canOpenChat={canOpenChat}
+          date={date}
+          empty={empty}
+        />
+      )}
 
       {item.recipients && (
         <Recipients recipients={item.recipients} date={date} />
@@ -354,10 +372,12 @@ type DateCell = (value: string | null) => React.ReactNode;
 // The offer the seller chose: store, amounts, appointment and where it stands
 function Deal({
   deal,
+  canOpenChat,
   date,
   empty,
 }: {
   deal: SellRequestDeal;
+  canOpenChat: boolean;
   date: DateCell;
   empty: React.ReactNode;
 }) {
@@ -415,6 +435,16 @@ function Deal({
         <Detail label={t("purchasedAt")}>{date(deal.purchased_at ?? null)}</Detail>
         <Detail label={t("completedAt")}>{date(deal.completed_at ?? null)}</Detail>
       </DrawerDetails>
+      {canOpenChat && deal.chat_thread_id && (
+        <div>
+          <Button asChild variant="outline" size="sm">
+            <Link href={`/conversations?thread=${deal.chat_thread_id}`}>
+              <MessagesSquareIcon />
+              {t("openChat")}
+            </Link>
+          </Button>
+        </div>
+      )}
     </Section>
   );
 }

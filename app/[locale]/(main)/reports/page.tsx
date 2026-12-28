@@ -39,6 +39,7 @@ export default async function Page({
       toolbar={<ReportsFilters countries={countries} />}
       canHandle={can.handle}
       canSanction={admin.permissions.includes("users.sanction")}
+      canOpenChat={admin.permissions.includes("conversations.view")}
       adminId={admin.id}
       assignees={assignees}
     />

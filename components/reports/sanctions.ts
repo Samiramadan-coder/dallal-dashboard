@@ -1,4 +1,3 @@
-import type { Report } from "@/types/reports";
 import { sanctionsFor, type Sanction } from "@/components/users/sanctions";
 
 // What an admin can do to the reported account by hand, besides the ladder
@@ -11,7 +10,7 @@ export const REPORT_SUSPEND_DAYS = 30;
 
 // The sanctions the account's status still takes
 export function reportSanctionsFor(
-  account: Report["target_user"],
+  account: { status: string } | null,
 ): ReportSanction[] {
   if (!account) return [];
   const allowed: Sanction[] = sanctionsFor(account.status);

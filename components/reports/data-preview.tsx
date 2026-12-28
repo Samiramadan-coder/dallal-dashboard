@@ -51,6 +51,7 @@ export default function DataPreview({
   toolbar,
   canHandle,
   canSanction,
+  canOpenChat,
   adminId,
   assignees,
 }: {
@@ -66,6 +67,8 @@ export default function DataPreview({
   canHandle: boolean;
   // users.sanction: Warn / Suspend / Ban the reported account
   canSanction: boolean;
+  // conversations.view: a reported message links to its chat
+  canOpenChat: boolean;
   // The signed-in admin
   adminId: number;
   assignees: AuditLogAdminOption[];
@@ -316,6 +319,7 @@ export default function DataPreview({
           onOpenChange={setDrawerOpen}
           canHandle={canHandle}
           canSanction={canSanction}
+          canOpenChat={canOpenChat}
           onAssign={setAssigning}
           onResolve={setResolving}
           onSanction={sanction}

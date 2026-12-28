@@ -47,6 +47,7 @@ export default function DataPreview({
   filtered,
   toolbar,
   canReview,
+  canOpenChat,
   canConvert = false,
 }: {
   sellRequests: SellRequestRow[];
@@ -59,6 +60,8 @@ export default function DataPreview({
   toolbar: ReactNode;
   // listings.review: Approve / Reject, Extend / Close
   canReview: boolean;
+  // conversations.view: a deal links to its chat
+  canOpenChat: boolean;
   // users.edit: ask a seller to open a store
   canConvert?: boolean;
 }) {
@@ -325,6 +328,7 @@ export default function DataPreview({
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           canReview={canReview}
+          canOpenChat={canOpenChat}
           version={version}
           onAction={(action, item) =>
             setActing({ action, target: targetOf(item) })
