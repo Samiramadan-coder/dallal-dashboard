@@ -61,7 +61,7 @@ const link = (
 // Every page in the sidebar. Each is hidden without its permission, and
 // requirePage closes the page too. Only the landing pages (Overview,
 // Analytics) are open to every admin. Pages the API has no section for yet
-// use the closest one: sell requests, market and deals → listings,
+// use the closest one: sell requests and market → listings,
 // boosts → subscriptions, CMS → catalog. The API files reviews under
 // reports
 export const navigation = (): DashboardNavigationItem[] => [
@@ -80,7 +80,7 @@ export const navigation = (): DashboardNavigationItem[] => [
     alert: true,
   }),
   link("stores", "/stores", Store, { permission: "stores.view" }),
-  link("deals", "/deals", Handshake, { permission: "listings.view" }),
+  link("deals", "/deals", Handshake, { permission: "deals.view" }),
   link("conversations", "/conversations", MessagesSquare, {
     permission: "conversations.view",
   }),

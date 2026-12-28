@@ -93,7 +93,17 @@
       "completed": "Completed",
       "selected": "Selected",
       "not_selected": "Not selected",
-      "withdrawn": "Withdrawn"
+      "withdrawn": "Withdrawn",
+      "held": "On hold",
+      "appointment_pending": "Awaiting appointment",
+      "appointment_set": "Appointment set",
+      "price_set": "Final price set",
+      "purchased": "Purchased",
+      "pending_payment": "Awaiting payment",
+      "done": "Done",
+      "scheduled": "Scheduled",
+      "sending": "Sending",
+      "sent": "Sent"
     },
     "moreInfo": "More info",
     "empty": {
@@ -3537,5 +3547,300 @@
     "you": "Your role",
     "noResults": "Nothing matches your search",
     "openPage": "Open the page"
+  },
+  "Deals": {
+    "tabs": {
+      "all": "All",
+      "offers": "Offers",
+      "deals": "Deals",
+      "auto": "Ended on their own"
+    },
+    "filters": {
+      "search": "Search by listing, store or person",
+      "clearSearch": "Clear search",
+      "country": "Country",
+      "allCountries": "All countries",
+      "source": "Source",
+      "allSources": "All sources",
+      "sources": {
+        "store_listing": "Store listing",
+        "individual_listing": "Individual listing",
+        "sell_request": "Sell request"
+      },
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "dates": "Date",
+      "storeChip": "Store #{id}",
+      "clearStore": "Show all stores",
+      "clear": "Clear filters"
+    },
+    "table": {
+      "subject": "Item",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "country": "Country",
+      "amount": "Amount",
+      "loweredFrom": "Lowered from {amount}",
+      "status": "Status",
+      "auto": "Ended on its own",
+      "updated": "Last update"
+    },
+    "parties": {
+      "person": "Individual",
+      "store": "Store"
+    },
+    "types": {
+      "offer": "Offer",
+      "deal": "Deal"
+    },
+    "open": "View details",
+    "openChat": "Open conversation",
+    "storeDeals": "This store's offers and deals",
+    "empty": "No offers or deals yet",
+    "details": {
+      "title": "Details",
+      "about": "About",
+      "source": "Source",
+      "listing": "Listing",
+      "sellRequest": "Sell request",
+      "location": "Location",
+      "quantity": "Quantity",
+      "offerAmount": "Offered",
+      "finalAmount": "Final price",
+      "priceReason": "Why the price changed",
+      "counters": "Counter-offers",
+      "countersValue": "Buyer {buyer} · Seller {seller}",
+      "note": "Note",
+      "offerExpires": "Offer expires",
+      "reservedUntil": "Reserved until",
+      "confirmBy": "Confirm by",
+      "appointment": "Appointment",
+      "appointmentAt": "Time",
+      "branch": "Branch",
+      "end": "How it ended",
+      "endReason": "What happened",
+      "endBy": "By",
+      "endAt": "When",
+      "parties": "Buyer and seller",
+      "view": "View",
+      "timeline": "History"
+    }
+  },
+  "Boosts": {
+    "tabs": {
+      "boosts": "Boosts",
+      "credits": "Store credits"
+    },
+    "filters": {
+      "search": "Search",
+      "clearSearch": "Clear search",
+      "country": "Country",
+      "allCountries": "All countries",
+      "type": "Type",
+      "allTypes": "All types",
+      "types": {
+        "bump": "Bump",
+        "featured": "Featured",
+        "pinned": "Pinned"
+      },
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "pay": "Paid with",
+      "allPayments": "All payments",
+      "payments": {
+        "credits": "Plan credits",
+        "free_featured": "Free Featured",
+        "card": "Card",
+        "apple": "App Store",
+        "google": "Google Play",
+        "grant": "Given by the team"
+      },
+      "dates": "Date",
+      "clear": "Clear filters"
+    },
+    "table": {
+      "listing": "Listing",
+      "owner": "Owner",
+      "store": "Store",
+      "person": "Individual",
+      "country": "Country",
+      "type": "Type",
+      "pay": "Paid with",
+      "creditsUsed": "{count} credits",
+      "status": "Status",
+      "starts": "Starts",
+      "ends": "Ends",
+      "plan": "Plan"
+    },
+    "summary": {
+      "running": "Running now",
+      "revenue": "Revenue before VAT",
+      "credits": "Credits used",
+      "granted": "Given by the team",
+      "freeFeatured": "Free Featured used: {count}",
+      "period": "{from} – {to}"
+    },
+    "credits": {
+      "boost": "Boost credits",
+      "featured": "Free Featured",
+      "left": "{count} left",
+      "breakdown": "Plan {monthly} · Added {added} · Used {used}",
+      "empty": "No store has a plan yet"
+    },
+    "give": {
+      "button": "Give a boost",
+      "title": "Give a boost",
+      "description": "Free and starts at once. On a running boost it adds days.",
+      "listing": "Listing number",
+      "type": "Type",
+      "success": "The boost was given"
+    },
+    "grant": {
+      "button": "Give credits",
+      "title": "Give credits",
+      "description": "Added to {name}. They end with the month, like the plan's.",
+      "kind": "Kind",
+      "amount": "Amount (1–100)",
+      "success": "The credits were added"
+    },
+    "stop": {
+      "button": "Stop boost",
+      "title": "Stop this boost",
+      "description": "“{name}” stops now, with no refund or credit. The owner is told.",
+      "success": "The boost was stopped"
+    },
+    "openListing": "Open listing",
+    "empty": "No boosts yet"
+  },
+  "Notifications": {
+    "tabs": {
+      "messages": "Messages",
+      "templates": "Automatic messages"
+    },
+    "filters": {
+      "country": "Country",
+      "allCountries": "All countries",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "category": "Category",
+      "allCategories": "All categories",
+      "categories": {
+        "messages": "Messages",
+        "offers": "Offers and deals",
+        "reviews": "Reviews",
+        "verification": "Verification",
+        "listings": "Listings",
+        "billing": "Billing",
+        "saved": "Saved items",
+        "sell_requests": "Sell requests",
+        "account": "Account"
+      },
+      "clear": "Clear filters"
+    },
+    "table": {
+      "message": "Message",
+      "country": "Country",
+      "audience": "Audience",
+      "channels": "Channels",
+      "status": "Status",
+      "when": "Time",
+      "reach": "Recipients",
+      "category": "Category",
+      "emailed": "Email",
+      "changed": "Text",
+      "body": "Body"
+    },
+    "segments": {
+      "all": "Everyone",
+      "level": "By verification level",
+      "merchants": "Merchants",
+      "waitlist": "Waitlist"
+    },
+    "levels": {
+      "phone_verified": "Phone verified",
+      "individual_verified": "Verified individuals",
+      "merchant_verified": "Verified merchants"
+    },
+    "channels": {
+      "push": "Push",
+      "in_app": "In the app",
+      "email": "Email"
+    },
+    "screens": {
+      "listing": "A listing",
+      "store": "A store",
+      "home": "Home",
+      "search_alerts": "Search alerts",
+      "billing": "Billing",
+      "verification": "Verification",
+      "open_store": "Open a store"
+    },
+    "compose": {
+      "button": "New message",
+      "title": "New message",
+      "description": "Goes to one country. Leave the time empty to send it now.",
+      "country": "Country",
+      "segment": "Audience",
+      "level": "Level",
+      "plan": "Plan",
+      "allPlans": "All plans",
+      "counting": "Counting recipients…",
+      "reach": "Recipients: {recipients} · With the app: {device} · With email: {email}",
+      "titleAr": "Title (Arabic)",
+      "titleEn": "Title (English)",
+      "bodyAr": "Text (Arabic)",
+      "bodyEn": "Text (English)",
+      "channels": "Channels",
+      "emailOnly": "The waitlist has no accounts, so it gets email only.",
+      "link": "Opens",
+      "noLink": "Nothing",
+      "linkId": "Its number",
+      "when": "Send at",
+      "whenHint": "On the clock of the country",
+      "send": "Send now",
+      "schedule": "Schedule",
+      "success": "The message was saved"
+    },
+    "cancel": {
+      "button": "Cancel message",
+      "title": "Cancel this message",
+      "description": "“{name}” will not be sent.",
+      "success": "The message was cancelled"
+    },
+    "details": {
+      "title": "Message",
+      "open": "View details",
+      "audience": "Audience",
+      "ar": "Arabic",
+      "en": "English",
+      "link": "Opens",
+      "scheduled": "Scheduled for",
+      "results": "Results",
+      "notStarted": "Results show once sending starts.",
+      "processed": "Processed",
+      "sent": "Sent",
+      "failed": "Failed",
+      "turnedOff": "Turned off",
+      "noDevice": "No device",
+      "noEmail": "No email",
+      "read": "Opened in the app"
+    },
+    "templates": {
+      "edit": "Edit text",
+      "view": "View text",
+      "title": "Automatic message",
+      "placeholders": "Words the system fills in",
+      "titleOnly": "Only the title can be changed here.",
+      "everyCountry": "The text is the same in every country.",
+      "changed": "Changed",
+      "original": "Original",
+      "emailed": "Also by email",
+      "save": "Save",
+      "reset": "Back to original",
+      "resetDescription": "The original text comes back.",
+      "saved": "The text was saved",
+      "empty": "No messages"
+    },
+    "empty": "No messages sent yet"
   }
 }

@@ -67,6 +67,20 @@ export const STATUS_TONES = {
   selected: "success",
   not_selected: "neutral",
   withdrawn: "neutral",
+  // Offers and deals (pending, rejected, expired, withdrawn, reserved, sold,
+  // completed, closed, cancelled above)
+  held: "warning",
+  appointment_pending: "warning",
+  appointment_set: "warning",
+  price_set: "warning",
+  purchased: "success",
+  // Boosts (active, expired, failed, cancelled above)
+  pending_payment: "warning",
+  done: "success",
+  // Notification broadcasts (cancelled above)
+  scheduled: "warning",
+  sending: "warning",
+  sent: "success",
   // Waitlist account type
   user: "neutral",
   merchant: "warning",

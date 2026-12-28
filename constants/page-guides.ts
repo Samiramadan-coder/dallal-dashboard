@@ -908,12 +908,8 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
     whoUses: ["finance", "admin", "super_admin"],
     steps: [
       {
-        en: "End a boost early.",
-        ar: "إنهاء الترويج مبكرًا.",
-      },
-      {
-        en: "Refund a boost.",
-        ar: "استرجاع مبلغ الترويج.",
+        en: "End a boost early (no refund or credit back).",
+        ar: "إنهاء الترويج مبكرًا (بدون استرداد أو رصيد بديل).",
       },
       {
         en: "Grant a free boost.",

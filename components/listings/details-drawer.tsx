@@ -599,7 +599,7 @@ function Body({
             <div className="flex flex-wrap gap-2">
               {seller.type === "store" && (
                 <Button asChild variant="outline" size="sm">
-                  <Link href={`/stores?q=${seller.id}`}>
+                  <Link href={`/stores?q=${encodeURIComponent(seller.name)}`}>
                     <ExternalLinkIcon />
                     {t("openStore")}
                   </Link>

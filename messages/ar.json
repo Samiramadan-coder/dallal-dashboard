@@ -93,7 +93,17 @@
       "completed": "مكتملة",
       "selected": "تم اختياره",
       "not_selected": "لم يُختر",
-      "withdrawn": "مسحوب"
+      "withdrawn": "مسحوب",
+      "held": "معلّق",
+      "appointment_pending": "في انتظار الموعد",
+      "appointment_set": "تم تحديد الموعد",
+      "price_set": "تم تحديد السعر النهائي",
+      "purchased": "تم الشراء",
+      "pending_payment": "في انتظار الدفع",
+      "done": "تم",
+      "scheduled": "مجدولة",
+      "sending": "قيد الإرسال",
+      "sent": "أُرسلت"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
@@ -3537,5 +3547,300 @@
     "you": "دورك",
     "noResults": "لا شيء يطابق بحثك",
     "openPage": "افتح الصفحة"
+  },
+  "Deals": {
+    "tabs": {
+      "all": "الكل",
+      "offers": "العروض",
+      "deals": "الصفقات",
+      "auto": "انتهت تلقائيًا"
+    },
+    "filters": {
+      "search": "ابحث باسم الإعلان أو المتجر أو الشخص",
+      "clearSearch": "مسح البحث",
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "source": "المصدر",
+      "allSources": "كل المصادر",
+      "sources": {
+        "store_listing": "إعلان متجر",
+        "individual_listing": "إعلان فرد",
+        "sell_request": "طلب بيع"
+      },
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "dates": "التاريخ",
+      "storeChip": "المتجر رقم {id}",
+      "clearStore": "عرض كل المتاجر",
+      "clear": "مسح الفلاتر"
+    },
+    "table": {
+      "subject": "القطعة",
+      "buyer": "المشتري",
+      "seller": "البائع",
+      "country": "الدولة",
+      "amount": "المبلغ",
+      "loweredFrom": "انخفض من {amount}",
+      "status": "الحالة",
+      "auto": "انتهت تلقائيًا",
+      "updated": "آخر تحديث"
+    },
+    "parties": {
+      "person": "فرد",
+      "store": "متجر"
+    },
+    "types": {
+      "offer": "عرض",
+      "deal": "صفقة"
+    },
+    "open": "عرض التفاصيل",
+    "openChat": "فتح المحادثة",
+    "storeDeals": "عروض وصفقات هذا المتجر",
+    "empty": "لا توجد عروض أو صفقات بعد",
+    "details": {
+      "title": "التفاصيل",
+      "about": "نظرة عامة",
+      "source": "المصدر",
+      "listing": "الإعلان",
+      "sellRequest": "طلب البيع",
+      "location": "المكان",
+      "quantity": "الكمية",
+      "offerAmount": "المبلغ المعروض",
+      "finalAmount": "السعر النهائي",
+      "priceReason": "سبب تغيير السعر",
+      "counters": "العروض المقابلة",
+      "countersValue": "المشتري {buyer} · البائع {seller}",
+      "note": "ملاحظة",
+      "offerExpires": "ينتهي العرض",
+      "reservedUntil": "محجوز حتى",
+      "confirmBy": "التأكيد قبل",
+      "appointment": "الموعد",
+      "appointmentAt": "الوقت",
+      "branch": "الفرع",
+      "end": "كيف انتهت",
+      "endReason": "ما حدث",
+      "endBy": "بواسطة",
+      "endAt": "متى",
+      "parties": "المشتري والبائع",
+      "view": "عرض",
+      "timeline": "السجل"
+    }
+  },
+  "Boosts": {
+    "tabs": {
+      "boosts": "عمليات الترويج",
+      "credits": "أرصدة المتاجر"
+    },
+    "filters": {
+      "search": "بحث",
+      "clearSearch": "مسح البحث",
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "type": "النوع",
+      "allTypes": "كل الأنواع",
+      "types": {
+        "bump": "رفع",
+        "featured": "إبراز",
+        "pinned": "تثبيت"
+      },
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "pay": "طريقة الدفع",
+      "allPayments": "كل طرق الدفع",
+      "payments": {
+        "credits": "رصيد الباقة",
+        "free_featured": "إبراز مجاني",
+        "card": "بطاقة",
+        "apple": "App Store",
+        "google": "Google Play",
+        "grant": "منحة من الفريق"
+      },
+      "dates": "التاريخ",
+      "clear": "مسح الفلاتر"
+    },
+    "table": {
+      "listing": "الإعلان",
+      "owner": "المالك",
+      "store": "متجر",
+      "person": "فرد",
+      "country": "الدولة",
+      "type": "النوع",
+      "pay": "طريقة الدفع",
+      "creditsUsed": "الرصيد المستخدم: {count}",
+      "status": "الحالة",
+      "starts": "يبدأ",
+      "ends": "ينتهي",
+      "plan": "الباقة"
+    },
+    "summary": {
+      "running": "الشغّال الآن",
+      "revenue": "الإيراد قبل الضريبة",
+      "credits": "الرصيد المستخدم",
+      "granted": "ممنوح من الفريق",
+      "freeFeatured": "الإبراز المجاني المستخدم: {count}",
+      "period": "{from} – {to}"
+    },
+    "credits": {
+      "boost": "رصيد الرفع",
+      "featured": "الإبراز المجاني",
+      "left": "المتبقي: {count}",
+      "breakdown": "الباقة {monthly} · المضاف {added} · المستخدم {used}",
+      "empty": "لا يوجد متجر بباقة بعد"
+    },
+    "give": {
+      "button": "منح ترويج",
+      "title": "منح ترويج",
+      "description": "مجاني ويبدأ فورًا. لو الإعلان عليه ترويج شغّال تتضاف له أيام.",
+      "listing": "رقم الإعلان",
+      "type": "النوع",
+      "success": "تم منح الترويج"
+    },
+    "grant": {
+      "button": "منح رصيد",
+      "title": "منح رصيد",
+      "description": "يُضاف إلى {name}، وينتهي مع نهاية الشهر مثل رصيد الباقة.",
+      "kind": "نوع الرصيد",
+      "amount": "الكمية (1–100)",
+      "success": "تمت إضافة الرصيد"
+    },
+    "stop": {
+      "button": "إيقاف الترويج",
+      "title": "إيقاف هذا الترويج",
+      "description": "سيتوقف ترويج «{name}» الآن، بدون استرداد أو رصيد بديل، وسيتم إبلاغ المالك.",
+      "success": "تم إيقاف الترويج"
+    },
+    "openListing": "فتح الإعلان",
+    "empty": "لا توجد عمليات ترويج بعد"
+  },
+  "Notifications": {
+    "tabs": {
+      "messages": "الرسائل",
+      "templates": "الرسائل التلقائية"
+    },
+    "filters": {
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "categories": {
+        "messages": "المحادثات",
+        "offers": "العروض والصفقات",
+        "reviews": "التقييمات",
+        "verification": "التوثيق",
+        "listings": "الإعلانات",
+        "billing": "الفواتير",
+        "saved": "المحفوظات",
+        "sell_requests": "طلبات البيع",
+        "account": "الحساب"
+      },
+      "clear": "مسح الفلاتر"
+    },
+    "table": {
+      "message": "الرسالة",
+      "country": "الدولة",
+      "audience": "الجمهور",
+      "channels": "القنوات",
+      "status": "الحالة",
+      "when": "الوقت",
+      "reach": "المستلمون",
+      "category": "الفئة",
+      "emailed": "البريد",
+      "changed": "النص",
+      "body": "المحتوى"
+    },
+    "segments": {
+      "all": "الجميع",
+      "level": "حسب مستوى التوثيق",
+      "merchants": "التجار",
+      "waitlist": "قائمة الانتظار"
+    },
+    "levels": {
+      "phone_verified": "موثّقو الهاتف",
+      "individual_verified": "الأفراد الموثّقون",
+      "merchant_verified": "التجار الموثّقون"
+    },
+    "channels": {
+      "push": "إشعار فوري",
+      "in_app": "داخل التطبيق",
+      "email": "البريد"
+    },
+    "screens": {
+      "listing": "إعلان",
+      "store": "متجر",
+      "home": "الرئيسية",
+      "search_alerts": "تنبيهات البحث",
+      "billing": "الفواتير",
+      "verification": "التوثيق",
+      "open_store": "فتح متجر"
+    },
+    "compose": {
+      "button": "رسالة جديدة",
+      "title": "رسالة جديدة",
+      "description": "تُرسل لدولة واحدة. اترك الوقت فارغًا للإرسال الآن.",
+      "country": "الدولة",
+      "segment": "الجمهور",
+      "level": "المستوى",
+      "plan": "الباقة",
+      "allPlans": "كل الباقات",
+      "counting": "جارٍ حساب المستلمين…",
+      "reach": "المستلمون: {recipients} · لديهم التطبيق: {device} · لديهم بريد: {email}",
+      "titleAr": "العنوان (عربي)",
+      "titleEn": "العنوان (إنجليزي)",
+      "bodyAr": "النص (عربي)",
+      "bodyEn": "النص (إنجليزي)",
+      "channels": "القنوات",
+      "emailOnly": "قائمة الانتظار ليست لديها حسابات، فيصلها البريد فقط.",
+      "link": "تفتح",
+      "noLink": "لا شيء",
+      "linkId": "الرقم",
+      "when": "وقت الإرسال",
+      "whenHint": "بتوقيت الدولة",
+      "send": "إرسال الآن",
+      "schedule": "جدولة",
+      "success": "تم حفظ الرسالة"
+    },
+    "cancel": {
+      "button": "إلغاء الرسالة",
+      "title": "إلغاء هذه الرسالة",
+      "description": "لن تُرسل «{name}».",
+      "success": "تم إلغاء الرسالة"
+    },
+    "details": {
+      "title": "الرسالة",
+      "open": "عرض التفاصيل",
+      "audience": "الجمهور",
+      "ar": "العربية",
+      "en": "الإنجليزية",
+      "link": "تفتح",
+      "scheduled": "مجدولة في",
+      "results": "النتائج",
+      "notStarted": "تظهر النتائج بعد بدء الإرسال.",
+      "processed": "تمت معالجتهم",
+      "sent": "أُرسلت",
+      "failed": "فشلت",
+      "turnedOff": "أوقفها المستلم",
+      "noDevice": "بلا جهاز",
+      "noEmail": "بلا بريد",
+      "read": "فُتحت في التطبيق"
+    },
+    "templates": {
+      "edit": "تعديل النص",
+      "view": "عرض النص",
+      "title": "رسالة تلقائية",
+      "placeholders": "كلمات يملؤها النظام",
+      "titleOnly": "يمكن تغيير العنوان فقط هنا.",
+      "everyCountry": "النص واحد في كل الدول.",
+      "changed": "معدّل",
+      "original": "أصلي",
+      "emailed": "تُرسل بالبريد أيضًا",
+      "save": "حفظ",
+      "reset": "استعادة الأصلي",
+      "resetDescription": "سيعود النص الأصلي.",
+      "saved": "تم حفظ النص",
+      "empty": "لا توجد رسائل"
+    },
+    "empty": "لم تُرسل رسائل بعد"
   }
 }
