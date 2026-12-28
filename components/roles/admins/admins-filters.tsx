@@ -1,35 +1,23 @@
 "use client";
 
-import { useTransition } from "react";
-import { debounce, useQueryStates } from "nuqs";
 import { useTranslations } from "next-intl";
 
 import FilterTabs from "@/components/common/data-table/filter-tabs";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import TableSearch from "@/components/common/data-table/table-search";
-import {
-  ADMIN_STATUS_TABS,
-  RESET_PAGE,
-  adminsSearchParams,
-} from "./search-params";
-
-// Every filter writes the URL with shallow: false, so the server page
-// re-runs and fetches the matching rows
+import { useUrlParams } from "@/components/common/data-table/use-url-params";
+import { ADMIN_STATUS_TABS, adminsSearchParams } from "./search-params";
 
 export function AdminsStatusTabs() {
   const t = useTranslations("Roles.admins.tabs");
-  const [{ status }, setParams] = useQueryStates(adminsSearchParams, {
-    shallow: false,
-  });
+  const [{ status }, setParams] = useUrlParams(adminsSearchParams);
 
   return (
     <FilterTabs
       tabs={ADMIN_STATUS_TABS.map((value) => ({ value, label: t(value) }))}
       value={status}
       onValueChange={(value) =>
-        void setParams({
-          status: value === "all" ? null : value,
-          ...RESET_PAGE,
-        })
+        void setParams({ status: value, ...RESET_PAGE })
       }
     />
   );
@@ -38,24 +26,16 @@ export function AdminsStatusTabs() {
 // The search box above the table, outside its card
 export function AdminsSearch() {
   const t = useTranslations("Roles.admins");
-  const [pending, startTransition] = useTransition();
-  const [{ search }, setParams] = useQueryStates(adminsSearchParams, {
-    shallow: false,
-    startTransition,
-  });
+  const [params, setParams, pending] = useUrlParams(adminsSearchParams);
 
   return (
     <TableSearch
-      value={search}
+      value={params.search}
       pending={pending}
       placeholder={t("searchPlaceholder")}
       clearLabel={t("clearSearch")}
-      onSearch={(next) =>
-        void setParams(
-          { search: next || null, ...RESET_PAGE },
-          // Clearing applies at once: no reason to keep stale results around
-          { limitUrlUpdates: next ? debounce(300) : undefined },
-        )
+      onSearch={(search, options) =>
+        void setParams({ search, ...RESET_PAGE }, options)
       }
     />
   );

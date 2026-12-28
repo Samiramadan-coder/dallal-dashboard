@@ -61,9 +61,6 @@ export const dealsSearchParams = {
 
 export type DealsSearchParams = inferParserType<typeof dealsSearchParams>;
 
-// Spread into every filter change: new filters start from page 1
-export const RESET_PAGE = { page: null } as const;
-
 // The filters alone (not the tab): "Clear filters"
 export const CLEAR_FILTERS = {
   q: null,

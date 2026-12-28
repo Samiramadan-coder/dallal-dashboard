@@ -30,9 +30,6 @@ export const adminsSearchParams = {
 
 export type AdminsSearchParams = inferParserType<typeof adminsSearchParams>;
 
-// Spread into every filter change: new filters start from page 1
-export const RESET_PAGE = { page: null } as const;
-
 export const loadAdminsSearchParams = createLoader(adminsSearchParams);
 
 // URL state → GET /api/v1/admin/admins query. "all" and an empty search

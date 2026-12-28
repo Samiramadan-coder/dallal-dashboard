@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import { CheckIcon, CircleCheckIcon, XIcon } from "lucide-react";
@@ -11,6 +10,7 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/types/shared";
 import type { HeldPriceRow } from "@/types/metal-prices";
 import { confirmHeldPrice, rejectHeldPrice } from "@/lib/actions/metal-prices";
+import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -122,13 +122,7 @@ export default function DataPreview({
         cell: ({ row }) =>
           row.original.country ? (
             <span className="flex items-center gap-1.5">
-              <Image
-                src={row.original.country.flag}
-                alt=""
-                width={20}
-                height={14}
-                className="h-3.5 w-5 rounded-xs object-cover"
-              />
+              <CountryFlag src={row.original.country.flag} />
               {row.original.country.name[locale]}
             </span>
           ) : (

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import {
   ExternalLinkIcon,
   GavelIcon,
@@ -14,6 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { getReport } from "@/lib/actions/reports";
 import type { Report, ReportRow } from "@/types/reports";
 import type { Locale } from "@/types/shared";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Button } from "@/components/ui/button";
 import DetailsDrawer, {
   DrawerDetail as Detail,
@@ -213,13 +213,7 @@ function Body({
           <Detail label={t("country")}>
             <span className="flex items-center gap-1.5">
               {country && (
-                <Image
-                  src={country.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
+                <CountryFlag src={country.flag} />
               )}
               {country?.name[locale] ?? report.country ?? empty}
             </span>

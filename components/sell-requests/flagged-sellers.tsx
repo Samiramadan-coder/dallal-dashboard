@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 
 import type { Pagination } from "@/types/shared";
 import type { FlaggedSeller } from "@/types/sell-requests";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -17,7 +18,6 @@ import UserActionDialog, {
 } from "@/components/users/user-action-dialog";
 import { Flags } from "./cells";
 import { SellRequestsStatusTabs, useSellRequestsParams } from "./filters";
-import { RESET_PAGE } from "./search-params";
 
 // The people whose requests look like a merchant's (frequent seller, new
 // pieces), with a way to ask them to open a store

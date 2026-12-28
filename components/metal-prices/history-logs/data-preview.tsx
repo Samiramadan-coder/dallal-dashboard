@@ -1,9 +1,7 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import Image from "next/image";
-import { useQueryStates } from "nuqs";
 import type { ColumnDef } from "@tanstack/react-table";
 import { CircleStopIcon, ScrollTextIcon } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
@@ -16,9 +14,11 @@ import {
   type ManualPriceLog,
   type PriceLogView,
 } from "@/types/metal-prices";
+import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
+import { useUrlParams } from "@/components/common/data-table/use-url-params";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
@@ -50,11 +50,7 @@ export default function DataPreview(props: Props) {
   const tCommon = useTranslations("Common");
   const [ending, setEnding] = useState<ManualPriceLog>();
 
-  const [, startTransition] = useTransition();
-  const [, setParams] = useQueryStates(priceLogSearchParams, {
-    shallow: false,
-    startTransition,
-  });
+  const [, setParams] = useUrlParams(priceLogSearchParams);
 
   // The columns every entry has: when, who, where
   const common = useMemo<ColumnDef<AuditLogRow>[]>(
@@ -90,13 +86,7 @@ export default function DataPreview(props: Props) {
         cell: ({ row }) =>
           row.original.country ? (
             <span className="flex items-center gap-1.5">
-              <Image
-                src={row.original.country.flag}
-                alt=""
-                width={20}
-                height={14}
-                className="h-3.5 w-5 rounded-xs object-cover"
-              />
+              <CountryFlag src={row.original.country.flag} />
               {row.original.country.name[locale]}
             </span>
           ) : (

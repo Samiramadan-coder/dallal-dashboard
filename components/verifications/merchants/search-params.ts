@@ -24,9 +24,6 @@ export const MERCHANT_TABS = [
 ] as const;
 export type MerchantTab = (typeof MERCHANT_TABS)[number];
 
-// Spread into a tab change: a new tab starts from page 1
-export const RESET_PAGE = { page: null } as const;
-
 export const merchantsSearchParams = {
   tab: parseAsStringLiteral(MERCHANT_TABS).withDefault("new"),
   ...paginationSearchParams,

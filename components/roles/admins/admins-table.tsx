@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { useCallback, useMemo, useState } from "react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useQueryState } from "nuqs";
 import { toast } from "sonner";
@@ -14,6 +13,7 @@ import { deleteAdmin } from "@/lib/actions/admins";
 import type { Country } from "@/types/countries";
 import type { AdminRow, Can, Role } from "@/types/roles";
 import type { Locale, Pagination } from "@/types/shared";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
@@ -115,13 +115,7 @@ export default function AdminsTable({
                   title={country.name[locale]}
                   className="flex items-center gap-1.5"
                 >
-                  <Image
-                    src={country.flag}
-                    alt=""
-                    width={20}
-                    height={14}
-                    className="h-3.5 w-5 rounded-xs object-cover"
-                  />
+                  <CountryFlag src={country.flag} />
                   {country.code}
                 </span>
               ))}

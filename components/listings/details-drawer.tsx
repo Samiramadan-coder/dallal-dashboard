@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import {
   ExternalLinkIcon,
   FileCheckIcon,
@@ -21,6 +20,7 @@ import type {
   ListingDetail,
   ListingRow,
 } from "@/types/listings";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -468,13 +468,7 @@ function Body({
           <Detail label={t("location")}>
             <span className="flex items-center gap-1.5">
               {country && (
-                <Image
-                  src={country.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
+                <CountryFlag src={country.flag} />
               )}
               {[listing.city?.name, country?.name[locale] ?? listing.country]
                 .filter(Boolean)

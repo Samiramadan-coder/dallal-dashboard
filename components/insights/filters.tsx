@@ -1,8 +1,5 @@
 "use client";
 
-import { useTransition } from "react";
-import Image from "next/image";
-import { useQueryStates } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
@@ -14,7 +11,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Spinner } from "@/components/ui/spinner";
+import { FilterSpinner } from "@/components/common/data-table/filter-controls";
+import { useUrlParams } from "@/components/common/data-table/use-url-params";
+import CountryFlag from "@/components/reusable/country-flag";
 import {
   DEFAULT_RANGE,
   INSIGHT_RANGES,
@@ -28,8 +27,7 @@ const ALL = "all";
 const TRIGGER =
   "min-w-40 border-border bg-card text-[13px] font-medium text-foreground focus-visible:border-secondary focus-visible:ring-secondary/20";
 
-// Country and period, in the page header. shallow: false re-runs the server
-// page; the transition keeps the old numbers up meanwhile
+// Country and period, in the page header
 export default function InsightsFilters({
   countries,
   range = false,
@@ -41,11 +39,7 @@ export default function InsightsFilters({
 }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("Insights.filters");
-  const [pending, startTransition] = useTransition();
-  const [params, setParams] = useQueryStates(insightsSearchParams, {
-    shallow: false,
-    startTransition,
-  });
+  const [params, setParams, pending] = useUrlParams(insightsSearchParams);
 
   const selected = countries.find((item) => item.code === params.country);
 
@@ -74,13 +68,7 @@ export default function InsightsFilters({
               {countries.map((item) => (
                 <SelectItem key={item.id} value={item.code}>
                   <span className="flex items-center gap-1.5">
-                    <Image
-                      src={item.flag}
-                      alt=""
-                      width={20}
-                      height={14}
-                      className="h-3.5 w-5 rounded-xs object-cover"
-                    />
+                    <CountryFlag src={item.flag} />
                     {item.name[locale]}
                   </span>
                 </SelectItem>
@@ -115,12 +103,7 @@ export default function InsightsFilters({
         </label>
       )}
 
-      {pending && (
-        <Spinner
-          aria-label={t("loading")}
-          className="size-3.5 text-muted-foreground"
-        />
-      )}
+      {pending && <FilterSpinner label={t("loading")} />}
     </>
   );
 }

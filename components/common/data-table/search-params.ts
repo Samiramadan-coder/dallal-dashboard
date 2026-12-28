@@ -21,6 +21,9 @@ export const paginationSearchParams = {
 
 export const loadPaginationSearchParams = createLoader(paginationSearchParams);
 
+// Spread into every filter or tab change: the new rows start from page 1
+export const RESET_PAGE = { page: null } as const;
+
 export function paginationQuery(p: { page: number; per_page: number }) {
   return {
     page: Math.max(1, p.page),

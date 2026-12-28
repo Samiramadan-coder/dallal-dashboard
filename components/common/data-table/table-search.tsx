@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SearchIcon, XIcon } from "lucide-react";
+import { debounce, type Options } from "nuqs";
 
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -9,7 +10,7 @@ import { Spinner } from "@/components/ui/spinner";
 
 // The search box above a table, outside its card (DataTable's `search`
 // slot). `value` is what the URL holds: the box answers every keystroke,
-// and `onSearch` writes the URL, where the caller waits until typing pauses
+// and `onSearch` writes the URL, passing `options` on to nuqs
 export default function TableSearch({
   value: urlValue,
   onSearch,
@@ -19,7 +20,8 @@ export default function TableSearch({
   className,
 }: {
   value: string;
-  onSearch: (next: string) => void;
+  // null when the box is empty, so the URL drops the key
+  onSearch: (next: string | null, options: Options) => void;
   placeholder: string;
   clearLabel: string;
   // The new rows are on their way
@@ -36,7 +38,10 @@ export default function TableSearch({
 
   function change(next: string) {
     setValue(next);
-    onSearch(next);
+    // Clearing applies at once; typing waits until it pauses
+    onSearch(next || null, {
+      limitUrlUpdates: next ? debounce(300) : undefined,
+    });
   }
 
   return (

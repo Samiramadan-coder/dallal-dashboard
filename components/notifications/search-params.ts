@@ -26,9 +26,6 @@ export type NotificationsSearchParams = inferParserType<
   typeof notificationsSearchParams
 >;
 
-// Spread into every filter change: new filters start from page 1
-export const RESET_PAGE = { page: null } as const;
-
 export const CLEAR_FILTERS = {
   status: null,
   country: null,

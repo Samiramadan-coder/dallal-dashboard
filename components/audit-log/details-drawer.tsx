@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown, ChevronUp, History, Minus, Plus } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
+import { useUrlParams } from "@/components/common/data-table/use-url-params";
 import DetailsDrawer, {
   DrawerDetail as Detail,
   DrawerDetails,
@@ -18,10 +19,13 @@ import type { Permission } from "@/types/roles";
 import type { Locale } from "@/types/shared";
 import { AuditAdmin, AuditCountry, LOG_TIME, LOG_TIME_PRECISE } from "./cells";
 import { diffSnapshots, type FieldDiff, type Primitive } from "./diff";
-import { CLEAR_FILTERS } from "./search-params";
+import {
+  auditLogFilters,
+  auditLogSearchParams,
+  CLEAR_FILTERS,
+} from "./search-params";
 import AuditSubject from "./subject";
 import { subjectName, useAuditLabels } from "./use-audit-labels";
-import { useAuditLogFilters } from "./use-audit-log-filters";
 
 // "2026-11-25 19:09:59" (Laravel, UTC) or ISO 8601
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/;
@@ -62,7 +66,8 @@ export default function AuditLogDetailsDrawer({
   const { actionLabel, fieldLabel } = useAuditLabels();
   // Role slugs come from the API
   const tRoles = dynamicMessages(useTranslations("layout.header.roles"));
-  const [filters, setFilters] = useAuditLogFilters();
+  const [params, setFilters] = useUrlParams(auditLogSearchParams);
+  const filters = auditLogFilters(params);
   const [showUnchanged, setShowUnchanged] = useState(false);
 
   // Another entry (previous / next) starts with its unchanged fields folded

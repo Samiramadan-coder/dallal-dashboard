@@ -10,6 +10,7 @@ import type {
   ConversationRow,
 } from "@/types/conversations";
 import type { Pagination } from "@/types/shared";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -21,7 +22,6 @@ import {
   ConversationsTabs,
   useConversationsParams,
 } from "./filters";
-import { RESET_PAGE } from "./search-params";
 
 const side = (row: ConversationRow, role: ConversationParticipant["role"]) =>
   row.participants.find((participant) => participant.role === role);

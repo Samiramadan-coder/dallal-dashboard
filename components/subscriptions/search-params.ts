@@ -14,9 +14,6 @@ import {
 // The Subscriptions and Payments tables' URLs. Shared by the server pages
 // (loaders) and the client filters (useQueryStates)
 
-// Spread into every filter change: new filters start from page 1
-export const RESET_PAGE = { page: null } as const;
-
 // ---- Subscriptions: ?q=majd&status=grace&plan=gold&country=1&page=2
 
 // GET /api/v1/admin/subscriptions?status=; "all" sends nothing

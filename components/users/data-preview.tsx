@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import Image from "next/image";
 import type { ColumnDef } from "@tanstack/react-table";
 import { EyeIcon, UsersIcon } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 
 import type { Locale, Pagination } from "@/types/shared";
 import type { User, UserRow } from "@/types/users";
+import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -121,13 +121,7 @@ export default function DataPreview({
                 title={country.name[locale]}
                 className="flex items-center gap-1.5"
               >
-                <Image
-                  src={country.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
+                <CountryFlag src={country.flag} />
                 {country.code}
               </span>
             );

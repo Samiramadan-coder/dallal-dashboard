@@ -12,9 +12,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
 import DateRangeFilter from "@/components/common/data-table/date-range-filter";
+import {
+  ClearFilters,
+  FilterSpinner,
+} from "@/components/common/data-table/filter-controls";
+import FilterSelect from "@/components/common/data-table/filter-select";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
+import { useUrlParams } from "@/components/common/data-table/use-url-params";
 import {
   AUDIT_ACTIONS,
   isAuditSubject,
@@ -23,16 +28,18 @@ import {
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import type { AuditLogAdminOption } from "@/types/audit-log";
-import { CLEAR_FILTERS, RESET_PAGE, hasAuditLogFilters } from "./search-params";
+import {
+  auditLogFilters,
+  auditLogSearchParams,
+  CLEAR_FILTERS,
+  hasAuditLogFilters,
+} from "./search-params";
 import { useAuditLabels } from "./use-audit-labels";
-import { useAuditLogFilters } from "./use-audit-log-filters";
 
 // Radix Select can't hold an empty value; this one stands for "no filter"
 const ALL = "all";
 
 const SUBJECTS = Object.keys(AUDIT_ACTIONS) as (keyof typeof AUDIT_ACTIONS)[];
-
-const TRIGGER = "h-8 bg-card text-xs";
 
 // The audit log's filters, for the table's toolbar. They live in the URL,
 // so a filtered view is a link
@@ -47,11 +54,9 @@ export default function AuditLogFilters({
   const locale = useLocale() as Locale;
   const t = useTranslations("AuditLog.filters");
   const { actionLabel, subjectLabel } = useAuditLabels();
-  const [filters, setParams, pending] = useAuditLogFilters();
-
-  const fromSelect = (value: string) => (value === ALL ? null : value);
-  const idFromSelect = (value: string) =>
-    value === ALL ? null : Number(value);
+  const [params, setParams, pending] = useUrlParams(auditLogSearchParams);
+  // The validated view, the same one the server queried with
+  const filters = auditLogFilters(params);
 
   const subject =
     filters.subject_type && isAuditSubject(filters.subject_type)
@@ -67,48 +72,37 @@ export default function AuditLogFilters({
       ? `${filters.subject_type ? subjectLabel(filters.subject_type) : t("record")} #${filters.subject_id}`
       : null;
 
-  // The labels are SelectValue's children so the server HTML already shows
-  // the choice (Radix fills an empty SelectValue only after hydration), and
-  // a value from a link that isn't in the list still reads right
-  const adminName =
-    filters.admin_id !== undefined
-      ? (admins?.find((admin) => admin.id === filters.admin_id)?.name ??
-        `#${filters.admin_id}`)
-      : t("allAdmins");
-  const countryName =
-    filters.country_id !== undefined
-      ? (countries.find((country) => country.id === filters.country_id)?.name[
-          locale
-        ] ?? `#${filters.country_id}`)
-      : t("allCountries");
-
   return (
     <>
       {admins && (
-        <Select
-          value={filters.admin_id?.toString() ?? ALL}
-          onValueChange={(v) =>
-            void setParams({ admin_id: idFromSelect(v), ...RESET_PAGE })
+        <FilterSelect
+          label={t("admin")}
+          allLabel={t("allAdmins")}
+          value={filters.admin_id?.toString() ?? null}
+          options={admins.map((admin) => ({
+            value: String(admin.id),
+            label: admin.name,
+          }))}
+          fallback={`#${filters.admin_id}`}
+          onChange={(admin) =>
+            void setParams({
+              admin_id: admin ? Number(admin) : null,
+              ...RESET_PAGE,
+            })
           }
-        >
-          <SelectTrigger aria-label={t("admin")} className={`${TRIGGER} w-40`}>
-            <SelectValue>{adminName}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>{t("allAdmins")}</SelectItem>
-            {admins.map((admin) => (
-              <SelectItem key={admin.id} value={admin.id.toString()}>
-                {admin.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        />
       )}
 
-      <Select
-        value={filters.subject_type ?? ALL}
-        onValueChange={(v) => {
-          const next = fromSelect(v);
+      <FilterSelect
+        label={t("subject")}
+        allLabel={t("allSubjects")}
+        value={filters.subject_type ?? null}
+        options={SUBJECTS.map((type) => ({
+          value: type as string,
+          label: subjectLabel(type),
+        }))}
+        fallback={filters.subject_type && subjectLabel(filters.subject_type)}
+        onChange={(next) => {
           // An action or a record of another target would match nothing
           const keepAction =
             next !== null &&
@@ -121,31 +115,20 @@ export default function AuditLogFilters({
             ...RESET_PAGE,
           });
         }}
-      >
-        <SelectTrigger aria-label={t("subject")} className={`${TRIGGER} w-44`}>
-          <SelectValue>
-            {filters.subject_type
-              ? subjectLabel(filters.subject_type)
-              : t("allSubjects")}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={ALL}>{t("allSubjects")}</SelectItem>
-          {SUBJECTS.map((type) => (
-            <SelectItem key={type} value={type}>
-              {subjectLabel(type)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+        className="w-44"
+      />
 
+      {/* Grouped by target, which FilterSelect doesn't do */}
       <Select
         value={filters.action ?? ALL}
         onValueChange={(v) =>
-          void setParams({ action: fromSelect(v), ...RESET_PAGE })
+          void setParams({ action: v === ALL ? null : v, ...RESET_PAGE })
         }
       >
-        <SelectTrigger aria-label={t("action")} className={`${TRIGGER} w-48`}>
+        <SelectTrigger
+          aria-label={t("action")}
+          className="h-8 w-48 bg-card text-xs"
+        >
           <SelectValue>
             {filters.action ? actionLabel(filters.action) : t("allActions")}
           </SelectValue>
@@ -167,27 +150,22 @@ export default function AuditLogFilters({
 
       {/* Empty when the role can't list countries: nothing to pick from */}
       {countries.length > 0 && (
-        <Select
-          value={filters.country_id?.toString() ?? ALL}
-          onValueChange={(v) =>
-            void setParams({ country_id: idFromSelect(v), ...RESET_PAGE })
+        <FilterSelect
+          label={t("country")}
+          allLabel={t("allCountries")}
+          value={filters.country_id?.toString() ?? null}
+          options={countries.map((country) => ({
+            value: String(country.id),
+            label: country.name[locale],
+          }))}
+          fallback={`#${filters.country_id}`}
+          onChange={(country) =>
+            void setParams({
+              country_id: country ? Number(country) : null,
+              ...RESET_PAGE,
+            })
           }
-        >
-          <SelectTrigger
-            aria-label={t("country")}
-            className={`${TRIGGER} w-40`}
-          >
-            <SelectValue>{countryName}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>{t("allCountries")}</SelectItem>
-            {countries.map((country) => (
-              <SelectItem key={country.id} value={country.id.toString()}>
-                {country.name[locale]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        />
       )}
 
       <DateRangeFilter
@@ -212,24 +190,13 @@ export default function AuditLogFilters({
       )}
 
       {hasAuditLogFilters(filters) && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => void setParams(CLEAR_FILTERS)}
-        >
-          <XIcon />
-          {t("clear")}
-        </Button>
-      )}
-
-      {/* The server is rendering the new filters */}
-      {pending && (
-        <Spinner
-          aria-label={t("loading")}
-          className="size-3.5 text-muted-foreground"
+        <ClearFilters
+          label={t("clear")}
+          onClear={() => void setParams(CLEAR_FILTERS)}
         />
       )}
+
+      {pending && <FilterSpinner label={t("loading")} />}
     </>
   );
 }

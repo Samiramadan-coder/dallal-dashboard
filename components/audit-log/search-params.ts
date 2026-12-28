@@ -44,8 +44,6 @@ export const CLEAR_FILTERS = {
   page: null,
 } as const;
 
-export const RESET_PAGE = { page: null } as const;
-
 export const loadAuditLogSearchParams = createLoader(auditLogSearchParams);
 
 const positive = (value: number | null) =>

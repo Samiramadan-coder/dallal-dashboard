@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
@@ -29,6 +28,7 @@ import type {
   StoreApplication,
   StoreApplicationRow,
 } from "@/types/store-applications";
+import CountryFlag from "@/components/reusable/country-flag";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
@@ -149,13 +149,7 @@ export default function MerchantsDataPreview({
                   title={country.name[locale]}
                   className="flex items-center gap-1.5"
                 >
-                  <Image
-                    src={country.flag}
-                    alt=""
-                    width={20}
-                    height={14}
-                    className="h-3.5 w-5 rounded-xs object-cover"
-                  />
+                  <CountryFlag src={country.flag} />
                   {country.code}
                 </span>
               ) : (

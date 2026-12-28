@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
@@ -11,6 +10,7 @@ import {
   type BoostKind,
   type BoostPrice,
 } from "@/types/subscriptions";
+import CountryFlag from "@/components/reusable/country-flag";
 import {
   Table,
   TableBody,
@@ -120,13 +120,7 @@ export default function BoostPricesCard({
                 <TableRow key={country.id}>
                   <TableCell>
                     <span className="flex items-center gap-2">
-                      <Image
-                        src={country.flag}
-                        alt=""
-                        width={20}
-                        height={14}
-                        className="h-3.5 w-5 rounded-xs object-cover"
-                      />
+                      <CountryFlag src={country.flag} />
                       {country.name[locale]}
                     </span>
                   </TableCell>

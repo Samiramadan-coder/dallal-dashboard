@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useFormatter, useLocale } from "next-intl";
 
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import type { SubscriptionStore } from "@/types/subscriptions";
+import CountryFlag from "@/components/reusable/country-flag";
 
 const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 
@@ -43,13 +43,7 @@ export function CountryCell({
 
   return (
     <span title={country.name[locale]} className="flex items-center gap-1.5">
-      <Image
-        src={country.flag}
-        alt=""
-        width={20}
-        height={14}
-        className="h-3.5 w-5 rounded-xs object-cover"
-      />
+      <CountryFlag src={country.flag} />
       {country.code}
     </span>
   );

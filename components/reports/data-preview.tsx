@@ -16,6 +16,7 @@ import { assignReport } from "@/lib/actions/reports";
 import type { AuditLogAdminOption } from "@/types/audit-log";
 import type { Report, ReportRow } from "@/types/reports";
 import type { Pagination } from "@/types/shared";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -41,7 +42,7 @@ import {
   reportSanctionsFor,
   type ReportSanction,
 } from "./sanctions";
-import { RESET_PAGE, type ReportStatusTab } from "./search-params";
+import { type ReportStatusTab } from "./search-params";
 
 export default function DataPreview({
   reports,

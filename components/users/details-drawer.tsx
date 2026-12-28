@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
@@ -16,6 +15,7 @@ import type {
   UserRow,
   UserVerification,
 } from "@/types/users";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Button } from "@/components/ui/button";
 import DetailsDrawer, {
   DrawerDetail as Detail,
@@ -232,13 +232,7 @@ function Body({
           <Detail label={t("primaryCountry")}>
             {country ? (
               <span className="flex items-center gap-1.5">
-                <Image
-                  src={country.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
+                <CountryFlag src={country.flag} />
                 {country.name[locale]}
               </span>
             ) : (

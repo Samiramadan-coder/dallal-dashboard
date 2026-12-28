@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import type { DealParty, DealRow, DealType } from "@/types/deals";
 import type { Pagination } from "@/types/shared";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -20,7 +21,6 @@ import StatusBadge from "@/components/reusable/status-badge";
 import { CountryCell, DateCell } from "@/components/subscriptions/cells";
 import DealDrawer from "./details-drawer";
 import { DealsSearch, DealsTabs, useDealsParams } from "./filters";
-import { RESET_PAGE } from "./search-params";
 
 // Offers and deals have separate ids, so the type is part of the key
 const keyOf = (row: DealRow) => `${row.type}-${row.id}`;

@@ -31,9 +31,6 @@ export const VERIFICATION_TABS = [
 ] as const;
 export type VerificationTab = (typeof VERIFICATION_TABS)[number];
 
-// Spread into a tab change: a new tab starts from page 1
-export const RESET_PAGE = { page: null } as const;
-
 export const verificationsSearchParams = {
   tab: parseAsStringLiteral(VERIFICATION_TABS).withDefault("needs_review"),
   // ?id=42 opens that verification's drawer, whatever the tab (a link from

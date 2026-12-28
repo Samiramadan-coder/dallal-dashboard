@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import EditSource from "./edit-source";
 import TestSource from "./test-source";
 import { useCallback, useMemo, useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { MetalSourceRow } from "@/types/metal-prices";
 import { parseGradeKey } from "@/constants/metal-prices";
+import CountryFlag from "@/components/reusable/country-flag";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { useFormatter, useNow, useTranslations } from "next-intl";
@@ -44,13 +44,7 @@ export default function DataPreview({
         cell: ({ row }) => (
           <span className="flex items-center gap-1.5 font-semibold text-foreground">
             {row.original.flag && (
-              <Image
-                src={row.original.flag}
-                alt=""
-                width={20}
-                height={14}
-                className="h-3.5 w-5 rounded-xs object-cover"
-              />
+              <CountryFlag src={row.original.flag} />
             )}
             {row.original.country.name}
           </span>

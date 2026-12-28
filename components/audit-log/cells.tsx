@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { AuditLogRow } from "@/types/audit-log";
 import type { Locale } from "@/types/shared";
+import CountryFlag from "@/components/reusable/country-flag";
 
 // The table's and the drawer's date formats; the drawer adds seconds
 export const LOG_TIME = {
@@ -55,13 +55,7 @@ export function AuditCountry({
         title={full ? undefined : log.country.name[locale]}
         className="flex items-center gap-1.5"
       >
-        <Image
-          src={log.country.flag}
-          alt=""
-          width={20}
-          height={14}
-          className="h-3.5 w-5 rounded-xs object-cover"
-        />
+        <CountryFlag src={log.country.flag} />
         {full ? log.country.name[locale] : log.country.code}
       </span>
     );

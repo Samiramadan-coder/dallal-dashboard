@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import {
   CheckIcon,
   FileQuestionIcon,
@@ -20,6 +19,7 @@ import type {
   StoreApplicationDetail,
   StoreApplicationRow,
 } from "@/types/store-applications";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Button } from "@/components/ui/button";
 import DetailsDrawer, {
   DrawerDetail as Detail,
@@ -237,13 +237,7 @@ function Body({
           <Detail label={t("country")}>
             {country ? (
               <span className="flex items-center gap-1.5">
-                <Image
-                  src={country.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
+                <CountryFlag src={country.flag} />
                 {country.name[locale]}
               </span>
             ) : (

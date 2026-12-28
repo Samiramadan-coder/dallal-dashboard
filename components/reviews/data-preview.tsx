@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 
 import type { ReviewRow } from "@/types/reviews";
 import type { Pagination } from "@/types/shared";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -18,7 +19,6 @@ import ReviewActionDialog, {
   type ReviewAction,
   type ReviewTarget,
 } from "./review-action-dialog";
-import { RESET_PAGE } from "./search-params";
 
 export default function DataPreview({
   reviews,

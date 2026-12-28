@@ -1,25 +1,20 @@
 "use client";
 
-import { useTransition } from "react";
-import { XIcon } from "lucide-react";
-import { debounce, useQueryStates } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
 import type { Locale } from "@/types/shared";
 import type { Plan } from "@/types/subscriptions";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Spinner } from "@/components/ui/spinner";
 import CountryFilter from "@/components/common/data-table/country-filter";
+import {
+  ClearFilters,
+  FilterSpinner,
+} from "@/components/common/data-table/filter-controls";
+import FilterSelect from "@/components/common/data-table/filter-select";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import TableSearch from "@/components/common/data-table/table-search";
+import { useUrlParams } from "@/components/common/data-table/use-url-params";
 import {
   CLEAR_PAYMENT_FILTERS,
   CLEAR_SUBSCRIPTION_FILTERS,
@@ -27,37 +22,13 @@ import {
   PAYMENT_SOURCES,
   PAYMENT_STATUSES,
   PAYMENT_TABS,
-  RESET_PAGE,
-  SUBSCRIPTION_STATUS_TABS,
   paymentsSearchParams,
+  SUBSCRIPTION_STATUS_TABS,
   subscriptionsSearchParams,
 } from "./search-params";
 
-// Radix Select can't hold an empty value; this one stands for "no filter"
-const ALL = "all";
-
-const TRIGGER = "h-8 bg-card text-xs";
-
-// Every filter writes the URL with shallow: false, so the server page
-// re-runs and fetches the matching rows; the transition keeps the old rows
-// up until the new ones arrive
-function useSubscriptionsParams() {
-  const [pending, startTransition] = useTransition();
-  const [params, setParams] = useQueryStates(subscriptionsSearchParams, {
-    shallow: false,
-    startTransition,
-  });
-  return [params, setParams, pending] as const;
-}
-
-function usePaymentsParams() {
-  const [pending, startTransition] = useTransition();
-  const [params, setParams] = useQueryStates(paymentsSearchParams, {
-    shallow: false,
-    startTransition,
-  });
-  return [params, setParams, pending] as const;
-}
+const useSubscriptionsParams = () => useUrlParams(subscriptionsSearchParams);
+const usePaymentsParams = () => useUrlParams(paymentsSearchParams);
 
 export function SubscriptionStatusTabs() {
   const t = useTranslations("Subscriptions.subscriptions.tabs");
@@ -71,10 +42,7 @@ export function SubscriptionStatusTabs() {
       }))}
       value={status}
       onValueChange={(value) =>
-        void setParams({
-          status: value === "all" ? null : value,
-          ...RESET_PAGE,
-        })
+        void setParams({ status: value, ...RESET_PAGE })
       }
     />
   );
@@ -91,13 +59,7 @@ export function SubscriptionsSearch() {
       pending={pending}
       placeholder={t("search")}
       clearLabel={t("clearSearch")}
-      onSearch={(next) =>
-        void setParams(
-          { q: next || null, ...RESET_PAGE },
-          // Clearing applies at once; typing waits until it pauses
-          { limitUrlUpdates: next ? debounce(300) : undefined },
-        )
-      }
+      onSearch={(q, options) => void setParams({ q, ...RESET_PAGE }, options)}
     />
   );
 }
@@ -115,37 +77,22 @@ export function SubscriptionsFilters({
   const t = useTranslations("Subscriptions.filters");
   const [params, setParams, pending] = useSubscriptionsParams();
 
-  // The labels are SelectValue's children so the server HTML already shows
-  // the choice, and a value from a link that isn't in the list still reads
-  const plan = plans.find((item) => item.key === params.plan);
-  const planName = params.plan
-    ? (plan?.name[locale] ?? params.plan)
-    : t("allPlans");
-
   const filtered =
     params.q !== "" || params.plan !== null || params.country !== null;
 
   return (
     <>
       {plans.length > 0 && (
-        <Select
-          value={params.plan ?? ALL}
-          onValueChange={(v) =>
-            void setParams({ plan: v === ALL ? null : v, ...RESET_PAGE })
-          }
-        >
-          <SelectTrigger aria-label={t("plan")} className={`${TRIGGER} w-40`}>
-            <SelectValue>{planName}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>{t("allPlans")}</SelectItem>
-            {plans.map((item) => (
-              <SelectItem key={item.id} value={item.key}>
-                {item.name[locale]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <FilterSelect
+          label={t("plan")}
+          allLabel={t("allPlans")}
+          value={params.plan}
+          options={plans.map((item) => ({
+            value: item.key,
+            label: item.name[locale],
+          }))}
+          onChange={(plan) => void setParams({ plan, ...RESET_PAGE })}
+        />
       )}
 
       <CountryFilter
@@ -157,23 +104,13 @@ export function SubscriptionsFilters({
       />
 
       {filtered && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => void setParams(CLEAR_SUBSCRIPTION_FILTERS)}
-        >
-          <XIcon />
-          {t("clear")}
-        </Button>
-      )}
-
-      {pending && (
-        <Spinner
-          aria-label={t("loading")}
-          className="size-3.5 text-muted-foreground"
+        <ClearFilters
+          label={t("clear")}
+          onClear={() => void setParams(CLEAR_SUBSCRIPTION_FILTERS)}
         />
       )}
+
+      {pending && <FilterSpinner label={t("loading")} />}
     </>
   );
 }
@@ -186,9 +123,7 @@ export function PaymentTabs() {
     <FilterTabs
       tabs={PAYMENT_TABS.map((value) => ({ value, label: t(value) }))}
       value={tab}
-      onValueChange={(value) =>
-        void setParams({ tab: value === "all" ? null : value, ...RESET_PAGE })
-      }
+      onValueChange={(value) => void setParams({ tab: value, ...RESET_PAGE })}
     />
   );
 }
@@ -206,53 +141,27 @@ export function PaymentsFilters({
 
   return (
     <>
-      <Select
-        value={params.status ?? ALL}
-        onValueChange={(v) =>
-          void setParams({
-            status: v === ALL ? null : (v as (typeof PAYMENT_STATUSES)[number]),
-            ...RESET_PAGE,
-          })
-        }
-      >
-        <SelectTrigger aria-label={t("status")} className={`${TRIGGER} w-40`}>
-          <SelectValue>
-            {params.status ? tStatus(params.status) : t("allStatuses")}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={ALL}>{t("allStatuses")}</SelectItem>
-          {PAYMENT_STATUSES.map((status) => (
-            <SelectItem key={status} value={status}>
-              {tStatus(status)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <FilterSelect
+        label={t("status")}
+        allLabel={t("allStatuses")}
+        value={params.status}
+        options={PAYMENT_STATUSES.map((value) => ({
+          value,
+          label: tStatus(value),
+        }))}
+        onChange={(status) => void setParams({ status, ...RESET_PAGE })}
+      />
 
-      <Select
-        value={params.source ?? ALL}
-        onValueChange={(v) =>
-          void setParams({
-            source: v === ALL ? null : (v as (typeof PAYMENT_SOURCES)[number]),
-            ...RESET_PAGE,
-          })
-        }
-      >
-        <SelectTrigger aria-label={t("source")} className={`${TRIGGER} w-40`}>
-          <SelectValue>
-            {params.source ? t(`sources.${params.source}`) : t("allSources")}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={ALL}>{t("allSources")}</SelectItem>
-          {PAYMENT_SOURCES.map((source) => (
-            <SelectItem key={source} value={source}>
-              {t(`sources.${source}`)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <FilterSelect
+        label={t("source")}
+        allLabel={t("allSources")}
+        value={params.source}
+        options={PAYMENT_SOURCES.map((value) => ({
+          value,
+          label: t(`sources.${value}`),
+        }))}
+        onChange={(source) => void setParams({ source, ...RESET_PAGE })}
+      />
 
       <CountryFilter
         countries={countries}
@@ -263,23 +172,13 @@ export function PaymentsFilters({
       />
 
       {hasPaymentFilters(params) && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => void setParams(CLEAR_PAYMENT_FILTERS)}
-        >
-          <XIcon />
-          {t("clear")}
-        </Button>
-      )}
-
-      {pending && (
-        <Spinner
-          aria-label={t("loading")}
-          className="size-3.5 text-muted-foreground"
+        <ClearFilters
+          label={t("clear")}
+          onClear={() => void setParams(CLEAR_PAYMENT_FILTERS)}
         />
       )}
+
+      {pending && <FilterSpinner label={t("loading")} />}
     </>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import Image from "next/image";
 import { toast } from "sonner";
 import {
   CircleCheckIcon,
@@ -27,6 +26,7 @@ import type {
   SupportTicketDetail,
   SupportTicketRow,
 } from "@/types/support";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
@@ -246,13 +246,7 @@ function Body({
               <Detail label={t("country")}>
                 <span className="flex items-center gap-1.5">
                   {country && (
-                    <Image
-                      src={country.flag}
-                      alt=""
-                      width={20}
-                      height={14}
-                      className="h-3.5 w-5 rounded-xs object-cover"
-                    />
+                    <CountryFlag src={country.flag} />
                   )}
                   {country?.name[locale] ?? ticket.country ?? empty}
                 </span>

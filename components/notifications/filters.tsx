@@ -1,40 +1,23 @@
 "use client";
 
-import { useTransition } from "react";
-import { XIcon } from "lucide-react";
-import { useQueryStates } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Country } from "@/types/countries";
 import { BROADCAST_STATUSES, TEMPLATE_CATEGORIES } from "@/types/notifications";
 import type { Locale } from "@/types/shared";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { ClearFilters } from "@/components/common/data-table/filter-controls";
+import FilterSelect from "@/components/common/data-table/filter-select";
 import FilterTabs from "@/components/common/data-table/filter-tabs";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
+import { useUrlParams } from "@/components/common/data-table/use-url-params";
 import {
   CLEAR_FILTERS,
   hasNotificationFilters,
   NOTIFICATION_VIEWS,
   notificationsSearchParams,
-  RESET_PAGE,
 } from "./search-params";
 
-// Radix Select can't hold an empty value; this one stands for "no filter"
-const ALL = "all";
-
-export function useNotificationsParams() {
-  const [, startTransition] = useTransition();
-  return useQueryStates(notificationsSearchParams, {
-    shallow: false,
-    startTransition,
-  });
-}
+const useNotificationsParams = () => useUrlParams(notificationsSearchParams);
 
 export function NotificationsTabs() {
   const t = useTranslations("Notifications.tabs");
@@ -48,39 +31,6 @@ export function NotificationsTabs() {
         void setParams({ view: value, ...CLEAR_FILTERS })
       }
     />
-  );
-}
-
-function Filter({
-  label,
-  all,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  all: string;
-  value: string | null;
-  options: { value: string; label: string }[];
-  onChange: (value: string | null) => void;
-}) {
-  return (
-    <Select
-      value={value ?? ALL}
-      onValueChange={(next) => onChange(next === ALL ? null : next)}
-    >
-      <SelectTrigger aria-label={label} className="h-8 w-44 bg-card text-xs">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={ALL}>{all}</SelectItem>
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
   );
 }
 
@@ -99,70 +49,57 @@ export function NotificationsFilters({
   return (
     <>
       {params.view === "templates" ? (
-        <Filter
+        <FilterSelect
           label={t("category")}
-          all={t("allCategories")}
+          allLabel={t("allCategories")}
           value={params.category}
           options={TEMPLATE_CATEGORIES.map((value) => ({
             value,
             label: t(`categories.${value}`),
           }))}
-          onChange={(value) =>
-            void setParams({
-              category:
-                TEMPLATE_CATEGORIES.find((item) => item === value) ?? null,
-              ...RESET_PAGE,
-            })
-          }
+          onChange={(category) => void setParams({ category, ...RESET_PAGE })}
+          className="w-44"
         />
       ) : (
         <>
           {countries.length > 1 && (
-            <Filter
+            <FilterSelect
               label={t("country")}
-              all={t("allCountries")}
+              allLabel={t("allCountries")}
               value={params.country === null ? null : String(params.country)}
               options={countries.map((item) => ({
                 value: String(item.id),
                 label: item.name[locale],
               }))}
-              onChange={(value) =>
+              onChange={(country) =>
                 void setParams({
-                  country: value === null ? null : Number(value),
+                  country: country ? Number(country) : null,
                   ...RESET_PAGE,
                 })
               }
+              className="w-44"
             />
           )}
-          <Filter
+
+          <FilterSelect
             label={t("status")}
-            all={t("allStatuses")}
+            allLabel={t("allStatuses")}
             value={params.status}
             options={BROADCAST_STATUSES.map((value) => ({
               value,
               label: tStatus(value),
             }))}
-            onChange={(value) =>
-              void setParams({
-                status:
-                  BROADCAST_STATUSES.find((item) => item === value) ?? null,
-                ...RESET_PAGE,
-              })
-            }
+            onChange={(status) => void setParams({ status, ...RESET_PAGE })}
+            className="w-44"
           />
         </>
       )}
 
       {hasNotificationFilters(params) && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => void setParams(CLEAR_FILTERS)}
-        >
-          <XIcon />
-          {t("clear")}
-        </Button>
+        <ClearFilters
+          label={t("clear")}
+          onClear={() => void setParams(CLEAR_FILTERS)}
+        />
       )}
     </>
   );

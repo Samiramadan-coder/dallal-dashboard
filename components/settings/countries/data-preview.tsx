@@ -10,7 +10,6 @@ import {
   UsersIcon,
 } from "lucide-react";
 
-import Image from "next/image";
 import { toast } from "sonner";
 import CreateEdit from "./create-edit";
 import type { Can } from "@/types/roles";
@@ -20,6 +19,7 @@ import { useCallback, useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { deleteCountry } from "@/lib/actions/countries";
 import type { Locale, Pagination } from "@/types/shared";
+import CountryFlag from "@/components/reusable/country-flag";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import ConfirmDialog from "@/components/reusable/confirm-dialog";
@@ -103,13 +103,7 @@ export default function DataPreview({
         meta: { className: "min-w-48" },
         cell: ({ row }) => (
           <span className="flex items-center gap-2">
-            <Image
-              src={row.original.flag}
-              alt=""
-              width={20}
-              height={14}
-              className="h-3.5 w-5 rounded-xs object-cover"
-            />
+            <CountryFlag src={row.original.flag} />
             <span className="font-semibold text-foreground">
               {row.original.name[locale]}
             </span>

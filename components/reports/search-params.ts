@@ -41,9 +41,6 @@ export const reportsSearchParams = {
 
 export type ReportsSearchParams = inferParserType<typeof reportsSearchParams>;
 
-// Spread into every filter change: new filters start from page 1
-export const RESET_PAGE = { page: null } as const;
-
 // The filters alone (not the status tab): "Clear filters"
 export const CLEAR_FILTERS = {
   type: null,

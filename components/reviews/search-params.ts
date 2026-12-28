@@ -44,9 +44,6 @@ export const reviewsSearchParams = {
 
 export type ReviewsSearchParams = inferParserType<typeof reviewsSearchParams>;
 
-// Spread into every filter change: new filters start from page 1
-export const RESET_PAGE = { page: null } as const;
-
 // The filters alone (not the visibility tab): "Clear filters"
 export const CLEAR_FILTERS = {
   q: null,

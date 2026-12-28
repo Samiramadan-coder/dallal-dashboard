@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { ExternalLinkIcon, MessagesSquareIcon, StoreIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
@@ -15,6 +14,7 @@ import type {
   SellRequestRecipient,
   SellRequestRow,
 } from "@/types/sell-requests";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Button } from "@/components/ui/button";
 import DetailsDrawer, {
   DrawerDetail as Detail,
@@ -259,13 +259,7 @@ function Body({
           <Detail label={t("location")}>
             <span className="flex items-center gap-1.5">
               {country && (
-                <Image
-                  src={country.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
+                <CountryFlag src={country.flag} />
               )}
               {[item.city?.name, country?.name[locale] ?? item.country]
                 .filter(Boolean)

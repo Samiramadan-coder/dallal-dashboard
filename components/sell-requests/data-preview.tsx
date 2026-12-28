@@ -12,6 +12,7 @@ import { useFormatter, useTranslations } from "next-intl";
 
 import type { Pagination } from "@/types/shared";
 import type { SellRequestRow } from "@/types/sell-requests";
+import { RESET_PAGE } from "@/components/common/data-table/search-params";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
 import EmptyState from "@/components/reusable/empty-state";
@@ -30,7 +31,7 @@ import SellRequestActionDialog, {
 import { Flags } from "./cells";
 import SellRequestDetailsDrawer from "./details-drawer";
 import { SellRequestsStatusTabs, useSellRequestsParams } from "./filters";
-import { RESET_PAGE, type SellRequestStatusTab } from "./search-params";
+import { type SellRequestStatusTab } from "./search-params";
 
 // What the confirm dialog calls the request: "Ring #12"
 function targetOf(item: SellRequestRow): ActionTarget {
