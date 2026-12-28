@@ -1,40 +1,24 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runRead, runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
+import type { ActionResult } from "@/lib/api/errors";
 import type { Report, ReportResolution } from "@/types/reports";
-import type { ApiResponse } from "@/types/shared";
-
-type Result = Promise<ActionResult<{ message?: string }>>;
 
 async function send(
   path: string,
   body: object,
   tags: string[] = [],
-): Result {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/reports/${path}`,
-      body,
-    );
-
-    for (const tag of ["reports", "audit-logs", ...tags]) updateTag(tag);
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["reports", "audit-logs", ...tags], () =>
+    api.post(`/api/v1/admin/reports/${path}`, body),
+  );
 }
 
 // One report, for the drawer: a fresh load also renews the signed photo
 // URLs. reports.view
 export async function getReport(id: number): Promise<ActionResult<Report>> {
-  return runAction(async () => {
-    const response = await api.get<ApiResponse<Report>>(
-      `/api/v1/admin/reports/${id}`,
-    );
-    return response.data;
-  });
+  return runRead<Report>(`/api/v1/admin/reports/${id}`);
 }
 
 // Puts it in review. Without an admin, the signed-in one takes it.

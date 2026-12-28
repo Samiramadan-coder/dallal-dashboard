@@ -1,26 +1,14 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runRead, runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
+import type { ActionResult } from "@/lib/api/errors";
 import type { SellRequest } from "@/types/sell-requests";
-import type { ApiResponse } from "@/types/shared";
 
-type Result = Promise<ActionResult<{ message?: string }>>;
-
-async function send(path: string, body: object = {}): Result {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/sell-requests/${path}`,
-      body,
-    );
-
-    updateTag("sell-requests");
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+async function send(path: string, body: object = {}): Promise<WriteResult> {
+  return runWrite(["sell-requests", "audit-logs"], () =>
+    api.post(`/api/v1/admin/sell-requests/${path}`, body),
+  );
 }
 
 // One sell request, for the drawer: a fresh load also renews the signed
@@ -28,12 +16,7 @@ async function send(path: string, body: object = {}): Result {
 export async function getSellRequest(
   id: number,
 ): Promise<ActionResult<SellRequest>> {
-  return runAction(async () => {
-    const response = await api.get<ApiResponse<SellRequest>>(
-      `/api/v1/admin/sell-requests/${id}`,
-    );
-    return response.data;
-  });
+  return runRead<SellRequest>(`/api/v1/admin/sell-requests/${id}`);
 }
 
 // Opens it for 72 hours, sends it to the city's stores and emails the

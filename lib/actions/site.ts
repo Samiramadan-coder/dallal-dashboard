@@ -1,23 +1,17 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
-import type { ApiResponse } from "@/types/shared";
 import type { CampaignInput } from "@/types/site";
 
 // Changes to the Site & marketing module. Every one is audited.
 // marketing.edit
 
-type Result = Promise<ActionResult<{ message?: string }>>;
-
-async function run(tag: string, call: () => Promise<unknown>): Result {
-  return runAction(async () => {
-    const response = (await call()) as ApiResponse<unknown> | undefined;
-    for (const t of [tag, "audit-logs"]) updateTag(t);
-    return { message: response?.message ?? undefined };
-  });
+async function run(
+  tag: string,
+  call: () => Promise<unknown>,
+): Promise<WriteResult> {
+  return runWrite([tag, "audit-logs"], call);
 }
 
 // Every block of the country, in the new order, each on or off

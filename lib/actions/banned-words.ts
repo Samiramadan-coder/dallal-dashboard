@@ -1,7 +1,6 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { ApiResponse } from "@/types/shared";
@@ -12,31 +11,16 @@ export async function createBannedWord(payload: {
   word: string;
   country_id: number | null;
   category_id: number | null;
-}): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      "/api/v1/admin/catalog/banned-words",
-      payload,
-    );
-
-    updateTag("banned-words");
-
-    return { message: response.message ?? undefined };
-  });
+}): Promise<WriteResult> {
+  return runWrite(["banned-words"], () =>
+    api.post("/api/v1/admin/catalog/banned-words", payload),
+  );
 }
 
-export async function deleteBannedWord(
-  id: number,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.delete<ApiResponse<unknown> | undefined>(
-      `/api/v1/admin/catalog/banned-words/${id}`,
-    );
-
-    updateTag("banned-words");
-
-    return { message: response?.message ?? undefined };
-  });
+export async function deleteBannedWord(id: number): Promise<WriteResult> {
+  return runWrite(["banned-words"], () =>
+    api.delete(`/api/v1/admin/catalog/banned-words/${id}`),
+  );
 }
 
 // Checks a title the way the backend checks listings: whether it would go

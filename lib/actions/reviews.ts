@@ -1,27 +1,13 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
-import type { ApiResponse } from "@/types/shared";
 
-type Result = Promise<ActionResult<{ message?: string }>>;
-
-async function send(path: string, reason: string): Result {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/reviews/${path}`,
-      { reason },
-    );
-
-    updateTag("reviews");
-    // The store's rating changes with it
-    updateTag("stores");
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+async function send(path: string, reason: string): Promise<WriteResult> {
+  // The store's rating changes with it
+  return runWrite(["reviews", "stores", "audit-logs"], () =>
+    api.post(`/api/v1/admin/reviews/${path}`, { reason }),
+  );
 }
 
 // Leaves the store page and its rating. Audited. reports.handle

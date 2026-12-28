@@ -2,6 +2,7 @@
 
 import { updateTag } from "next/cache";
 
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { MeetingPlace, MeetingPlaceFormValues } from "@/types/countries";
@@ -50,16 +51,8 @@ export async function updateMeetingPlace(
   });
 }
 
-export async function deleteMeetingPlace(
-  id: number,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.delete<ApiResponse<unknown> | undefined>(
-      `/api/v1/admin/meeting-places/${id}`,
-    );
-
-    updateTag("meeting-places");
-
-    return { message: response?.message ?? undefined };
-  });
+export async function deleteMeetingPlace(id: number): Promise<WriteResult> {
+  return runWrite(["meeting-places"], () =>
+    api.delete(`/api/v1/admin/meeting-places/${id}`),
+  );
 }

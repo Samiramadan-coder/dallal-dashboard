@@ -1,26 +1,15 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
-import type { ApiResponse } from "@/types/shared";
 import type { IapPlatform, IapProductInput } from "@/types/iap";
 
 // Changes to the app store links (DH-153). subscriptions.edit, admins of
 // every country only; every one is audited
 
-type Result = Promise<ActionResult<{ message?: string }>>;
-
-async function run(call: () => Promise<unknown>): Result {
-  return runAction(async () => {
-    const response = (await call()) as ApiResponse<unknown> | undefined;
-    // Linking a product sends its prices, so the sync list changes too
-    for (const tag of ["iap-products", "iap-price-syncs", "audit-logs"]) {
-      updateTag(tag);
-    }
-    return { message: response?.message ?? undefined };
-  });
+async function run(call: () => Promise<unknown>): Promise<WriteResult> {
+  // Linking a product sends its prices, so the sync list changes too
+  return runWrite(["iap-products", "iap-price-syncs", "audit-logs"], call);
 }
 
 // Links a store product to a plan and cycle or a boost, or edits the link

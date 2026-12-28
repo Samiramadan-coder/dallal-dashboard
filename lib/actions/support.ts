@@ -1,37 +1,25 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runRead, runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
-import type { ApiResponse } from "@/types/shared";
+import type { ActionResult } from "@/lib/api/errors";
 import type { SupportTicketDetail } from "@/types/support";
 
-type Result = Promise<ActionResult<{ message?: string }>>;
-
-async function send(path: string, body: object, tags: string[] = []): Result {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/support/tickets/${path}`,
-      body,
-    );
-
-    for (const tag of ["support", "audit-logs", ...tags]) updateTag(tag);
-
-    return { message: response.message ?? undefined };
-  });
+async function send(
+  path: string,
+  body: object,
+  tags: string[] = [],
+): Promise<WriteResult> {
+  return runWrite(["support", "audit-logs", ...tags], () =>
+    api.post(`/api/v1/admin/support/tickets/${path}`, body),
+  );
 }
 
 // One ticket with its messages, for the drawer. support.view
 export async function getSupportTicket(
   id: number,
 ): Promise<ActionResult<SupportTicketDetail>> {
-  return runAction(async () => {
-    const response = await api.get<ApiResponse<SupportTicketDetail>>(
-      `/api/v1/admin/support/tickets/${id}`,
-    );
-    return response.data;
-  });
+  return runRead<SupportTicketDetail>(`/api/v1/admin/support/tickets/${id}`);
 }
 
 // The user is told in the app, by push and by email. `close` closes the

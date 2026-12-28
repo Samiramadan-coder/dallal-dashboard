@@ -2,9 +2,9 @@
 
 import { updateTag } from "next/cache";
 
+import { runRead, runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
-import type { ApiResponse } from "@/types/shared";
+import type { ActionResult } from "@/lib/api/errors";
 import type { StoreApplicationDetail } from "@/types/store-applications";
 
 // One application with its licence, documents, open request and history. A
@@ -13,12 +13,9 @@ import type { StoreApplicationDetail } from "@/types/store-applications";
 export async function getStoreApplication(
   id: number,
 ): Promise<ActionResult<StoreApplicationDetail>> {
-  return runAction(async () => {
-    const response = await api.get<ApiResponse<StoreApplicationDetail>>(
-      `/api/v1/admin/store-applications/${id}`,
-    );
-    return response.data;
-  });
+  return runRead<StoreApplicationDetail>(
+    `/api/v1/admin/store-applications/${id}`,
+  );
 }
 
 async function decide(
@@ -30,18 +27,10 @@ async function decide(
     | "approve"
     | "reject",
   body: Record<string, unknown> = {},
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/store-applications/${id}/${path}`,
-      body,
-    );
-
-    updateTag("store-applications");
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["store-applications", "audit-logs"], () =>
+    api.post(`/api/v1/admin/store-applications/${id}/${path}`, body),
+  );
 }
 
 // submitted → under_review; the admin becomes the reviewer

@@ -1,29 +1,22 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import { withAbsoluteMedia } from "@/lib/listings";
 import type { ListingDetail } from "@/types/listings";
 import type { ApiResponse } from "@/types/shared";
 
-type Result = Promise<ActionResult<{ message?: string }>>;
-
 type Method = "post" | "put" | "delete";
 
-async function send(method: Method, path: string, body: object = {}): Result {
-  return runAction(async () => {
-    const response = await api[method]<ApiResponse<unknown>>(
-      `/api/v1/admin/listings/${path}`,
-      body,
-    );
-
-    updateTag("listings");
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+async function send(
+  method: Method,
+  path: string,
+  body: object = {},
+): Promise<WriteResult> {
+  return runWrite(["listings", "audit-logs"], () =>
+    api[method](`/api/v1/admin/listings/${path}`, body),
+  );
 }
 
 // One listing with every field and its attributes labelled

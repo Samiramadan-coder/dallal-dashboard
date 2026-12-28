@@ -1,8 +1,7 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import type { ApiResponse } from "@/types/shared";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type {
   ManualPricePayload,
@@ -15,72 +14,39 @@ import { toSourceTest } from "@/lib/metal-prices";
 // Replaces the feed price of one grade in one country by hand
 export async function setManualPrice(
   payload: ManualPricePayload,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      "/api/v1/admin/prices/override",
-      payload,
-    );
-
-    updateTag("metal-prices");
-    // Sources list each country's active overrides
-    updateTag("metal-sources");
-    // The manual prices list is read from the audit log
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  // Sources list each country's active overrides
+  // The manual prices list is read from the audit log
+  return runWrite(["metal-prices", "metal-sources", "audit-logs"], () =>
+    api.post("/api/v1/admin/prices/override", payload),
+  );
 }
 
 // Publishes a held price: it replaces the live one
-export async function confirmHeldPrice(
-  priceId: number,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/prices/${priceId}/confirm`,
-    );
-
-    updateTag("metal-prices");
-
-    return { message: response.message ?? undefined };
-  });
+export async function confirmHeldPrice(priceId: number): Promise<WriteResult> {
+  return runWrite(["metal-prices"], () =>
+    api.post(`/api/v1/admin/prices/${priceId}/confirm`),
+  );
 }
 
 // Drops a held price: the live one stays. The reason goes to the audit log
 export async function rejectHeldPrice(
   priceId: number,
   reason: string,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/prices/${priceId}/reject`,
-      { reason },
-    );
-
-    updateTag("metal-prices");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["metal-prices"], () =>
+    api.post(`/api/v1/admin/prices/${priceId}/reject`, { reason }),
+  );
 }
 
 // Saves one country's price source and the margin on each grade
 export async function updateMetalSource(
   payload: MetalSourcePayload,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.put<ApiResponse<unknown>>(
-      "/api/v1/admin/metal-sources",
-      payload,
-    );
-
-    updateTag("metal-sources");
-    // Site prices include the margin
-    updateTag("metal-prices");
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  // Site prices include the margin
+  return runWrite(["metal-sources", "metal-prices", "audit-logs"], () =>
+    api.put("/api/v1/admin/metal-sources", payload),
+  );
 }
 
 // Ends a manual price before it expires: the grade goes back to the source
@@ -89,19 +55,10 @@ export async function updateMetalSource(
 export async function endManualPrice(
   overrideId: number,
   reason: string,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.delete<ApiResponse<unknown> | undefined>(
-      `/api/v1/admin/prices/overrides/${overrideId}`,
-      { reason },
-    );
-
-    updateTag("metal-prices");
-    updateTag("metal-sources");
-    updateTag("audit-logs");
-
-    return { message: response?.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["metal-prices", "metal-sources", "audit-logs"], () =>
+    api.delete(`/api/v1/admin/prices/overrides/${overrideId}`, { reason }),
+  );
 }
 
 // Fetches one reading from a country's source without saving or

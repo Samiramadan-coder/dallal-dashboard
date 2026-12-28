@@ -2,6 +2,7 @@
 
 import { updateTag } from "next/cache";
 
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { CreateRolePayload, Role, UpdateRolePayload } from "@/types/roles";
@@ -30,17 +31,10 @@ export async function createRole(
 export async function updateRole(
   id: number,
   payload: UpdateRolePayload,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.put<ApiResponse<unknown>>(
-      `/api/v1/admin/roles/${id}`,
-      payload,
-    );
-
-    updateTag("roles");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["roles"], () =>
+    api.put(`/api/v1/admin/roles/${id}`, payload),
+  );
 }
 
 // Deletes a custom role. System roles can't be deleted
@@ -48,15 +42,8 @@ export async function deleteRole(
   id: number,
   // Why it was deleted, for the audit log
   reason: string,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.delete<ApiResponse<unknown> | undefined>(
-      `/api/v1/admin/roles/${id}`,
-      { reason },
-    );
-
-    updateTag("roles");
-
-    return { message: response?.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["roles"], () =>
+    api.delete(`/api/v1/admin/roles/${id}`, { reason }),
+  );
 }

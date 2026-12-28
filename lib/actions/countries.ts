@@ -1,15 +1,13 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
+import { runAction, type ActionResult } from "@/lib/api/errors";
 import { getCurrentAdmin } from "@/lib/admin";
 import { getMetalSources } from "@/lib/metal-prices";
 import { hasPermission } from "@/lib/permissions";
-import { runAction, type ActionResult } from "@/lib/api/errors";
 import { getCountryCities, getCountryIdTypes } from "@/lib/countries";
 import type { Country, ReadinessItem } from "@/types/countries";
-import type { ApiResponse } from "@/types/shared";
 
 // The activate dialog's checklist, loaded each time it opens so it shows
 // the latest cities and ID types. A check that fails reads as "unknown"
@@ -95,38 +93,26 @@ export async function getCountryReadiness(
 export async function saveCountry(
   formData: FormData,
   id?: number,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    // PHP only parses multipart bodies on POST, so a real PUT would arrive
-    // empty ("name is required"). Laravel reads `_method` and routes it as PUT
-    if (id) formData.set("_method", "PUT");
-
-    const response = await api.post<ApiResponse<unknown>>(
+): Promise<WriteResult> {
+  // PHP only parses multipart bodies on POST, so a real PUT would arrive
+  // empty ("name is required"). Laravel reads `_method` and routes it as PUT
+  if (id) formData.set("_method", "PUT");
+  return runWrite(["countries"], () =>
+    api.post(
       id ? `/api/v1/admin/countries/${id}` : "/api/v1/admin/countries",
       formData,
-    );
-
-    updateTag("countries");
-
-    return { message: response.message ?? undefined };
-  });
+    ),
+  );
 }
 
 export async function deleteCountry(
   id: number,
   // Why it was deleted, for the audit log
   reason: string,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.delete<ApiResponse<unknown> | undefined>(
-      `/api/v1/admin/countries/${id}`,
-      { reason },
-    );
-
-    updateTag("countries");
-
-    return { message: response?.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["countries"], () =>
+    api.delete(`/api/v1/admin/countries/${id}`, { reason }),
+  );
 }
 
 // Sets which of a country's ID types are enabled: the keys sent are on,
@@ -134,15 +120,10 @@ export async function deleteCountry(
 export async function updateCountryIdTypes(
   id: number,
   enabledKeys: string[],
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.put<ApiResponse<unknown>>(
-      `/api/v1/admin/countries/${id}/id-types`,
-      { id_types: enabledKeys },
-    );
-
-    updateTag("id-types");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["id-types"], () =>
+    api.put(`/api/v1/admin/countries/${id}/id-types`, {
+      id_types: enabledKeys,
+    }),
+  );
 }

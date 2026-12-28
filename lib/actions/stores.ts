@@ -1,8 +1,7 @@
 "use server";
 
-import { updateTag } from "next/cache";
-
-import { api } from "@/lib/api/client";
+import { runWrite, type WriteResult } from "@/lib/api/action";
+import { api, type RequestOptions } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import { resolveLocale } from "@/lib/api/locale";
 import type { ApiResponse, Locale } from "@/types/shared";
@@ -13,8 +12,6 @@ import type {
   StoreReview,
   StoreUpdate,
 } from "@/types/stores";
-
-type Result = Promise<ActionResult<{ message?: string }>>;
 
 // One store with its owner, subscription and every branch. A Server Action
 // so the drawer can load it on open without the token leaving the server.
@@ -42,30 +39,29 @@ export async function getStore(id: number): Promise<ActionResult<StoreDetail>> {
 
 type Page<T> = ApiResponse<{ data: T[]; meta?: { total?: number } }>;
 
-// The first page of the store's reviews. reports.view
-export async function getStoreReviews(
-  id: number,
-): Promise<ActionResult<StoreRecords<StoreReview>>> {
+// The first page of a list, and how many there are in all
+async function firstPage<T>(
+  path: string,
+  query: RequestOptions["query"],
+): Promise<ActionResult<StoreRecords<T>>> {
   return runAction(async () => {
-    const response = await api.get<Page<StoreReview>>("/api/v1/admin/reviews", {
-      query: { store_id: id },
-    });
+    const response = await api.get<Page<T>>(path, { query });
     const { data, meta } = response.data;
     return { data, total: meta?.total ?? data.length };
   });
 }
 
+// The first page of the store's reviews. reports.view
+export async function getStoreReviews(id: number) {
+  return firstPage<StoreReview>("/api/v1/admin/reviews", { store_id: id });
+}
+
 // Reports on the store, its listings and its messages, in every status.
 // reports.view
-export async function getStoreReports(
-  id: number,
-): Promise<ActionResult<StoreRecords<StoreReport>>> {
-  return runAction(async () => {
-    const response = await api.get<Page<StoreReport>>("/api/v1/admin/reports", {
-      query: { store_id: id, status: "all" },
-    });
-    const { data, meta } = response.data;
-    return { data, total: meta?.total ?? data.length };
+export async function getStoreReports(id: number) {
+  return firstPage<StoreReport>("/api/v1/admin/reports", {
+    store_id: id,
+    status: "all",
   });
 }
 
@@ -74,22 +70,17 @@ async function send(
   path: string,
   body: object = {},
   tags: string[] = [],
-): Result {
-  return runAction(async () => {
-    const response = await api[method]<ApiResponse<unknown>>(
-      `/api/v1/admin/${path}`,
-      body,
-    );
-
-    updateTag("stores");
-    updateTag("audit-logs");
-    for (const tag of tags) updateTag(tag);
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite(["stores", "audit-logs", ...tags], () =>
+    api[method](`/api/v1/admin/${path}`, body),
+  );
 }
 
-function post(path: string, body?: object, tags?: string[]): Result {
+function post(
+  path: string,
+  body?: object,
+  tags?: string[],
+): Promise<WriteResult> {
   return send("post", path, body, tags);
 }
 

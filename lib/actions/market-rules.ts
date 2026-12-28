@@ -2,9 +2,8 @@
 
 import { updateTag } from "next/cache";
 
+import { runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
-import { runAction, type ActionResult } from "@/lib/api/errors";
-import type { ApiResponse } from "@/types/shared";
 
 export type MarketRulePayload = {
   category_id: number;
@@ -18,15 +17,10 @@ export type MarketRulePayload = {
 // box, then calls refreshMarketRules once
 export async function updateMarketRule(
   payload: MarketRulePayload,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.put<ApiResponse<unknown>>(
-      "/api/v1/admin/catalog/market-rules",
-      payload,
-    );
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  return runWrite([], () =>
+    api.put("/api/v1/admin/catalog/market-rules", payload),
+  );
 }
 
 // Refetches the rules after a batch of updates, instead of once per request

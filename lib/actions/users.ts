@@ -2,6 +2,7 @@
 
 import { updateTag } from "next/cache";
 
+import { runRead, runWrite, type WriteResult } from "@/lib/api/action";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { ApiResponse } from "@/types/shared";
@@ -10,33 +11,18 @@ import type { UserDetail, ViewAsSession } from "@/types/users";
 // One user with phones, sanctions and admin activity. A Server Action so the
 // drawer can load it on open without the token leaving the server
 export async function getUser(id: number): Promise<ActionResult<UserDetail>> {
-  return runAction(async () => {
-    const response = await api.get<ApiResponse<UserDetail>>(
-      `/api/v1/admin/users/${id}`,
-    );
-    return response.data;
-  });
+  return runRead<UserDetail>(`/api/v1/admin/users/${id}`);
 }
 
 async function sanction(
   id: number,
   path: "warn" | "suspend" | "ban" | "unban",
   body: { reason: string; days?: number },
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/users/${id}/${path}`,
-      body,
-    );
-
-    updateTag("users");
-    // Report rows show the account's status
-    updateTag("reports");
-    updateTag("conversations");
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  // Report rows show the account's status
+  return runWrite(["users", "reports", "conversations", "audit-logs"], () =>
+    api.post(`/api/v1/admin/users/${id}/${path}`, body),
+  );
 }
 
 // The account keeps working; the reason is shown to the user
@@ -89,18 +75,9 @@ export async function viewAsUser(
 export async function convertToMerchant(
   id: number,
   reason: string,
-): Promise<ActionResult<{ message?: string }>> {
-  return runAction(async () => {
-    const response = await api.post<ApiResponse<unknown>>(
-      `/api/v1/admin/users/${id}/convert-to-merchant`,
-      { reason },
-    );
-
-    updateTag("users");
-    // The flagged sellers list shows who was already asked
-    updateTag("sell-requests");
-    updateTag("audit-logs");
-
-    return { message: response.message ?? undefined };
-  });
+): Promise<WriteResult> {
+  // The flagged sellers list shows who was already asked
+  return runWrite(["users", "sell-requests", "audit-logs"], () =>
+    api.post(`/api/v1/admin/users/${id}/convert-to-merchant`, { reason }),
+  );
 }
