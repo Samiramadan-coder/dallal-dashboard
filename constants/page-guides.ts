@@ -653,16 +653,28 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
     ],
     rules: [
       {
-        en: "3 confirmed reports = a warning.",
-        ar: "3 بلاغات مؤكدة = إنذار.",
+        en: "Confirmed reports reach {warnReports} = a warning.",
+        ar: "وصول البلاغات المؤكدة إلى {warnReports} = إنذار.",
+        plain: {
+          en: "Repeated confirmed reports = a warning.",
+          ar: "تكرار البلاغات المؤكدة = إنذار.",
+        },
       },
       {
-        en: "5 confirmed reports = a 30-day suspension.",
-        ar: "5 بلاغات مؤكدة = إيقاف 30 يومًا.",
+        en: "Confirmed reports reach {suspendReports} = a suspension for {suspendDays}.",
+        ar: "وصول البلاغات المؤكدة إلى {suspendReports} = إيقاف لمدة {suspendDays}.",
+        plain: {
+          en: "More confirmed reports after a warning = a temporary suspension.",
+          ar: "زيادة البلاغات المؤكدة بعد الإنذار = إيقاف مؤقت.",
+        },
       },
       {
-        en: "A fake or stolen grade = a permanent ban is suggested.",
-        ar: "العيار المزيف أو المسروق = يُقترح حظر نهائي.",
+        en: "A permanent ban from the first confirmed report: {banViolations}.",
+        ar: "حظر نهائي من أول بلاغ مؤكد: {banViolations}.",
+        plain: {
+          en: "A stolen item or a forged karat = a permanent ban from the first confirmed report.",
+          ar: "السلعة المسروقة أو تزوير العيار = حظر نهائي من أول بلاغ مؤكد.",
+        },
       },
       {
         en: "A reporter whose reports are often dismissed is marked “Low-quality reporter”.",

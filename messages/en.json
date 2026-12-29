@@ -2298,6 +2298,42 @@
           "active": "Offered to stores"
         }
       }
+    },
+    "platformRules": {
+      "title": "Set by the platform.",
+      "description": "These values can't be changed from the dashboard."
+    },
+    "penalties": {
+      "ladder": {
+        "title": "Penalty ladder",
+        "description": "What happens to an account as its confirmed reports add up.",
+        "reports": "{count, plural, one {# confirmed report} other {# confirmed reports}}"
+      },
+      "ban": {
+        "title": "Immediate ban",
+        "description": "Violations that ban the account at the first confirmed report."
+      }
+    },
+    "safetyCompliance": {
+      "aml": {
+        "title": "goAML notice",
+        "description": "The price from which the merchant sees the anti-money-laundering notice in the chat. A country that isn't listed has no notice.",
+        "empty": "No country has a notice."
+      },
+      "tips": {
+        "listing": {
+          "title": "Safety tips on listings",
+          "description": "Shown on every listing's page."
+        },
+        "chat": {
+          "title": "Safety tips in chat",
+          "description": "Shown in a chat between two people."
+        }
+      },
+      "scam": {
+        "title": "Scam phrases",
+        "description": "A message with one of these shows its receiver a warning. The message is still sent."
+      }
     }
   },
   "Subscriptions": {
