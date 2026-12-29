@@ -33,11 +33,7 @@ export default async function Page({
       bannedWords={bannedWords}
       // No endpoint for luxury watch brands yet
       luxuryWatchBrands={
-        <PagePlaceholder
-          inline
-          title={t("luxuryWatchBrands")}
-          icon={Watch}
-        />
+        <PagePlaceholder title={t("luxuryWatchBrands")} icon={Watch} />
       }
     />
   );

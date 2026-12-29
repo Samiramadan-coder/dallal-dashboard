@@ -18,7 +18,11 @@ export type GuideFigure =
   | "featuredDays"
   | "refreshMinutes"
   | "guardPercent"
-  | "roles";
+  | "roles"
+  | "warnReports"
+  | "suspendReports"
+  | "suspendDays"
+  | "banViolations";
 
 // Each figure ready to print. One this admin can't read is missing
 export type GuideFigures = Partial<Record<GuideFigure, Record<Locale, string>>>;

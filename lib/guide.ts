@@ -4,7 +4,7 @@ import { getAdminCountries, getCurrentAdmin } from "@/lib/admin";
 import { ApiError, UnauthorizedError } from "@/lib/api/errors";
 import { getMetalSources } from "@/lib/metal-prices";
 import { getGuideRoles } from "@/lib/roles";
-import { getSettings } from "@/lib/settings";
+import { getPlatformRules, getSettings } from "@/lib/settings";
 import { getBoostPrices, getPlans } from "@/lib/subscriptions";
 import type { GuideFigure, GuideFigures, GuideLive } from "@/types/guide";
 import type { Locale } from "@/types/shared";
@@ -67,6 +67,11 @@ async function newStoreListings() {
   );
 }
 
+const penaltyStep = async (sanction: string) =>
+  (await getPlatformRules()).penalties.ladder.find(
+    (step) => step.sanction === sanction,
+  );
+
 const FIGURES: Record<GuideFigure, () => Promise<Printed | undefined>> = {
   newStoreListings,
   trialDays: async () =>
@@ -94,6 +99,20 @@ const FIGURES: Record<GuideFigure, () => Promise<Printed | undefined>> = {
   },
   guardPercent: async () =>
     amount([(await getMetalSources()).guard_percent], "percent"),
+  warnReports: async () =>
+    amount([(await penaltyStep("warning"))?.confirmed_reports ?? null]),
+  suspendReports: async () =>
+    amount([(await penaltyStep("suspension"))?.confirmed_reports ?? null]),
+  suspendDays: async () =>
+    amount([(await penaltyStep("suspension"))?.days ?? null], "day"),
+  banViolations: async () =>
+    names(
+      // The API sends the labels in the request's language only, which is the
+      // one on screen
+      (await getPlatformRules()).penalties.ban_at_once.violations.map(
+        ({ label }) => ({ en: label, ar: label }),
+      ),
+    ),
   roles: async () =>
     names(((await getGuideRoles()) ?? []).map((role) => role.label)),
 };
