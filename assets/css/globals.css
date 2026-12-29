@@ -168,6 +168,9 @@
   }
   html[lang="ar"] {
     @apply font-arabic;
+    /* Arabic reads small at the sizes picked for English. Draws every size
+       about 10% larger (the font's own ratio is 0.536), px ones included */
+    font-size-adjust: 0.59;
   }
 }
 

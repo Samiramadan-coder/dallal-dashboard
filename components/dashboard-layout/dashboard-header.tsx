@@ -44,7 +44,7 @@ export default function DashboardHeader({
               {t("header.yourCountries")}
             </span>
 
-            <ul className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
+            <ul className="flex min-w-0 items-center gap-1.5 overflow-x-auto overflow-y-hidden">
               {countries.map((country) => (
                 <li
                   key={country.id}
