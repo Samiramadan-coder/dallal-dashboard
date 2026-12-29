@@ -203,7 +203,9 @@ export default function DrawerBody({
         {detail.subscription ? (
           <>
             <Subscription subscription={detail.subscription} />
-            {canExtendTrial && detail.subscription.status === "trialing" && (
+            {/* A paused trial too: its days then count from today */}
+            {canExtendTrial &&
+              ["trialing", "paused"].includes(detail.subscription.status) && (
               <Button
                 variant="outline"
                 size="sm"
