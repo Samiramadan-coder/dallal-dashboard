@@ -13,6 +13,14 @@ export const loginSchema = (t: T) =>
 
 export type LoginFormData = z.infer<ReturnType<typeof loginSchema>>;
 
+// GET /api/v1/admin/auth/demo-accounts (staging only)
+export type DemoAccount = {
+  name: string;
+  email: string;
+  password: string;
+  roles: string[];
+};
+
 export const forgotPasswordSchema = (t: T) =>
   z.object({
     email: z.email({ message: t("InvalidEmail") }),

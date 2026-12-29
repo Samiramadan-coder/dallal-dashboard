@@ -12,13 +12,13 @@ import {
   type EditFieldValues,
 } from "@/types/categories";
 import { updateCategoryField } from "@/lib/actions/categories";
+import BilingualInputs from "@/components/form/bilingual-inputs";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
 import EditBtn from "@/components/reusable/edit-btn";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
+import { setServerErrors } from "@/components/form/server-errors";
 
 const FLAGS = ["required", "filterable"] as const;
 
@@ -60,10 +60,7 @@ export default function EditField({
     const result = await updateCategoryField(field.id, data);
 
     if (!result.ok) {
-      // Laravel keys like "label.en" are what setError expects
-      Object.entries(result.fieldErrors ?? {}).forEach(([key, message]) => {
-        setError(key as keyof EditFieldValues, { type: "server", message });
-      });
+      setServerErrors(setError, result);
       toast.error(result.message || tCommon("UpdateFailed"));
       return;
     }
@@ -102,35 +99,15 @@ export default function EditField({
           noValidate
           className="flex-1 space-y-5 overflow-y-auto px-5 py-5"
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <LabeledField
-              required
-              id={`${id}-label-en`}
-              label={t("fieldLabelEn")}
-              error={errors.label?.en}
-            >
-              <Input
-                {...register("label.en")}
-                {...fieldA11yProps(`${id}-label-en`, errors.label?.en)}
-                dir="ltr"
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-
-            <LabeledField
-              required
-              id={`${id}-label-ar`}
-              label={t("fieldLabelAr")}
-              error={errors.label?.ar}
-            >
-              <Input
-                {...register("label.ar")}
-                {...fieldA11yProps(`${id}-label-ar`, errors.label?.ar)}
-                dir="rtl"
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-          </div>
+          <BilingualInputs
+            id={`${id}-label`}
+            fields={{
+              en: register("label.en"),
+              ar: register("label.ar"),
+            }}
+            labels={{ en: t("fieldLabelEn"), ar: t("fieldLabelAr") }}
+            errors={errors.label}
+          />
 
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-3 text-sm font-medium text-foreground">

@@ -1,9 +1,5 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { toast } from "sonner";
-import { useFormatter, useTranslations } from "next-intl";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Controller,
   useForm,
@@ -11,10 +7,6 @@ import {
   type SubmitHandler,
 } from "react-hook-form";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
@@ -22,16 +14,27 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import Header from "@/components/form/header";
-import Footer from "@/components/form/footer";
-import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
-import { setManualPrice } from "@/lib/actions/metal-prices";
+
 import {
   manualPriceSchema,
   type GradePrice,
   type ManualPriceFormValues,
   type Metal,
 } from "@/types/metal-prices";
+
+import { useRef, useState } from "react";
+import { Input } from "@/components/ui/input";
+import Header from "@/components/form/header";
+import Footer from "@/components/form/footer";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useFormatter, useTranslations } from "next-intl";
+import { setManualPrice } from "@/lib/actions/metal-prices";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 const FIELDS = ["karat", "price_per_gram", "reason", "expires_at"] as const;
 
@@ -50,7 +53,7 @@ export default function SetManualPrice({
 }) {
   const t = useTranslations("MetalPrices.prices.manualPrice");
   const tMetals = useTranslations("MetalPrices.prices.metals");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const format = useFormatter();
   const form = useRef<HTMLFormElement>(null);
   const [open, setOpen] = useState(false);
@@ -95,16 +98,11 @@ export default function SetManualPrice({
         : undefined,
     });
 
-    if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        const key = FIELDS.find((name) => field === name);
-        if (key) setError(key, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
-    }
-
-    toast.success(result.data.message || t("success"));
+    if (!result.ok)
+      setServerErrors(setError, result, (key) =>
+        FIELDS.find((name) => name === key),
+      );
+    if (!showResult(result, t("success"))) return;
     onOpenChange(false);
   };
 

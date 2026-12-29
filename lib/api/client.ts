@@ -8,13 +8,20 @@ import { redirect } from "@/i18n/navigation";
 import {
   CALLBACK_URL_PARAM,
   PATHNAME_HEADER,
+  RATE_LIMITED_PATH,
   SIGN_IN_PATH,
   safeCallbackUrl,
 } from "@/lib/auth-routes";
 
 import { SESSION_EXPIRED, SESSION_PARAM } from "./auth-cookie";
 import { clearAuthToken, getAuthToken } from "./auth-token";
-import { ApiError, NetworkError, createResponseError, snippet } from "./errors";
+import {
+  ApiError,
+  NetworkError,
+  RateLimitError,
+  createResponseError,
+  snippet,
+} from "./errors";
 import { resolveLocale } from "./locale";
 import { getGenericErrorMessage } from "./messages";
 
@@ -170,6 +177,31 @@ async function redirectToSignIn(locale: Locale): Promise<never> {
   });
 }
 
+// Sends the user to the "too many requests" page, which counts down and
+// returns them to the current page. Never returns
+async function redirectToRateLimited(
+  locale: Locale,
+  retryAfter: number,
+): Promise<never> {
+  let callbackUrl: string | null = null;
+  try {
+    callbackUrl = safeCallbackUrl((await headers()).get(PATHNAME_HEADER), null);
+  } catch (error) {
+    unstable_rethrow(error);
+  }
+
+  return redirect({
+    href: {
+      pathname: RATE_LIMITED_PATH,
+      query: {
+        retry: String(retryAfter),
+        ...(callbackUrl ? { [CALLBACK_URL_PARAM]: callbackUrl } : {}),
+      },
+    },
+    locale,
+  });
+}
+
 async function request<T, R extends ResponseType = "json">(
   method: string,
   path: string,
@@ -198,14 +230,18 @@ async function request<T, R extends ResponseType = "json">(
   });
   if (token) requestHeaders.set("Authorization", `Bearer ${token}`);
 
+  // The production server refuses a POST with no body (405)
+  const payload = body === undefined && method === "POST" ? {} : body;
+
   let requestBody: BodyInit | undefined;
-  if (body !== undefined) {
-    if (isRawBody(body)) {
-      requestBody = body;
+  if (payload !== undefined) {
+    if (isRawBody(payload)) {
+      requestBody = payload;
     } else {
       requestHeaders.set("Content-Type", "application/json");
       // Strings are assumed to be serialized already
-      requestBody = typeof body === "string" ? body : JSON.stringify(body);
+      requestBody =
+        typeof payload === "string" ? payload : JSON.stringify(payload);
     }
   }
 
@@ -269,11 +305,17 @@ async function request<T, R extends ResponseType = "json">(
         return await redirectToSignIn(locale);
       }
 
-      throw await createResponseError(response, {
+      const error = await createResponseError(response, {
         method,
         url,
         genericMessage: await genericMessage(),
       });
+      // A page read gets the countdown page; actions keep the thrown error,
+      // whose backend message is shown in a toast
+      if (error instanceof RateLimitError && method === "GET") {
+        return await redirectToRateLimited(locale, error.retryAfter);
+      }
+      throw error;
     }
 
     const contentType = response.headers.get("content-type");

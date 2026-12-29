@@ -1,14 +1,40 @@
-import { requirePage } from "@/lib/permissions";
-import PageHeader from "@/components/reusable/page-header";
-import PagePlaceholder from "@/components/reusable/page-placeholder";
+import type { SearchParams } from "nuqs/server";
 
-export default async function Page() {
-  await requirePage("verifications");
+import { requirePageAccess } from "@/lib/permissions";
+import {
+  getLinkedVerification,
+  getVerifications,
+} from "@/lib/verifications";
+import DataPreview from "@/components/verifications/data-preview";
+import {
+  loadVerificationsSearchParams,
+  verificationsApiQuery,
+} from "@/components/verifications/search-params";
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  // The layout already required verifications.view; `can.review` decides
+  // whether Approve / Reject / Revoke show
+  const [params, { can }] = await Promise.all([
+    loadVerificationsSearchParams(searchParams),
+    requirePageAccess("verifications"),
+  ]);
+
+  const [{ verifications, pagination }, linked] = await Promise.all([
+    getVerifications(verificationsApiQuery(params)),
+    params.id ? getLinkedVerification(params.id) : null,
+  ]);
 
   return (
-    <>
-      <PageHeader page="verifications" />
-      <PagePlaceholder href="/verifications" />
-    </>
+    <DataPreview
+      verifications={verifications}
+      meta={pagination}
+      tab={params.tab}
+      canReview={can.review}
+      linked={linked}
+    />
   );
 }

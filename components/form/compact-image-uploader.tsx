@@ -6,15 +6,18 @@ import {
   type Control,
   type FieldValues,
 } from "react-hook-form";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ImageIcon, ImagePlusIcon, Trash2Icon } from "lucide-react";
+import { ImageIcon, ImagePlusIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Field, FieldError, FieldLabel } from "../ui/field";
-
-type ImageValue = string | Blob | null | undefined;
+import {
+  useImagePicker,
+  type ImagePickerProps,
+  type ImageValue,
+} from "./use-image-picker";
 
 // A small square preview with a "Choose photo" button and a hint beside it.
 // Same value contract as SingleFormImageUploader: the current URL, a picked
@@ -41,7 +44,10 @@ export default function CompactImageUploader<T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Field className={cn("gap-2", className)} data-invalid={fieldState.invalid}>
+        <Field
+          className={cn("gap-2", className)}
+          data-invalid={fieldState.invalid}
+        >
           {label && (
             <FieldLabel htmlFor={id} className="text-sm font-medium">
               {label}
@@ -73,65 +79,18 @@ function Picker({
   accept,
   hint,
   invalid,
-}: {
-  id: string;
-  value: ImageValue;
-  onChange: (value: string | Blob) => void;
-  onBlur: () => void;
-  accept: string;
-  hint?: string;
-  invalid: boolean;
-}) {
+}: ImagePickerProps) {
   const t = useTranslations("Common.Upload");
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [dragging, setDragging] = useState(false);
-
-  // Object URLs are revoked when the file changes or the form unmounts
-  const previewUrl = useMemo(() => {
-    if (typeof value === "string") return value || null;
-    if (value instanceof Blob) return URL.createObjectURL(value);
-    return null;
-  }, [value]);
-
-  useEffect(() => {
-    if (!(value instanceof Blob) || !previewUrl) return;
-    return () => URL.revokeObjectURL(previewUrl);
-  }, [value, previewUrl]);
-
-  const pick = () => inputRef.current?.click();
-
-  const acceptFile = (file: File | undefined) => {
-    if (!file || !file.type.startsWith("image/")) return;
-    onChange(file);
-  };
+  const { previewUrl, dragging, input, removeButton, pick, dropProps } =
+    useImagePicker({ id, value, onChange, onBlur, accept });
 
   return (
     <div className="flex items-center gap-4">
-      <input
-        ref={inputRef}
-        id={id}
-        type="file"
-        accept={accept}
-        className="sr-only"
-        tabIndex={-1}
-        onChange={(event) => {
-          acceptFile(event.target.files?.[0]);
-          event.target.value = "";
-        }}
-      />
+      {input}
 
       {/* Also a drop target; the button beside it is the keyboard path */}
       <div
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragging(false);
-          acceptFile(event.dataTransfer.files?.[0]);
-        }}
+        {...dropProps}
         className={cn(
           "flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted text-muted-foreground transition-colors",
           dragging && "border-secondary bg-secondary/10",
@@ -166,21 +125,7 @@ function Picker({
             {previewUrl ? t("replace") : t("choose")}
           </Button>
 
-          {previewUrl && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t("remove")}
-              onClick={() => {
-                onChange("");
-                onBlur();
-              }}
-              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-            >
-              <Trash2Icon />
-            </Button>
-          )}
+          {previewUrl && removeButton}
         </div>
 
         <p className="text-xs text-muted-foreground">{hint ?? t("hint")}</p>

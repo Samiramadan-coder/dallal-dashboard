@@ -4,20 +4,19 @@ import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { Toaster } from "@/components/ui/sonner";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { Inter, Cairo } from "next/font/google";
+import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { DirectionProvider } from "@/components/ui/direction";
 
 const inter = Inter({
-  variable: "--font-inter",
+  variable: "--inter",
   subsets: ["latin"],
 });
 
-const CairoFont = Cairo({
-  variable: "--font-cairo",
+const notoSansArabic = Noto_Sans_Arabic({
+  variable: "--noto-sans-arabic",
   subsets: ["arabic"],
-  weight: ["400", "500", "700", "200"],
 });
 
 export const metadata: Metadata = {
@@ -47,7 +46,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${CairoFont.variable} h-full antialiased`}
+      className={`${inter.variable} ${notoSansArabic.variable} h-full antialiased`}
     >
       <NuqsAdapter>
         <NextIntlClientProvider>
@@ -55,7 +54,7 @@ export default async function RootLayout({
             <DirectionProvider dir={dir}>
               <body className="min-h-full flex flex-col">
                 {children}
-                <Toaster richColors />
+                <Toaster />
               </body>
             </DirectionProvider>
           </TooltipProvider>

@@ -20,11 +20,13 @@ type PermissionMap = {
   stores: "view" | "edit" | "suspend";
   listings: "view" | "review" | "edit";
   reports: "view" | "handle";
+  conversations: "view";
+  deals: "view";
   metal_prices: "view" | "edit";
   subscriptions: "view" | "edit";
   revenue: "view";
   marketing: "view" | "edit";
-  notifications: "view" | "send";
+  notifications: "view" | "send" | "edit";
   support: "view" | "reply";
   settings: "view" | "edit";
 };

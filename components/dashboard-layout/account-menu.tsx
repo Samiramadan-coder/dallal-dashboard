@@ -2,11 +2,11 @@
 
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { dynamicMessages } from "@/lib/dynamic-messages";
 import { ChevronDown, Repeat } from "lucide-react";
 
 import { logout } from "@/lib/actions/auth";
 import type { CurrentAdmin } from "@/types/admin";
+import { useRoleLabel } from "./use-role-label";
 import { Spinner } from "../ui/spinner";
 import {
   DropdownMenu,
@@ -15,26 +15,10 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 
-// "super_admin" → "Super Admin", for roles without a translation
-function humanize(slug: string): string {
-  return slug
-    .split(/[_-]/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
-
 export default function AccountMenu({ admin }: { admin: CurrentAdmin }) {
   const t = useTranslations("layout.header");
-  // Role names come from the API
-  const tRoles = dynamicMessages(useTranslations("layout.header.roles"));
+  const roleLabel = useRoleLabel(admin);
   const [isSigningOut, startSignOut] = useTransition();
-
-  const role = admin.roles[0];
-  const roleLabel = role
-    ? tRoles.has(role)
-      ? tRoles(role)
-      : humanize(role)
-    : null;
 
   return (
     <DropdownMenu>

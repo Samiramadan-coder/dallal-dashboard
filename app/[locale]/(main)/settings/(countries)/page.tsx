@@ -1,0 +1,51 @@
+import {
+  countriesApiQuery,
+  loadCountriesSearchParams,
+} from "@/components/settings/countries/search-params";
+
+import { getCountries } from "@/lib/countries";
+import type { SearchParams } from "nuqs/server";
+import { getMetalSources } from "@/lib/metal-prices";
+import type { PriceSourceOption } from "@/types/countries";
+import { hasPermission, requirePageAccess } from "@/lib/permissions";
+import CreateEdit from "@/components/settings/countries/create-edit";
+import DataPreview from "@/components/settings/countries/data-preview";
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const params = await loadCountriesSearchParams(searchParams);
+
+  // 403 without countries.view (the layout only checks settings.view)
+  const [{ admin, can }, { countries, pagination }] = await Promise.all([
+    requirePageAccess("countries"),
+    getCountries(countriesApiQuery(params)),
+  ]);
+
+  // Names for the countries' gold_price_source_id. The sources endpoint
+  // needs metal_prices.view; without it the column shows "Not set"
+  const priceSources: PriceSourceOption[] = hasPermission(
+    admin.permissions,
+    "metal_prices.view",
+  )
+    ? (await getMetalSources()).sources.map((source) => ({
+        id: source.id,
+        name: source.reference_name || source.type_label,
+        country: source.country.name,
+      }))
+    : [];
+
+  return (
+    <DataPreview
+      countries={countries}
+      meta={pagination}
+      can={can}
+      priceSources={priceSources}
+      buttons={
+        can.create ? <CreateEdit priceSources={priceSources} /> : undefined
+      }
+    />
+  );
+}

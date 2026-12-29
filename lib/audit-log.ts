@@ -2,6 +2,7 @@ import "server-only";
 
 import { api, type QueryParams } from "@/lib/api/client";
 import { getAllCountries } from "@/lib/admin";
+import { ForbiddenError } from "@/lib/api/errors";
 import type { AdminsResponse } from "@/types/roles";
 import type {
   AuditLogAdminOption,
@@ -39,4 +40,15 @@ export async function getAuditLogAdmins(): Promise<AuditLogAdminOption[]> {
     next: { tags: ["admins"] },
   });
   return response.data.data.map(({ id, name }) => ({ id, name }));
+}
+
+// Who a ticket or report can be assigned to. Without access to the admins,
+// only "me" is offered
+export async function getAssigneeOptions(): Promise<AuditLogAdminOption[]> {
+  try {
+    return await getAuditLogAdmins();
+  } catch (error) {
+    if (error instanceof ForbiddenError) return [];
+    throw error;
+  }
 }

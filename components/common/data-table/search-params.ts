@@ -21,6 +21,9 @@ export const paginationSearchParams = {
 
 export const loadPaginationSearchParams = createLoader(paginationSearchParams);
 
+// Spread into every filter or tab change: the new rows start from page 1
+export const RESET_PAGE = { page: null } as const;
+
 export function paginationQuery(p: { page: number; per_page: number }) {
   return {
     page: Math.max(1, p.page),
@@ -28,9 +31,8 @@ export function paginationQuery(p: { page: number; per_page: number }) {
   };
 }
 
-// Sorting. The URL keeps short, stable names (?sort=name&dir=desc) so
-// shared links survive a backend rename; only API_SORT_PARAMS below maps
-// them to what the API expects
+// Sorting in server mode: ?sort=name&dir=desc. No admin list sorts on the
+// server yet, so no table turns it on (columns opt in with enableSorting)
 export const SORT_DIRECTIONS = ["asc", "desc"] as const;
 export type SortDirection = (typeof SORT_DIRECTIONS)[number];
 
@@ -39,18 +41,6 @@ export const sortSearchParams = {
   sort: parseAsString,
   dir: parseAsStringLiteral(SORT_DIRECTIONS).withDefault("asc"),
 };
-
-// TODO(backend): placeholder names until the API's sort params are agreed.
-// Change them here only; every table goes through sortQuery()
-export const API_SORT_PARAMS = { by: "sort_by", dir: "sort_dir" } as const;
-
-export function sortQuery(s: {
-  sort: string | null;
-  dir: SortDirection;
-}): Record<string, string> {
-  if (!s.sort) return {};
-  return { [API_SORT_PARAMS.by]: s.sort, [API_SORT_PARAMS.dir]: s.dir };
-}
 
 // Pagination + sorting: what DataTable itself reads and writes in server mode
 export const tableSearchParams = {

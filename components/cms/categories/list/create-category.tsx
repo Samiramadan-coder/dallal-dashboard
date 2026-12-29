@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { useRef, useState } from "react";
 import { Lock, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
+import BilingualInputs from "@/components/form/bilingual-inputs";
 import { Input } from "@/components/ui/input";
 import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
@@ -35,6 +36,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { createCategory } from "@/lib/actions/categories";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { setServerErrors } from "@/components/form/server-errors";
 
 // Adds a category to one audience's section. Icon, image, fields and types
 // are set afterwards from the category's row
@@ -78,12 +80,7 @@ export default function CreateCategory({
     const result = await createCategory(data);
 
     if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof CreateCategoryValues, {
-          type: "server",
-          message,
-        });
-      });
+      setServerErrors(setError, result);
       toast.error(result.message || tCommon("CreationFailed"));
       return;
     }
@@ -123,39 +120,21 @@ export default function CreateCategory({
           noValidate
           className="flex-1 space-y-5 overflow-y-auto px-5 py-5"
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <LabeledField
-              required
-              id="category-name-en"
-              label={t("create.nameEn")}
-              error={errors.name?.en}
-            >
-              <Input
-                {...nameEnField}
-                onChange={(event) => {
+          <BilingualInputs
+            id="category-name"
+            fields={{
+              en: {
+                ...nameEnField,
+                onChange: (event) => {
                   autoKey.follow(event.target.value);
                   return nameEnField.onChange(event);
-                }}
-                {...fieldA11yProps("category-name-en", errors.name?.en)}
-                dir="ltr"
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-
-            <LabeledField
-              required
-              id="category-name-ar"
-              label={t("create.nameAr")}
-              error={errors.name?.ar}
-            >
-              <Input
-                {...register("name.ar")}
-                {...fieldA11yProps("category-name-ar", errors.name?.ar)}
-                dir="rtl"
-                className="h-10 bg-background"
-              />
-            </LabeledField>
-          </div>
+                },
+              },
+              ar: register("name.ar"),
+            }}
+            labels={{ en: t("create.nameEn"), ar: t("create.nameAr") }}
+            errors={errors.name}
+          />
 
           <LabeledField
             required

@@ -66,6 +66,7 @@ import {
   PAGE_SIZE_OPTIONS,
   tableSearchParams,
 } from "./search-params";
+import { useMenuAction } from "@/components/reusable/use-menu-action";
 import type { DataTableMeta, DataTableRowAction } from "./types";
 
 const SELECT_ID = "__select";
@@ -90,7 +91,7 @@ const STICKY_END_SHADOW =
 type Density = "comfortable" | "compact";
 
 const CELL_PADDING: Record<Density, string> = {
-  comfortable: "py-3.5",
+  comfortable: "py-4",
   compact: "py-2",
 };
 
@@ -113,12 +114,18 @@ export type DataTableProps<T> = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TanStack's own ColumnDef<T, any> convention: each column has its own value type
   columns: ColumnDef<T, any>[];
   getRowId?: (row: T, index: number) => string;
-  // Above the toolbar, e.g. status tabs
+  // Above the table, outside its card: the search box, then the tabs
+  search?: ReactNode;
+  tabs?: ReactNode;
+  // Inside the card, above its top row, e.g. a title
   header?: ReactNode;
-  // Start of the toolbar: search, filters. The table never filters on its
-  // own; the caller does (URL → server)
+  // Buttons for the whole table (e.g. "Add admin"), at the start of the
+  // card's top row
+  buttons?: ReactNode;
+  // Above the card, after the tabs: the filters. The table never filters
+  // on its own; the caller does (URL → server)
   toolbar?: ReactNode;
-  // App path of a file download (the basePath is added for you)
+  // App path of a file download
   exportUrl?: string;
   rowActions?: DataTableRowAction<T>[];
   selectable?: boolean;
@@ -148,7 +155,10 @@ export default function DataTable<T>({
   data,
   columns,
   getRowId,
+  search,
+  tabs,
   header,
+  buttons,
   toolbar,
   exportUrl,
   rowActions,
@@ -373,225 +383,249 @@ export default function DataTable<T>({
     onRowClick(row);
   }
 
+  // Export and the ⚙ menu, at the end of the card's top row
+  const tools =
+    exportUrl || settings ? (
+      <div className="flex shrink-0 items-center gap-2">
+        {exportUrl && <ExportButton url={exportUrl} />}
+        {settings && (
+          <TableSettings
+            density={density}
+            onDensityChange={setDensity}
+            columns={hideableColumns}
+          />
+        )}
+      </div>
+    ) : null;
+
   return (
-    <div
-      className={cn(
-        "w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card",
-        className,
+    <div className="flex w-full min-w-0 flex-col gap-4">
+      {/* In its own element: React warns about a missing key when an element from a
+          server page sits directly among siblings */}
+      {search && <div>{search}</div>}
+      {tabs}
+
+      {/* Filters, above the card */}
+      {toolbar && (
+        <div className="flex flex-wrap items-center gap-2">{toolbar}</div>
       )}
-    >
-      {header && <div className="border-b border-border">{header}</div>}
 
-      {/* Toolbar, or the bulk bar while rows are selected */}
-      {selectedRows.length > 0 ? (
-        <div className="flex min-h-14 flex-wrap items-center gap-3 border-b border-border bg-[color-mix(in_oklab,var(--primary)_7%,var(--card))] px-4 py-2.5">
-          <span
-            className="text-sm font-semibold text-foreground"
-            aria-live="polite"
-          >
-            {t("selected", { count: selectedRows.length })}
-          </span>
-          <span aria-hidden className="h-5 w-px bg-border" />
-          <div className="flex flex-1 flex-wrap items-center gap-2">
-            {bulkActions?.(
-              selectedRows.map((row) => row.original),
-              clearSelection,
-            )}
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={clearSelection}
-          >
-            <XIcon />
-            {t("clearSelection")}
-          </Button>
-        </div>
-      ) : toolbar || exportUrl || settings ? (
-        <div className="flex min-h-14 flex-wrap items-center gap-2 border-b border-border px-4 py-2.5">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-            {toolbar}
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {exportUrl && <ExportButton url={exportUrl} />}
-            {settings && (
-              <TableSettings
-                density={density}
-                onDensityChange={setDensity}
-                columns={hideableColumns}
-              />
-            )}
-          </div>
-        </div>
-      ) : null}
-
-      <Table
-        aria-busy={isPending || undefined}
+      <div
         className={cn(
-          "min-w-max border-separate border-spacing-0 transition-opacity",
-          isPending && "opacity-60",
+          "w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card",
+          className,
         )}
       >
-        <TableHeader className="[&_tr]:border-0">
-          {table.getHeaderGroups().map((group) => (
-            <TableRow key={group.id} className="border-0 hover:bg-transparent">
-              {group.headers.map((headerCell) => {
-                const column = headerCell.column;
-                const sorted = column.getIsSorted();
-                const sticky = column.id === ACTIONS_ID;
+        {header && <div className="border-b border-border">{header}</div>}
 
-                return (
-                  <TableHead
-                    key={headerCell.id}
-                    aria-sort={
-                      sorted === "asc"
-                        ? "ascending"
-                        : sorted === "desc"
-                          ? "descending"
-                          : column.getCanSort()
-                            ? "none"
-                            : undefined
-                    }
-                    className={cn(
-                      "h-10 border-b border-border px-4 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase",
-                      HEADER_BG,
-                      sticky && ["sticky inset-e-0 z-10", STICKY_END_SHADOW],
-                      column.columnDef.meta?.className,
-                    )}
-                  >
-                    <span className="inline-flex items-center gap-1">
-                      {headerCell.isPlaceholder ? null : column.getCanSort() ? (
-                        <button
-                          type="button"
-                          onClick={column.getToggleSortingHandler()}
-                          className="-mx-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-1 uppercase transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
-                        >
-                          {flexRender(
+        {/* The card's top row: the table's own buttons beside export and ⚙, or
+            the bulk bar while rows are selected */}
+        {selectedRows.length > 0 ? (
+          <div className="flex min-h-14 flex-wrap items-center gap-3 border-b border-border bg-[color-mix(in_oklab,var(--primary)_7%,var(--card))] px-5 py-2.5">
+            <span
+              className="text-sm font-semibold text-foreground"
+              aria-live="polite"
+            >
+              {t("selected", { count: selectedRows.length })}
+            </span>
+            <span aria-hidden className="h-5 w-px bg-border" />
+            <div className="flex flex-1 flex-wrap items-center gap-2">
+              {bulkActions?.(
+                selectedRows.map((row) => row.original),
+                clearSelection,
+              )}
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={clearSelection}
+            >
+              <XIcon />
+              {t("clearSelection")}
+            </Button>
+          </div>
+        ) : buttons || tools ? (
+          // Side by side at the row's end
+          <div className="flex min-h-14 flex-wrap items-center justify-end gap-2 border-b border-border px-5 py-2.5">
+            {tools}
+            {/* Its own parent: an element made by a Server Component (e.g.
+                "Add admin" from a page) beside another child trips React's
+                missing-key check */}
+            <Fragment>{buttons}</Fragment>
+          </div>
+        ) : null}
+
+        <Table
+          aria-busy={isPending || undefined}
+          className={cn(
+            "min-w-max border-separate border-spacing-0 transition-opacity",
+            isPending && "opacity-60",
+          )}
+        >
+          <TableHeader className="[&_tr]:border-0">
+            {table.getHeaderGroups().map((group) => (
+              <TableRow
+                key={group.id}
+                className="border-0 hover:bg-transparent"
+              >
+                {group.headers.map((headerCell) => {
+                  const column = headerCell.column;
+                  const sorted = column.getIsSorted();
+                  const sticky = column.id === ACTIONS_ID;
+
+                  return (
+                    <TableHead
+                      key={headerCell.id}
+                      aria-sort={
+                        sorted === "asc"
+                          ? "ascending"
+                          : sorted === "desc"
+                            ? "descending"
+                            : column.getCanSort()
+                              ? "none"
+                              : undefined
+                      }
+                      className={cn(
+                        "h-11 border-b border-border px-5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase",
+                        HEADER_BG,
+                        sticky && ["sticky inset-e-0 z-10", STICKY_END_SHADOW],
+                        column.columnDef.meta?.className,
+                      )}
+                    >
+                      <span className="inline-flex items-center gap-1">
+                        {headerCell.isPlaceholder ? null : column.getCanSort() ? (
+                          <button
+                            type="button"
+                            onClick={column.getToggleSortingHandler()}
+                            className="-mx-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-1 uppercase transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                          >
+                            {flexRender(
+                              column.columnDef.header,
+                              headerCell.getContext(),
+                            )}
+                            {sorted === "asc" ? (
+                              <ArrowUpIcon className="size-3" aria-hidden />
+                            ) : sorted === "desc" ? (
+                              <ArrowDownIcon className="size-3" aria-hidden />
+                            ) : (
+                              <ArrowUpDownIcon
+                                className="size-3 opacity-50"
+                                aria-hidden
+                              />
+                            )}
+                          </button>
+                        ) : (
+                          flexRender(
                             column.columnDef.header,
                             headerCell.getContext(),
-                          )}
-                          {sorted === "asc" ? (
-                            <ArrowUpIcon className="size-3" aria-hidden />
-                          ) : sorted === "desc" ? (
-                            <ArrowDownIcon className="size-3" aria-hidden />
-                          ) : (
-                            <ArrowUpDownIcon
-                              className="size-3 opacity-50"
-                              aria-hidden
-                            />
-                          )}
-                        </button>
-                      ) : (
-                        flexRender(
-                          column.columnDef.header,
-                          headerCell.getContext(),
-                        )
-                      )}
-                      {column.columnDef.meta?.tip && (
-                        <InfoTip
-                          content={column.columnDef.meta.tip}
-                          className="size-3.5 [&_svg]:size-3"
-                        />
-                      )}
-                    </span>
-                  </TableHead>
-                );
-              })}
-            </TableRow>
-          ))}
-        </TableHeader>
+                          )
+                        )}
+                        {column.columnDef.meta?.tip && (
+                          <InfoTip
+                            content={column.columnDef.meta.tip}
+                            className="size-3.5 [&_svg]:size-3"
+                          />
+                        )}
+                      </span>
+                    </TableHead>
+                  );
+                })}
+              </TableRow>
+            ))}
+          </TableHeader>
 
-        <TableBody>
-          {rows.length === 0 ? (
-            <TableRow className="hover:bg-transparent">
-              <TableCell
-                colSpan={visibleColumns.length}
-                className="p-0 whitespace-normal"
-              >
-                {emptyState ?? (
-                  <p className="px-4 py-12 text-center text-sm text-muted-foreground">
-                    {t("noResults")}
-                  </p>
-                )}
-              </TableCell>
-            </TableRow>
-          ) : (
-            rows.map((row) => (
-              <Fragment key={row.id}>
-                <TableRow
-                  data-state={row.getIsSelected() ? "selected" : undefined}
-                  onClick={
-                    onRowClick
-                      ? (event) => handleRowClick(event, row.original)
-                      : undefined
-                  }
-                  className={cn(
-                    "group/row border-0 bg-card",
-                    ROW_HOVER_BG,
-                    ROW_SELECTED_BG,
-                    onRowClick && "cursor-pointer",
-                  )}
+          <TableBody>
+            {rows.length === 0 ? (
+              <TableRow className="hover:bg-transparent">
+                <TableCell
+                  colSpan={visibleColumns.length}
+                  className="p-0 whitespace-normal"
                 >
-                  {row.getVisibleCells().map((cell, index) => {
-                    const sticky = cell.column.id === ACTIONS_ID;
-
-                    return (
-                      <TableCell
-                        key={cell.id}
-                        className={cn(
-                          "border-b border-border/60 px-4 text-[13px] text-foreground/80 group-last/row:border-b-0",
-                          CELL_PADDING[density],
-                          // Selected rows: 2px accent bar on the start edge
-                          index === 0 &&
-                            "relative group-data-[state=selected]/row:before:absolute group-data-[state=selected]/row:before:inset-y-0 group-data-[state=selected]/row:before:inset-s-0 group-data-[state=selected]/row:before:w-0.5 group-data-[state=selected]/row:before:bg-primary",
-                          sticky && [
-                            "sticky inset-e-0 z-10 bg-inherit py-0",
-                            STICKY_END_SHADOW,
-                          ],
-                          cell.column.columnDef.meta?.className,
-                        )}
-                      >
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )}
-                      </TableCell>
-                    );
-                  })}
-                </TableRow>
-
-                {renderExpanded && mountedPanels.has(row.id) && (
+                  {emptyState ?? (
+                    <p className="px-4 py-12 text-center text-sm text-muted-foreground">
+                      {t("noResults")}
+                    </p>
+                  )}
+                </TableCell>
+              </TableRow>
+            ) : (
+              rows.map((row) => (
+                <Fragment key={row.id}>
                   <TableRow
-                    id={`${tableId}-${row.id}-expanded`}
-                    hidden={!row.getIsExpanded()}
-                    className={cn("border-0 hover:bg-transparent", HEADER_BG)}
+                    data-state={row.getIsSelected() ? "selected" : undefined}
+                    onClick={
+                      onRowClick
+                        ? (event) => handleRowClick(event, row.original)
+                        : undefined
+                    }
+                    className={cn(
+                      "group/row border-0 bg-card",
+                      ROW_HOVER_BG,
+                      ROW_SELECTED_BG,
+                      onRowClick && "cursor-pointer",
+                    )}
                   >
-                    <TableCell
-                      colSpan={visibleColumns.length}
-                      className="border-b border-border/60 px-4 py-3 whitespace-normal group-last/row:border-b-0"
-                    >
-                      {renderExpanded(row.original)}
-                    </TableCell>
-                  </TableRow>
-                )}
-              </Fragment>
-            ))
-          )}
-        </TableBody>
-      </Table>
+                    {row.getVisibleCells().map((cell, index) => {
+                      const sticky = cell.column.id === ACTIONS_ID;
 
-      {paginated && total > 0 && (
-        <PaginationBar
-          page={page}
-          pageCount={pageCount}
-          pageSize={pagination.pageSize}
-          total={total}
-          pageSizeOptions={pageSizeOptions}
-          onPageChange={changePage}
-          onPageSizeChange={changePageSize}
-        />
-      )}
+                      return (
+                        <TableCell
+                          key={cell.id}
+                          className={cn(
+                            "border-b border-border/60 px-5 text-[13px] text-foreground/80 group-last/row:border-b-0",
+                            CELL_PADDING[density],
+                            // Selected rows: 2px accent bar on the start edge
+                            index === 0 &&
+                              "relative group-data-[state=selected]/row:before:absolute group-data-[state=selected]/row:before:inset-y-0 group-data-[state=selected]/row:before:inset-s-0 group-data-[state=selected]/row:before:w-0.5 group-data-[state=selected]/row:before:bg-primary",
+                            sticky && [
+                              "sticky inset-e-0 z-10 bg-inherit py-0",
+                              STICKY_END_SHADOW,
+                            ],
+                            cell.column.columnDef.meta?.className,
+                          )}
+                        >
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext(),
+                          )}
+                        </TableCell>
+                      );
+                    })}
+                  </TableRow>
+
+                  {renderExpanded && mountedPanels.has(row.id) && (
+                    <TableRow
+                      id={`${tableId}-${row.id}-expanded`}
+                      hidden={!row.getIsExpanded()}
+                      className={cn("border-0 hover:bg-transparent", HEADER_BG)}
+                    >
+                      <TableCell
+                        colSpan={visibleColumns.length}
+                        className="border-b border-border/60 px-5 py-3 whitespace-normal group-last/row:border-b-0"
+                      >
+                        {renderExpanded(row.original)}
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </Fragment>
+              ))
+            )}
+          </TableBody>
+        </Table>
+
+        {paginated && total > 0 && (
+          <PaginationBar
+            page={page}
+            pageCount={pageCount}
+            pageSize={pagination.pageSize}
+            total={total}
+            pageSizeOptions={pageSizeOptions}
+            onPageChange={changePage}
+            onPageSizeChange={changePageSize}
+          />
+        )}
+      </div>
     </div>
   );
 }
@@ -605,6 +639,7 @@ function RowActionsMenu<T>({
   actions: DataTableRowAction<T>[];
 }) {
   const t = useTranslations("DataTable");
+  const menu = useMenuAction();
   const visible = actions.filter((action) => !action.hidden?.(row));
   if (visible.length === 0) return null;
 
@@ -621,7 +656,11 @@ function RowActionsMenu<T>({
           <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-40">
+      <DropdownMenuContent
+        align="end"
+        className="min-w-40"
+        onCloseAutoFocus={menu.onCloseAutoFocus}
+      >
         {visible.map((action, index) => {
           const Icon = action.icon;
           return (
@@ -629,7 +668,7 @@ function RowActionsMenu<T>({
               {action.separatorBefore && index > 0 && <DropdownMenuSeparator />}
               <DropdownMenuItem
                 variant={action.variant}
-                onSelect={() => action.onSelect(row)}
+                onSelect={() => menu.choose(() => action.onSelect(row))}
               >
                 {Icon && <Icon />}
                 {action.label}
@@ -660,7 +699,7 @@ function TableSettings<T>({
         <Button
           type="button"
           variant="outline"
-          size="icon-sm"
+          size="icon-lg"
           aria-label={t("tableSettings")}
           title={t("tableSettings")}
         >

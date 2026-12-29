@@ -2,12 +2,17 @@
 // Taken from the Dallal Hoolee admin prototype, in English and Arabic
 import type { PageHeaderKey } from "@/components/reusable/page-header";
 
-export type LocalizedText = { en: string; ar: string };
+// A text may name live figures in braces, e.g. "{trialDays}" (the list is
+// GuideFigure in types/guide). `plain` is the wording without them, for when
+// one can't be read
+export type LocalizedText = {
+  en: string;
+  ar: string;
+  plain?: { en: string; ar: string };
+};
 
 export type PageGuide = {
   purpose: LocalizedText;
-  // Role slugs, labelled with layout.header.roles
-  whoUses: string[];
   steps: LocalizedText[];
   rules: LocalizedText[];
   terms: { term: LocalizedText; meaning: LocalizedText }[];
@@ -20,26 +25,18 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "A quick picture of platform health and what needs action right now.",
       ar: "صورة سريعة لصحة المنصة وما يحتاج تدخل الآن.",
     },
-    whoUses: [
-      "super_admin",
-      "admin",
-      "moderator",
-      "verification_officer",
-      "finance",
-      "support_agent",
-    ],
     steps: [
       {
         en: "Start your day with the “Needs attention” card and click any number to go to its list.",
         ar: "ابدأ يومك بكارت «يحتاج متابعة» واضغط أي رقم للذهاب للقائمة.",
       },
       {
-        en: "Choose the country and the period.",
-        ar: "اختر الدولة والفتر��.",
+        en: "Choose a country, or keep all of yours.",
+        ar: "اختر دولة، أو اترك كل دولك.",
       },
       {
-        en: "Each indicator compares with the previous period. Click it to open its page.",
-        ar: "كل مؤشر يقارن بالفترة السابقة واضغطه لفتح صفحته.",
+        en: "Click an indicator to open its page.",
+        ar: "اضغط أي مؤشر لفتح صفحته.",
       },
     ],
     rules: [],
@@ -114,7 +111,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Review traders' listings before they appear, and manage all listings.",
       ar: "مراجعة إعلانات التجار قبل ظهورها وإدارة كل الإعلانات.",
     },
-    whoUses: ["moderator", "admin", "super_admin"],
     steps: [
       {
         en: "Open the “Review queue” (oldest first).",
@@ -122,7 +118,7 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       },
       {
         en: "Read the automatic alerts.",
-        ar: "اقرأ التنبيهات ا��تلقائية.",
+        ar: "اقرأ التنبيهات التلقائية.",
       },
       {
         en: "Open the listing and check the photos, purity, weight and price.",
@@ -147,8 +143,12 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
         ar: "الإعلانات التي عُدّلت بعد القبول تعود للمراجعة.",
       },
       {
-        en: "The first 5 listings of any new store are reviewed manually.",
-        ar: "أول 5 إعلانات لأي متجر جديد تُراجع يدويًا.",
+        en: "A new store's first listings are reviewed manually (how many: {newStoreListings}).",
+        ar: "أول إعلانات أي متجر جديد تُراجع يدويًا (عددها: {newStoreListings}).",
+        plain: {
+          en: "A new store's first listings may be reviewed manually. The number is set per country in Settings.",
+          ar: "قد تُراجع أول إعلانات أي متجر جديد يدويًا، والعدد يُحدد لكل دولة من الإعدادات.",
+        },
       },
     ],
     terms: [
@@ -205,7 +205,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Follow individuals' requests to sell their gold to traders.",
       ar: "متابعة طلبات الأفراد لبيع ذهبهم للتجار.",
     },
-    whoUses: ["moderator", "admin", "super_admin"],
     steps: [
       {
         en: "Review the new request and check the photos and description.",
@@ -288,7 +287,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Individuals' listings in the personal market (6 sections, including prayer beads).",
       ar: "إعلانات الأفراد في السوق الشخصي (6 أقسام منها المسابح).",
     },
-    whoUses: ["moderator", "admin", "super_admin"],
     steps: [],
     rules: [
       {
@@ -348,7 +346,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Manage stores, their plans and their branches.",
       ar: "إدارة المتاجر وباقاتها وفروعها.",
     },
-    whoUses: ["verification_officer", "admin", "super_admin"],
     steps: [
       {
         en: "Suspend or resume a store.",
@@ -375,8 +372,12 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
           ar: "التجربة المجانية",
         },
         meaning: {
-          en: "The 14 days a newly accepted store gets at no cost before it subscribes.",
-          ar: "أول 14 يومًا للمتجر المقبول حديثًا دون رسوم قبل أن يشترك.",
+          en: "The time a newly accepted store gets at no cost before it subscribes: {trialDays}.",
+          ar: "المدة التي يحصل عليها المتجر المقبول حديثًا دون رسوم قبل أن يشترك: {trialDays}.",
+          plain: {
+            en: "The time a newly accepted store gets at no cost before it subscribes.",
+            ar: "المدة التي يحصل عليها المتجر المقبول حديثًا دون رسوم قبل أن يشترك.",
+          },
         },
       },
       {
@@ -422,7 +423,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Manage accounts.",
       ar: "إدارة الحسابات.",
     },
-    whoUses: ["support_agent", "verification_officer", "admin", "super_admin"],
     steps: [
       {
         en: "Send a warning.",
@@ -527,7 +527,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Verify individuals' identity, store applications and licences.",
       ar: "التحقق من هوية الأفراد وطلبات المتاجر والرخص.",
     },
-    whoUses: ["verification_officer", "admin", "super_admin"],
     steps: [
       {
         en: "The Identity tab only shows what was not auto-approved, with the check results (genuine document, liveness, face match, duplicate identity).",
@@ -630,7 +629,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Handle user reports on listings, users, messages and stores.",
       ar: "التعامل مع بلاغات المستخدمين على الإعلانات والمستخدمين والرسائل والمتاجر.",
     },
-    whoUses: ["moderator", "admin", "super_admin"],
     steps: [
       {
         en: "Reports on the same target are grouped into one case.",
@@ -756,27 +754,22 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Reply to user tickets.",
       ar: "الرد على تذاكر المستخدمين.",
     },
-    whoUses: ["support_agent", "admin", "super_admin"],
     steps: [
       {
-        en: "Gold and Diamond VIP tickets come first.",
-        ar: "تذاكر الذهب والماس VIP أولًا.",
+        en: "Gold and Diamond VIP tickets are marked: answer them first.",
+        ar: "تذاكر الذهب والماس VIP مميّزة: ابدأ بها.",
       },
       {
-        en: "Use the ready replies and edit them.",
-        ar: "استخدم الردود الجاهزة وعدّل عليها.",
+        en: "Take a ticket, then reply. The user gets the reply in the app, by push and by email.",
+        ar: "استلم التذكرة ثم رد عليها. يصل الرد إلى المستخدم داخل التطبيق وبإشعار وبالبريد الإلكتروني.",
       },
       {
-        en: "Internal notes are never shown to the user.",
-        ar: "الملاحظات الداخلية لا يراها المستخدم.",
+        en: "Close the ticket with your reply, or on its own when no answer is needed.",
+        ar: "أغلق التذكرة مع الرد، أو وحدها إن لم تحتج إلى رد.",
       },
       {
-        en: "Merge duplicate tickets.",
-        ar: "دمج التذاكر المكررة.",
-      },
-      {
-        en: "Turn a ticket into a report when there is a violation.",
-        ar: "تحويل التذكرة لبلاغ عند وجود مخالفة.",
+        en: "Filter the overdue ones to see what missed its 24 hours.",
+        ar: "فلتر المتأخرة لترى ما فات مهلة الـ24 ساعة.",
       },
     ],
     rules: [
@@ -819,17 +812,24 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Follow store plans.",
       ar: "متابعة باقات المتاجر.",
     },
-    whoUses: ["finance", "admin", "super_admin"],
     steps: [
       {
         en: "States: free trial, active, grace period, suspended (plan lowered), cancelled, expired, refunded.",
         ar: "الحالات: فترة تجريبية، نشط، فترة سماح، موقوف (تخفيض الباقة)، ملغي، منتهي، مسترجع.",
       },
+      {
+        en: "App stores: link each plan and boost to its App Store and Google Play product, so it can be bought in the apps, and check that its prices reached the stores.",
+        ar: "متاجر التطبيقات: اربط كل باقة وترويج بمنتجه في App Store و Google Play ليمكن شراؤه من التطبيقات، وتأكد من وصول أسعاره إلى المتاجر.",
+      },
     ],
     rules: [
       {
-        en: "One 14-day trial per store.",
-        ar: "تجربة 14 يومًا مرة واحدة لكل متجر.",
+        en: "One free trial per store ({trialDays}).",
+        ar: "تجربة مجانية مرة واحدة لكل متجر ({trialDays}).",
+        plain: {
+          en: "One free trial per store.",
+          ar: "تجربة مجانية مرة واحدة لكل متجر.",
+        },
       },
       {
         en: "A refund is possible within 7 days, for the first paid subscription only.",
@@ -851,8 +851,12 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
           ar: "التجربة المجانية",
         },
         meaning: {
-          en: "The 14 days a newly accepted store gets at no cost before it subscribes.",
-          ar: "أول 14 يومًا للمتجر المقبول حديثًا دون رسوم قبل أن يشترك.",
+          en: "The time a newly accepted store gets at no cost before it subscribes: {trialDays}.",
+          ar: "المدة التي يحصل عليها المتجر المقبول حديثًا دون رسوم قبل أن يشترك: {trialDays}.",
+          plain: {
+            en: "The time a newly accepted store gets at no cost before it subscribes.",
+            ar: "المدة التي يحصل عليها المتجر المقبول حديثًا دون رسوم قبل أن يشترك.",
+          },
         },
       },
       {
@@ -902,18 +906,17 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
   },
   boosts: {
     purpose: {
-      en: "The log of boosts (bump, featured for 7 days, pinned in a section) and plan credit.",
-      ar: "سجل الترويج (رفع، مميز 7 أيام، مثبت في القسم) ورصيد الباقات.",
+      en: "The log of boosts (bump, featured for {featuredDays}, pinned in a section) and plan credit.",
+      ar: "سجل الترويج (رفع، مميز لمدة {featuredDays}، مثبت في القسم) ورصيد الباقات.",
+      plain: {
+        en: "The log of boosts (bump, featured, pinned in a section) and plan credit.",
+        ar: "سجل الترويج (رفع، مميز، مثبت في القسم) ورصيد الباقات.",
+      },
     },
-    whoUses: ["finance", "admin", "super_admin"],
     steps: [
       {
-        en: "End a boost early.",
-        ar: "إنهاء الترويج مبكرًا.",
-      },
-      {
-        en: "Refund a boost.",
-        ar: "استرجاع مبلغ الترويج.",
+        en: "End a boost early (no refund or credit back).",
+        ar: "إنهاء الترويج مبكرًا (بدون استرداد أو رصيد بديل).",
       },
       {
         en: "Grant a free boost.",
@@ -974,7 +977,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Income for each country and currency.",
       ar: "الدخل لكل دولة وعملة.",
     },
-    whoUses: ["finance", "admin", "super_admin"],
     steps: [
       {
         en: "Check the failed payments queue: retry the payment or contact the store.",
@@ -1051,11 +1053,14 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "The live gold, silver and platinum prices the site shows.",
       ar: "الأسعار اللحظية للذهب والفضة والبلاتين التي يعرضها الموقع.",
     },
-    whoUses: ["admin", "super_admin"],
     steps: [
       {
-        en: "Watch the last sync. It is marked “Stale” after 15 minutes.",
-        ar: "تابع آخر مزامنة، وتُعلَّم «قديم» بعد 15 دقيقة.",
+        en: "Watch the last sync. It is marked “Stale” after {refreshMinutes}.",
+        ar: "تابع آخر مزامنة، وتُعلَّم «قديم» بعد {refreshMinutes}.",
+        plain: {
+          en: "Watch the last sync. It is marked “Stale” when an update is missed.",
+          ar: "تابع آخر مزامنة، وتُعلَّم «قديم» عند تأخر التحديث.",
+        },
       },
       {
         en: "Set the margin for each country and grade.",
@@ -1076,8 +1081,12 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
     ],
     rules: [
       {
-        en: "Any change bigger than 3% is held for review.",
-        ar: "أي تغيير أكبر من 3% يُعلَّق للمراجعة.",
+        en: "Any change bigger than {guardPercent} is held for review.",
+        ar: "أي تغيير أكبر من {guardPercent} يُعلَّق للمراجعة.",
+        plain: {
+          en: "Any unusually big change is held for review.",
+          ar: "أي تغيير كبير غير معتاد يُعلَّق للمراجعة.",
+        },
       },
       {
         en: "When the market is closed, the site shows the last price and its time.",
@@ -1097,12 +1106,17 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       },
       {
         term: {
-          en: "3% protection",
-          ar: "حماية 3%",
+          en: "{guardPercent} protection",
+          ar: "حماية {guardPercent}",
+          plain: { en: "Price protection", ar: "حماية السعر" },
         },
         meaning: {
-          en: "Any price move bigger than 3% is held for review instead of going live, so a wrong feed cannot reach the site.",
-          ar: "أي تغيّر في السعر يزيد على 3% يُعلَّق للمراجعة بدل أن يظهر مباشرة، فلا تصل بيانات خاطئة إلى الموقع.",
+          en: "Any price move bigger than {guardPercent} is held for review instead of going live, so a wrong feed cannot reach the site.",
+          ar: "أي تغيّر في السعر يزيد على {guardPercent} يُعلَّق للمراجعة بدل أن يظهر مباشرة، فلا تصل بيانات خاطئة إلى الموقع.",
+          plain: {
+            en: "An unusually big price move is held for review instead of going live, so a wrong feed cannot reach the site.",
+            ar: "أي تغيّر كبير غير معتاد في السعر يُعلَّق للمراجعة بدل أن يظهر مباشرة، فلا تصل بيانات خاطئة إلى الموقع.",
+          },
         },
       },
       {
@@ -1111,8 +1125,12 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
           ar: "قديم",
         },
         meaning: {
-          en: "The last price sync is more than 15 minutes old.",
-          ar: "مرّ أكثر من 15 دقيقة على آخر مزامنة للأسعار.",
+          en: "The last price sync is older than {refreshMinutes}.",
+          ar: "مرّ على آخر مزامنة للأسعار أكثر من {refreshMinutes}.",
+          plain: {
+            en: "The last price sync is older than one update interval.",
+            ar: "مرّ على آخر مزامنة للأسعار أكثر من فترة تحديث واحدة.",
+          },
         },
       },
       {
@@ -1148,7 +1166,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Send bulk notifications and manage the automatic ones.",
       ar: "إرسال إشعارات جماعية وإدارة الإشعارات التلقائية.",
     },
-    whoUses: ["admin", "super_admin"],
     steps: [
       {
         en: "Write the title and text in Arabic and English.",
@@ -1217,8 +1234,20 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "The fixed pages (About, FAQ, Terms, Privacy, How it works), the lists and the sections.",
       ar: "الصفحات الثابتة (من نحن، الأسئلة الشائعة، الشروط، الخصوصية، كيف يعمل) والقوائم والأقسام.",
     },
-    whoUses: ["admin", "super_admin"],
-    steps: [],
+    steps: [
+      {
+        en: "In Static Pages, write Terms, Privacy and About once for every country.",
+        ar: "في الصفحات الثابتة، اكتب الشروط والخصوصية ومن نحن مرة واحدة لكل الدول.",
+      },
+      {
+        en: "If a country needs different text, add a version for that country. Delete it to go back to the general one.",
+        ar: "إذا احتاجت دولة نصًا مختلفًا، أضف نسخة لها. احذفها لتعود النسخة العامة.",
+      },
+      {
+        en: "In FAQ, add help articles by topic. Drafts stay hidden until you publish them.",
+        ar: "في الأسئلة الشائعة، أضف مقالات المساعدة حسب الموضوع. المسودات تبقى مخفية حتى تنشرها.",
+      },
+    ],
     rules: [
       {
         en: "Every page needs Arabic and English before it is published.",
@@ -1238,32 +1267,39 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
   },
   site: {
     purpose: {
-      en: "Control what visitors see on the public site: home page, banners, SEO, contact details and message templates.",
-      ar: "تحكم بما يراه الزوار في الموقع: الصفحة الرئيسية واللافتات والسيو وبيانات التواصل وقوالب الرسائل.",
+      en: "Control what visitors see on the home page of each country, and make campaign links whose sign-ups are counted.",
+      ar: "تحكم بما يراه الزوار في الصفحة الرئيسية لكل دولة، وأنشئ روابط حملات تُحسب التسجيلات القادمة منها.",
     },
-    whoUses: ["admin", "super_admin"],
     steps: [
       {
-        en: "Edit a tab. Changes stay in a draft and visitors do not see them yet.",
-        ar: "عدّل أي تبويب. التغييرات تبقى مسودة ولا يراها الزوار بعد.",
+        en: "Pick the country at the top of the tab.",
+        ar: "اختر الدولة في أعلى التبويب.",
       },
       {
-        en: "Check the preview and fix any issue shown at the top.",
-        ar: "راجع المعاينة وأصلح أي ملاحظة تظهر في الأعلى.",
+        en: "Home page and Featured categories: drag to reorder, switch or remove items, then press Save.",
+        ar: "الصفحة الرئيسية والتصنيفات المميزة: اسحب لتغيير الترتيب، وأوقف أو أزل ما تريد، ثم اضغط حفظ.",
       },
       {
-        en: "Press Publish now, or schedule it for later.",
-        ar: "اضغط انشر الآن، أو حدد موعداً لاحقاً.",
+        en: "Banners: add an image with a link and optional dates. Dragging a banner saves its new place right away.",
+        ar: "البانرات: أضف صورة برابط وتاريخين اختياريين. سحب البانر يحفظ مكانه الجديد مباشرة.",
+      },
+      {
+        en: "Campaigns: add a code, then copy its query into the ad or post link.",
+        ar: "الحملات: أضف رمزًا، ثم انسخ استعلامه إلى رابط الإعلان أو المنشور.",
+      },
+      {
+        en: "SEO: write each page's share title, description and image for every country, or for one country that needs its own.",
+        ar: "تحسين محركات البحث: اكتب عنوان المشاركة ووصفها وصورتها لكل صفحة لكل الدول، أو لدولة تحتاج قيمًا خاصة بها.",
       },
     ],
     rules: [
       {
-        en: "Every text needs Arabic and English.",
-        ar: "كل نص يحتاج العربية والإنجليزية.",
+        en: "Saved changes reach visitors right away; there is no draft.",
+        ar: "تصل التغييرات المحفوظة إلى الزوار مباشرة، ولا توجد مسودة.",
       },
       {
-        en: "Publishing is recorded in the Audit Log.",
-        ar: "يُسجَّل النشر في سجل العمليات.",
+        en: "Every change is recorded in the Audit Log.",
+        ar: "يُسجَّل كل تغيير في سجل العمليات.",
       },
     ],
     terms: [],
@@ -1289,11 +1325,14 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Decide what each role sees and does, and in which country.",
       ar: "تحديد ما يراه وما يفعله كل دور، وفي أي دولة.",
     },
-    whoUses: ["super_admin"],
     steps: [
       {
-        en: "Roles: Super Admin, Admin, Moderator, Verification Officer, Finance, Support Agent.",
-        ar: "الأدوار: مدير عام، مدير، مشرف، مسؤول توثيق، المالية، موظف دعم.",
+        en: "Roles: {roles}.",
+        ar: "الأدوار: {roles}.",
+        plain: {
+          en: "Choose a role to see what it can do.",
+          ar: "اختر دورًا لمعرفة صلاحياته.",
+        },
       },
     ],
     rules: [],
@@ -1320,7 +1359,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "Every admin action is recorded: who, when, what, before and after, and the reason.",
       ar: "كل إجراء في الأدمن مسجّل: من، متى، ماذا، قبل/بعد، والسبب.",
     },
-    whoUses: ["admin", "super_admin"],
     steps: [],
     rules: [
       {
@@ -1351,7 +1389,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "The platform rules.",
       ar: "قواعد المنصة.",
     },
-    whoUses: ["super_admin"],
     steps: [
       {
         en: "Countries: live, coming soon or hidden, currency, tax, time zone and waitlist. Launch a country with a checklist.",
@@ -1442,7 +1479,6 @@ export const pageGuides: Partial<Record<PageHeaderKey, PageGuide>> = {
       en: "User behaviour, search, sections and devices, to help product decisions.",
       ar: "سلوك المستخدمين والبحث والأقسام والأجهزة لاتخاذ قرارات المنتج.",
     },
-    whoUses: ["admin", "super_admin", "finance"],
     steps: [],
     rules: [],
     terms: [],

@@ -1,35 +1,46 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { Country } from "@/types/countries";
 import CategoriesList from "./list/categories-list";
 import MarketRules from "./market-rules/market-rules";
 import BannedWords from "./banned-words/banned-words";
+import { SECTIONS, toSection, type Section } from "./sections";
 import type { BannedWord, Category, MarketRule } from "@/types/categories";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const SECTIONS = [
-  "categoriesAndFields",
-  "marketRules",
-  "bannedKeywords",
-  "luxuryWatchBrands",
-] as const;
-
 export default function SectionsSwitcher({
+  initialSection,
   categories,
   countries,
   marketRules,
   bannedWords,
+  luxuryWatchBrands,
 }: {
+  initialSection: Section;
   categories: Category[];
   countries: Country[];
   marketRules: MarketRule[];
   bannedWords: BannedWord[];
+  luxuryWatchBrands: ReactNode;
 }) {
   const t = useTranslations("Cms.categories.sections");
+  const [section, setSection] = useState(initialSection);
+
+  // Switching only writes ?section= to the address bar (no server render,
+  // so the four lists aren't refetched); a reload or shared link opens the
+  // same section
+  const select = (value: string) => {
+    const next = toSection(value);
+    setSection(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("section", next);
+    window.history.replaceState(null, "", url);
+  };
 
   return (
-    <Tabs defaultValue={SECTIONS[0]} className="gap-4">
+    <Tabs value={section} onValueChange={select} className="gap-4">
       <TabsList
         variant="line"
         aria-label={t("label")}
@@ -59,10 +70,14 @@ export default function SectionsSwitcher({
       </TabsContent>
 
       <TabsContent value="bannedKeywords">
-        <BannedWords words={bannedWords} countries={countries} />
+        <BannedWords
+          words={bannedWords}
+          countries={countries}
+          categories={categories}
+        />
       </TabsContent>
 
-      <TabsContent value="luxuryWatchBrands">4</TabsContent>
+      <TabsContent value="luxuryWatchBrands">{luxuryWatchBrands}</TabsContent>
     </Tabs>
   );
 }

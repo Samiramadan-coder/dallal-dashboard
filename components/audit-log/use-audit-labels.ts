@@ -1,13 +1,8 @@
 import { useTranslations } from "next-intl";
+import { humanize } from "@/lib/utils";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 import type { AuditLogRow } from "@/types/audit-log";
 import type { Locale } from "@/types/shared";
-
-// "two_factor_enabled" → "Two factor enabled", for slugs without a label
-function humanize(slug: string): string {
-  const text = slug.replace(/[._-]+/g, " ").trim();
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
 
 // The record's name from its snapshot: a localized label, or a plain name
 export function subjectName(log: AuditLogRow, locale: Locale): string | null {
@@ -50,6 +45,12 @@ export function useAuditLabels() {
   return {
     actionLabel: (action: string) => label("actions", action),
     subjectLabel: (type: string) => label("subjects", type),
+    // A log's subject. Without a subject_type the action names it:
+    // "settings.updated" → "settings" ("General settings")
+    logSubjectLabel: (log: Pick<AuditLogRow, "subject_type" | "action">) => {
+      const type = log.subject_type ?? log.action.split(".")[0];
+      return type ? label("subjects", type) : "—";
+    },
     fieldLabel,
   };
 }

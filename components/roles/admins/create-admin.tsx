@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { toast } from "sonner";
 import { EyeIcon, EyeOffIcon, PlusIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +16,8 @@ import { createAdmin } from "@/lib/actions/admins";
 import type { Country } from "@/types/countries";
 import { adminSchema, type AdminFormValues, type Role } from "@/types/roles";
 import OptionGrid from "./option-grid";
+import { setServerErrors } from "@/components/form/server-errors";
+import { useResultToast } from "@/components/reusable/use-result-toast";
 
 const EMPTY: AdminFormValues = {
   name: "",
@@ -37,7 +38,7 @@ export default function CreateAdmin({
 }) {
   const locale = useLocale();
   const t = useTranslations("Roles.admins.create");
-  const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const form = useRef<HTMLFormElement>(null);
   const [open, setOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -66,18 +67,12 @@ export default function CreateAdmin({
     const result = await createAdmin(values);
 
     if (!result.ok) {
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        // "roles.0" / "country_ids.1" → the whole list
-        const key = FIELDS.find(
-          (name) => field === name || field.startsWith(`${name}.`),
-        );
-        if (key) setError(key, { type: "server", message });
-      });
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return;
+      // "roles.0" / "country_ids.1" → the whole list
+      setServerErrors(setError, result, (key) =>
+        FIELDS.find((name) => key === name || key.startsWith(`${name}.`)),
+      );
     }
-
-    toast.success(result.data.message || t("success"));
+    if (!showResult(result, t("success"))) return;
     onOpenChange(false);
   };
 

@@ -2,6 +2,11 @@
   "Api": {
     "genericError": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
   },
+  "RateLimit": {
+    "Title": "محاولات كثيرة",
+    "Description": "تفتح الصفحات بسرعة كبيرة. ستُعاد المحاولة تلقائيًا بعد {seconds} ثانية.",
+    "Retry": "حاول مرة أخرى"
+  },
   "Common": {
     "English": "الإنجليزية",
     "Arabic": "العربية",
@@ -10,15 +15,9 @@
     "Cancel": "إلغاء",
     "Delete": "حذف",
     "DeleteConfirmation": "هل أنت متأكد أنك تريد حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.",
-    "Confirmation": "تأكيد",
     "DeleteTitle": "حذف هذا العنصر؟",
     "Error": "خطأ",
     "ErrorOccurred": "حدث خطأ أثناء معالجة طلبك. يرجى المحاولة مرة أخرى.",
-    "AddPhoto": "إضافة صورة",
-    "Visible": "مباشر",
-    "Hidden": "مخفي",
-    "VisibilityUpdated": "تم تحديث رؤية الفئة بنجاح",
-    "VisibilityUpdateFailed": "فشل تحديث رؤية الفئة. يرجى المحاولة مرة أخرى.",
     "DeletedSuccessfully": "تم الحذف بنجاح",
     "DeleteFailed": "فشل الحذف. يرجى المحاولة مرة أخرى.",
     "ReorderedSuccessfully": "تم إعادة الترتيب بنجاح",
@@ -27,12 +26,6 @@
     "CreationFailed": "فشل الإنشاء. يرجى المحاولة مرة أخرى.",
     "UpdatedSuccessfully": "تم التحديث بنجاح",
     "UpdateFailed": "فشل التحديث. يرجى المحاولة مرة أخرى.",
-    "New": "جديد",
-    "AED": "درهم",
-    "ImageAddedSuccessfully": "تمت إضافة الصورة بنجاح",
-    "ImageAddFailed": "فشل في إضافة الصورة. يرجى المحاولة مرة أخرى.",
-    "NotFound": "غير موجود",
-    "Review": "مراجعة",
     "TryAgain": "حاول مرة أخرى",
     "LoadFailed": "تعذّر تحميل البيانات. تحقّق من الاتصال وحاول مرة أخرى.",
     "Upload": {
@@ -56,25 +49,92 @@
       "superseded": "مستبدل",
       "open": "مفتوح",
       "closed": "مغلق",
-      "delayed": "متأخر"
+      "delayed": "متأخر",
+      "disabled": "معطّلة",
+      "manual_review": "قيد المراجعة",
+      "approved": "مقبولة",
+      "revoked": "ملغاة",
+      "abandoned": "لم يكتمل",
+      "warned": "منذَر",
+      "suspended": "موقوف",
+      "banned": "محظور",
+      "needs_info": "بانتظار المستخدم",
+      "video_call_requested": "بانتظار مكالمة فيديو",
+      "submitted": "جديد",
+      "under_review": "تحت المراجعة",
+      "trialing": "تجربة مجانية",
+      "past_due": "دفعة مستحقة",
+      "grace": "فترة سماح",
+      "paused": "موقوف مؤقتًا",
+      "cancelled": "ملغي",
+      "paid": "مدفوع",
+      "failed": "فشل",
+      "refunded": "مسترجع",
+      "refund_requested": "طلب استرجاع",
+      "unavailable": "غير متاح",
+      "reserved": "محجوز",
+      "expired": "منتهي",
+      "sold": "مُباع",
+      "draft": "مسودة",
+      "pending_review": "قيد المراجعة",
+      "offer_chosen": "تم اختيار عرض",
+      "completed": "مكتملة",
+      "selected": "تم اختياره",
+      "not_selected": "لم يُختر",
+      "withdrawn": "مسحوب",
+      "held": "معلّق",
+      "appointment_pending": "في انتظار الموعد",
+      "appointment_set": "تم تحديد الموعد",
+      "price_set": "تم تحديد السعر النهائي",
+      "purchased": "تم الشراء",
+      "pending_payment": "في انتظار الدفع",
+      "done": "تم",
+      "scheduled": "مجدولة",
+      "sending": "قيد الإرسال",
+      "sent": "أُرسلت"
     },
     "moreInfo": "مزيد من المعلومات",
     "empty": {
       "title": "لا توجد بيانات بعد",
       "filteredTitle": "لا توجد نتائج مطابقة",
-      "filteredDescription": "جرّب فلاتر أخرى، أو امسحها لعرض كل شيء.",
-      "clearFilters": "مسح الفلاتر"
+      "filteredDescription": "جرّب فلاتر أخرى، أو امسحها لعرض كل شيء."
+    },
+    "filters": {
+      "country": "الدولة",
+      "allCountries": "كل الدول",
+      "clear": "مسح الفلاتر",
+      "clearSearch": "مسح البحث",
+      "loading": "جارٍ تحميل النتائج"
     },
     "Confirm": "تأكيد",
     "reason": {
       "label": "السبب",
       "placeholder": "لماذا تقوم بهذا الإجراء؟",
       "hint": "يُحفظ في سجل التدقيق.",
-      "required": "اكتب سببًا قبل المتابعة"
+      "required": "اكتب سببًا قبل المتابعة",
+      "tooShort": "اكتب {min} أحرف على الأقل"
     },
     "drawer": {
       "open": "عرض التفاصيل",
       "close": "إغلاق"
+    },
+    "Preview": "معاينة",
+    "markdown": {
+      "h2": "عنوان",
+      "h3": "عنوان فرعي",
+      "bold": "عريض",
+      "italic": "مائل",
+      "list": "قائمة نقطية",
+      "link": "رابط",
+      "nothingToPreview": "لا شيء للمعاينة بعد.",
+      "sample": {
+        "h2": "عنوان",
+        "h3": "عنوان فرعي",
+        "bold": "نص عريض",
+        "italic": "نص مائل",
+        "list": "بند",
+        "link": "نص الرابط"
+      }
     }
   },
   "Auth": {
@@ -84,12 +144,17 @@
       "Email": "البريد الإلكتروني",
       "Password": "كلمة المرور",
       "Submit": "متابعة",
-      "LoginSuccess": "تم تسجيل الدخول بنجاح",
       "LoginFailed": "فشل تسجيل الدخول. يرجى التحقق من بيانات الاعتماد",
       "InvalidEmail": "البريد الإلكتروني غير صالح",
       "PasswordIsRequired": "كلمة المرور مطلوبة",
       "passwordMinLength": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
       "ForgotPassword": "نسيت كلمة المرور؟"
+    },
+    "Demo": {
+      "Title": "حسابات تجريبية",
+      "SignInAs": "تسجيل الدخول كـ {role}",
+      "Hint": "لبيئة الاختبار فقط. التحقق بخطوتين ما زال مطلوبًا.",
+      "Failed": "تعذّر تسجيل الدخول بهذا الحساب التجريبي"
     },
     "ForgotPassword": {
       "BackToSignIn": "العودة لتسجيل الدخول",
@@ -169,17 +234,18 @@
       "switchAccount": "تبديل الحساب"
     },
     "sidebar": {
-      "brandName": "دلال هولي",
+      "brandName": "دلال حولي",
       "brandSubtitle": "لوحة الإدارة",
       "toggleExpand": "توسيع الشريط الجانبي",
-      "toggleCollapse": "طي الشريط الجانبي",
+      "signOut": "تسجيل الخروج",
       "navigation": {
         "sections": {
           "main": "الرئيسية",
           "marketplace": "السوق الإلكتروني",
           "people": "الأشخاص",
           "revenue": "الإيرادات",
-          "system": "النظام"
+          "system": "النظام",
+          "reference": "المراجع"
         },
         "links": {
           "overview": "نظرة عامة",
@@ -202,10 +268,10 @@
           "notifications": "الإشعارات",
           "cms": "إدارة المحتوى",
           "site": "محتوى الموقع والتسويق",
-          "countries": "الدول",
           "roles": "الأدوار",
           "settings": "الإعدادات",
-          "auditLog": "سجل العمليات"
+          "auditLog": "سجل العمليات",
+          "help": "دليل الاستخدام"
         }
       }
     },
@@ -216,14 +282,6 @@
   },
   "Countries": {
     "errorOccurred": "حدث خطأ. يرجى المحاولة مرة أخرى.",
-    "Table": {
-      "name": "الاسم",
-      "code": "الرمز",
-      "dialCode": "رمز الاتصال",
-      "cities": "المدن",
-      "actions": "الإجراءات",
-      "status": "الحالة"
-    },
     "Fields": {
       "Name": {
         "label": "الاسم",
@@ -248,24 +306,53 @@
         "required": "العلم مطلوب",
         "hint": "PNG أو SVG، بحد أقصى 1 ميجابايت"
       },
-      "IsActive": {
-        "label": "نشط"
+      "Status": {
+        "label": "الحالة",
+        "placeholder": "اختر الحالة",
+        "required": "الحالة مطلوبة"
+      },
+      "Vat": {
+        "label": "ضريبة القيمة المضافة",
+        "placeholder": "مثال: 5",
+        "required": "الضريبة مطلوبة (0 إن لم توجد)",
+        "invalid": "الضريبة يجب أن تكون بين 0 و 100"
+      },
+      "Currency": {
+        "label": "العملة",
+        "placeholder": "مثال: AED",
+        "required": "العملة مطلوبة",
+        "invalid": "استخدم رمز العملة من 3 أحرف، مثل AED"
+      },
+      "Rounding": {
+        "label": "خطوة التقريب",
+        "placeholder": "مثال: 5",
+        "hint": "تُقرَّب الأسعار لأقرب مضاعف لهذا الرقم، مثل 5 للدرهم و1 للدينار الكويتي.",
+        "required": "خطوة التقريب مطلوبة",
+        "invalid": "خطوة التقريب يجب أن تكون أكبر من 0"
+      },
+      "PriceSource": {
+        "label": "مصدر سعر الذهب",
+        "placeholder": "اختر مصدرًا"
+      },
+      "Sort": {
+        "label": "الترتيب",
+        "placeholder": "مثال: 1",
+        "required": "الترتيب مطلوب",
+        "invalid": "الترتيب يجب أن يكون عددًا صحيحًا، 0 أو أكثر"
       }
     },
     "EditCountry": "تعديل الدولة",
     "EditCountryDescription": "حدّث بيانات الدولة.",
     "Cities": {
-      "show": "عرض المدن",
-      "hide": "إخفاء المدن",
+      "view": "المدن",
+      "subtitle": "مدن {country}",
       "empty": "لا توجد مدن في هذه الدولة بعد.",
       "inactive": "غير نشطة",
-      "loadFailed": "تعذر تحميل المدن.",
       "active": "نشطة",
       "Table": {
         "name": "المدينة",
         "coordinates": "الإحداثيات",
-        "status": "الحالة",
-        "actions": "الإجراءات"
+        "status": "الحالة"
       },
       "add": "إضافة مدينة",
       "addDescription": "أضف مدينة لهذه الدولة وحدد موقعها.",
@@ -293,7 +380,8 @@
         }
       },
       "edit": "تعديل المدينة",
-      "editDescription": "حدّث بيانات المدينة وموقعها."
+      "editDescription": "حدّث بيانات المدينة وموقعها.",
+      "meetingPlacesAction": "أماكن اللقاء"
     },
     "empty": {
       "title": "لا توجد دول بعد",
@@ -301,16 +389,223 @@
     },
     "deleteDescription": "ستُحذف {name} ومدنها من المنصة. لا يمكن التراجع عن هذا الإجراء.",
     "AddCountry": "إضافة دولة",
-    "AddCountryDescription": "أدخل بيانات الدولة الجديدة."
+    "AddCountryDescription": "أدخل بيانات الدولة الجديدة.",
+    "MeetingPlaces": {
+      "subtitle": "أماكن اللقاء في {city}",
+      "back": "العودة إلى المدن",
+      "empty": "لا توجد أماكن لقاء في هذه المدينة بعد.",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "Table": {
+        "name": "مكان اللقاء",
+        "type": "النوع",
+        "coordinates": "الإحداثيات",
+        "status": "الحالة"
+      },
+      "Types": {
+        "gold_souk": "سوق ذهب",
+        "mall": "مول",
+        "bank_branch": "فرع بنك"
+      },
+      "add": "إضافة مكان لقاء",
+      "addDescription": "أضف مكانًا في هذه المدينة يلتقي فيه البائعون والمشترون.",
+      "edit": "تعديل مكان اللقاء",
+      "editDescription": "حدّث بيانات مكان اللقاء وموقعه.",
+      "deleteDescription": "سيتم حذف \"{name}\" من أماكن اللقاء في هذه المدينة.",
+      "Fields": {
+        "Type": {
+          "label": "النوع",
+          "placeholder": "اختر النوع",
+          "required": "النوع مطلوب"
+        },
+        "Name": {
+          "labelEn": "الاسم (بالإنجليزية)",
+          "labelAr": "الاسم (بالعربية)",
+          "placeholderEn": "e.g. Deira Gold Souk",
+          "placeholderAr": "مثال: سوق ذهب ديرة",
+          "required": "اسم مكان اللقاء مطلوب"
+        },
+        "IsActive": {
+          "label": "نشط"
+        }
+      }
+    }
+  },
+  "Insights": {
+    "filters": {
+      "period": "الفترة",
+      "ranges": {
+        "7d": "آخر 7 أيام",
+        "30d": "آخر 30 يومًا",
+        "90d": "آخر 90 يومًا",
+        "12m": "آخر 12 شهرًا"
+      }
+    },
+    "updatedAt": "الأرقام حتى {time}",
+    "forbidden": {
+      "title": "لا يوجد ما يُعرض هنا",
+      "description": "لا يستطيع دورك رؤية هذه الأرقام لهذه الدولة. اطلب الصلاحية من المشرف العام إن احتجتها."
+    }
+  },
+  "Analytics": {
+    "none": "—",
+    "ofFirst": "{count} · {share}",
+    "sections": {
+      "conversion": {
+        "title": "التحويل",
+        "description": "التسجيلات وطلبات البيع، خطوة بخطوة"
+      },
+      "listings": {
+        "title": "الإعلانات",
+        "description": "توزيع الإعلانات النشطة حسب الفئة والدولة"
+      },
+      "search": {
+        "title": "البحث",
+        "description": "ما يبحث عنه الناس في التطبيق"
+      },
+      "map": {
+        "description": "كيف تُستخدم خريطة المتاجر"
+      }
+    },
+    "funnel": {
+      "title": "مسار التسجيل",
+      "description": "من سجّلوا خلال الفترة، وإلى أين وصلوا",
+      "empty": "لا تسجيلات في هذه الفترة."
+    },
+    "sellRequests": {
+      "title": "تحويل طلبات البيع",
+      "conversion": "{percent} من طلبات البيع انتهت بصفقة",
+      "noConversion": "لا طلبات بيع في هذه الفترة",
+      "empty": "لا طلبات بيع في هذه الفترة.",
+      "steps": {
+        "created": "أُنشئت",
+        "with_offers": "وصلها عرض واحد على الأقل",
+        "offer_chosen": "اختير عرض",
+        "completed": "اكتملت"
+      }
+    },
+    "byCategory": {
+      "title": "الإعلانات النشطة حسب الفئة",
+      "empty": "لا إعلانات نشطة."
+    },
+    "byCountry": {
+      "title": "الإعلانات النشطة حسب الدولة",
+      "empty": "لا إعلانات نشطة."
+    },
+    "search": {
+      "top": "الأكثر بحثًا",
+      "empty": "لا عمليات بحث في هذه الفترة.",
+      "noResults": "بحث بلا نتائج",
+      "noResultsDescription": "ما بحث عنه الناس ولم يجدوه",
+      "noResultsEmpty": "كل عمليات البحث وجدت نتائج."
+    },
+    "map": {
+      "title": "الخريطة",
+      "impressions": "مشاهدات الخريطة",
+      "impressionsHint": "مرات فتح خريطة المتاجر",
+      "pinTaps": "ضغطات الدبوس",
+      "ofImpressions": "{share} من مشاهدات الخريطة",
+      "directionsTaps": "ضغطات الاتجاهات",
+      "ofPinTaps": "{share} من ضغطات الدبوس"
+    }
+  },
+  "Revenue": {
+    "none": "—",
+    "groups": {
+      "recurring": "الإيراد المتكرر",
+      "period": "خلال الفترة"
+    },
+    "stats": {
+      "mrr": "الإيراد الشهري المتكرر",
+      "mrrHint": "الاشتراكات المدفوعة النشطة، شهريًا",
+      "arr": "الإيراد السنوي المتكرر",
+      "arrHint": "الإيراد الشهري × 12",
+      "churn": "معدل الإلغاء",
+      "churnHint": "انتهى {ended} من {paying} متجرًا مدفوعًا",
+      "trialConversion": "من التجربة إلى الدفع",
+      "trialConversionHint": "{converted} من {ended} تجربة منتهية",
+      "subscriptions": "إيراد الاشتراكات",
+      "boosts": "إيراد الترويج",
+      "beforeVat": "قبل الضريبة",
+      "refunds": "المبالغ المستردة",
+      "vat": "الضريبة المحصّلة"
+    },
+    "byCountry": {
+      "title": "حسب الدولة",
+      "description": "كل دولة بعملتها. الإيراد قبل الضريبة",
+      "empty": "لا إيراد في هذه الفترة."
+    },
+    "plans": {
+      "title": "الباقات",
+      "description": "الاشتراكات المدفوعة النشطة بسعر كل دولة",
+      "empty": "لا اشتراكات مدفوعة بعد."
+    },
+    "sources": {
+      "title": "حسب مصدر الدفع",
+      "description": "الموقع وApp Store وGoogle Play. الإجمالي شامل الضريبة، والصافي بعد الضريبة وعمولة المتجر",
+      "empty": "لا مدفوعات في هذه الفترة."
+    },
+    "exportCsv": "تصدير CSV",
+    "columns": {
+      "country": "الدولة",
+      "currency": "العملة",
+      "boostsSold": "عدد مرات الترويج",
+      "refundsCount": "عدد المستردات",
+      "mrr": "شهري متكرر",
+      "arr": "سنوي متكرر",
+      "subscriptions": "الاشتراكات",
+      "boosts": "الترويج",
+      "sold": "{count, plural, zero {لم يُبع شيء} one {بيع واحد} two {بيعان} few {# مبيعات} many {# مبيعًا} other {# مبيع}}",
+      "refunds": "المستردات",
+      "refundCount": "{count, plural, zero {لا شيء} one {استرداد واحد} two {استردادان} few {# استردادات} many {# استردادًا} other {# استرداد}}",
+      "vat": "الضريبة المحصّلة",
+      "plan": "الباقة",
+      "cycle": "الفوترة",
+      "activeSubscriptions": "الاشتراكات",
+      "source": "المصدر",
+      "payments": "المدفوعات",
+      "gross": "الإجمالي",
+      "storeFee": "عمولة المتجر",
+      "net": "الصافي"
+    }
+  },
+  "Overview": {
+    "attention": {
+      "title": "يحتاج متابعة",
+      "open": "{count, number} مفتوح",
+      "clear": "لا شيء معلّق"
+    },
+    "queues": {
+      "verifications": "توثيق الهوية",
+      "store_applications": "طلبات المتاجر",
+      "listings": "إعلانات قيد المراجعة",
+      "branches": "فروع جديدة بانتظار الموافقة",
+      "sell_requests": "طلبات بيع قيد المراجعة",
+      "reports": "بلاغات مفتوحة"
+    },
+    "groups": {
+      "growth": "النمو",
+      "marketplace": "السوق",
+      "money": "الإيرادات"
+    },
+    "stats": {
+      "newUsersToday": "مستخدمون جدد اليوم",
+      "newUsersWeek": "مستخدمون جدد، آخر 7 أيام",
+      "activeListings": "إعلانات نشطة",
+      "openSellRequests": "طلبات بيع مفتوحة",
+      "openSellRequestsHint": "بانتظار العروض",
+      "trialsEnding": "تجارب تنتهي قريبًا",
+      "trialsEndingHint": "خلال 3 أيام",
+      "mrr": "الإيراد الشهري المتكرر",
+      "mrrHint": "MRR"
+    },
+    "quickLinks": "روابط سريعة",
+    "forbidden": {
+      "title": "لا يوجد ما يُعرض هنا",
+      "description": "تعرض النظرة العامة أعداد القوائم التي يطّلع عليها دورك. اطلب من المشرف العام الصلاحية إن احتجت إحداها."
+    }
   },
   "pageHeaders": {
-    "filters": {
-      "country": "الدولة",
-      "period": "الفترة",
-      "allCountries": "كل الدول",
-      "countryName": "{ar}",
-      "lastDays": "آخر {days} يومًا"
-    },
     "pages": {
       "overview": {
         "title": "نظرة عامة",
@@ -318,7 +613,7 @@
       },
       "analytics": {
         "title": "التحليلات",
-        "subtitle": "رؤى على مستوى المنصة · تُحدَّث تلقائياً كل 6 ساعات"
+        "subtitle": "مسار التسجيل والإعلانات والبحث وطلبات البيع والخريطة"
       },
       "listings": {
         "title": "الإعلانات",
@@ -342,7 +637,7 @@
       },
       "conversations": {
         "title": "المحادثات",
-        "subtitle": "محادثات المشترين والبائعين. فتح أي محادثة يتطلب ذكر السبب ويُسجَّل في سجل التدقيق."
+        "subtitle": "محادثات المشترين والبائعين، للقراءة فقط. كل محادثة تُفتح تُسجَّل في سجل التدقيق."
       },
       "reviews": {
         "title": "التقييمات",
@@ -358,7 +653,7 @@
       },
       "reports": {
         "title": "البلاغات",
-        "subtitle": "تُجمَّع البلاغات على الإعلان أو المستخدم أو الرسالة أو المتجر نفسه في حالة واحدة. تأتي الأولوية العالية أولاً."
+        "subtitle": "البلاغات على الإعلانات والمستخدمين والرسائل. الأقدم أولاً."
       },
       "support": {
         "title": "الدعم",
@@ -366,7 +661,7 @@
       },
       "revenue": {
         "title": "الإيرادات",
-        "subtitle": "الأموال لكل بلد وعملة والمدفوعات والفواتير وتكاليف المزوّد"
+        "subtitle": "الإيراد المتكرر والباقات والترويج والمستردات والضريبة، لكل دولة وعملة"
       },
       "subscriptions": {
         "title": "الاشتراكات",
@@ -386,15 +681,11 @@
       },
       "cms": {
         "title": "إدارة المحتوى",
-        "subtitle": "الصفحات الثابتة ومحتوى المساعدة بالعربية والإنجليزية"
+        "subtitle": "الفئات وقواعد الإعلانات والصفحات الثابتة ومحتوى المساعدة بالعربية والإنجليزية"
       },
       "site": {
         "title": "الموقع والتسويق",
-        "subtitle": "الصفحة الرئيسية واللافتات والسيو وبيانات التواصل وقوالب الرسائل"
-      },
-      "countries": {
-        "title": "الدول",
-        "subtitle": "الأسواق التي تعمل فيها المنصة، مع أعلامها ومفاتيح الاتصال"
+        "subtitle": "أقسام الصفحة الرئيسية والبانرات والتصنيفات المميزة وروابط الحملات لكل دولة"
       },
       "roles": {
         "title": "الأدوار والصلاحيات",
@@ -407,6 +698,10 @@
       "auditLog": {
         "title": "سجل العمليات",
         "subtitle": "كل إجراء حساس وتغيير في الإعدادات يجريه الموظفون، ضمن بلدانك."
+      },
+      "help": {
+        "title": "دليل الاستخدام",
+        "subtitle": "كيف تعمل كل صفحة، ومن يستخدمها، والقواعد التي تحكمها"
       }
     },
     "guide": {
@@ -517,7 +812,6 @@
         "inactive": "غير نشط"
       },
       "searchPlaceholder": "ابحث بالاسم أو البريد",
-      "clearSearch": "مسح البحث",
       "copyEmails": "نسخ البريد الإلكتروني",
       "emailsCopied": "{count, plural, one {تم نسخ بريد واحد} two {تم نسخ بريدين} few {تم نسخ # عناوين} many {تم نسخ # عنوانًا} other {تم نسخ # عنوان}}",
       "deleteDescription": "سيفقد {name} الوصول إلى لوحة التحكم. لا يمكن التراجع عن هذا الإجراء."
@@ -525,7 +819,7 @@
     "roles": {
       "list": "الأدوار",
       "admins": "{count, plural, =0 {لا يوجد مشرفون} one {مشرف واحد} two {مشرفان} few {# مشرفين} many {# مشرفًا} other {# مشرف}}",
-      "systemNote": "أدوار النظام للقراءة فقط.",
+      "systemNote": "المدير العام لديه كل الصلاحيات دائمًا.",
       "section": "القسم",
       "notAvailable": "غير متاح لهذا القسم",
       "empty": "لا توجد أدوار بعد.",
@@ -534,7 +828,17 @@
       "saved": "تم حفظ الصلاحيات.",
       "unsaved": "تغييرات غير محفوظة",
       "minOne": "لازم يفضل صلاحية واحدة على الأقل.",
-      "deleted": "تم حذف الدور."
+      "deleted": "تم حذف الدور.",
+      "permissions": "{count, plural, =0 {لا توجد صلاحيات} one {صلاحية واحدة} two {صلاحيتان} few {# صلاحيات} many {# صلاحية} other {# صلاحية}}",
+      "system": "دور ثابت",
+      "toggleColumn": "{action} لكل الأقسام",
+      "toggleRow": "كل إجراءات {section}",
+      "viewHint": "باقي الإجراءات تحتاج صلاحية العرض، فتحديد أي منها يحدد العرض تلقائيًا.",
+      "leaveTitle": "تجاهل التغييرات غير المحفوظة؟",
+      "leaveDescription": "لم يتم حفظ تغييراتك على صلاحيات {role}.",
+      "deleteTitle": "حذف {role}؟",
+      "deleteDescription": "{count, plural, =0 {لا يوجد مشرفون بهذا الدور.} one {مشرف واحد لديه هذا الدور وسيفقد صلاحياته.} two {مشرفان لديهما هذا الدور وسيفقدان صلاحياته.} few {# مشرفين لديهم هذا الدور وسيفقدون صلاحياته.} many {# مشرفًا لديهم هذا الدور وسيفقدون صلاحياته.} other {# مشرف لديهم هذا الدور وسيفقدون صلاحياته.}} لا يمكن التراجع عن ذلك.",
+      "builtInNote": "دور أساسي: يمكن تغيير صلاحياته، لكن لا يمكن حذفه."
     },
     "create": {
       "button": "إضافة دور",
@@ -574,6 +878,391 @@
     "unknownRole": "غير معروف",
     "back": "العودة إلى النظرة العامة"
   },
+  "Verifications": {
+    "tabs": {
+      "needs_review": "بحاجة لمراجعة",
+      "waiting_on_user": "بانتظار المستخدم",
+      "approved": "مقبولة",
+      "rejected": "مرفوضة",
+      "duplicates": "مكررة",
+      "expiring": "تنتهي خلال 30 يومًا",
+      "revoked": "ملغاة",
+      "all": "الكل"
+    },
+    "table": {
+      "user": "المستخدم",
+      "country": "الدولة",
+      "document": "المستند",
+      "flags": "الملاحظات",
+      "status": "الحالة",
+      "waiting": "مدة الانتظار",
+      "decided": "تاريخ القرار",
+      "expires": "انتهاء الهوية",
+      "submitted": "تاريخ الإرسال"
+    },
+    "automatic": "تلقائي",
+    "emptyQueue": "لا توجد هويات بانتظار المراجعة",
+    "empty": "لا توجد طلبات توثيق هنا",
+    "emptyDuplicates": "لا توجد هويات مكررة",
+    "sla": {
+      "tip": "تُراجع هويات الأفراد خلال {hours} ساعة.",
+      "within": "ضمن المهلة",
+      "over": "تجاوز المهلة",
+      "due": "قارب الموعد",
+      "merchantTip": "تُراجع طلبات التجار خلال {target}–{max} ساعة."
+    },
+    "approve": {
+      "button": "قبول",
+      "title": "قبول هذه الهوية؟",
+      "description": "سيصبح {name} مستخدمًا موثقًا.",
+      "success": "تم قبول الهوية"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض هذه الهوية؟",
+      "description": "سيبقى {name} غير موثق وسيصله إشعار بالسبب الذي تكتبه.",
+      "success": "تم رفض الهوية"
+    },
+    "revoke": {
+      "button": "إلغاء التوثيق",
+      "title": "إلغاء هذا التوثيق؟",
+      "description": "سيفقد {name} صفة التوثيق وستُوقف إعلاناته مؤقتًا وسيصله إشعار بالسبب الذي تكتبه.",
+      "success": "تم إلغاء التوثيق"
+    },
+    "details": {
+      "user": "المستخدم",
+      "identity": "بيانات OCR",
+      "nameOnId": "الاسم في الهوية",
+      "dateOfBirth": "تاريخ الميلاد",
+      "age": "{age} سنة",
+      "idType": "نوع الهوية",
+      "idNumber": "رقم الهوية",
+      "idExpires": "انتهاء الهوية",
+      "expired": "منتهية",
+      "country": "الدولة",
+      "purpose": "الغرض",
+      "accountLevel": "مستوى الحساب",
+      "publicName": "يظهر باسم {name}",
+      "checks": "الفحوص التلقائية",
+      "scores": {
+        "liveness": "الحيوية",
+        "face_match": "مطابقة الوجه"
+      },
+      "noScores": "لم يُكمل المستخدم الفحص بعد.",
+      "noFlags": "لا توجد ملاحظات.",
+      "documents": "المستندات",
+      "documentsHidden": "ليست لديك صلاحية لعرض مستندات الهوية.",
+      "noDocuments": "لم تُرفع أي مستندات بعد.",
+      "document": {
+        "front": "وجه الهوية",
+        "back": "ظهر الهوية",
+        "selfie": "السيلفي"
+      },
+      "openDocument": "فتح بالحجم الكامل",
+      "missing": "لم يُرفع",
+      "history": "السجل",
+      "submitted": "تاريخ الإرسال",
+      "waiting": "بانتظار منذ",
+      "decided": "تاريخ القرار",
+      "decidedBy": "صاحب القرار",
+      "provider": "المزوّد",
+      "openRequest": "بانتظار المستخدم",
+      "extraDocuments": "مستندات مرسلة بطلب",
+      "timeline": "السجل الزمني"
+    },
+    "values": {
+      "idType": {
+        "emirates_id": "الهوية الإماراتية",
+        "national_id": "الهوية الوطنية",
+        "iqama": "الإقامة",
+        "passport": "جواز السفر"
+      },
+      "flag": {
+        "face_mismatch": "الوجه غير مطابق",
+        "liveness_failed": "فشل فحص الحيوية",
+        "document_unreadable": "المستند غير مقروء",
+        "duplicate_id": "هوية مكررة",
+        "id_expired": "الهوية منتهية",
+        "underage": "أقل من 18 سنة"
+      },
+      "purpose": {
+        "verify": "توثيق أول مرة",
+        "country_move": "تغيير الدولة"
+      },
+      "accountLevel": {
+        "phone_verified": "رقم الهاتف موثق",
+        "individual_verified": "فرد موثق",
+        "merchant_verified": "تاجر موثّق"
+      }
+    },
+    "switcher": {
+      "label": "قوائم التوثيق",
+      "individuals": "الأفراد",
+      "merchants": "طلبات التجار"
+    },
+    "emptyWaiting": "لا توجد طلبات بانتظار المستخدمين",
+    "request_document": {
+      "button": "طلب مستند آخر",
+      "success": "تم طلب المستند"
+    },
+    "request_video_call": {
+      "button": "طلب مكالمة فيديو",
+      "success": "تم طلب مكالمة الفيديو"
+    },
+    "review": {
+      "note": {
+        "label": "رسالة للمستخدم",
+        "placeholder": "ما المطلوب ولماذا؟",
+        "hint": "يراها المستخدم، وتُحفظ في سجل التدقيق."
+      },
+      "requestDocument": {
+        "title": "طلب مستند آخر؟",
+        "description": "سيُطلب من {name} رفعه وسيصله إشعار. تنتظر المراجعة حتى يرسله.",
+        "button": "إرسال الطلب",
+        "type": "المستند"
+      },
+      "requestVideoCall": {
+        "title": "طلب مكالمة فيديو؟",
+        "description": "سيصل {name} إشعار برسالتك والمواعيد المقترحة. اقبل أو ارفض بعد المكالمة.",
+        "button": "إرسال الطلب",
+        "times": "مواعيد مقترحة",
+        "timesTip": "اختياري. حتى {max} مواعيد، بتوقيتك.",
+        "time": "الموعد {n}",
+        "addTime": "إضافة موعد",
+        "removeTime": "حذف هذا الموعد",
+        "pastTime": "اختر مواعيد في المستقبل"
+      },
+      "documentTypes": {
+        "id_front": "وجه الهوية",
+        "id_back": "ظهر الهوية",
+        "selfie": "صورة شخصية",
+        "passport": "جواز السفر",
+        "residence_permit": "تصريح الإقامة",
+        "proof_of_address": "إثبات العنوان",
+        "licence": "الرخصة التجارية",
+        "authorisation_letter": "خطاب التفويض",
+        "storefront": "صورة واجهة المحل",
+        "other": "أخرى"
+      },
+      "proposedTimes": "المواعيد المقترحة",
+      "openFile": "فتح {name}",
+      "byAdmin": "بواسطة {name}",
+      "byUser": "بواسطة المستخدم {name}",
+      "answered": "رد المستخدم {time}"
+    },
+    "merchants": {
+      "tabs": {
+        "new": "جديدة",
+        "under_review": "تحت المراجعة",
+        "needs_info": "بانتظار المستخدم",
+        "approved": "مقبولة",
+        "rejected": "مرفوضة",
+        "all": "الكل"
+      },
+      "table": {
+        "store": "المتجر",
+        "country": "الدولة",
+        "status": "الحالة",
+        "licenceExpires": "انتهاء الرخصة",
+        "waiting": "مدة الانتظار",
+        "decided": "تاريخ القرار",
+        "submitted": "تاريخ التقديم"
+      },
+      "empty": "لا توجد طلبات هنا",
+      "emptyQueue": "لا توجد طلبات تجار جديدة",
+      "start_review": {
+        "button": "بدء المراجعة",
+        "title": "بدء مراجعة هذا الطلب؟",
+        "description": "ستصبح المراجع لطلب {name}.",
+        "success": "بدأت المراجعة"
+      },
+      "approve": {
+        "button": "قبول",
+        "title": "قبول هذا التاجر؟",
+        "description": "سيُنشأ متجر {name} مع تجربة Gold لمدة 14 يومًا، ويصبح الحساب تاجرًا موثّقًا. سيصل مقدّم الطلب إشعار.",
+        "success": "تم قبول التاجر"
+      },
+      "reject": {
+        "button": "رفض",
+        "title": "رفض هذا الطلب؟",
+        "description": "سيصل {name} إشعار بالسبب الذي تكتبه، ويمكنه التقديم مرة أخرى.",
+        "success": "تم رفض الطلب"
+      },
+      "request_document": {
+        "button": "طلب مستند آخر",
+        "success": "تم طلب المستند"
+      },
+      "request_video_call": {
+        "button": "طلب مكالمة فيديو",
+        "success": "تم طلب مكالمة الفيديو"
+      },
+      "details": {
+        "openRequest": "بانتظار مقدّم الطلب",
+        "reason": "سبب الرفض",
+        "store": "المتجر",
+        "nameAr": "الاسم (عربي)",
+        "nameEn": "الاسم (إنجليزي)",
+        "country": "الدولة",
+        "city": "المدينة",
+        "categories": "الفئات",
+        "address": "العنوان",
+        "openMap": "فتح الموقع في الخرائط",
+        "licence": "الرخصة والضريبة",
+        "licenceNumber": "رقم الرخصة",
+        "licenceExpires": "انتهاء الرخصة",
+        "expired": "منتهية",
+        "licenceAuthority": "جهة الإصدار",
+        "licenceActivities": "الأنشطة المرخّصة",
+        "activities": {
+          "gold": "ذهب",
+          "jewellery": "مجوهرات",
+          "watches": "ساعات"
+        },
+        "vat": "الرقم الضريبي",
+        "vatRegistered": "مسجّل",
+        "vatNotRegistered": "غير مسجّل",
+        "owner": "مقدّم الطلب",
+        "isOwner": "المالك",
+        "notOwner": "ليس المالك (خطاب تفويض)",
+        "documents": "المستندات",
+        "documentsHidden": "ليست لديك صلاحية عرض مستندات التجار. يمكن لموظف التوثيق مراجعتها.",
+        "noDocuments": "لم تُرفع مستندات.",
+        "review": "المراجعة",
+        "applicant": "مقدّم الطلب",
+        "submitted": "تاريخ التقديم",
+        "waiting": "مدة الانتظار",
+        "reviewer": "المراجع",
+        "decided": "تاريخ القرار",
+        "createdStore": "المتجر المُنشأ",
+        "timeline": "السجل الزمني",
+        "storeDescription": "الوصف"
+      }
+    }
+  },
+  "Users": {
+    "tabs": {
+      "all": "الكل",
+      "active": "نشط",
+      "pending": "قيد الانتظار",
+      "warned": "منذَر",
+      "suspended": "موقوف",
+      "banned": "محظور"
+    },
+    "filters": {
+      "search": "الاسم أو البريد أو الهاتف أو الرقم",
+      "level": "مستوى الحساب",
+      "allLevels": "كل المستويات",
+      "levels": {
+        "phone_verified": "رقم موثّق",
+        "individual_verified": "فرد موثّق",
+        "merchant_verified": "تاجر موثّق"
+      },
+      "sort": "الترتيب",
+      "sorts": {
+        "newest": "الأحدث أولًا",
+        "oldest": "الأقدم أولًا",
+        "name": "الاسم"
+      }
+    },
+    "table": {
+      "user": "المستخدم",
+      "contact": "التواصل",
+      "country": "الدولة",
+      "level": "المستوى",
+      "status": "الحالة",
+      "lastLogin": "آخر دخول",
+      "joined": "تاريخ الانضمام"
+    },
+    "until": "حتى {date}",
+    "never": "أبدًا",
+    "empty": "لا يوجد مستخدمون بعد",
+    "warn": {
+      "button": "إنذار",
+      "title": "إنذار هذا المستخدم؟",
+      "description": "سيرى {name} السبب الذي تكتبه، ويظل حسابه يعمل.",
+      "success": "تم إنذار المستخدم"
+    },
+    "suspend": {
+      "button": "إيقاف",
+      "title": "إيقاف هذا المستخدم؟",
+      "description": "سيتم تسجيل خروج {name} من كل الأجهزة ولن يستطيع الدخول حتى تنتهي مدة الإيقاف. سيرى السبب الذي تكتبه.",
+      "days": "عدد الأيام",
+      "daysRange": "من {min} إلى {max} يومًا",
+      "success": "تم إيقاف المستخدم"
+    },
+    "ban": {
+      "button": "حظر",
+      "title": "حظر هذا المستخدم؟",
+      "description": "سيتم تسجيل خروج {name} من كل الأجهزة ولن يستطيع الدخول مرة أخرى. سيرى السبب الذي تكتبه.",
+      "success": "تم حظر المستخدم"
+    },
+    "lift": {
+      "button": "رفع العقوبة",
+      "title": "رفع هذه العقوبة؟",
+      "description": "سيعود حساب {name} نشطًا.",
+      "success": "تم رفع العقوبة"
+    },
+    "viewAs": {
+      "button": "عرض كمستخدم",
+      "title": "عرض الحساب كمستخدم؟",
+      "description": "سيفتح الموقع بحساب {name} للقراءة فقط لمدة 30 دقيقة، ولا يمكن تغيير أي شيء. يُسجَّل ذلك في سجل التدقيق.",
+      "success": "تم فتح الحساب في تبويب جديد",
+      "ready": "الحساب جاهز للعرض",
+      "open": "فتح",
+      "noWebsite": "رابط الموقع غير مضبوط في لوحة التحكم (NEXT_PUBLIC_WEBSITE_URL)."
+    },
+    "convert": {
+      "button": "تحويل لتاجر",
+      "title": "مطالبة هذا المستخدم بفتح متجر؟",
+      "description": "سيُطلب من {name} إكمال طلب فتح متجر، ولن تُقبل طلبات بيع جديدة منه حتى يرسل الطلب.",
+      "reasonLabel": "السبب (يُرسل للمستخدم)",
+      "reasonHint": "يصل للمستخدم بالبريد، ويُسجَّل في سجل التدقيق.",
+      "success": "تم مطالبة المستخدم بفتح متجر"
+    },
+    "details": {
+      "currentSanction": "العقوبة الحالية",
+      "status": "الحالة",
+      "suspendedUntil": "موقوف حتى",
+      "account": "الحساب",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "level": "مستوى الحساب",
+      "publicName": "يظهر باسم {name}",
+      "primaryCountry": "الدولة الأساسية",
+      "browseCountry": "دولة التصفح",
+      "city": "المدينة",
+      "language": "اللغة",
+      "joined": "تاريخ الانضمام",
+      "lastLogin": "آخر دخول",
+      "phones": "أرقام الهاتف",
+      "noPhones": "لا توجد أرقام.",
+      "primary": "أساسي",
+      "verifiedOn": "تم التحقق {date}",
+      "notVerified": "غير موثّق",
+      "sanctions": "سجل العقوبات",
+      "noSanctions": "لا توجد عقوبات.",
+      "activity": "إجراءات أخرى للمشرفين",
+      "verification": "التوثيق",
+      "noVerification": "لم يبدأ التوثيق بعد.",
+      "idType": "نوع الهوية",
+      "idCountry": "دولة الهوية",
+      "idExpires": "انتهاء الهوية",
+      "purpose": "الغرض",
+      "openVerification": "فتح في التوثيقات",
+      "countryMoves": "سجل تغيير الدولة",
+      "noCountry": "بدون دولة",
+      "movedOn": "انتقل {date}",
+      "askedOn": "طُلب {date}",
+      "basedOn": "التوثيق #{id}",
+      "selling": "نشاط البيع",
+      "sellRequests30d": "طلبات البيع (30 يومًا)",
+      "storeApplication": "طلب فتح متجر",
+      "open": "مفتوح",
+      "none": "لا يوجد",
+      "merchantRequired": "طُلب منه فتح متجر.",
+      "merchantRequiredOn": "طُلب منه فتح متجر في {date}."
+    }
+  },
   "AuditLog": {
     "table": {
       "when": "التوقيت",
@@ -599,7 +1288,14 @@
       "category_type": "نوع فئة",
       "category_field": "حقل فئة",
       "market_rule": "قاعدة سوق",
-      "metal_price": "سعر معدن"
+      "metal_price": "سعر معدن",
+      "metal_price_override": "سعر يدوي",
+      "meeting_place": "مكان مقابلة",
+      "settings": "إعدادات عامة",
+      "city": "مدينة",
+      "kyc_verification": "توثيق هوية",
+      "metal_price_source": "مصدر سعر",
+      "store_application": "طلب تاجر"
     },
     "actions": {
       "admin": {
@@ -621,7 +1317,8 @@
       "country": {
         "created": "إضافة دولة",
         "updated": "تعديل دولة",
-        "deleted": "حذف دولة"
+        "deleted": "حذف دولة",
+        "id_types_changed": "تغيير أنواع الهوية المقبولة"
       },
       "category": {
         "created": "إضافة فئة",
@@ -649,7 +1346,65 @@
         "deleted": "حذف قاعدة سوق"
       },
       "metal_price": {
-        "overridden": "تحديد سعر يدوي"
+        "overridden": "تحديد سعر يدوي",
+        "confirmed": "تأكيد سعر معلّق",
+        "rejected": "رفض سعر معلّق"
+      },
+      "kyc": {
+        "approved": "قبول هوية",
+        "rejected": "رفض هوية",
+        "revoked": "إلغاء توثيق",
+        "document_requested": "طلب مستند آخر",
+        "video_call_requested": "طلب مكالمة فيديو"
+      },
+      "city": {
+        "created": "إضافة مدينة",
+        "updated": "تعديل مدينة",
+        "deleted": "حذف مدينة"
+      },
+      "meeting_place": {
+        "created": "إضافة مكان مقابلة",
+        "updated": "تعديل مكان مقابلة",
+        "deleted": "حذف مكان مقابلة"
+      },
+      "metal_price_source": {
+        "created": "إضافة مصدر سعر",
+        "updated": "تعديل مصدر سعر",
+        "deleted": "حذف مصدر سعر"
+      },
+      "settings": {
+        "updated": "تعديل إعدادات الدولة"
+      },
+      "user": {
+        "warned": "إنذار مستخدم",
+        "suspended": "إيقاف مستخدم",
+        "banned": "حظر مستخدم",
+        "sanction_lifted": "رفع عقوبة عن مستخدم",
+        "viewed_as": "عرض كمستخدم",
+        "converted_to_merchant": "تحويل مستخدم لتاجر"
+      },
+      "store_application": {
+        "submitted": "تقديم طلب تاجر",
+        "review_started": "بدء مراجعة طلب تاجر",
+        "document_requested": "طلب مستند من التاجر",
+        "video_call_requested": "طلب مكالمة فيديو مع التاجر",
+        "document_uploaded": "رفع التاجر مستندًا",
+        "approved": "قبول تاجر",
+        "rejected": "رفض تاجر"
+      },
+      "store": {
+        "updated": "تعديل بيانات متجر",
+        "suspended": "إيقاف متجر",
+        "unsuspended": "إلغاء إيقاف متجر",
+        "made_unavailable": "جعل متجر غير متاح",
+        "made_available": "إتاحة متجر"
+      },
+      "subscription": {
+        "trial_extended": "تمديد الفترة التجريبية"
+      },
+      "branch": {
+        "approved": "اعتماد فرع",
+        "rejected": "رفض فرع"
       }
     },
     "filters": {
@@ -659,10 +1414,9 @@
       "allSubjects": "كل الأهداف",
       "action": "الإجراء",
       "allActions": "كل الإجراءات",
-      "country": "الدولة",
-      "allCountries": "كل الدول",
-      "clear": "مسح الفلاتر",
-      "dates": "التاريخ"
+      "dates": "التاريخ",
+      "record": "سجل",
+      "removeRecord": "إزالة التصفية: {record}"
     },
     "emptyFiltered": "لا توجد عمليات تطابق الفلاتر.",
     "details": {
@@ -671,7 +1425,6 @@
       "system": "النظام",
       "subject": "الهدف",
       "country": "الدولة",
-      "allCountries": "كل الدول",
       "ip": "عنوان IP",
       "reason": "السبب",
       "changes": "التغييرات",
@@ -687,7 +1440,10 @@
       "noData": "لا توجد بيانات مسجّلة لهذه العملية.",
       "noChanges": "لم يتغيّر أي حقل.",
       "showUnchanged": "إظهار الحقول التي لم تتغيّر ({count})",
-      "hideUnchanged": "إخفاء الحقول التي لم تتغيّر"
+      "hideUnchanged": "إخفاء الحقول التي لم تتغيّر",
+      "previous": "الإدخال السابق",
+      "next": "الإدخال التالي",
+      "history": "عرض سجل هذا العنصر"
     },
     "fields": {
       "id": "المعرّف",
@@ -711,6 +1467,11 @@
     "languages": {
       "ar": "عربي",
       "en": "إنجليزي"
+    },
+    "timeline": {
+      "untilDate": "حتى {date}",
+      "by": "بواسطة {name}",
+      "system": "النظام"
     }
   },
   "MetalPrices": {
@@ -719,11 +1480,24 @@
       "prices": "الأسعار",
       "heldForReview": "قيد المراجعة",
       "marginHours": "الهوامش والساعات",
-      "historyLogs": "السجل والتاريخ"
+      "historyLogs": "السجل والتاريخ",
+      "heldCount": "{count, plural, one {سعر واحد بانتظار المراجعة} two {سعران بانتظار المراجعة} few {# أسعار بانتظار المراجعة} other {# سعرًا بانتظار المراجعة}}"
     },
     "heldForReview": {
       "note": "عندما يحرّك المصدر السعر بأكثر من {percent}% مرة واحدة، لا يُنشر. يحتفظ الموقع بالسعر السابق حتى توافق على التغيير أو ترفضه.",
       "empty": "لا يوجد شيء معلّق. كل أسعار المصدر منشورة.",
+      "confirm": {
+        "button": "تأكيد",
+        "title": "نشر هذا السعر؟",
+        "description": "سيُنشر سعر {label} في {market} بقيمة {price} للجرام ويحل محل السعر الحالي.",
+        "success": "تم نشر السعر"
+      },
+      "reject": {
+        "button": "رفض",
+        "title": "رفض هذا السعر؟",
+        "description": "لن يُنشر سعر {label} في {market} بقيمة {price} للجرام، وسيحتفظ الموقع بالسعر الحالي.",
+        "success": "تم رفض السعر"
+      },
       "table": {
         "metal": "المعدن",
         "market": "السوق",
@@ -748,13 +1522,17 @@
         "marketClosed": "السوق مغلق",
         "delayed": "متأخر",
         "delayedHint": "لم يتحدّث المصدر خلال فترة التحديث المحددة",
-        "delayedNote": "يعرض الموقع «قد تكون الأسعار متأخرة» حتى يتحدّث المصدر."
+        "delayedNote": "يعرض الموقع «قد تكون الأسعار متأخرة» حتى يتحدّث المصدر.",
+        "source": "مصدر السعر:",
+        "lastError": "آخر خطأ من المصدر: {error}"
       },
       "table": {
         "grade": "العيار",
         "basePrice": "السعر الأساسي",
         "margin": "الهامش",
-        "sitePrice": "سعر الموقع {unit}"
+        "sitePrice": "سعر الموقع {unit}",
+        "updated": "آخر تحديث",
+        "source": "المصدر"
       },
       "units": {
         "gram": "للجرام",
@@ -796,7 +1574,144 @@
           }
         }
       },
-      "noSources": "لا توجد دولة لها مصدر أسعار بعد."
+      "noSources": "لا توجد دولة لها مصدر أسعار بعد.",
+      "sources": {
+        "provider": "المصدر الآلي",
+        "manual": "يدوي"
+      },
+      "history": {
+        "title": "آخر 30 يومًا",
+        "subtitle": "{grade}، {unit}",
+        "grade": "العيار",
+        "change": "التغيّر",
+        "high": "الأعلى",
+        "low": "الأدنى",
+        "empty": "لا يوجد سجل أسعار لهذا العيار بعد.",
+        "date": "التاريخ",
+        "price": "السعر"
+      }
+    },
+    "marginHours": {
+      "settings": {
+        "title": "إعدادات المصدر",
+        "market": "حالة السوق",
+        "marketOpen": "السوق مفتوح",
+        "marketClosed": "السوق مغلق",
+        "marketHint": "حالة واحدة لكل الأسواق.",
+        "refresh": "التحديث",
+        "refreshValue": "{minutes, plural, one {كل دقيقة} two {كل دقيقتين} few {كل # دقائق} other {كل # دقيقة}}",
+        "refreshHint": "كم مرة تُجلب الأسعار من المصدر.",
+        "guard": "حد التعليق",
+        "guardHint": "أي تغيّر أكبر من هذا يُعلَّق للمراجعة."
+      },
+      "grade": "{metal, select, gold {ذهب {karat}} silver {فضة {karat}} platinum {بلاتين {karat}} other {{metal} {karat}}}",
+      "table": {
+        "country": "الدولة",
+        "source": "مصدر السعر",
+        "marginTip": "المبلغ الذي يضيفه الموقع لسعر جرام هذا العيار، بعملة الدولة.",
+        "lastFetched": "آخر جلب",
+        "lastError": "آخر خطأ"
+      },
+      "neverFetched": "لم يُجلب بعد",
+      "delayed": "متأخر",
+      "empty": "لا توجد دولة لها مصدر أسعار بعد.",
+      "editSource": {
+        "title": "تعديل مصدر {country}",
+        "description": "مصدر الأسعار وما يضيفه الموقع فوق سعر المصدر.",
+        "success": "تم حفظ المصدر",
+        "fields": {
+          "type": {
+            "label": "مصدر السعر",
+            "required": "اختر المصدر",
+            "options": {
+              "global": "السعر العالمي + هامش الدولة",
+              "local_reference": "مرجع السوق المحلي"
+            }
+          },
+          "margin": {
+            "legend": "الهوامش",
+            "label": "{grade} ({currency}/جرام)",
+            "hint": "مبلغ يُضاف لسعر الجرام بعملة الدولة. ممكن يكون سالب لو سعر السوق المحلي أقل من السعر العالمي.",
+            "required": "أدخل الهامش"
+          },
+          "reason": {
+            "label": "السبب",
+            "placeholder": "مثال: هامش جديد متفق عليه مع السوق",
+            "hint": "يُحفظ في سجل التدقيق.",
+            "required": "أضف السبب",
+            "maxLength": "اجعل السبب أقل من 500 حرف"
+          },
+          "reference": {
+            "label": "السوق المرجعي",
+            "placeholder": "مثال: سوق دبي للذهب",
+            "hint": "السوق المحلي الذي تتبع الدولة أسعاره.",
+            "required": "اكتب اسم السوق المرجعي",
+            "maxLength": "اجعل الاسم أقل من 120 حرفًا"
+          }
+        }
+      },
+      "testSource": {
+        "action": "تجربة الجلب",
+        "title": "تجربة الجلب: {country}",
+        "description": "قراءة واحدة من المصدر للتأكد أنه يعمل. لا يُحفظ أو يُنشر أي شيء.",
+        "testing": "جارٍ الجلب من المصدر…",
+        "type": "المصدر: {type}",
+        "responseTime": "استجاب خلال {ms} مللي ثانية",
+        "failed": "لم يستجب المصدر: {error}",
+        "noGrades": "استجاب المصدر بدون أسعار.",
+        "note": "الأسعار للجرام. الفرق: السعر النهائي ناقص السعر الحالي على الموقع. التجربة محدودة بعدد قليل في الدقيقة.",
+        "again": "إعادة التجربة",
+        "table": {
+          "grade": "العيار",
+          "source": "سعر المصدر",
+          "margin": "الهامش",
+          "final": "السعر النهائي",
+          "current": "على الموقع الآن",
+          "difference": "الفرق"
+        },
+        "close": "إغلاق",
+        "invalid": "الهامش يجعل السعر صفرًا أو أقل"
+      }
+    },
+    "historyLogs": {
+      "views": {
+        "overrides": "الأسعار اليدوية",
+        "reviews": "التأكيد والرفض"
+      },
+      "note": {
+        "overrides": "كل سعر يدوي حُدد: من حدده ومتى، والسعر، والسبب، وتاريخ الانتهاء.",
+        "reviews": "كل قرار على سعر معلّق: من أكّده أو رفضه، ومتى، والسبب."
+      },
+      "empty": {
+        "overrides": "لم يُحدَّد أي سعر يدوي بعد.",
+        "reviews": "لم يُؤكَّد أو يُرفض أي سعر معلّق بعد."
+      },
+      "table": {
+        "when": "الوقت",
+        "admin": "المشرف",
+        "country": "الدولة",
+        "price": "السعر للجرام",
+        "priceTip": "سجل التدقيق لا يحفظ العيار، فيظهر السعر وحده.",
+        "reason": "السبب",
+        "expires": "ينتهي في",
+        "decision": "القرار"
+      },
+      "previous": "كان {price}",
+      "noExpiry": "حتى يُستبدل",
+      "active": "ساري",
+      "expired": "انتهى",
+      "confirmed": "تم التأكيد",
+      "rejected": "مرفوض",
+      "openInAuditLog": "عرض في سجل التدقيق",
+      "noAccess": "السجل يُقرأ من سجل التدقيق، وتحتاج صلاحية عرضه.",
+      "ended": "أُنهي",
+      "end": {
+        "action": "إنهاء السعر اليدوي",
+        "title": "إنهاء السعر اليدوي",
+        "description": "تعود {country} إلى سعر المصدر لهذا العيار.",
+        "confirm": "إنهاء السعر",
+        "success": "تم إنهاء السعر اليدوي"
+      }
     }
   },
   "Cms": {
@@ -835,7 +1750,7 @@
         },
         "empty": "لا توجد تصنيفات هنا بعد.",
         "addCategory": "إضافة تصنيف",
-        "addCategoryDescription": "افتحه بعد إنشائه لإضافة صورته وأنواعه وحقوله.",
+        "addCategoryDescription": "افتحه بعد إنشائه لإضافة صورته وحقوله. تُضاف أنواعه من إدارة القوائم.",
         "create": {
           "nameEn": "الاسم (إنجليزي)",
           "nameAr": "الاسم (عربي)",
@@ -845,7 +1760,6 @@
           "audience": "من يمكنه النشر",
           "pricingMode": "التسعير"
         },
-        "typesCount": "{count, plural, =0 {بدون أنواع} one {نوع واحد} two {نوعان} few {# أنواع} many {# نوعًا} other {# نوع}}",
         "fieldsCount": "{count, plural, =0 {بدون حقول} one {حقل واحد} two {حقلان} few {# حقول} many {# حقلًا} other {# حقل}}",
         "toggleActive": "تفعيل {name}",
         "reorder": "اسحب لإعادة ترتيب {name}"
@@ -856,10 +1770,6 @@
           "details": {
             "title": "بيانات التصنيف",
             "description": "شكل التصنيف أمام البائعين والمشترين، وطريقة تسعيره."
-          },
-          "types": {
-            "title": "الأنواع",
-            "description": "أنواع المنتج التي يختار منها البائع عند النشر، مثل سبيكة أو عملة."
           },
           "fields": {
             "title": "حقول الإعلان",
@@ -909,7 +1819,6 @@
           "certifiedWhen": "تُعتبر الخامة مؤكدة عند رفع «{field}»."
         },
         "addType": "إضافة نوع",
-        "noTypes": "لا توجد أنواع بعد. أضف نوعًا إذا كان البائع يختار نوع المنتج.",
         "typeNameEn": "الاسم (إنجليزي)",
         "typeNameAr": "الاسم (عربي)",
         "typeKey": "المفتاح",
@@ -926,7 +1835,9 @@
           "number": "رقم",
           "unit_number": "رقم بوحدة",
           "select": "اختيار من قائمة",
+          "multiselect": "اختيار متعدد من قائمة",
           "bool": "نعم / لا",
+          "date": "تاريخ",
           "file": "ملف"
         },
         "fieldTypeHints": {
@@ -934,7 +1845,9 @@
           "number": "يدخل البائع رقمًا.",
           "unit_number": "يدخل البائع رقمًا ويختار وحدة، مثل الجرام أو التولة.",
           "select": "يختار البائع أحد الخيارات التي تضيفها بالأسفل.",
+          "multiselect": "يختار البائع خيارًا أو أكثر من الخيارات التي تضيفها بالأسفل.",
           "bool": "يجيب البائع بنعم أو لا.",
+          "date": "يختار البائع تاريخًا، مثل تاريخ الشراء.",
           "file": "يرفع البائع ملفًا، مثل شهادة."
         },
         "options": "الخيارات",
@@ -966,7 +1879,9 @@
           "max": "على الأكثر {value}",
           "lteField": "لا يزيد عن «{field}»",
           "mimes": "الملفات: {types}",
-          "maxFiles": "{count, plural, one {ملف واحد كحد أقصى} two {ملفان كحد أقصى} few {# ملفات كحد أقصى} many {# ملفًا كحد أقصى} other {# ملف كحد أقصى}}"
+          "minFiles": "{count, plural, one {ملف واحد على الأقل} two {ملفان على الأقل} few {# ملفات على الأقل} many {# ملفًا على الأقل} other {# ملف على الأقل}}",
+          "maxFiles": "{count, plural, one {ملف واحد كحد أقصى} two {ملفان كحد أقصى} few {# ملفات كحد أقصى} many {# ملفًا كحد أقصى} other {# ملف كحد أقصى}}",
+          "maxLength": "{count, plural, one {حرف واحد كحد أقصى} two {حرفان كحد أقصى} few {# أحرف كحد أقصى} many {# حرفًا كحد أقصى} other {# حرف كحد أقصى}}"
         },
         "unsaved": "تغييرات غير محفوظة",
         "discard": "تجاهل",
@@ -1026,11 +1941,85 @@
           "flaggedNoWords": "هذا العنوان سيذهب للمراجعة."
         },
         "scope": "تُطبَّق في",
-        "allCountries": "كل الدول",
         "scopeNote": "هذه الكلمات خاصة بهذه الدولة فقط. كلمات كل الدول تُطبَّق هنا أيضًا.",
+        "categoryScope": "الفئة",
+        "allCategories": "كل الفئات",
+        "scopeNoteCategory": "هذه الكلمات خاصة بهذه الفئة فقط. كلمات كل الفئات تُطبَّق هنا أيضًا.",
+        "scopeNoteBoth": "هذه الكلمات خاصة بهذه الفئة في هذه الدولة فقط. الكلمات الأعم تُطبَّق هنا أيضًا.",
         "none": "لا توجد كلمات بعد.",
         "duplicate": "هذه الكلمة موجودة بالفعل.",
         "remove": "حذف {word}"
+      }
+    },
+    "lists": {
+      "types": {
+        "title": "أنواع المنتجات لكل تصنيف",
+        "description": "تظهر في حقل «النوع» عند النشر في هذا التصنيف · {count, plural, =0 {بدون عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+        "empty": "لا توجد أنواع بعد. أضف نوعًا إذا كان البائع يختار نوع المنتج.",
+        "inactive": "غير نشط",
+        "loadFailed": "تعذر تحميل أنواع هذا التصنيف."
+      },
+      "cities": {
+        "title": "المدن لكل دولة",
+        "description": "{count, plural, =0 {بدون مدن} one {مدينة واحدة} two {مدينتان} few {# مدن} many {# مدينة} other {# مدينة}} · {currency}",
+        "empty": "لا توجد مدن في هذه الدولة بعد.",
+        "inactive": "غير نشطة",
+        "manage": "إدارة المدن"
+      }
+    },
+    "staticPages": {
+      "termsMissing": "صفحة الشروط لم تُكتب بعد. التسجيل يتطلب الموافقة على الشروط، فاكتبها قبل الإطلاق.",
+      "slugs": {
+        "terms": "شروط الاستخدام",
+        "privacy": "سياسة الخصوصية",
+        "about": "من نحن"
+      },
+      "notWritten": "لم تُكتب بعد",
+      "edit": "تعديل",
+      "write": "اكتب",
+      "breadcrumb": "مسار التنقل",
+      "allPages": "كل الصفحات",
+      "version": "النسخة",
+      "ownVersion": "{country} (نسخة خاصة)",
+      "language": "اللغة",
+      "saveChanges": "احفظ التغييرات",
+      "edited": "عُدّلت {date}",
+      "lastSaved": "آخر حفظ {date}",
+      "countryVersions": "{count, plural, one {نسخة لدولة واحدة} two {نسختان لدولتين} few {# نسخ لدول} many {# نسخة لدول} other {# نسخة لدول}}",
+      "view": "عرض",
+      "forAll": "النسخة التي تراها كل الدول، ما لم يكن لدولة نسختها الخاصة.",
+      "forCountry": "نسخة {country}. تحل محل العامة هناك. احذفها لتعود النسخة العامة.",
+      "newCountry": "لا توجد نسخة خاصة بـ {country} بعد. الحفظ ينشئها انطلاقًا من النص العام.",
+      "title": "العنوان",
+      "body": "المحتوى (Markdown)",
+      "required": "مطلوب بالعربية والإنجليزية"
+    },
+    "faq": {
+      "add": "أضف سؤالًا جديدًا",
+      "empty": "لا توجد أسئلة في هذا الموضوع بعد.",
+      "topics": {
+        "account": "الحساب",
+        "buying": "الشراء",
+        "selling": "البيع",
+        "stores": "المتاجر",
+        "payments": "المدفوعات",
+        "verification": "التوثيق",
+        "safety": "الأمان",
+        "other": "أخرى"
+      },
+      "topicsLabel": "المواضيع",
+      "dragHandle": "حرّك «{title}»",
+      "form": {
+        "addLabel": "سؤال جديد",
+        "editLabel": "تعديل السؤال",
+        "language": "اللغة",
+        "question": "السؤال",
+        "answer": "الإجابة",
+        "topic": "الموضوع",
+        "slug": "المعرّف",
+        "slugInvalid": "أحرف إنجليزية صغيرة وأرقام وشرطات فقط",
+        "published": "منشور",
+        "required": "مطلوب بالعربية والإنجليزية"
       }
     }
   },
@@ -1067,5 +2056,1725 @@
       "next7": "الأيام السبعة القادمة",
       "next30": "الثلاثون يومًا القادمة"
     }
+  },
+  "Settings": {
+    "switcher": {
+      "label": "صفحات الإعدادات",
+      "countries": "الدول",
+      "plansPricing": "الباقات والأسعار",
+      "durationsLimits": "المدد والحدود",
+      "reviewRules": "قواعد المراجعة",
+      "penalties": "العقوبات",
+      "safetyCompliance": "الأمان والامتثال"
+    },
+    "Countries": {
+      "title": "الدول",
+      "description": "الحالة وقواعد السوق لكل دولة خليجية. الدول «مباشر» فقط تظهر للمشترين والبائعين.",
+      "notSet": "غير محدد",
+      "Table": {
+        "country": "الدولة",
+        "status": "الحالة",
+        "currency": "العملة",
+        "vat": "الضريبة %",
+        "rounding": "التقريب",
+        "metalPriceSource": "مصدر سعر المعادن",
+        "waitlist": "قائمة الانتظار",
+        "code": "الرمز",
+        "dialCode": "رمز الاتصال",
+        "cities": "المدن"
+      },
+      "waitlistAction": "قائمة الانتظار",
+      "Waitlist": {
+        "title": "قائمة انتظار {country}",
+        "description": "من طلبوا أن نبلغهم عند إطلاق هذه الدولة.",
+        "exportCsv": "تصدير CSV",
+        "empty": "لا يوجد أحد في قائمة انتظار هذه الدولة بعد.",
+        "Stats": {
+          "total": "في قائمة الانتظار",
+          "lastWeek": "انضموا آخر 7 أيام",
+          "stores": "متاجر"
+        },
+        "Chart": {
+          "title": "التسجيلات، آخر 30 يومًا",
+          "totalTitle": "إجمالي قائمة الانتظار، آخر 30 يومًا",
+          "signups": "{count, plural, zero {لا تسجيلات} one {تسجيل واحد} two {تسجيلان} few {# تسجيلات} many {# تسجيلًا} other {# تسجيل}}",
+          "total": "{count} في القائمة",
+          "date": "التاريخ",
+          "count": "التسجيلات",
+          "runningTotal": "الإجمالي"
+        },
+        "Table": {
+          "name": "الاسم",
+          "contact": "التواصل",
+          "signedUp": "تاريخ التسجيل",
+          "accountType": "نوع الحساب",
+          "city": "المدينة",
+          "phone": "هاتف",
+          "email": "بريد"
+        }
+      },
+      "idTypesAction": "أنواع الهوية",
+      "IdTypes": {
+        "heading": "أنواع الهوية في {country}",
+        "empty": "لا توجد أنواع هوية لهذه الدولة.",
+        "notAvailable": "غير متاح بعد",
+        "enabled": "مفعّل",
+        "disabled": "معطّل",
+        "toggleLabel": "{name}: {state}",
+        "Table": {
+          "name": "نوع الهوية",
+          "key": "المفتاح",
+          "availability": "الإتاحة",
+          "status": "الحالة"
+        },
+        "available": "متاح"
+      },
+      "activate": "تفعيل",
+      "Activate": {
+        "title": "تفعيل {country}؟",
+        "description": "ستصبح «مباشر» وتظهر للمشترين والبائعين.",
+        "confirm": "تفعيل",
+        "confirmAnyway": "تفعيل على أي حال",
+        "waitlist": "{count, plural, =0 {لا أحد في قائمة الانتظار.} one {شخص واحد في قائمة الانتظار.} two {شخصان في قائمة الانتظار.} few {# أشخاص في قائمة الانتظار.} many {# شخصًا في قائمة الانتظار.} other {# شخص في قائمة الانتظار.}}",
+        "activated": "أصبحت {country} مباشرة.",
+        "Checklist": {
+          "title": "قبل الإطلاق",
+          "loadFailed": "تعذّر التحقق من جاهزية الدولة. يمكنك التفعيل، وسيرفض الخادم إن كان هناك نقص.",
+          "missingWarning": "{count, plural, one {عنصر واحد غير جاهز.} two {عنصران غير جاهزين.} few {# عناصر غير جاهزة.} many {# عنصرًا غير جاهز.} other {# عنصر غير جاهز.}} سيواجه المشترون والبائعون نقصًا، وقد يرفض الخادم التفعيل.",
+          "unknown": "تعذّر التحقق",
+          "fix": "إعداد",
+          "state": {
+            "ready": "جاهز",
+            "missing": "ناقص",
+            "unknown": "لم يُتحقق"
+          },
+          "goldPrices": {
+            "label": "أسعار الذهب",
+            "ready": "المصدر: {source}",
+            "assigned": "تم تحديد مصدر للأسعار",
+            "missing": "لا يوجد مصدر لأسعار الذهب. اختره من «تعديل».",
+            "noPrices": "لم يرسل مصدر الأسعار أي أسعار بعد"
+          },
+          "cities": {
+            "label": "المدن",
+            "ready": "{count, plural, one {مدينة واحدة مفعّلة} two {مدينتان مفعّلتان} few {# مدن مفعّلة} many {# مدينة مفعّلة} other {# مدينة مفعّلة}}",
+            "missing": "لا توجد مدن مفعّلة"
+          },
+          "idTypes": {
+            "label": "أنواع الهوية",
+            "ready": "{count, plural, one {نوع هوية واحد مفعّل} two {نوعا هوية مفعّلان} few {# أنواع هوية مفعّلة} many {# نوع هوية مفعّل} other {# نوع هوية مفعّل}}",
+            "missing": "لا يوجد نوع هوية مفعّل"
+          },
+          "terms": {
+            "label": "الشروط والأحكام",
+            "ready": "تم ربط صفحة الشروط",
+            "missing": "لم تُربط صفحة الشروط"
+          }
+        }
+      }
+    },
+    "countrySelect": {
+      "label": "الدولة"
+    },
+    "durationsLimits": {
+      "sections": {
+        "listings": {
+          "title": "الإعلانات",
+          "description": "المدة التي يبقى فيها الإعلان منشوراً قبل أن يتخذ صاحبه إجراءً."
+        },
+        "offers": {
+          "title": "العروض والحجوزات",
+          "description": "مدة صلاحية العروض، وعدد العروض المضادة، ومدة حجز المنتج."
+        },
+        "sellRequests": {
+          "title": "طلبات البيع",
+          "description": "مدة بقاء طلب البيع مفتوحاً ومتى يصل إلى المدن القريبة."
+        }
+      }
+    },
+    "form": {
+      "globalHint": "لكل الدول: {value}",
+      "unsaved": "لديك تغييرات غير محفوظة.",
+      "saveHint": "تُطبَّق التغييرات على الدولة المختارة فقط.",
+      "discard": "تجاهل",
+      "noCountries": "أضف دولة أولاً لضبط إعداداتها.",
+      "noSettings": "لا توجد إعدادات متاحة لهذه الدولة.",
+      "errors": {
+        "whole": "أدخل رقماً صحيحاً.",
+        "min": "يجب ألا يقل عن {min}.",
+        "max": "يجب ألا يزيد عن {max}."
+      },
+      "other": {
+        "title": "أخرى",
+        "description": "إعدادات أخرى لهذه الدولة."
+      },
+      "on": "مفعّل",
+      "off": "معطّل",
+      "useGlobal": "استخدام قيمة كل الدول",
+      "backToGlobal": "تعود إلى قيمة كل الدول عند الحفظ."
+    },
+    "reviewRules": {
+      "sections": {
+        "newSellers": {
+          "title": "البائعون الجدد",
+          "description": "إيقاف أول منشورات المتاجر والأفراد الجدد حتى يوافق عليها المراجع."
+        },
+        "riskyItems": {
+          "title": "الإعلانات عالية المخاطر",
+          "description": "إرسال الإعلانات للمراجعة عندما يحتاج السعر أو المنتج إلى تدقيق."
+        }
+      }
+    },
+    "plansPricing": {
+      "empty": "لا توجد باقات بعد",
+      "trial": "تجربة مجانية {days} يومًا",
+      "noTrial": "بدون تجربة مجانية",
+      "editLimits": "تعديل الحدود",
+      "limitsTitle": "الحدود",
+      "pricesTitle": "الأسعار",
+      "pricesHint": "بعملة كل دولة. تغيير السعر يُطبَّق على الاشتراكات الجديدة فقط.",
+      "country": "الدولة",
+      "notSet": "غير محدد",
+      "noCountries": "لا توجد لديك دول لتسعيرها.",
+      "editPrice": "تعديل السعر ال{cycle}",
+      "unlimited": "غير محدود",
+      "yes": "نعم",
+      "no": "لا",
+      "limits": {
+        "active_listings": "الإعلانات النشطة",
+        "photos_per_listing": "الصور لكل إعلان",
+        "videos_per_listing": "الفيديوهات لكل إعلان",
+        "offers_per_month": "العروض شهريًا",
+        "sell_request_head_start_minutes": "أسبقية طلبات البيع (دقائق)",
+        "branches": "الفروع",
+        "featured_per_month": "الإعلانات المميزة شهريًا",
+        "boost_credits_per_month": "رصيد التعزيز شهريًا",
+        "team_members": "أعضاء الفريق",
+        "analytics_export": "تصدير التحليلات",
+        "listings_api": "واجهة برمجة الإعلانات",
+        "countries": "الدول"
+      },
+      "priceDialog": {
+        "title": "{plan}: السعر ال{cycle}",
+        "description": "السعر في {country}.",
+        "hint": "يُطبَّق على الاشتراكات الجديدة فقط ويُحفظ في سجل التدقيق.",
+        "amount": {
+          "label": "المبلغ",
+          "labelWithCurrency": "المبلغ ({currency})",
+          "required": "أدخل المبلغ",
+          "invalid": "أدخل عددًا صحيحًا، 0 أو أكثر"
+        }
+      },
+      "limitsDialog": {
+        "title": "حدود {plan}",
+        "description": "نفسها في كل الدول، وتُحفظ في سجل التدقيق.",
+        "invalid": "أدخل عددًا صحيحًا، 0 أو أكثر"
+      },
+      "boost": {
+        "title": "أسعار الترويج",
+        "hint": "تكلفة ترويج الإعلان في كل دولة. تسري على عمليات الترويج الجديدة فقط.",
+        "kinds": {
+          "bump": "رفع",
+          "featured": "مميز",
+          "pinned": "مثبّت"
+        },
+        "days": "{count, plural, one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+        "inactive": "متوقف",
+        "edit": "تعديل سعر {kind}",
+        "dialog": {
+          "title": "سعر {kind}",
+          "description": "في {country}.",
+          "amount": {
+            "label": "السعر",
+            "labelWithCurrency": "السعر ({currency})",
+            "required": "أدخل السعر",
+            "invalid": "أدخل عددًا صحيحًا، 0 أو أكثر"
+          },
+          "days": {
+            "label": "المدة (بالأيام)",
+            "required": "أدخل عدد الأيام",
+            "invalid": "أدخل عددًا صحيحًا، 1 أو أكثر"
+          },
+          "active": "متاح للمتاجر"
+        }
+      }
+    }
+  },
+  "Subscriptions": {
+    "switcher": {
+      "label": "صفحات الاشتراكات",
+      "subscriptions": "الاشتراكات",
+      "payments": "المدفوعات",
+      "appStores": "متاجر التطبيقات"
+    },
+    "cycles": {
+      "monthly": "شهري",
+      "yearly": "سنوي"
+    },
+    "filters": {
+      "search": "ابحث باسم المتجر",
+      "plan": "الباقة",
+      "allPlans": "كل الباقات",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "source": "المصدر",
+      "allSources": "كل المصادر",
+      "sources": {
+        "web": "الموقع",
+        "apple": "App Store",
+        "google": "Google Play"
+      }
+    },
+    "subscriptions": {
+      "tabs": {
+        "all": "الكل",
+        "trialing": "تجربة مجانية",
+        "active": "نشط",
+        "past_due": "دفعة مستحقة",
+        "grace": "فترة سماح",
+        "paused": "موقوف مؤقتًا",
+        "cancelled": "ملغي"
+      },
+      "table": {
+        "store": "المتجر",
+        "country": "الدولة",
+        "plan": "الباقة",
+        "status": "الحالة",
+        "date": "التاريخ المهم",
+        "amount": "السعر"
+      },
+      "trialEnds": "تنتهي التجربة",
+      "graceEnds": "تنتهي فترة السماح",
+      "renewsOn": "يتجدد",
+      "endsOn": "ينتهي",
+      "nextPlan": "ثم {plan}",
+      "cancelsAtPeriodEnd": "يُلغى بنهاية الفترة",
+      "empty": "لا توجد اشتراكات بعد"
+    },
+    "payments": {
+      "tabs": {
+        "all": "الكل",
+        "refund_requests": "طلبات الاسترجاع"
+      },
+      "table": {
+        "store": "المتجر",
+        "country": "الدولة",
+        "plan": "الباقة",
+        "amount": "المبلغ",
+        "status": "الحالة",
+        "paid": "التاريخ",
+        "refundableUntil": "قابل للاسترجاع حتى",
+        "invoice": "الفاتورة",
+        "source": "المصدر"
+      },
+      "refundableTip": "يمكن استرجاع المبلغ للمتجر خلال 7 أيام من أول دفعة فقط.",
+      "refundByStore": "يُسترد عبر {store}",
+      "refundRequested": "طلب استرجاع",
+      "empty": "لا توجد مدفوعات بعد",
+      "emptyQueue": "لا توجد طلبات استرجاع",
+      "refund": {
+        "button": "استرجاع",
+        "title": "استرجاع هذه الدفعة؟",
+        "description": "يسترد {store} مبلغ {amount}. تُلغى باقته ويُوقف المتجر مؤقتًا.",
+        "success": "تم استرجاع الدفعة"
+      },
+      "afterStoreFee": "الصافي {net} بعد عمولة المتجر {fee}",
+      "sandbox": "شراء تجريبي"
+    },
+    "actions": {
+      "when": {
+        "label": "موعد التطبيق",
+        "now": "الآن",
+        "period_end": "في نهاية الفترة"
+      },
+      "extendTrial": {
+        "button": "تمديد التجربة",
+        "title": "تمديد التجربة المجانية؟",
+        "description": "يضيف أيامًا إلى التجربة المجانية لـ {name}.",
+        "days": "عدد الأيام",
+        "daysHint": "من 1 إلى 90 يومًا.",
+        "success": "تم تمديد التجربة"
+      },
+      "changePlan": {
+        "button": "تغيير الباقة",
+        "title": "تغيير الباقة؟",
+        "description": "ينقل {name} إلى باقة أخرى.",
+        "plan": "الباقة",
+        "choosePlan": "اختر باقة",
+        "cycle": "الفوترة",
+        "nowHint": "يتغيّر فورًا دون دفع، وتُعبّأ أرصدة الباقة الجديدة.",
+        "periodEndHint": "يتغيّر عند التجديد القادم.",
+        "success": "تم تغيير الباقة"
+      },
+      "cancel": {
+        "button": "إلغاء الاشتراك",
+        "title": "إلغاء هذا الاشتراك؟",
+        "description": "تنتهي باقة {name}.",
+        "nowHint": "يُلغى فورًا ويصبح المتجر غير متاح.",
+        "periodEndHint": "يستمر حتى نهاية الفترة المدفوعة ثم ينتهي.",
+        "success": "تم إلغاء الاشتراك"
+      }
+    },
+    "appStores": {
+      "platform": {
+        "ready": "جاهز",
+        "notSet": "غير مُعد",
+        "purchases": "التحقق من المشتريات",
+        "prices": "إرسال الأسعار",
+        "notifications": "رابط إشعارات الخادم، لإعدادات المتجر",
+        "copy": "نسخ الرابط",
+        "copied": "تم النسخ",
+        "copyFailed": "تعذر نسخ الرابط",
+        "linked": "{count, plural, =0 {لا توجد منتجات مربوطة} one {منتج واحد مربوط} two {منتجان مربوطان} few {# منتجات مربوطة} many {# منتجًا مربوطًا} other {# منتج مربوط}}"
+      },
+      "products": {
+        "title": "منتجات المتاجر",
+        "description": "أي منتج في App Store أو Google Play يبيع كل باقة وكل ترويج. الباقة أو الترويج بلا منتج لا يمكن شراؤه من التطبيقات.",
+        "add": "ربط منتج",
+        "empty": "لم يُربط أي منتج بعد"
+      },
+      "syncs": {
+        "title": "الأسعار في المتاجر",
+        "description": "آخر سعر أُرسل لكل متجر، لكل منتج ودولة. تغيير السعر من الباقات والأسعار يرسله من جديد.",
+        "empty": "لم تُرسل أي أسعار بعد",
+        "resend": "إرسال مجددًا",
+        "sent": "أُرسل إلى المتجر مجددًا"
+      },
+      "table": {
+        "store": "المتجر",
+        "sells": "يبيع",
+        "productId": "معرّف المنتج",
+        "status": "الحالة",
+        "item": "العنصر",
+        "country": "الدولة",
+        "price": "السعر",
+        "updated": "آخر تحديث"
+      },
+      "form": {
+        "addTitle": "ربط منتج من المتجر",
+        "editTitle": "تعديل منتج المتجر",
+        "description": "استخدم معرّف المنتج كما هو في App Store Connect أو Google Play Console.",
+        "platform": "المتجر",
+        "platforms": {
+          "apple": "App Store",
+          "google": "Google Play"
+        },
+        "item": "يبيع",
+        "items": {
+          "plan": "باقة",
+          "boost": "ترويج"
+        },
+        "plan": {
+          "label": "الباقة",
+          "required": "اختر الباقة"
+        },
+        "cycle": "دورة الفوترة",
+        "boostKind": "الترويج",
+        "productId": {
+          "label": "معرّف المنتج",
+          "required": "أضف معرّف المنتج",
+          "hint": {
+            "apple": "مثال: com.dallalhoolee.gold.monthly",
+            "google": "معرّف الاشتراك أو المنتج داخل التطبيق، مثال: gold"
+          }
+        },
+        "basePlan": {
+          "label": "معرّف الخطة الأساسية",
+          "hint": "الخطة الأساسية لهذه الدورة في Google Play، مثال: monthly."
+        },
+        "active": "مفعّل"
+      }
+    }
+  },
+  "Stores": {
+    "tabs": {
+      "all": "الكل",
+      "active": "مفتوح",
+      "suspended": "موقوف",
+      "unavailable": "غير متاح",
+      "closed": "مغلق"
+    },
+    "filters": {
+      "search": "اسم المتجر أو رقمه",
+      "city": "المدينة",
+      "allCities": "كل المدن"
+    },
+    "table": {
+      "store": "المتجر",
+      "country": "الدولة",
+      "plan": "الباقة",
+      "status": "الحالة",
+      "pendingBranches": "فروع جديدة",
+      "followers": "المتابعون",
+      "joined": "تاريخ الانضمام",
+      "city": "المدينة",
+      "listings": "الإعلانات",
+      "rating": "التقييم",
+      "licence": "انتهاء الرخصة"
+    },
+    "noPlan": "بدون باقة",
+    "pendingCount": "{count, plural, one {# بانتظار المراجعة} other {# بانتظار المراجعة}}",
+    "empty": "لا توجد متاجر بعد",
+    "reasonLabel": "السبب (يظهر للمتجر)",
+    "reasonHint": "يراه المتجر، ويُسجَّل في سجل التدقيق.",
+    "suspend": {
+      "button": "إيقاف",
+      "title": "إيقاف هذا المتجر؟",
+      "description": "يُخفى {name} عن المشترين ويظهر موقوفًا حتى تعيد فتحه.",
+      "success": "تم إيقاف المتجر"
+    },
+    "unsuspend": {
+      "button": "إلغاء الإيقاف",
+      "title": "إلغاء إيقاف هذا المتجر؟",
+      "description": "يُفتح {name} من جديد ويراه المشترون.",
+      "success": "تم إلغاء إيقاف المتجر"
+    },
+    "approve": {
+      "button": "اعتماد",
+      "title": "اعتماد هذا الفرع؟",
+      "description": "يظهر {name} في صفحة المتجر. راجع صورة الواجهة أولًا.",
+      "success": "تم اعتماد الفرع"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض هذا الفرع؟",
+      "description": "يبقى {name} مخفيًا، ويرى المتجر السبب.",
+      "success": "تم رفض الفرع"
+    },
+    "unavailable": {
+      "button": "جعله غير متاح",
+      "title": "جعل هذا المتجر غير متاح؟",
+      "description": "يُخفى {name} عن المشترين وتتوقف إعلاناته النشطة حتى تعيد إتاحته.",
+      "success": "أصبح المتجر غير متاح"
+    },
+    "available": {
+      "button": "إتاحة المتجر",
+      "title": "إتاحة هذا المتجر؟",
+      "description": "يُفتح {name} من جديد ويراه المشترون. يحتاج إلى باقة سارية.",
+      "success": "أصبح المتجر متاحًا"
+    },
+    "details": {
+      "suspension": "الإيقاف",
+      "noReason": "لم يُسجَّل سبب.",
+      "profile": "الملف",
+      "country": "الدولة",
+      "city": "المدينة",
+      "verified": "موثّق",
+      "available": "يستقبل الطلبات",
+      "yes": "نعم",
+      "no": "لا",
+      "founded": "سنة التأسيس",
+      "joined": "تاريخ الانضمام",
+      "openPage": "فتح صفحة المتجر",
+      "owner": "المالك",
+      "ownerName": "الاسم",
+      "email": "البريد الإلكتروني",
+      "openOwner": "فتح في المستخدمين",
+      "noOwner": "لا يوجد مالك مسجّل.",
+      "licence": "الرخصة التجارية",
+      "licenceNumber": "الرقم",
+      "licenceAuthority": "جهة الإصدار",
+      "licenceExpires": "تنتهي في",
+      "expired": "منتهية",
+      "subscription": "الاشتراك",
+      "noSubscription": "لا يوجد اشتراك.",
+      "plan": "الباقة",
+      "planStatus": "الحالة",
+      "trialEnds": "تنتهي التجربة",
+      "periodEnds": "تنتهي الفترة",
+      "graceEnds": "تنتهي المهلة",
+      "renewal": "التجديد",
+      "cancelsAtPeriodEnd": "يُلغى في نهاية الفترة",
+      "nextPlan": "الباقة التالية",
+      "trust": "السمعة",
+      "rating": "التقييم",
+      "reviewsCount": "{count, plural, one {(تقييم واحد)} other {(# تقييمات)}}",
+      "noReviews": "لا توجد تقييمات بعد",
+      "followers": "المتابعون",
+      "sold": "المبيعات",
+      "responseRate": "نسبة الرد",
+      "branches": "الفروع",
+      "noBranches": "لا توجد فروع.",
+      "main": "الرئيسي",
+      "map": "الخريطة",
+      "exteriorPhoto": "صورة الواجهة",
+      "openPhoto": "فتح صورة الواجهة",
+      "noPhoto": "لا توجد صورة للواجهة",
+      "branchIn": "فرع {city}",
+      "team": "الفريق",
+      "noTeam": "لا يوجد أعضاء في الفريق.",
+      "invited": "مدعوّ",
+      "openMember": "فتح في المستخدمين",
+      "listings": "أحدث الإعلانات",
+      "noListings": "لا توجد إعلانات.",
+      "reviews": "التقييمات",
+      "reply": "رد المتجر",
+      "hidden": "مخفي",
+      "reports": "البلاغات",
+      "noReports": "لا توجد بلاغات.",
+      "reportedBy": "أبلغ عنه {name}",
+      "audit": "سجل العمليات",
+      "noAudit": "لا توجد عمليات مسجّلة.",
+      "loading": "جارٍ التحميل",
+      "loadFailed": "تعذّر التحميل.",
+      "retry": "إعادة المحاولة",
+      "showing": "المعروض {shown} من {total}",
+      "allReviews": "عرض كل التقييمات",
+      "ownerSanction": {
+        "title": "حساب المالك",
+        "until": "حتى {date}"
+      }
+    },
+    "edit": {
+      "button": "تعديل البيانات",
+      "title": "تعديل بيانات المتجر",
+      "description": "تعديل المعلومات العامة لمتجر {name}.",
+      "nameAr": "الاسم بالعربية",
+      "nameEn": "الاسم بالإنجليزية",
+      "aboutAr": "النبذة (بالعربية)",
+      "aboutEn": "النبذة (بالإنجليزية)",
+      "aboutHint": "يقرؤها العملاء في صفحة المتجر.",
+      "internalDescription": "وصف داخلي",
+      "internalDescriptionHint": "لا يظهر في صفحة المتجر.",
+      "founded": "سنة التأسيس",
+      "specialities": "التخصصات",
+      "brands": "العلامات التجارية",
+      "listHint": "افصل بينها بفاصلة.",
+      "delivers": "يوصّل داخل الدولة",
+      "invalidYear": "أدخل سنة من 1800 حتى {max}.",
+      "success": "تم حفظ المتجر"
+    },
+    "ownerSanction": "المالك: {status}"
+  },
+  "Listings": {
+    "tabs": {
+      "under_review": "قيد المراجعة",
+      "active": "نشط",
+      "rejected": "مرفوض",
+      "reserved": "محجوز",
+      "paused": "متوقف",
+      "expired": "منتهي",
+      "sold": "مُباع",
+      "draft": "مسودات"
+    },
+    "filters": {
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "search": "ابحث في العناوين",
+      "seller": "البائع",
+      "allSellers": "كل البائعين",
+      "price": "السعر",
+      "priceFrom": "من {value}",
+      "priceTo": "حتى {value}",
+      "priceMin": "من",
+      "priceMax": "إلى",
+      "priceInvalid": "الحد الأدنى أكبر من الحد الأعلى.",
+      "priceApply": "تطبيق",
+      "priceClear": "مسح",
+      "created": "تاريخ الإنشاء",
+      "certificate": "الشهادة",
+      "allCertificates": "كل الإعلانات",
+      "certificatePending": "شهادات بانتظار المراجعة"
+    },
+    "table": {
+      "listing": "الإعلان",
+      "reasons": "سبب المراجعة",
+      "seller": "البائع",
+      "country": "الدولة",
+      "price": "السعر",
+      "waiting": "مدة الانتظار",
+      "status": "الحالة",
+      "published": "تاريخ النشر"
+    },
+    "sellerTypes": {
+      "store": "متجر",
+      "individual": "فرد"
+    },
+    "justNow": "الآن",
+    "empty": "لا توجد إعلانات هنا",
+    "emptyQueue": "لا توجد إعلانات بانتظار المراجعة",
+    "reasonLabel": "السبب (يظهر للبائع)",
+    "reasonHint": "يرى البائع هذا السبب، فيعدّل الإعلان وينشره من جديد. ويُسجَّل أيضًا في سجل التدقيق.",
+    "approve": {
+      "button": "قبول",
+      "title": "قبول هذا الإعلان؟",
+      "description": "سيُنشر «{title}» ويظهر للمشترين.",
+      "success": "تم قبول الإعلان"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض هذا الإعلان؟",
+      "description": "سيبقى «{title}» مخفيًا، ويُبلَّغ البائع بالسبب.",
+      "success": "تم رفض الإعلان"
+    },
+    "pause": {
+      "button": "إيقاف مؤقت",
+      "title": "إيقاف هذا الإعلان مؤقتًا؟",
+      "description": "سيختفي «{title}» عن المشترين. لا يستطيع البائع إعادة تفعيله؛ فريقنا فقط يستطيع.",
+      "success": "تم إيقاف الإعلان مؤقتًا"
+    },
+    "resume": {
+      "button": "إعادة التفعيل",
+      "title": "إعادة تفعيل هذا الإعلان؟",
+      "description": "سيعود «{title}» ظاهرًا للمشترين.",
+      "success": "تمت إعادة تفعيل الإعلان"
+    },
+    "remove": {
+      "button": "إزالة",
+      "title": "إزالة هذا الإعلان؟",
+      "description": "سيُزال «{title}» نهائيًا، ويُحفظ مع السبب في السجل.",
+      "success": "تمت إزالة الإعلان"
+    },
+    "changeCategory": {
+      "button": "تغيير الفئة",
+      "title": "تغيير الفئة",
+      "description": "انقل «{title}» إلى فئة أو نوع آخر. تبقى بياناته ويُعاد حساب السعر.",
+      "category": "الفئة",
+      "type": "النوع",
+      "chooseType": "اختر النوع",
+      "loadingTypes": "جارٍ تحميل الأنواع…",
+      "noTypes": "لا توجد أنواع",
+      "hint": "إعلانات المتاجر تنتقل بين فئات المتاجر فقط.",
+      "success": "تم تغيير الفئة"
+    },
+    "material": {
+      "button": "مراجعة الخامة",
+      "title": "مراجعة الخامة",
+      "description": "افتح شهادة «{title}» أولًا، ثم سجّل إن كانت تؤكد الخامة.",
+      "verdict": "النتيجة",
+      "chooseVerdict": "اختر النتيجة",
+      "certified": "مؤكدة بشهادة",
+      "uncertified": "غير مؤكدة",
+      "success": "تم حفظ مراجعة الخامة"
+    },
+    "moreActions": "إجراءات أخرى",
+    "details": {
+      "reviewReasons": "سبب المراجعة",
+      "rejectReason": "سبب الرفض",
+      "pausedReason": "سبب الإيقاف",
+      "material": "شهادة الخامة",
+      "openCertificate": "فتح الشهادة",
+      "noCertificate": "لم تُرفع شهادة.",
+      "media": "الصور والفيديو",
+      "noMedia": "لا توجد صور.",
+      "openMedia": "فتح في تبويب جديد",
+      "photo": "صورة {n}",
+      "item": "القطعة",
+      "category": "الفئة",
+      "type": "النوع",
+      "yes": "نعم",
+      "no": "لا",
+      "quantity": "الكمية",
+      "quantityValue": "{available} متاح من {total} · {sold} مُباع",
+      "location": "الموقع",
+      "price": "السعر",
+      "pricingMode": "التسعير",
+      "pricingModes": {
+        "live": "سعر الذهب اللحظي",
+        "fixed": "سعر ثابت"
+      },
+      "fixedPrice": "السعر الثابت",
+      "minPrice": "أقل سعر مقبول",
+      "fairPrice": "السعر العادل",
+      "breakdown": {
+        "gold_value": "قيمة الذهب",
+        "making": "المصنعية",
+        "stones": "الأحجار",
+        "vat": "ضريبة القيمة المضافة",
+        "total": "الإجمالي",
+        "metal_value": "قيمة المعدن",
+        "premium": "العلاوة"
+      },
+      "priceUpdated": "السعر حتى {date}",
+      "seller": "البائع",
+      "account": "الحساب",
+      "noSeller": "لا يوجد بائع مسجّل.",
+      "openStore": "فتح في المتاجر",
+      "openUser": "فتح في المستخدمين",
+      "activity": "النشاط",
+      "published": "تاريخ النشر",
+      "reservedUntil": "محجوز حتى",
+      "expires": "ينتهي في",
+      "views": "المشاهدات",
+      "saves": "الحفظ",
+      "offers": "العروض",
+      "sellerHistory": {
+        "title": "سجل البائع",
+        "status": "حالة الحساب",
+        "accountAge": "عمر الحساب",
+        "days": "{count, plural, zero {أقل من يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+        "confirmedReports": "بلاغات مؤكدة",
+        "rejectedListings": "إعلانات مرفوضة",
+        "removedListings": "إعلانات محذوفة",
+        "noSanctions": "لا عقوبات.",
+        "until": "حتى {date}"
+      },
+      "reports": {
+        "title": "البلاغات على هذا الإعلان",
+        "empty": "لا بلاغات."
+      }
+    }
+  },
+  "SellRequests": {
+    "tabs": {
+      "under_review": "قيد المراجعة",
+      "open": "لدى التجار",
+      "offer_chosen": "تم اختيار عرض",
+      "completed": "مكتملة",
+      "expired": "منتهية",
+      "rejected": "مرفوضة",
+      "cancelled": "ملغاة",
+      "all": "الكل",
+      "flagged_sellers": "بائعون مشتبه بهم"
+    },
+    "filters": {
+      "city": "المدينة",
+      "allCities": "كل المدن",
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "flagged": "المشتبه بها فقط",
+      "sellerChip": "البائع #{id}",
+      "clearSeller": "عرض كل البائعين",
+      "flag": "المؤشر",
+      "allFlags": "كل المؤشرات"
+    },
+    "table": {
+      "item": "القطعة",
+      "seller": "البائع",
+      "location": "الموقع",
+      "price": "السعر المطلوب",
+      "flags": "مؤشرات",
+      "waiting": "مدة الانتظار",
+      "status": "الحالة",
+      "offers": "العروض",
+      "created": "تاريخ الإرسال"
+    },
+    "flags": {
+      "frequent_seller": "بائع متكرر",
+      "new_piece": "قطعة جديدة"
+    },
+    "estimateValue": "التقدير {value}",
+    "storesReached": "{count, plural, =0 {لم يصل إلى متاجر} one {متجر واحد} two {متجران} few {# متاجر} many {# متجرًا} other {# متجر}}",
+    "sellerRequests": "طلبات هذا البائع",
+    "empty": "لا توجد طلبات بيع هنا",
+    "emptyQueue": "لا توجد طلبات بانتظار المراجعة",
+    "reasonLabel": "السبب (يظهر للبائع)",
+    "reasonHint": "يصل هذا السبب إلى البائع، ويُسجَّل أيضًا في سجل التدقيق.",
+    "approve": {
+      "button": "قبول",
+      "title": "قبول طلب البيع؟",
+      "description": "يُفتح {name} لمتاجر المدينة لمدة 72 ساعة ويُرسل بريد إلى البائع.",
+      "success": "تم قبول طلب البيع"
+    },
+    "reject": {
+      "button": "رفض",
+      "title": "رفض طلب البيع؟",
+      "description": "لن يصل {name} إلى أي متجر، ويُبلَّغ البائع بالسبب.",
+      "success": "تم رفض طلب البيع"
+    },
+    "details": {
+      "rejectReason": "سبب الرفض",
+      "flags": "مؤشرات",
+      "flagsHint": "علامات على تاجر يبيع بصفة فرد.",
+      "photos": "الصور",
+      "noPhotos": "لا توجد صور.",
+      "openPhoto": "فتح في تبويب جديد",
+      "photo": "صورة {n}",
+      "item": "القطعة",
+      "category": "الفئة",
+      "type": "النوع",
+      "location": "الموقع",
+      "price": "السعر",
+      "expectedPrice": "السعر المطلوب",
+      "estimate": "التقدير",
+      "seller": "البائع",
+      "account": "الحساب",
+      "accountLevel": "مستوى الحساب",
+      "openUser": "فتح في المستخدمين",
+      "noSeller": "لا يوجد بائع مسجّل.",
+      "activity": "النشاط",
+      "created": "تاريخ الإرسال",
+      "reviewed": "تاريخ المراجعة",
+      "opened": "فُتح للمتاجر",
+      "expires": "ينتهي في",
+      "widened": "تاريخ توسيع النطاق",
+      "storesReached": "المتاجر التي وصلها",
+      "offers": "العروض",
+      "closeReason": "أغلقته الإدارة",
+      "deal": "الصفقة",
+      "dealStore": "المتجر",
+      "dealStatus": "حالة الصفقة",
+      "acceptedAmount": "العرض المقبول",
+      "finalPrice": "السعر النهائي",
+      "priceChange": "تغيّر السعر",
+      "appointment": "الموعد",
+      "cancelReason": "سبب الإلغاء",
+      "purchasedAt": "تاريخ الشراء",
+      "completedAt": "تاريخ الاكتمال",
+      "recipients": "المتاجر التي وصلها الطلب",
+      "noRecipients": "لم يُرسل إلى أي متجر بعد.",
+      "widenedBadge": "توسيع النطاق",
+      "visibleFrom": "يظهر من",
+      "notifiedAt": "تاريخ الإشعار",
+      "offersList": "العروض",
+      "noOffers": "لا توجد عروض بعد.",
+      "openChat": "فتح المحادثة",
+      "history": "السجل"
+    },
+    "extend": {
+      "button": "تمديد",
+      "title": "تمديد طلب البيع؟",
+      "description": "يبقى {name} مفتوحًا للمتاجر لمدة أطول، وتُحسب المدة الجديدة من وقت انتهائه الحالي.",
+      "success": "تم تمديد طلب البيع",
+      "hours": "عدد الساعات",
+      "hoursRange": "أدخل عددًا صحيحًا من {min} إلى {max}.",
+      "reasonLabel": "السبب",
+      "reasonHint": "يُسجَّل في سجل التدقيق."
+    },
+    "close": {
+      "button": "إغلاق",
+      "title": "إغلاق طلب البيع؟",
+      "description": "يُغلق {name}، وإن كانت هناك صفقة جارية فتُلغى. يُبلَّغ البائع ومتجر الصفقة بالسبب.",
+      "success": "تم إغلاق طلب البيع",
+      "reasonLabel": "السبب (يظهر للبائع والمتجر)",
+      "reasonHint": "يصل هذا السبب إليهما، ويُسجَّل أيضًا في سجل التدقيق."
+    },
+    "flaggedSellers": {
+      "seller": "البائع",
+      "flags": "مؤشرات",
+      "asked": "طُلب منه فتح متجر",
+      "requests30": "الطلبات خلال 30 يومًا",
+      "lastRequest": "آخر طلب",
+      "viewRequests": "عرض طلباته",
+      "empty": "لا يوجد بائعون مشتبه بهم"
+    }
+  },
+  "Reviews": {
+    "tabs": {
+      "visible": "ظاهر",
+      "hidden": "مخفي",
+      "all": "الكل"
+    },
+    "filters": {
+      "rating": "التقييم",
+      "allRatings": "كل التقييمات",
+      "maxRating": "{rating} نجوم أو أقل",
+      "storeChip": "المتجر #{id}",
+      "sellerChip": "البائع #{id}",
+      "clearSeller": "عرض كل البائعين",
+      "search": "ابحث بالمتجر أو صاحب التقييم أو النص",
+      "store": "المتجر",
+      "allStores": "كل المتاجر",
+      "flag": "المؤشر",
+      "allFlags": "كل المؤشرات"
+    },
+    "table": {
+      "subject": "المتجر / البائع",
+      "reviewer": "صاحب التقييم",
+      "rating": "التقييم",
+      "review": "نص التقييم",
+      "country": "الدولة",
+      "date": "التاريخ",
+      "status": "الحالة"
+    },
+    "axes": {
+      "accuracy": "الدقة",
+      "response": "سرعة الرد",
+      "fair_price": "عدالة السعر"
+    },
+    "reply": "رد المتجر",
+    "storeReviews": "تقييمات المتجر",
+    "sellerReviews": "تقييمات البائع",
+    "empty": "لا توجد تقييمات هنا",
+    "hide": {
+      "button": "إخفاء",
+      "title": "إخفاء هذا التقييم؟",
+      "description": "يُزال تقييم {name} من صفحة المتجر ولا يُحتسب في تقييمه.",
+      "success": "تم إخفاء التقييم"
+    },
+    "unhide": {
+      "button": "إظهار مجددًا",
+      "title": "إظهار هذا التقييم مجددًا؟",
+      "description": "يعود تقييم {name} إلى صفحة المتجر ويُحتسب في تقييمه.",
+      "success": "تم إظهار التقييم"
+    },
+    "verified": "مشترٍ موثّق",
+    "unverified": "مشترٍ غير موثّق",
+    "ratings": {
+      "title": "تقييم المتجر قبل التقييمات المخفية وبعدها",
+      "store": "المتجر",
+      "reviews": "التقييمات",
+      "hidden": "المخفية",
+      "before": "التقييم قبل",
+      "after": "التقييم بعد"
+    },
+    "flags": {
+      "no_deal": "بدون صفقة مرتبطة",
+      "burst": "تقييمات متتالية",
+      "profanity": "ألفاظ مسيئة"
+    },
+    "warn": {
+      "button": "تحذير صاحب التقييم",
+      "title": "تحذير صاحب التقييم؟",
+      "description": "يُوجَّه تحذير إلى {name} ويبقى حسابه يعمل.",
+      "success": "تم تحذير صاحب التقييم",
+      "reasonLabel": "السبب (يظهر لصاحب التقييم)",
+      "reasonHint": "يقرأ صاحب التقييم هذا السبب، ويُسجَّل أيضًا في سجل التدقيق."
+    }
+  },
+  "Reports": {
+    "tabs": {
+      "open": "جديدة",
+      "in_review": "قيد المراجعة",
+      "confirmed": "مؤكدة",
+      "dismissed": "مرفوضة",
+      "all": "الكل"
+    },
+    "filters": {
+      "targetType": "المُبلَّغ عنه",
+      "allTargetTypes": "كل الأنواع",
+      "reason": "السبب",
+      "allReasons": "كل الأسباب",
+      "mine": "المسندة إليّ",
+      "accountChip": "الحساب رقم {id}",
+      "clearAccount": "عرض كل الحسابات"
+    },
+    "targets": {
+      "listing": "إعلان",
+      "user": "مستخدم",
+      "message": "رسالة"
+    },
+    "reasons": {
+      "fake_stolen": "مزيف أو مسروق",
+      "wrong_karat_weight": "عيار أو وزن غير صحيح",
+      "prohibited_item": "سلعة ممنوعة",
+      "scam_price": "احتيال أو سعر مريب",
+      "already_sold": "تم بيعه بالفعل",
+      "other": "أخرى"
+    },
+    "violations": {
+      "stolen": "سلعة مسروقة",
+      "counterfeit": "تقليد",
+      "plated_as_gold": "مطلي يُباع كذهب",
+      "forged_karat_weight": "تزوير العيار أو الوزن",
+      "conflict_diamonds": "ألماس الصراعات",
+      "fake_watch": "ساعة مقلدة",
+      "other": "أخرى"
+    },
+    "table": {
+      "target": "المُبلَّغ عنه",
+      "account": "الحساب المسؤول",
+      "reason": "السبب",
+      "country": "الدولة",
+      "reporter": "المُبلِّغ",
+      "status": "الحالة",
+      "assigned": "مسند إلى",
+      "waiting": "مدة الانتظار",
+      "received": "تاريخ الاستلام",
+      "resolved": "تاريخ الإغلاق"
+    },
+    "confirmedCount": "{count, plural, =0 {لا بلاغات مؤكدة} one {بلاغ مؤكد واحد} two {بلاغان مؤكدان} few {# بلاغات مؤكدة} many {# بلاغًا مؤكدًا} other {# بلاغ مؤكد}}",
+    "removed": "محذوف",
+    "unassigned": "غير مسند",
+    "accountReports": "بلاغات هذا الحساب",
+    "empty": "لا توجد بلاغات هنا",
+    "emptyQueue": "لا توجد بلاغات في الانتظار",
+    "assign": {
+      "button": "إسناد",
+      "buttonMine": "إسناد إليّ",
+      "title": "إسناد هذا البلاغ",
+      "description": "ينتقل البلاغ إلى قيد المراجعة.",
+      "admin": "المشرف",
+      "me": "أنا",
+      "success": "تم إسناد البلاغ"
+    },
+    "resolve": {
+      "button": "إغلاق البلاغ",
+      "title": "إغلاق هذا البلاغ",
+      "description": "بخصوص حساب {name}. يُرسَل بريد إلى المُبلِّغ وإلى صاحب الحساب. لا يمكن التراجع.",
+      "outcome": "النتيجة",
+      "confirmed": "تأكيد",
+      "dismissed": "رفض",
+      "violation": "المخالفة",
+      "noViolation": "بدون مخالفة محددة",
+      "removeListing": "حذف الإعلان",
+      "noteLabel": "ملاحظة (يقرؤها الحساب المعاقَب)",
+      "noteLabelDismiss": "ملاحظة",
+      "notePlaceholder": "ما الذي وجدته؟",
+      "noteHint": "تُرسَل إلى صاحب الحساب وتُسجَّل في سجل التدقيق.",
+      "noteHintDismiss": "تُسجَّل في سجل التدقيق.",
+      "preview": {
+        "ban": "التأكيد يحظر الحساب فورًا.",
+        "warning": "هذا ثالث بلاغ مؤكد: يتلقى الحساب إنذارًا.",
+        "suspension": "5 بلاغات مؤكدة أو أكثر: يُوقَف الحساب 30 يومًا.",
+        "none": "يُحتسَب البلاغ على الحساب، دون عقوبة بعد.",
+        "alreadyBanned": "الحساب محظور بالفعل."
+      },
+      "success": "تم إغلاق البلاغ"
+    },
+    "details": {
+      "target": "المُبلَّغ عنه",
+      "sender": "المرسل",
+      "store": "المتجر",
+      "listingRemoved": "تم حذف الإعلان.",
+      "report": "البلاغ",
+      "reporter": "المُبلِّغ",
+      "received": "تاريخ الاستلام",
+      "country": "الدولة",
+      "photos": "الصور",
+      "noPhotos": "لا توجد صور.",
+      "openPhoto": "فتح في تبويب جديد",
+      "photo": "صورة {n}",
+      "account": "الحساب المسؤول",
+      "openUser": "فتح في المستخدمين",
+      "noAccount": "لا يوجد حساب مسجَّل.",
+      "handling": "المعالجة",
+      "assignedTo": "مسند إلى",
+      "assignedAt": "تاريخ الإسناد",
+      "resolvedBy": "أغلقه",
+      "resolvedAt": "تاريخ الإغلاق",
+      "violation": "المخالفة",
+      "sanction": "العقوبة",
+      "note": "ملاحظة",
+      "openChat": "فتح المحادثة"
+    }
+  },
+  "Conversations": {
+    "tabs": {
+      "all": "الكل",
+      "flagged": "بها تحذيرات",
+      "reported": "مُبلَّغ عنها"
+    },
+    "filters": {
+      "search": "ابحث بالاسم أو المتجر أو الإعلان",
+      "storeChip": "المتجر رقم {id}",
+      "clearStore": "عرض كل المتاجر"
+    },
+    "table": {
+      "subject": "الموضوع",
+      "buyer": "المشتري",
+      "seller": "البائع",
+      "country": "الدولة",
+      "deal": "آخر صفقة",
+      "messages": "الرسائل",
+      "flagged": "التحذيرات",
+      "reports": "البلاغات",
+      "last": "آخر رسالة"
+    },
+    "subjects": {
+      "listing": "إعلان",
+      "sell_request": "طلب بيع"
+    },
+    "types": {
+      "person": "فرد",
+      "store": "متجر"
+    },
+    "open": "فتح المحادثة",
+    "storeConversations": "محادثات هذا المتجر",
+    "empty": "لا توجد محادثات",
+    "details": {
+      "title": "المحادثة",
+      "about": "الموضوع",
+      "price": "السعر",
+      "deal": "آخر صفقة",
+      "dealStatus": "الحالة",
+      "dealAmount": "المبلغ",
+      "participants": "الأطراف",
+      "openUser": "فتح المستخدم",
+      "noMembers": "لم يكتب أحد من المتجر بعد",
+      "reports": "البلاغات",
+      "messages": "الرسائل",
+      "readOnly": "للقراءة فقط. كل مرة تُفتح فيها المحادثة تُسجَّل في سجل التدقيق.",
+      "noMessages": "لا توجد رسائل بعد",
+      "loadMore": "تحميل المزيد (المتبقي {count})",
+      "openPhoto": "فتح الصورة",
+      "photo": "الصورة {n}",
+      "location": "الموقع",
+      "reported": "مُبلَّغ عنها"
+    }
+  },
+  "Support": {
+    "tabs": {
+      "open": "بانتظار الرد",
+      "answered": "تم الرد",
+      "closed": "مغلقة",
+      "all": "الكل"
+    },
+    "filters": {
+      "priority": "الأولوية",
+      "allPriorities": "كل الأولويات",
+      "category": "التصنيف",
+      "allCategories": "كل التصنيفات",
+      "assigned": "الإسناد",
+      "anyAssignee": "أي مشرف",
+      "overdue": "المتأخرة"
+    },
+    "priorities": {
+      "vip": "الماس VIP",
+      "high": "الذهب",
+      "appeal": "تظلّم",
+      "normal": "عادية"
+    },
+    "categories": {
+      "account": "الحساب",
+      "verification": "التوثيق",
+      "payments": "المدفوعات والباقات",
+      "listing": "الإعلانات",
+      "report_follow_up": "متابعة بلاغ",
+      "appeal": "تظلّم",
+      "other": "أخرى"
+    },
+    "assignments": {
+      "me": "المسندة إليّ",
+      "none": "غير مسندة"
+    },
+    "table": {
+      "ticket": "التذكرة",
+      "user": "المستخدم",
+      "category": "التصنيف",
+      "priority": "الأولوية",
+      "country": "الدولة",
+      "status": "الحالة",
+      "assigned": "مسند إلى",
+      "lastMessage": "آخر رسالة",
+      "replyDue": "موعد الرد"
+    },
+    "overdue": "متأخرة",
+    "unassigned": "غير مسندة",
+    "empty": "لا توجد تذاكر هنا",
+    "emptyQueue": "لا توجد تذاكر في الانتظار",
+    "assign": {
+      "button": "إسناد",
+      "buttonMine": "إسناد إليّ",
+      "title": "إسناد هذه التذكرة",
+      "description": "تنتقل التذكرة إلى المشرف الذي تختاره.",
+      "admin": "المشرف",
+      "me": "أنا",
+      "success": "تم إسناد التذكرة"
+    },
+    "close": {
+      "button": "إغلاق",
+      "title": "إغلاق هذه التذكرة",
+      "description": "تُغلق التذكرة دون رد. للرد والإغلاق معًا، أرسل الرد مع «إغلاق التذكرة بعد الرد».",
+      "success": "تم إغلاق التذكرة"
+    },
+    "reply": {
+      "label": "ردّك",
+      "placeholder": "اكتب ردّك",
+      "hint": "يصل الرد إلى المستخدم داخل التطبيق وبإشعار وبالبريد الإلكتروني.",
+      "closeAfter": "إغلاق التذكرة بعد الرد",
+      "assign": "إسناد",
+      "close": "إغلاق",
+      "send": "إرسال الرد",
+      "success": "تم إرسال الرد",
+      "mode": "نوع الرسالة",
+      "modeReply": "رد على المستخدم",
+      "modeNote": "ملاحظة داخلية",
+      "noteLabel": "ملاحظتك",
+      "notePlaceholder": "اكتب ملاحظة لفريق الدعم",
+      "noteHint": "يراها فريق الدعم فقط. لا تصل إلى المستخدم ولا يُرسل عنها إشعار.",
+      "addNote": "إضافة الملاحظة",
+      "noteSuccess": "تمت إضافة الملاحظة",
+      "liftSanction": "رفع الإجراء ({status})"
+    },
+    "details": {
+      "internalNote": "ملاحظة داخلية",
+      "conversation": "المحادثة",
+      "userMessage": "المستخدم",
+      "support": "الدعم",
+      "user": "المستخدم",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "store": "المتجر",
+      "country": "الدولة",
+      "openUser": "فتح في المستخدمين",
+      "noUser": "لا يوجد حساب مسجَّل.",
+      "handling": "المعالجة",
+      "assignedTo": "مسند إلى",
+      "replyDue": "موعد الرد",
+      "opened": "تاريخ الفتح",
+      "firstReply": "أول رد",
+      "lastMessage": "آخر رسالة",
+      "closedAt": "تاريخ الإغلاق",
+      "related": "بخصوص",
+      "sanction": {
+        "title": "القرار المتظلَّم منه",
+        "inForce": "ساري",
+        "lifted": "لم يعد ساريًا",
+        "decided": "صدر {date}",
+        "until": "حتى {date}",
+        "openReport": "البلاغات على هذا المستخدم (البلاغ #{id})"
+      }
+    }
+  },
+  "Site": {
+    "noCountries": "لا توجد دول لإدارتها بعد",
+    "switcher": {
+      "label": "صفحات الموقع والتسويق",
+      "homeBlocks": "الصفحة الرئيسية",
+      "banners": "البانرات",
+      "featuredCategories": "التصنيفات المميزة",
+      "campaigns": "الحملات",
+      "seo": "تحسين محركات البحث"
+    },
+    "homeBlocks": {
+      "title": "أقسام الصفحة الرئيسية",
+      "usingDefault": "يُستخدم الترتيب الافتراضي",
+      "custom": "ترتيب خاص بهذه الدولة",
+      "shown": "{count} من {total} ظاهرة",
+      "discard": "تجاهل التغييرات",
+      "dragHandle": "تحريك {name}",
+      "toggle": "إظهار {name}",
+      "unsaved": "لديك تغييرات غير محفوظة. يراها الزوار بعد الحفظ."
+    },
+    "banners": {
+      "title": "بانرات الصفحة الرئيسية",
+      "description": "تظهر في الشريط بهذا الترتيب، ولا يظهر منها إلا ما كان ضمن مدته.",
+      "add": "إضافة بانر",
+      "empty": "لا توجد بانرات لهذه الدولة بعد",
+      "dragHandle": "تحريك البانر الخاص بـ {link}",
+      "arabicOnly": "الصورة العربية للغتين",
+      "always": "بدون تاريخ انتهاء",
+      "from": "من {date}",
+      "until": "حتى {date}",
+      "form": {
+        "addTitle": "إضافة بانر",
+        "editTitle": "تعديل البانر",
+        "description": "يرى الزائر الصورة بلغته، ويفتح الرابط عند الضغط عليها.",
+        "imageAr": {
+          "label": "الصورة العربية",
+          "required": "أضف الصورة العربية"
+        },
+        "imageEn": {
+          "label": "الصورة الإنجليزية",
+          "hint": "اختيارية. بدونها يرى زوار الإنجليزية الصورة العربية. PNG أو JPG أو WebP، حتى 2 ميجابايت"
+        },
+        "image": {
+          "hint": "PNG أو JPG أو WebP، حتى 2 ميجابايت",
+          "tooLarge": "حجم الصورة أكبر من 2 ميجابايت"
+        },
+        "titleAr": {
+          "label": "العنوان بالعربية"
+        },
+        "titleEn": {
+          "label": "العنوان بالإنجليزية"
+        },
+        "title": {
+          "hint": "اختياري. يُقرأ للزوار الذين لا يرون الصورة، بحد أقصى 150 حرفًا.",
+          "tooLong": "استخدم 150 حرفًا على الأكثر"
+        },
+        "link": {
+          "label": "الرابط",
+          "required": "أضف الرابط",
+          "hint": "رابط كامل، أو مسار في الموقع مثل ‎/market، أو رابط للتطبيق مثل dallal://market"
+        },
+        "startsAt": {
+          "label": "يبدأ"
+        },
+        "endsAt": {
+          "label": "ينتهي",
+          "beforeStart": "يجب أن يكون الانتهاء بعد البداية"
+        },
+        "datesHint": "التاريخان اختياريان وبتوقيتك المحلي. بدون بداية يظهر فورًا، وبدون نهاية يبقى ظاهرًا."
+      }
+    },
+    "featuredCategories": {
+      "title": "التصنيفات المميزة",
+      "description": "تظهر في الصفحة الرئيسية بهذا الترتيب، حتى {max} تصنيفًا.",
+      "discard": "تجاهل التغييرات",
+      "empty": "لا توجد تصنيفات مميزة لهذه الدولة بعد",
+      "dragHandle": "تحريك {name}",
+      "remove": "إزالة {name}",
+      "add": "إضافة تصنيف",
+      "full": "القائمة ممتلئة ({max}). أزل تصنيفًا لإضافة آخر.",
+      "unsaved": "لديك تغييرات غير محفوظة. يراها الزوار بعد الحفظ."
+    },
+    "campaigns": {
+      "title": "الحملات",
+      "description": "أضف الاستعلام إلى رابط الإعلان أو المنشور، وتُحسب التسجيلات التي تصل من خلاله.",
+      "add": "إضافة حملة",
+      "empty": "لا توجد حملات بعد",
+      "allCountries": "كل الدول",
+      "truncated": "يُعرض أحدث {shown} من {total} حملة.",
+      "copy": "نسخ الاستعلام",
+      "copied": "تم النسخ",
+      "copyFailed": "تعذّر النسخ. حدّد النص وانسخه يدويًا.",
+      "table": {
+        "campaign": "الحملة",
+        "sourceMedium": "المصدر / الوسيلة",
+        "country": "الدولة",
+        "signups": "التسجيلات",
+        "created": "تاريخ الإنشاء",
+        "query": "استعلام الرابط"
+      },
+      "form": {
+        "title": "إضافة حملة",
+        "description": "يصبح الرمز قيمة utm_campaign في الرابط، ولا يمكن تغييره لاحقًا.",
+        "name": {
+          "label": "الاسم",
+          "placeholder": "رمضان على إنستغرام",
+          "required": "أضف الاسم"
+        },
+        "code": {
+          "label": "الرمز",
+          "hint": "حروف إنجليزية صغيرة وأرقام و - و _ فقط، ولا يتكرر.",
+          "required": "أضف الرمز",
+          "invalid": "استخدم حروفًا إنجليزية صغيرة وأرقامًا و - و _ فقط"
+        },
+        "source": {
+          "label": "المصدر (utm_source)",
+          "required": "أضف المصدر"
+        },
+        "medium": {
+          "label": "الوسيلة (utm_medium)",
+          "required": "أضف الوسيلة"
+        },
+        "country": {
+          "label": "الدولة",
+          "all": "كل الدول",
+          "required": "اختر الدولة"
+        }
+      }
+    },
+    "seo": {
+      "everyCountry": "كل الدول",
+      "title": "عناوين وأوصاف المشاركة",
+      "descriptionAll": "ما تعرضه محركات البحث والروابط المشاركة لكل صفحة، في كل الدول ما لم يكن لدولة قيم خاصة بها.",
+      "descriptionCountry": "ما تعرضه محركات البحث والروابط المشاركة لكل صفحة في هذه الدولة.",
+      "source": {
+        "own": "خاصة بهذه الدولة",
+        "everyCountry": "من قيم كل الدول",
+        "none": "غير مكتوبة"
+      },
+      "notWritten": "لم يُكتب شيء بعد: الصفحة تستخدم القيم الافتراضية للموقع.",
+      "missingLanguage": "لا يوجد عنوان بهذه اللغة",
+      "noDescription": "لا يوجد وصف",
+      "reset": {
+        "title": "استخدام قيم كل الدول في {page}؟",
+        "description": "يُحذف العنوان والوصف والصورة الخاصة بـ{country}، وتظهر فيها قيم كل الدول من جديد.",
+        "confirm": "استخدام قيم كل الدول"
+      },
+      "form": {
+        "heading": "تحسين محركات البحث: {page}",
+        "forCountry": "لـ{country} فقط.",
+        "forEveryCountry": "لكل الدول التي ليس لها قيم خاصة.",
+        "title": {
+          "ar": "العنوان بالعربية",
+          "en": "العنوان بالإنجليزية",
+          "hint": "بحد أقصى {max} حرفًا لكل لغة. اللغة المتروكة فارغة تُحذف.",
+          "tooLong": "استخدم 70 حرفًا على الأكثر"
+        },
+        "description": {
+          "ar": "الوصف بالعربية",
+          "en": "الوصف بالإنجليزية",
+          "hint": "بحد أقصى {max} حرف لكل لغة.",
+          "tooLong": "استخدم 300 حرف على الأكثر"
+        },
+        "image": {
+          "label": "صورة المشاركة",
+          "hint": "اختيارية. تظهر عند مشاركة الرابط. PNG أو JPG أو WebP، بحد أقصى 2 ميجابايت",
+          "tooLarge": "حجم الصورة أكبر من 2 ميجابايت"
+        },
+        "empty": "اكتب عنوانًا أو وصفًا، أو أضف صورة",
+        "fallbackHint": "الحقول الفارغة تعرض قيم كل الدول باللون الباهت."
+      }
+    }
+  },
+  "Help": {
+    "tabs": {
+      "start": "ابدأ من هنا",
+      "pages": "شرح الصفحات",
+      "workflows": "دورة العمل",
+      "glossary": "قاموس المصطلحات"
+    },
+    "search": "ابحث في الصفحات والخطوات والقواعد والمصطلحات",
+    "startHint": "الصفحات التي يستطيع هذا الدور فتحها، بالترتيب المقترح للتعرف عليها",
+    "you": "دورك",
+    "noResults": "لا شيء يطابق بحثك",
+    "openPage": "افتح الصفحة"
+  },
+  "Deals": {
+    "tabs": {
+      "all": "الكل",
+      "offers": "العروض",
+      "deals": "الصفقات",
+      "auto": "انتهت تلقائيًا"
+    },
+    "filters": {
+      "search": "ابحث باسم الإعلان أو المتجر أو الشخص",
+      "source": "المصدر",
+      "allSources": "كل المصادر",
+      "sources": {
+        "store_listing": "إعلان متجر",
+        "individual_listing": "إعلان فرد",
+        "sell_request": "طلب بيع"
+      },
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "dates": "التاريخ",
+      "storeChip": "المتجر رقم {id}",
+      "clearStore": "عرض كل المتاجر"
+    },
+    "table": {
+      "subject": "القطعة",
+      "buyer": "المشتري",
+      "seller": "البائع",
+      "country": "الدولة",
+      "amount": "المبلغ",
+      "loweredFrom": "انخفض من {amount}",
+      "status": "الحالة",
+      "auto": "انتهت تلقائيًا",
+      "updated": "آخر تحديث"
+    },
+    "parties": {
+      "person": "فرد",
+      "store": "متجر"
+    },
+    "types": {
+      "offer": "عرض",
+      "deal": "صفقة"
+    },
+    "open": "عرض التفاصيل",
+    "openChat": "فتح المحادثة",
+    "storeDeals": "عروض وصفقات هذا المتجر",
+    "empty": "لا توجد عروض أو صفقات بعد",
+    "details": {
+      "title": "التفاصيل",
+      "about": "نظرة عامة",
+      "source": "المصدر",
+      "listing": "الإعلان",
+      "sellRequest": "طلب البيع",
+      "location": "المكان",
+      "quantity": "الكمية",
+      "offerAmount": "المبلغ المعروض",
+      "finalAmount": "السعر النهائي",
+      "priceReason": "سبب تغيير السعر",
+      "counters": "العروض المقابلة",
+      "countersValue": "المشتري {buyer} · البائع {seller}",
+      "note": "ملاحظة",
+      "offerExpires": "ينتهي العرض",
+      "reservedUntil": "محجوز حتى",
+      "confirmBy": "التأكيد قبل",
+      "appointment": "الموعد",
+      "appointmentAt": "الوقت",
+      "branch": "الفرع",
+      "end": "كيف انتهت",
+      "endReason": "ما حدث",
+      "endBy": "بواسطة",
+      "endAt": "متى",
+      "parties": "المشتري والبائع",
+      "view": "عرض",
+      "timeline": "السجل"
+    }
+  },
+  "Boosts": {
+    "tabs": {
+      "boosts": "عمليات الترويج",
+      "credits": "أرصدة المتاجر"
+    },
+    "filters": {
+      "search": "بحث",
+      "type": "النوع",
+      "allTypes": "كل الأنواع",
+      "types": {
+        "bump": "رفع",
+        "featured": "إبراز",
+        "pinned": "تثبيت"
+      },
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "pay": "طريقة الدفع",
+      "allPayments": "كل طرق الدفع",
+      "payments": {
+        "credits": "رصيد الباقة",
+        "free_featured": "إبراز مجاني",
+        "card": "بطاقة",
+        "apple": "App Store",
+        "google": "Google Play",
+        "grant": "منحة من الفريق"
+      },
+      "dates": "التاريخ"
+    },
+    "table": {
+      "listing": "الإعلان",
+      "owner": "المالك",
+      "store": "متجر",
+      "person": "فرد",
+      "country": "الدولة",
+      "type": "النوع",
+      "pay": "طريقة الدفع",
+      "creditsUsed": "الرصيد المستخدم: {count}",
+      "status": "الحالة",
+      "starts": "يبدأ",
+      "ends": "ينتهي",
+      "plan": "الباقة"
+    },
+    "summary": {
+      "running": "الشغّال الآن",
+      "revenue": "الإيراد قبل الضريبة",
+      "credits": "الرصيد المستخدم",
+      "granted": "ممنوح من الفريق",
+      "freeFeatured": "الإبراز المجاني المستخدم: {count}",
+      "period": "{from} – {to}"
+    },
+    "credits": {
+      "boost": "رصيد الرفع",
+      "featured": "الإبراز المجاني",
+      "left": "المتبقي: {count}",
+      "breakdown": "الباقة {monthly} · المضاف {added} · المستخدم {used}",
+      "empty": "لا يوجد متجر بباقة بعد"
+    },
+    "give": {
+      "button": "منح ترويج",
+      "title": "منح ترويج",
+      "description": "مجاني ويبدأ فورًا. لو الإعلان عليه ترويج شغّال تتضاف له أيام.",
+      "listing": "رقم الإعلان",
+      "type": "النوع",
+      "success": "تم منح الترويج"
+    },
+    "grant": {
+      "button": "منح رصيد",
+      "title": "منح رصيد",
+      "description": "يُضاف إلى {name}، وينتهي مع نهاية الشهر مثل رصيد الباقة.",
+      "kind": "نوع الرصيد",
+      "amount": "الكمية (1–100)",
+      "success": "تمت إضافة الرصيد"
+    },
+    "stop": {
+      "button": "إيقاف الترويج",
+      "title": "إيقاف هذا الترويج",
+      "description": "سيتوقف ترويج «{name}» الآن، بدون استرداد أو رصيد بديل، وسيتم إبلاغ المالك.",
+      "success": "تم إيقاف الترويج"
+    },
+    "openListing": "فتح الإعلان",
+    "empty": "لا توجد عمليات ترويج بعد"
+  },
+  "Notifications": {
+    "tabs": {
+      "messages": "الرسائل",
+      "templates": "الرسائل التلقائية"
+    },
+    "filters": {
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "categories": {
+        "messages": "المحادثات",
+        "offers": "العروض والصفقات",
+        "reviews": "التقييمات",
+        "verification": "التوثيق",
+        "listings": "الإعلانات",
+        "billing": "الفواتير",
+        "saved": "المحفوظات",
+        "sell_requests": "طلبات البيع",
+        "account": "الحساب"
+      }
+    },
+    "table": {
+      "message": "الرسالة",
+      "country": "الدولة",
+      "audience": "الجمهور",
+      "channels": "القنوات",
+      "status": "الحالة",
+      "when": "الوقت",
+      "reach": "المستلمون",
+      "category": "الفئة",
+      "emailed": "البريد",
+      "changed": "النص",
+      "body": "المحتوى"
+    },
+    "segments": {
+      "all": "الجميع",
+      "level": "حسب مستوى التوثيق",
+      "merchants": "التجار",
+      "waitlist": "قائمة الانتظار"
+    },
+    "levels": {
+      "phone_verified": "موثّقو الهاتف",
+      "individual_verified": "الأفراد الموثّقون",
+      "merchant_verified": "التجار الموثّقون"
+    },
+    "channels": {
+      "push": "إشعار فوري",
+      "in_app": "داخل التطبيق",
+      "email": "البريد"
+    },
+    "screens": {
+      "listing": "إعلان",
+      "store": "متجر",
+      "home": "الرئيسية",
+      "search_alerts": "تنبيهات البحث",
+      "billing": "الفواتير",
+      "verification": "التوثيق",
+      "open_store": "فتح متجر"
+    },
+    "compose": {
+      "button": "رسالة جديدة",
+      "title": "رسالة جديدة",
+      "description": "تُرسل لدولة واحدة. اترك الوقت فارغًا للإرسال الآن.",
+      "country": "الدولة",
+      "segment": "الجمهور",
+      "level": "المستوى",
+      "plan": "الباقة",
+      "allPlans": "كل الباقات",
+      "counting": "جارٍ حساب المستلمين…",
+      "reach": "المستلمون: {recipients} · لديهم التطبيق: {device} · لديهم بريد: {email}",
+      "titleAr": "العنوان (عربي)",
+      "titleEn": "العنوان (إنجليزي)",
+      "bodyAr": "النص (عربي)",
+      "bodyEn": "النص (إنجليزي)",
+      "channels": "القنوات",
+      "emailOnly": "قائمة الانتظار ليست لديها حسابات، فيصلها البريد فقط.",
+      "link": "تفتح",
+      "noLink": "لا شيء",
+      "linkId": "الرقم",
+      "when": "وقت الإرسال",
+      "whenHint": "بتوقيت الدولة",
+      "send": "إرسال الآن",
+      "schedule": "جدولة",
+      "success": "تم حفظ الرسالة"
+    },
+    "cancel": {
+      "button": "إلغاء الرسالة",
+      "title": "إلغاء هذه الرسالة",
+      "description": "لن تُرسل «{name}».",
+      "success": "تم إلغاء الرسالة"
+    },
+    "details": {
+      "title": "الرسالة",
+      "open": "عرض التفاصيل",
+      "audience": "الجمهور",
+      "ar": "العربية",
+      "en": "الإنجليزية",
+      "link": "تفتح",
+      "scheduled": "مجدولة في",
+      "results": "النتائج",
+      "notStarted": "تظهر النتائج بعد بدء الإرسال.",
+      "processed": "تمت معالجتهم",
+      "sent": "أُرسلت",
+      "failed": "فشلت",
+      "turnedOff": "أوقفها المستلم",
+      "noDevice": "بلا جهاز",
+      "noEmail": "بلا بريد",
+      "read": "فُتحت في التطبيق"
+    },
+    "templates": {
+      "edit": "تعديل النص",
+      "view": "عرض النص",
+      "title": "رسالة تلقائية",
+      "placeholders": "كلمات يملؤها النظام",
+      "titleOnly": "يمكن تغيير العنوان فقط هنا.",
+      "everyCountry": "النص واحد في كل الدول.",
+      "changed": "معدّل",
+      "original": "أصلي",
+      "emailed": "تُرسل بالبريد أيضًا",
+      "save": "حفظ",
+      "reset": "استعادة الأصلي",
+      "resetDescription": "سيعود النص الأصلي.",
+      "saved": "تم حفظ النص",
+      "empty": "لا توجد رسائل"
+    },
+    "empty": "لم تُرسل رسائل بعد"
   }
 }

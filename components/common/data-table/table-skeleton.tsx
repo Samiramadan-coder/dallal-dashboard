@@ -1,48 +1,47 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
 // Placeholder shaped like a DataTable page, for loading.tsx files: the
-// action row above the card, then tabs, toolbar, rows and pagination
+// search box, tabs and filters above the card, then its top row (the
+// table's own button and ⚙), rows and pagination
 export default function TableSkeleton({
   rows = 5,
   tabs = false,
-  summary = false,
+  search = false,
   action = true,
 }: {
   rows?: number;
-  // false when the page has no button above the table (it's in the header)
+  // A button in the card's top row (e.g. "Add city"); a table with one
+  // has no filters, and one without has them
   action?: boolean;
-  // A FilterTabs bar in the header slot
+  // A FilterTabs bar above the card
   tabs?: boolean;
-  // Text at the start of the action row (e.g. "312 admins")
-  summary?: boolean;
+  // A search box above the tabs
+  search?: boolean;
 }) {
   return (
-    <div aria-busy className="flex flex-col gap-3">
-      {(action || summary) && (
-        <div className="flex items-center justify-between gap-3">
-          {summary ? <Skeleton className="h-4 w-32" /> : <span />}
-          {action && <Skeleton className="h-8 w-28 rounded-lg" />}
+    <div aria-busy className="flex flex-col gap-4">
+      {search && <Skeleton className="h-9 w-full max-w-sm rounded-lg" />}
+
+      {tabs && (
+        <div className="flex gap-6">
+          {["w-16", "w-20", "w-18"].map((width) => (
+            <Skeleton key={width} className={`my-3 h-4 ${width}`} />
+          ))}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
-        {tabs && (
-          <div className="flex gap-1.5 border-b border-border px-4 py-2.5">
-            {["w-16", "w-20", "w-18"].map((width) => (
-              <Skeleton key={width} className={`h-8 rounded-full ${width}`} />
-            ))}
-          </div>
-        )}
+      {!action && <Skeleton className="h-8 w-full max-w-64 rounded-lg" />}
 
-        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <Skeleton className="h-8 w-full max-w-64 rounded-lg" />
-          <Skeleton className="size-7 rounded-lg" />
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="flex items-center justify-end gap-2 border-b border-border px-5 py-2.5">
+          <Skeleton className="size-9 rounded-lg" />
+          {action && <Skeleton className="h-9 w-28 rounded-lg" />}
         </div>
 
         {Array.from({ length: rows }, (_, row) => (
           <div
             key={row}
-            className="flex items-center gap-4 border-b border-border/60 px-4 py-3.5"
+            className="flex items-center gap-4 border-b border-border/60 px-5 py-4"
           >
             <Skeleton className="size-8 shrink-0 rounded-lg" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -55,7 +54,7 @@ export default function TableSkeleton({
           </div>
         ))}
 
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 px-5 py-3">
           <Skeleton className="h-3 w-36" />
           <div className="flex gap-1">
             {Array.from({ length: 4 }, (_, i) => (

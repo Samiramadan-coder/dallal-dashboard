@@ -2,6 +2,11 @@
   "Api": {
     "genericError": "Something went wrong. Please try again."
   },
+  "RateLimit": {
+    "Title": "Too many requests",
+    "Description": "You're opening pages too fast. Retrying in {seconds, plural, one {# second} other {# seconds}}.",
+    "Retry": "Try again"
+  },
   "Common": {
     "English": "English",
     "Arabic": "Arabic",
@@ -10,15 +15,9 @@
     "Cancel": "Cancel",
     "Delete": "Delete",
     "DeleteConfirmation": "Are you sure you want to delete this item? This action cannot be undone.",
-    "Confirmation": "Confirmation",
     "DeleteTitle": "Delete this item?",
     "Error": "Error",
     "ErrorOccurred": "An error occurred while processing your request. Please try again.",
-    "AddPhoto": "Add Photo",
-    "Visible": "Live",
-    "Hidden": "Hidden",
-    "VisibilityUpdated": "Visibility updated successfully",
-    "VisibilityUpdateFailed": "Failed to update visibility. Please try again.",
     "DeletedSuccessfully": "Deleted successfully",
     "DeleteFailed": "Delete failed. Please try again.",
     "ReorderedSuccessfully": "Reordered successfully",
@@ -27,12 +26,6 @@
     "CreationFailed": "Creation failed. Please try again.",
     "UpdatedSuccessfully": "Updated successfully",
     "UpdateFailed": "Update failed. Please try again.",
-    "New": "New",
-    "AED": "AED",
-    "ImageAddedSuccessfully": "Image added successfully",
-    "ImageAddFailed": "Failed to add image. Please try again.",
-    "NotFound": "Not Found",
-    "Review": "Review",
     "TryAgain": "Try again",
     "LoadFailed": "We couldn’t load this data. Check your connection and try again.",
     "Upload": {
@@ -56,25 +49,92 @@
       "superseded": "Superseded",
       "open": "Open",
       "closed": "Closed",
-      "delayed": "Delayed"
+      "delayed": "Delayed",
+      "disabled": "Disabled",
+      "manual_review": "Under review",
+      "approved": "Approved",
+      "revoked": "Revoked",
+      "abandoned": "Not finished",
+      "warned": "Warned",
+      "suspended": "Suspended",
+      "banned": "Banned",
+      "needs_info": "Waiting on user",
+      "video_call_requested": "Video call requested",
+      "submitted": "New",
+      "under_review": "Under review",
+      "trialing": "Free trial",
+      "past_due": "Payment due",
+      "grace": "Grace period",
+      "paused": "Paused",
+      "cancelled": "Cancelled",
+      "paid": "Paid",
+      "failed": "Failed",
+      "refunded": "Refunded",
+      "refund_requested": "Refund requested",
+      "unavailable": "Unavailable",
+      "reserved": "Reserved",
+      "expired": "Expired",
+      "sold": "Sold",
+      "draft": "Draft",
+      "pending_review": "Pending review",
+      "offer_chosen": "Offer chosen",
+      "completed": "Completed",
+      "selected": "Selected",
+      "not_selected": "Not selected",
+      "withdrawn": "Withdrawn",
+      "held": "On hold",
+      "appointment_pending": "Awaiting appointment",
+      "appointment_set": "Appointment set",
+      "price_set": "Final price set",
+      "purchased": "Purchased",
+      "pending_payment": "Awaiting payment",
+      "done": "Done",
+      "scheduled": "Scheduled",
+      "sending": "Sending",
+      "sent": "Sent"
     },
     "moreInfo": "More info",
     "empty": {
       "title": "No data yet",
       "filteredTitle": "No matching results",
-      "filteredDescription": "Try other filters, or clear them to see everything.",
-      "clearFilters": "Clear filters"
+      "filteredDescription": "Try other filters, or clear them to see everything."
+    },
+    "filters": {
+      "country": "Country",
+      "allCountries": "All countries",
+      "clear": "Clear filters",
+      "clearSearch": "Clear search",
+      "loading": "Loading results"
     },
     "Confirm": "Confirm",
     "reason": {
       "label": "Reason",
       "placeholder": "Why are you doing this?",
       "hint": "Saved to the audit log.",
-      "required": "Add a reason before you continue"
+      "required": "Add a reason before you continue",
+      "tooShort": "Write at least {min} characters"
     },
     "drawer": {
       "open": "View details",
       "close": "Close"
+    },
+    "Preview": "Preview",
+    "markdown": {
+      "h2": "Heading",
+      "h3": "Subheading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "list": "Bulleted list",
+      "link": "Link",
+      "nothingToPreview": "Nothing to preview yet.",
+      "sample": {
+        "h2": "Heading",
+        "h3": "Subheading",
+        "bold": "bold text",
+        "italic": "italic text",
+        "list": "item",
+        "link": "link text"
+      }
     }
   },
   "Auth": {
@@ -84,12 +144,17 @@
       "Email": "Email",
       "Password": "Password",
       "Submit": "Continue",
-      "LoginSuccess": "Login successful",
       "LoginFailed": "Login failed. Please check your credentials and try again.",
       "InvalidEmail": "Invalid email",
       "PasswordIsRequired": "Password is required",
       "passwordMinLength": "Password must be at least 8 characters",
       "ForgotPassword": "Forgot password?"
+    },
+    "Demo": {
+      "Title": "Demo accounts",
+      "SignInAs": "Sign in as {role}",
+      "Hint": "Staging only. Two-factor authentication still applies.",
+      "Failed": "Couldn’t sign in with this demo account"
     },
     "ForgotPassword": {
       "BackToSignIn": "Back to sign in",
@@ -172,14 +237,15 @@
       "brandName": "Dallal Hoolee",
       "brandSubtitle": "Admin Panel",
       "toggleExpand": "Expand sidebar",
-      "toggleCollapse": "Collapse sidebar",
+      "signOut": "Sign out",
       "navigation": {
         "sections": {
           "main": "Main",
           "marketplace": "Marketplace",
           "people": "People",
           "revenue": "Revenue",
-          "system": "System"
+          "system": "System",
+          "reference": "Reference"
         },
         "links": {
           "overview": "Overview",
@@ -202,10 +268,10 @@
           "notifications": "Notifications",
           "cms": "CMS",
           "site": "Site & Marketing",
-          "countries": "Countries",
           "roles": "Roles",
           "settings": "Settings",
-          "auditLog": "Audit Log"
+          "auditLog": "Audit Log",
+          "help": "User guide"
         }
       }
     },
@@ -218,14 +284,6 @@
     "AddCountry": "Add Country",
     "AddCountryDescription": "Fill in the details to add a new country.",
     "errorOccurred": "An error occurred. Please try again.",
-    "Table": {
-      "name": "Name",
-      "code": "Code",
-      "dialCode": "Dial Code",
-      "cities": "Cities",
-      "actions": "Actions",
-      "status": "Status"
-    },
     "Fields": {
       "Name": {
         "label": "Name",
@@ -250,24 +308,53 @@
         "required": "Flag is required",
         "hint": "PNG or SVG, up to 1MB"
       },
-      "IsActive": {
-        "label": "Active"
+      "Status": {
+        "label": "Status",
+        "placeholder": "Choose a status",
+        "required": "Status is required"
+      },
+      "Vat": {
+        "label": "VAT",
+        "placeholder": "e.g. 5",
+        "required": "VAT is required (0 if none)",
+        "invalid": "VAT must be between 0 and 100"
+      },
+      "Currency": {
+        "label": "Currency",
+        "placeholder": "e.g. AED",
+        "required": "Currency is required",
+        "invalid": "Use the 3-letter currency code, e.g. AED"
+      },
+      "Rounding": {
+        "label": "Rounding step",
+        "placeholder": "e.g. 5",
+        "hint": "Prices round to the nearest multiple of this, e.g. 5 for AED, 1 for KWD.",
+        "required": "Rounding step is required",
+        "invalid": "Rounding step must be more than 0"
+      },
+      "PriceSource": {
+        "label": "Gold price source",
+        "placeholder": "Choose a source"
+      },
+      "Sort": {
+        "label": "Order",
+        "placeholder": "e.g. 1",
+        "required": "Order is required",
+        "invalid": "Order must be a whole number, 0 or more"
       }
     },
     "EditCountry": "Edit Country",
     "EditCountryDescription": "Update the country details.",
     "Cities": {
-      "show": "Show cities",
-      "hide": "Hide cities",
+      "view": "Cities",
+      "subtitle": "Cities of {country}",
       "empty": "No cities in this country yet.",
       "inactive": "Inactive",
-      "loadFailed": "Couldn't load cities.",
       "active": "Active",
       "Table": {
         "name": "City",
         "coordinates": "Coordinates",
-        "status": "Status",
-        "actions": "Actions"
+        "status": "Status"
       },
       "add": "Add city",
       "addDescription": "Add a city to this country and set its location.",
@@ -295,22 +382,230 @@
         }
       },
       "edit": "Edit city",
-      "editDescription": "Update the city details and location."
+      "editDescription": "Update the city details and location.",
+      "meetingPlacesAction": "Meeting places"
     },
     "empty": {
       "title": "No countries yet",
       "description": "Countries you add here appear on the site once they go live."
     },
-    "deleteDescription": "{name} and its cities will be removed from the platform. This can’t be undone."
+    "deleteDescription": "{name} and its cities will be removed from the platform. This can’t be undone.",
+    "MeetingPlaces": {
+      "subtitle": "Meeting places in {city}",
+      "back": "Back to cities",
+      "empty": "No meeting places in this city yet.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "Table": {
+        "name": "Meeting place",
+        "type": "Type",
+        "coordinates": "Coordinates",
+        "status": "Status"
+      },
+      "Types": {
+        "gold_souk": "Gold souk",
+        "mall": "Mall",
+        "bank_branch": "Bank branch"
+      },
+      "add": "Add meeting place",
+      "addDescription": "Add a place in this city where buyers and sellers can meet.",
+      "edit": "Edit meeting place",
+      "editDescription": "Update the meeting place details and location.",
+      "deleteDescription": "\"{name}\" will be removed from this city's meeting places.",
+      "Fields": {
+        "Type": {
+          "label": "Type",
+          "placeholder": "Choose a type",
+          "required": "Type is required"
+        },
+        "Name": {
+          "labelEn": "Name (English)",
+          "labelAr": "Name (Arabic)",
+          "placeholderEn": "e.g. Deira Gold Souk",
+          "placeholderAr": "مثال: سوق ذهب ديرة",
+          "required": "Meeting place name is required"
+        },
+        "IsActive": {
+          "label": "Active"
+        }
+      }
+    }
+  },
+  "Insights": {
+    "filters": {
+      "period": "Period",
+      "ranges": {
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "90d": "Last 90 days",
+        "12m": "Last 12 months"
+      }
+    },
+    "updatedAt": "Figures as of {time}",
+    "forbidden": {
+      "title": "Nothing to show here",
+      "description": "Your role can’t see these figures for this country. Ask a super admin if you need access."
+    }
+  },
+  "Analytics": {
+    "none": "—",
+    "ofFirst": "{count} · {share}",
+    "sections": {
+      "conversion": {
+        "title": "Conversion",
+        "description": "Sign-ups and sell requests, step by step"
+      },
+      "listings": {
+        "title": "Listings",
+        "description": "Where live listings sit by category and country"
+      },
+      "search": {
+        "title": "Search",
+        "description": "What people look for in the app"
+      },
+      "map": {
+        "description": "How the store map is used"
+      }
+    },
+    "funnel": {
+      "title": "Sign-up funnel",
+      "description": "People who signed up in the period, and how far they got",
+      "empty": "No sign-ups in this period."
+    },
+    "sellRequests": {
+      "title": "Sell-request conversion",
+      "conversion": "{percent} of sell requests ended in a deal",
+      "noConversion": "No sell requests in this period",
+      "empty": "No sell requests in this period.",
+      "steps": {
+        "created": "Created",
+        "with_offers": "Got at least one offer",
+        "offer_chosen": "Offer chosen",
+        "completed": "Completed"
+      }
+    },
+    "byCategory": {
+      "title": "Live listings by category",
+      "empty": "No live listings."
+    },
+    "byCountry": {
+      "title": "Live listings by country",
+      "empty": "No live listings."
+    },
+    "search": {
+      "top": "Top searches",
+      "empty": "No searches in this period.",
+      "noResults": "Searches with no results",
+      "noResultsDescription": "What people looked for and didn’t find",
+      "noResultsEmpty": "Every search found something."
+    },
+    "map": {
+      "title": "Map",
+      "impressions": "Map views",
+      "impressionsHint": "Times the store map was opened",
+      "pinTaps": "Pin taps",
+      "ofImpressions": "{share} of map views",
+      "directionsTaps": "Directions taps",
+      "ofPinTaps": "{share} of pin taps"
+    }
+  },
+  "Revenue": {
+    "none": "—",
+    "groups": {
+      "recurring": "Recurring revenue",
+      "period": "In this period"
+    },
+    "stats": {
+      "mrr": "MRR",
+      "mrrHint": "Paid live subscriptions, per month",
+      "arr": "ARR",
+      "arrHint": "MRR × 12",
+      "churn": "Churn",
+      "churnHint": "{ended} of {paying} paying stores ended",
+      "trialConversion": "Trial to paid",
+      "trialConversionHint": "{converted} of {ended} ended trials",
+      "subscriptions": "Subscriptions revenue",
+      "boosts": "Boosts revenue",
+      "beforeVat": "Before VAT",
+      "refunds": "Refunds",
+      "vat": "VAT collected"
+    },
+    "byCountry": {
+      "title": "By country",
+      "description": "Each country in its own currency. Revenue is before VAT",
+      "empty": "No revenue in this period."
+    },
+    "plans": {
+      "title": "Plans",
+      "description": "Paid live subscriptions at each country’s price",
+      "empty": "No paid subscriptions yet."
+    },
+    "sources": {
+      "title": "By payment source",
+      "description": "Website, App Store and Google Play. Gross includes VAT; net is after VAT and the store's fee",
+      "empty": "No payments in this period."
+    },
+    "exportCsv": "Export CSV",
+    "columns": {
+      "country": "Country",
+      "currency": "Currency",
+      "boostsSold": "Boosts sold",
+      "refundsCount": "Refunds count",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "subscriptions": "Subscriptions",
+      "boosts": "Boosts",
+      "sold": "{count, plural, one {# sold} other {# sold}}",
+      "refunds": "Refunds",
+      "refundCount": "{count, plural, =0 {none} one {# refund} other {# refunds}}",
+      "vat": "VAT collected",
+      "plan": "Plan",
+      "cycle": "Billing",
+      "activeSubscriptions": "Subscriptions",
+      "source": "Source",
+      "payments": "Payments",
+      "gross": "Gross",
+      "storeFee": "Store fee",
+      "net": "Net"
+    }
+  },
+  "Overview": {
+    "attention": {
+      "title": "Needs attention",
+      "open": "{count, number} open",
+      "clear": "All clear"
+    },
+    "queues": {
+      "verifications": "Identity verifications",
+      "store_applications": "Store applications",
+      "listings": "Listings in review",
+      "branches": "New branches to approve",
+      "sell_requests": "Sell requests in review",
+      "reports": "Open reports"
+    },
+    "groups": {
+      "growth": "Growth",
+      "marketplace": "Marketplace",
+      "money": "Money"
+    },
+    "stats": {
+      "newUsersToday": "New users today",
+      "newUsersWeek": "New users, last 7 days",
+      "activeListings": "Active listings",
+      "openSellRequests": "Open sell requests",
+      "openSellRequestsHint": "Waiting for offers",
+      "trialsEnding": "Trials ending",
+      "trialsEndingHint": "Within 3 days",
+      "mrr": "MRR",
+      "mrrHint": "Monthly recurring revenue"
+    },
+    "quickLinks": "Quick links",
+    "forbidden": {
+      "title": "Nothing to show here",
+      "description": "The overview counts the queues your role reads. Ask a super admin if you need access to one of them."
+    }
   },
   "pageHeaders": {
-    "filters": {
-      "country": "Country",
-      "period": "Period",
-      "allCountries": "All countries",
-      "countryName": "{en}",
-      "lastDays": "Last {days} days"
-    },
     "pages": {
       "overview": {
         "title": "Overview",
@@ -318,7 +613,7 @@
       },
       "analytics": {
         "title": "Analytics",
-        "subtitle": "Platform-wide insights · auto-refreshed every 6h"
+        "subtitle": "Sign-up funnel, listings, search, sell requests and map use"
       },
       "listings": {
         "title": "Listings",
@@ -342,7 +637,7 @@
       },
       "conversations": {
         "title": "Conversations",
-        "subtitle": "Buyer and seller chats. Opening one needs a reason and is written to the audit log."
+        "subtitle": "Buyer and seller chats, read only. Every conversation opened is written to the audit log."
       },
       "reviews": {
         "title": "Reviews",
@@ -358,7 +653,7 @@
       },
       "reports": {
         "title": "Reports",
-        "subtitle": "Reports on the same listing, user, message or store are grouped into one case. High priority comes first."
+        "subtitle": "Reports on listings, users and messages. The oldest come first."
       },
       "support": {
         "title": "Support",
@@ -366,7 +661,7 @@
       },
       "revenue": {
         "title": "Revenue",
-        "subtitle": "Money per country and currency, payments, invoices and provider costs"
+        "subtitle": "Recurring revenue, plans, boosts, refunds and VAT, per country and currency"
       },
       "subscriptions": {
         "title": "Subscriptions",
@@ -386,15 +681,11 @@
       },
       "cms": {
         "title": "CMS",
-        "subtitle": "Static pages and help content, in English and Arabic"
+        "subtitle": "Categories, listing rules, static pages and help content, in English and Arabic"
       },
       "site": {
         "title": "Site and marketing",
-        "subtitle": "Homepage, banners, SEO, contact details and message templates"
-      },
-      "countries": {
-        "title": "Countries",
-        "subtitle": "The markets the platform runs in, with their flags and dial codes"
+        "subtitle": "Home page sections, banners, featured categories and campaign links, per country"
       },
       "roles": {
         "title": "Roles & Permissions",
@@ -407,6 +698,10 @@
       "auditLog": {
         "title": "Audit Log",
         "subtitle": "Every sensitive action and settings change by staff, limited to your countries."
+      },
+      "help": {
+        "title": "User guide",
+        "subtitle": "How each page works, who uses it and the rules behind it"
       }
     },
     "guide": {
@@ -517,7 +812,6 @@
         "inactive": "Inactive"
       },
       "searchPlaceholder": "Search by name or email",
-      "clearSearch": "Clear search",
       "copyEmails": "Copy emails",
       "emailsCopied": "{count, plural, one {# email copied} other {# emails copied}}",
       "deleteDescription": "{name} will lose access to the dashboard. This can’t be undone."
@@ -525,7 +819,7 @@
     "roles": {
       "list": "Roles",
       "admins": "{count, plural, =0 {No admins} one {# admin} other {# admins}}",
-      "systemNote": "System roles are read-only.",
+      "systemNote": "Super Admin always has every permission.",
       "section": "Section",
       "notAvailable": "Not available for this section",
       "empty": "No roles yet.",
@@ -534,7 +828,17 @@
       "saved": "Permissions saved.",
       "unsaved": "Unsaved changes",
       "minOne": "Keep at least one permission.",
-      "deleted": "Role deleted."
+      "deleted": "Role deleted.",
+      "permissions": "{count, plural, =0 {No permissions} one {# permission} other {# permissions}}",
+      "system": "Fixed role",
+      "toggleColumn": "{action} for every section",
+      "toggleRow": "Every action in {section}",
+      "viewHint": "Other actions need View, so ticking one also ticks View.",
+      "leaveTitle": "Discard unsaved changes?",
+      "leaveDescription": "Your changes to {role}’s permissions haven’t been saved.",
+      "deleteTitle": "Delete {role}?",
+      "deleteDescription": "{count, plural, =0 {No admins have this role.} one {# admin has this role and will lose its permissions.} other {# admins have this role and will lose its permissions.}} This can’t be undone.",
+      "builtInNote": "A built-in role: its permissions can change, but it can't be deleted."
     },
     "create": {
       "button": "Add role",
@@ -574,6 +878,391 @@
     "unknownRole": "Unknown",
     "back": "Back to Overview"
   },
+  "Verifications": {
+    "tabs": {
+      "needs_review": "Needs review",
+      "waiting_on_user": "Waiting on user",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "duplicates": "Duplicates",
+      "expiring": "Expiring (30 days)",
+      "revoked": "Revoked",
+      "all": "All"
+    },
+    "table": {
+      "user": "User",
+      "country": "Country",
+      "document": "Document",
+      "flags": "Flags",
+      "status": "Status",
+      "waiting": "Waiting",
+      "decided": "Decided",
+      "expires": "ID expires",
+      "submitted": "Submitted"
+    },
+    "automatic": "Automatic",
+    "emptyQueue": "No identities waiting for review",
+    "empty": "No verifications here",
+    "emptyDuplicates": "No duplicate identities",
+    "sla": {
+      "tip": "Individuals are reviewed within {hours} hours.",
+      "within": "On time",
+      "over": "Over SLA",
+      "due": "Due soon",
+      "merchantTip": "Merchant applications are reviewed within {target}–{max} hours."
+    },
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this identity?",
+      "description": "{name} becomes a verified user.",
+      "success": "Identity approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this identity?",
+      "description": "{name} stays unverified and is notified with your reason.",
+      "success": "Identity rejected"
+    },
+    "revoke": {
+      "button": "Revoke",
+      "title": "Revoke this verification?",
+      "description": "{name} loses their verified status, their listings are paused, and they are notified with your reason.",
+      "success": "Verification revoked"
+    },
+    "details": {
+      "user": "User",
+      "identity": "OCR data",
+      "nameOnId": "Name on ID",
+      "dateOfBirth": "Date of birth",
+      "age": "{age} years old",
+      "idType": "ID type",
+      "idNumber": "ID number",
+      "idExpires": "ID expires",
+      "expired": "Expired",
+      "country": "Country",
+      "purpose": "Purpose",
+      "accountLevel": "Account level",
+      "publicName": "Shown as {name}",
+      "checks": "Automatic checks",
+      "scores": {
+        "liveness": "Liveness",
+        "face_match": "Face match"
+      },
+      "noScores": "The user hasn’t finished the check yet.",
+      "noFlags": "No issues flagged.",
+      "documents": "Documents",
+      "documentsHidden": "You don’t have permission to view ID documents.",
+      "noDocuments": "No documents uploaded yet.",
+      "document": {
+        "front": "ID front",
+        "back": "ID back",
+        "selfie": "Selfie"
+      },
+      "openDocument": "Open full size",
+      "missing": "Not uploaded",
+      "history": "History",
+      "submitted": "Submitted",
+      "waiting": "Waiting for",
+      "decided": "Decided",
+      "decidedBy": "Decided by",
+      "provider": "Provider",
+      "openRequest": "Waiting on the user for",
+      "extraDocuments": "Sent on request",
+      "timeline": "Timeline"
+    },
+    "values": {
+      "idType": {
+        "emirates_id": "Emirates ID",
+        "national_id": "National ID",
+        "iqama": "Iqama",
+        "passport": "Passport"
+      },
+      "flag": {
+        "face_mismatch": "Face mismatch",
+        "liveness_failed": "Liveness failed",
+        "document_unreadable": "Document unreadable",
+        "duplicate_id": "Duplicate ID",
+        "id_expired": "ID expired",
+        "underage": "Under 18"
+      },
+      "purpose": {
+        "verify": "First verification",
+        "country_move": "Country change"
+      },
+      "accountLevel": {
+        "phone_verified": "Phone verified",
+        "individual_verified": "Verified individual",
+        "merchant_verified": "Verified merchant"
+      }
+    },
+    "switcher": {
+      "label": "Verification queues",
+      "individuals": "Individuals",
+      "merchants": "Merchant applications"
+    },
+    "emptyWaiting": "No one owes us a document or a call",
+    "request_document": {
+      "button": "Request document",
+      "success": "Document requested"
+    },
+    "request_video_call": {
+      "button": "Request video call",
+      "success": "Video call requested"
+    },
+    "review": {
+      "note": {
+        "label": "Message to the user",
+        "placeholder": "What do you need, and why?",
+        "hint": "The user sees this. Saved to the audit log."
+      },
+      "requestDocument": {
+        "title": "Request another document?",
+        "description": "{name} is asked to upload it and notified. The review waits until they do.",
+        "button": "Send request",
+        "type": "Document"
+      },
+      "requestVideoCall": {
+        "title": "Request a video call?",
+        "description": "{name} is notified with your message and the times you offer. Approve or reject after the call.",
+        "button": "Send request",
+        "times": "Times to offer",
+        "timesTip": "Optional. Up to {max}, in your time zone.",
+        "time": "Time {n}",
+        "addTime": "Add a time",
+        "removeTime": "Remove this time",
+        "pastTime": "Pick times in the future"
+      },
+      "documentTypes": {
+        "id_front": "ID front",
+        "id_back": "ID back",
+        "selfie": "Selfie",
+        "passport": "Passport",
+        "residence_permit": "Residence permit",
+        "proof_of_address": "Proof of address",
+        "licence": "Trade licence",
+        "authorisation_letter": "Authorisation letter",
+        "storefront": "Storefront photo",
+        "other": "Other"
+      },
+      "proposedTimes": "Times offered",
+      "openFile": "Open {name}",
+      "byAdmin": "By {name}",
+      "byUser": "By the user, {name}",
+      "answered": "Answered {time}"
+    },
+    "merchants": {
+      "tabs": {
+        "new": "New",
+        "under_review": "Under review",
+        "needs_info": "Waiting on applicant",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "all": "All"
+      },
+      "table": {
+        "store": "Store",
+        "country": "Country",
+        "status": "Status",
+        "licenceExpires": "Licence expires",
+        "waiting": "Waiting",
+        "decided": "Decided",
+        "submitted": "Submitted"
+      },
+      "empty": "No applications here",
+      "emptyQueue": "No new merchant applications",
+      "start_review": {
+        "button": "Start review",
+        "title": "Start reviewing this application?",
+        "description": "You become the reviewer of {name}.",
+        "success": "Review started"
+      },
+      "approve": {
+        "button": "Approve",
+        "title": "Approve this merchant?",
+        "description": "{name} becomes a store with a 14-day Gold trial, and the account becomes a verified merchant. The applicant is notified.",
+        "success": "Merchant approved"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Reject this application?",
+        "description": "{name} is notified with your reason and may apply again.",
+        "success": "Application rejected"
+      },
+      "request_document": {
+        "button": "Request document",
+        "success": "Document requested"
+      },
+      "request_video_call": {
+        "button": "Request video call",
+        "success": "Video call requested"
+      },
+      "details": {
+        "openRequest": "Waiting on the applicant for",
+        "reason": "Rejection reason",
+        "store": "Store",
+        "nameAr": "Name (Arabic)",
+        "nameEn": "Name (English)",
+        "country": "Country",
+        "city": "City",
+        "categories": "Categories",
+        "address": "Address",
+        "openMap": "Open the pin in Maps",
+        "licence": "Licence & VAT",
+        "licenceNumber": "Licence number",
+        "licenceExpires": "Licence expires",
+        "expired": "Expired",
+        "licenceAuthority": "Issued by",
+        "licenceActivities": "Licensed activities",
+        "activities": {
+          "gold": "Gold",
+          "jewellery": "Jewellery",
+          "watches": "Watches"
+        },
+        "vat": "VAT",
+        "vatRegistered": "Registered",
+        "vatNotRegistered": "Not registered",
+        "owner": "Applicant",
+        "isOwner": "The owner",
+        "notOwner": "Not the owner (authorisation letter)",
+        "documents": "Documents",
+        "documentsHidden": "You don’t have access to merchant documents. A Verification Officer can review them.",
+        "noDocuments": "No documents uploaded.",
+        "review": "Review",
+        "applicant": "Applicant",
+        "submitted": "Submitted",
+        "waiting": "Waiting for",
+        "reviewer": "Reviewer",
+        "decided": "Decided",
+        "createdStore": "Store created",
+        "timeline": "Timeline",
+        "storeDescription": "Description"
+      }
+    }
+  },
+  "Users": {
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "pending": "Pending",
+      "warned": "Warned",
+      "suspended": "Suspended",
+      "banned": "Banned"
+    },
+    "filters": {
+      "search": "Name, email, phone or ID",
+      "level": "Account level",
+      "allLevels": "All levels",
+      "levels": {
+        "phone_verified": "Phone verified",
+        "individual_verified": "Verified individual",
+        "merchant_verified": "Verified merchant"
+      },
+      "sort": "Sort",
+      "sorts": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "Name"
+      }
+    },
+    "table": {
+      "user": "User",
+      "contact": "Contact",
+      "country": "Country",
+      "level": "Level",
+      "status": "Status",
+      "lastLogin": "Last sign-in",
+      "joined": "Joined"
+    },
+    "until": "Until {date}",
+    "never": "Never",
+    "empty": "No users yet",
+    "warn": {
+      "button": "Warn",
+      "title": "Warn this user?",
+      "description": "{name} sees your reason. Their account keeps working.",
+      "success": "User warned"
+    },
+    "suspend": {
+      "button": "Suspend",
+      "title": "Suspend this user?",
+      "description": "{name} is signed out everywhere and can't sign in until the suspension ends. They see your reason.",
+      "days": "Days",
+      "daysRange": "Between {min} and {max} days",
+      "success": "User suspended"
+    },
+    "ban": {
+      "button": "Ban",
+      "title": "Ban this user?",
+      "description": "{name} is signed out everywhere and can't sign in again. They see your reason.",
+      "success": "User banned"
+    },
+    "lift": {
+      "button": "Lift sanction",
+      "title": "Lift this sanction?",
+      "description": "{name}'s account goes back to active.",
+      "success": "Sanction lifted"
+    },
+    "viewAs": {
+      "button": "View as user",
+      "title": "View this account as the user?",
+      "description": "Opens the website as {name}, read-only, for 30 minutes. Nothing can be changed. This is written to the audit log.",
+      "success": "Opened in a new tab",
+      "ready": "The account is ready to view",
+      "open": "Open",
+      "noWebsite": "The website's address isn't set for the dashboard (NEXT_PUBLIC_WEBSITE_URL)."
+    },
+    "convert": {
+      "button": "Convert to merchant",
+      "title": "Ask this user to open a store?",
+      "description": "{name} is asked to complete a store application. Their new sell requests are refused until they send it.",
+      "reasonLabel": "Reason (sent to the user)",
+      "reasonHint": "Emailed to the user and written to the audit log.",
+      "success": "User asked to open a store"
+    },
+    "details": {
+      "currentSanction": "Current sanction",
+      "status": "Status",
+      "suspendedUntil": "Suspended until",
+      "account": "Account",
+      "email": "Email",
+      "phone": "Phone",
+      "level": "Account level",
+      "publicName": "Shown as {name}",
+      "primaryCountry": "Primary country",
+      "browseCountry": "Browsing country",
+      "city": "City",
+      "language": "Language",
+      "joined": "Joined",
+      "lastLogin": "Last sign-in",
+      "phones": "Phone numbers",
+      "noPhones": "No phone numbers.",
+      "primary": "Primary",
+      "verifiedOn": "Verified {date}",
+      "notVerified": "Not verified",
+      "sanctions": "Sanction history",
+      "noSanctions": "No sanctions.",
+      "activity": "Other admin activity",
+      "verification": "Verification",
+      "noVerification": "Hasn't started verification.",
+      "idType": "ID type",
+      "idCountry": "ID country",
+      "idExpires": "ID expires",
+      "purpose": "Purpose",
+      "openVerification": "Open in Verifications",
+      "countryMoves": "Country moves",
+      "noCountry": "No country",
+      "movedOn": "Moved {date}",
+      "askedOn": "Asked {date}",
+      "basedOn": "Verification #{id}",
+      "selling": "Selling activity",
+      "sellRequests30d": "Sell requests (30 days)",
+      "storeApplication": "Store application",
+      "open": "Open",
+      "none": "None",
+      "merchantRequired": "Asked to open a store.",
+      "merchantRequiredOn": "Asked to open a store on {date}."
+    }
+  },
   "AuditLog": {
     "table": {
       "when": "When",
@@ -599,7 +1288,14 @@
       "category_type": "Category type",
       "category_field": "Category field",
       "market_rule": "Market rule",
-      "metal_price": "Metal price"
+      "metal_price": "Metal price",
+      "metal_price_override": "Manual price",
+      "meeting_place": "Meeting place",
+      "settings": "General settings",
+      "city": "City",
+      "kyc_verification": "Identity verification",
+      "metal_price_source": "Price source",
+      "store_application": "Merchant application"
     },
     "actions": {
       "admin": {
@@ -621,7 +1317,8 @@
       "country": {
         "created": "Added country",
         "updated": "Updated country",
-        "deleted": "Deleted country"
+        "deleted": "Deleted country",
+        "id_types_changed": "Changed accepted ID types"
       },
       "category": {
         "created": "Added category",
@@ -649,7 +1346,65 @@
         "deleted": "Deleted market rule"
       },
       "metal_price": {
-        "overridden": "Set manual price"
+        "overridden": "Set manual price",
+        "confirmed": "Confirm held price",
+        "rejected": "Reject held price"
+      },
+      "kyc": {
+        "approved": "Approved identity",
+        "rejected": "Rejected identity",
+        "revoked": "Revoked verification",
+        "document_requested": "Requested another document",
+        "video_call_requested": "Requested a video call"
+      },
+      "city": {
+        "created": "Added city",
+        "updated": "Updated city",
+        "deleted": "Deleted city"
+      },
+      "meeting_place": {
+        "created": "Added meeting place",
+        "updated": "Updated meeting place",
+        "deleted": "Deleted meeting place"
+      },
+      "metal_price_source": {
+        "created": "Added price source",
+        "updated": "Updated price source",
+        "deleted": "Deleted price source"
+      },
+      "settings": {
+        "updated": "Updated country settings"
+      },
+      "user": {
+        "warned": "Warned user",
+        "suspended": "Suspended user",
+        "banned": "Banned user",
+        "sanction_lifted": "Lifted user sanction",
+        "viewed_as": "Viewed as user",
+        "converted_to_merchant": "Asked user to open a store"
+      },
+      "store_application": {
+        "submitted": "Merchant applied",
+        "review_started": "Started merchant review",
+        "document_requested": "Requested a merchant document",
+        "video_call_requested": "Requested a merchant video call",
+        "document_uploaded": "Merchant uploaded a document",
+        "approved": "Approved merchant",
+        "rejected": "Rejected merchant"
+      },
+      "store": {
+        "updated": "Store edited",
+        "suspended": "Store suspended",
+        "unsuspended": "Store unsuspended",
+        "made_unavailable": "Store made unavailable",
+        "made_available": "Store made available"
+      },
+      "subscription": {
+        "trial_extended": "Trial extended"
+      },
+      "branch": {
+        "approved": "Branch approved",
+        "rejected": "Branch rejected"
       }
     },
     "filters": {
@@ -659,10 +1414,9 @@
       "allSubjects": "All targets",
       "action": "Action",
       "allActions": "All actions",
-      "country": "Country",
-      "allCountries": "All countries",
-      "clear": "Clear filters",
-      "dates": "Dates"
+      "dates": "Dates",
+      "record": "Record",
+      "removeRecord": "Remove filter: {record}"
     },
     "emptyFiltered": "No activity matches these filters.",
     "details": {
@@ -671,7 +1425,6 @@
       "system": "System",
       "subject": "Target",
       "country": "Country",
-      "allCountries": "All countries",
       "ip": "IP address",
       "reason": "Reason",
       "changes": "Changes",
@@ -687,7 +1440,10 @@
       "noData": "No data was recorded for this action.",
       "noChanges": "No field changed.",
       "showUnchanged": "Show unchanged fields ({count})",
-      "hideUnchanged": "Hide unchanged fields"
+      "hideUnchanged": "Hide unchanged fields",
+      "previous": "Previous entry",
+      "next": "Next entry",
+      "history": "View this record's history"
     },
     "fields": {
       "id": "ID",
@@ -711,6 +1467,11 @@
     "languages": {
       "ar": "Arabic",
       "en": "English"
+    },
+    "timeline": {
+      "untilDate": "until {date}",
+      "by": "By {name}",
+      "system": "System"
     }
   },
   "MetalPrices": {
@@ -719,11 +1480,24 @@
       "prices": "Prices",
       "heldForReview": "Held for review",
       "marginHours": "Margins and hours",
-      "historyLogs": "History and log"
+      "historyLogs": "History and log",
+      "heldCount": "{count, plural, one {# price waiting} other {# prices waiting}}"
     },
     "heldForReview": {
       "note": "When the feed moves a price by more than {percent}% at once, it is not published. The site keeps the previous price until you approve or reject the move.",
       "empty": "Nothing is held. Every price from the feed is live.",
+      "confirm": {
+        "button": "Confirm",
+        "title": "Publish this price?",
+        "description": "{label} in {market} goes live at {price} per gram and replaces the current price.",
+        "success": "Price published"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Reject this price?",
+        "description": "{label} in {market} at {price} per gram won't be published. The site keeps the current price.",
+        "success": "Price rejected"
+      },
       "table": {
         "metal": "Metal",
         "market": "Market",
@@ -748,13 +1522,17 @@
         "marketClosed": "Market closed",
         "delayed": "Delayed",
         "delayedHint": "The feed has not updated within its refresh interval",
-        "delayedNote": "The site shows “Prices may be delayed” until the feed updates."
+        "delayedNote": "The site shows “Prices may be delayed” until the feed updates.",
+        "source": "Price source:",
+        "lastError": "Last feed error: {error}"
       },
       "table": {
         "grade": "Grade",
         "basePrice": "Base price",
         "margin": "Margin",
-        "sitePrice": "Site price {unit}"
+        "sitePrice": "Site price {unit}",
+        "updated": "Last update",
+        "source": "Source"
       },
       "units": {
         "gram": "per gram",
@@ -796,7 +1574,144 @@
           }
         }
       },
-      "noSources": "No country has a price source yet."
+      "noSources": "No country has a price source yet.",
+      "sources": {
+        "provider": "Feed",
+        "manual": "Manual"
+      },
+      "history": {
+        "title": "Last 30 days",
+        "subtitle": "{grade}, {unit}",
+        "grade": "Grade",
+        "change": "Change",
+        "high": "High",
+        "low": "Low",
+        "empty": "No price history for this grade yet.",
+        "date": "Date",
+        "price": "Price"
+      }
+    },
+    "marginHours": {
+      "settings": {
+        "title": "Feed settings",
+        "market": "Market",
+        "marketOpen": "Market open",
+        "marketClosed": "Market closed",
+        "marketHint": "One status for every market.",
+        "refresh": "Refresh",
+        "refreshValue": "{minutes, plural, one {Every minute} other {Every # minutes}}",
+        "refreshHint": "How often prices are fetched from the feed.",
+        "guard": "Hold threshold",
+        "guardHint": "A bigger move than this is held for review."
+      },
+      "grade": "{metal, select, gold {Gold {karat}K} silver {Silver {karat}} platinum {Platinum {karat}} other {{metal} {karat}}}",
+      "table": {
+        "country": "Country",
+        "source": "Price source",
+        "marginTip": "What the site adds to the price per gram of this grade, in the country currency.",
+        "lastFetched": "Last fetched",
+        "lastError": "Last error"
+      },
+      "neverFetched": "Never fetched",
+      "delayed": "Delayed",
+      "empty": "No country has a price source yet.",
+      "editSource": {
+        "title": "Edit {country} source",
+        "description": "Where the prices come from and what the site adds on top of the feed price.",
+        "success": "Source saved",
+        "fields": {
+          "type": {
+            "label": "Price source",
+            "required": "Choose a source",
+            "options": {
+              "global": "World price + country margin",
+              "local_reference": "Local market reference"
+            }
+          },
+          "margin": {
+            "legend": "Margins",
+            "label": "{grade} ({currency}/gram)",
+            "hint": "An amount added to the price per gram, in the country currency. It can be negative when the local market price is below the world price.",
+            "required": "Enter the margin"
+          },
+          "reason": {
+            "label": "Reason",
+            "placeholder": "e.g. New margin agreed with the market",
+            "hint": "Saved to the audit log.",
+            "required": "Add a reason",
+            "maxLength": "Keep the reason under 500 characters"
+          },
+          "reference": {
+            "label": "Reference market",
+            "placeholder": "e.g. Dubai Gold Souk",
+            "hint": "The local market whose prices this country follows.",
+            "required": "Name the reference market",
+            "maxLength": "Keep the name under 120 characters"
+          }
+        }
+      },
+      "testSource": {
+        "action": "Test fetch",
+        "title": "Test fetch: {country}",
+        "description": "One reading from the source, to check it works. Nothing is saved or published.",
+        "testing": "Fetching from the source…",
+        "type": "Source: {type}",
+        "responseTime": "Answered in {ms} ms",
+        "failed": "The source didn't answer: {error}",
+        "noGrades": "The source answered with no prices.",
+        "note": "Prices are per gram. Difference: the final price minus what the site shows now. Tests are limited to a few a minute.",
+        "again": "Run again",
+        "table": {
+          "grade": "Grade",
+          "source": "Source price",
+          "margin": "Margin",
+          "final": "Final price",
+          "current": "On the site now",
+          "difference": "Difference"
+        },
+        "close": "Close",
+        "invalid": "The margin takes it to zero or less"
+      }
+    },
+    "historyLogs": {
+      "views": {
+        "overrides": "Manual prices",
+        "reviews": "Confirmed and rejected"
+      },
+      "note": {
+        "overrides": "Every manual price set: who set it and when, the price, the reason and when it ends.",
+        "reviews": "Every decision on a held price: who confirmed or rejected it, when, and why."
+      },
+      "empty": {
+        "overrides": "No manual price has been set yet.",
+        "reviews": "No held price has been confirmed or rejected yet."
+      },
+      "table": {
+        "when": "When",
+        "admin": "Admin",
+        "country": "Country",
+        "price": "Price per gram",
+        "priceTip": "The audit log doesn't record the grade, so only the price shows.",
+        "reason": "Reason",
+        "expires": "Ends",
+        "decision": "Decision"
+      },
+      "previous": "Was {price}",
+      "noExpiry": "Until replaced",
+      "active": "Active",
+      "expired": "Ended",
+      "confirmed": "Confirmed",
+      "rejected": "Rejected",
+      "openInAuditLog": "View in audit log",
+      "noAccess": "This history is read from the audit log, which you don't have access to.",
+      "ended": "Ended",
+      "end": {
+        "action": "End manual price",
+        "title": "End manual price",
+        "description": "{country} goes back to the source price for this grade.",
+        "confirm": "End price",
+        "success": "Manual price ended"
+      }
     }
   },
   "Cms": {
@@ -835,7 +1750,7 @@
         },
         "empty": "No categories here yet.",
         "addCategory": "Add category",
-        "addCategoryDescription": "Open it after it's created to add its image, types and fields.",
+        "addCategoryDescription": "Open it after it's created to add its image and fields. Its types are added under Lists Management.",
         "create": {
           "nameEn": "Name (English)",
           "nameAr": "Name (Arabic)",
@@ -845,7 +1760,6 @@
           "audience": "Who can post",
           "pricingMode": "Pricing"
         },
-        "typesCount": "{count, plural, =0 {No types} one {# type} other {# types}}",
         "fieldsCount": "{count, plural, =0 {No fields} one {# field} other {# fields}}",
         "toggleActive": "{name} active",
         "reorder": "Drag to reorder {name}"
@@ -856,10 +1770,6 @@
           "details": {
             "title": "Category details",
             "description": "How the category looks to sellers and buyers, and how its prices work."
-          },
-          "types": {
-            "title": "Types",
-            "description": "The kinds of item a seller picks from when posting here, e.g. Bar or Coin."
           },
           "fields": {
             "title": "Listing fields",
@@ -909,7 +1819,6 @@
           "certifiedWhen": "The material counts as certified once “{field}” is uploaded."
         },
         "addType": "Add type",
-        "noTypes": "No types yet. Add one if sellers should pick a kind of item.",
         "typeNameEn": "Name (English)",
         "typeNameAr": "Name (Arabic)",
         "typeKey": "Key",
@@ -926,7 +1835,9 @@
           "number": "Number",
           "unit_number": "Number with unit",
           "select": "Pick from a list",
+          "multiselect": "Pick several from a list",
           "bool": "Yes / No",
+          "date": "Date",
           "file": "File"
         },
         "fieldTypeHints": {
@@ -934,7 +1845,9 @@
           "number": "The seller enters a number.",
           "unit_number": "The seller enters a number and picks a unit, e.g. grams or tola.",
           "select": "The seller picks one of the options you add below.",
+          "multiselect": "The seller picks one or more of the options you add below.",
           "bool": "The seller answers yes or no.",
+          "date": "The seller picks a date, e.g. the purchase date.",
           "file": "The seller uploads a file, e.g. a certificate."
         },
         "options": "Options",
@@ -966,7 +1879,9 @@
           "max": "At most {value}",
           "lteField": "Can’t be more than “{field}”",
           "mimes": "Files: {types}",
-          "maxFiles": "{count, plural, one {Up to # file} other {Up to # files}}"
+          "minFiles": "{count, plural, one {At least # file} other {At least # files}}",
+          "maxFiles": "{count, plural, one {Up to # file} other {Up to # files}}",
+          "maxLength": "{count, plural, one {Up to # character} other {Up to # characters}}"
         },
         "unsaved": "Unsaved changes",
         "discard": "Discard",
@@ -1026,11 +1941,85 @@
           "flaggedNoWords": "This title would go to review."
         },
         "scope": "Applies in",
-        "allCountries": "All countries",
         "scopeNote": "These words apply in this country only. Words for all countries apply here too.",
+        "categoryScope": "Category",
+        "allCategories": "All categories",
+        "scopeNoteCategory": "These words apply in this category only. Words for all categories apply here too.",
+        "scopeNoteBoth": "These words apply in this category in this country only. Wider words apply here too.",
         "none": "No words yet.",
         "duplicate": "This word is already in the list.",
         "remove": "Remove {word}"
+      }
+    },
+    "lists": {
+      "types": {
+        "title": "Item types per category",
+        "description": "Shown in the “Type” field when posting in this category · {count, plural, =0 {no items} one {# item} other {# items}}",
+        "empty": "No types yet. Add one if sellers should pick a kind of item.",
+        "inactive": "Inactive",
+        "loadFailed": "We couldn’t load this category’s types."
+      },
+      "cities": {
+        "title": "Cities per country",
+        "description": "{count, plural, =0 {No cities} one {# city} other {# cities}} · {currency}",
+        "empty": "No cities in this country yet.",
+        "inactive": "Inactive",
+        "manage": "Manage cities"
+      }
+    },
+    "staticPages": {
+      "termsMissing": "The Terms page is not written yet. Registration requires accepting the terms, so write them before launch.",
+      "slugs": {
+        "terms": "Terms of use",
+        "privacy": "Privacy policy",
+        "about": "About"
+      },
+      "notWritten": "Not written yet",
+      "edit": "Edit",
+      "write": "Write",
+      "breadcrumb": "Breadcrumb",
+      "allPages": "All pages",
+      "version": "Version",
+      "ownVersion": "{country} (own version)",
+      "language": "Language",
+      "saveChanges": "Save changes",
+      "edited": "Edited {date}",
+      "lastSaved": "Last saved {date}",
+      "countryVersions": "{count, plural, one {# country version} other {# country versions}}",
+      "view": "View",
+      "forAll": "The version every country sees, unless a country has its own.",
+      "forCountry": "The version for {country}. It replaces the general one there. Delete it to go back to the general one.",
+      "newCountry": "{country} has no version of its own yet. Saving creates one, starting from the general text.",
+      "title": "Title",
+      "body": "Content (Markdown)",
+      "required": "Required in both languages"
+    },
+    "faq": {
+      "add": "Add new FAQ",
+      "empty": "No questions in this topic yet.",
+      "topics": {
+        "account": "Account",
+        "buying": "Buying",
+        "selling": "Selling",
+        "stores": "Stores",
+        "payments": "Payments",
+        "verification": "Verification",
+        "safety": "Safety",
+        "other": "Other"
+      },
+      "topicsLabel": "Topics",
+      "dragHandle": "Move “{title}”",
+      "form": {
+        "addLabel": "New question",
+        "editLabel": "Edit question",
+        "language": "Language",
+        "question": "Question",
+        "answer": "Answer",
+        "topic": "Topic",
+        "slug": "Slug",
+        "slugInvalid": "Lower case letters, numbers and dashes only",
+        "published": "Published",
+        "required": "Required in both languages"
       }
     }
   },
@@ -1067,5 +2056,1725 @@
       "next7": "Next 7 days",
       "next30": "Next 30 days"
     }
+  },
+  "Settings": {
+    "switcher": {
+      "label": "Settings pages",
+      "countries": "Countries",
+      "plansPricing": "Plans & pricing",
+      "durationsLimits": "Durations & limits",
+      "reviewRules": "Review rules",
+      "penalties": "Penalties",
+      "safetyCompliance": "Safety & compliance"
+    },
+    "Countries": {
+      "title": "Countries",
+      "description": "Status and market rules for each GCC country. Only Live countries are visible to buyers and sellers.",
+      "notSet": "Not set",
+      "Table": {
+        "country": "Country",
+        "status": "Status",
+        "currency": "Currency",
+        "vat": "VAT %",
+        "rounding": "Rounding",
+        "metalPriceSource": "Metal price source",
+        "waitlist": "Waitlist",
+        "code": "Code",
+        "dialCode": "Dial code",
+        "cities": "Cities"
+      },
+      "waitlistAction": "Waitlist",
+      "Waitlist": {
+        "title": "{country} waitlist",
+        "description": "People who asked to be told when this country launches.",
+        "exportCsv": "Export CSV",
+        "empty": "No one is waiting for this country yet.",
+        "Stats": {
+          "total": "On the waitlist",
+          "lastWeek": "Joined in the last 7 days",
+          "stores": "Stores"
+        },
+        "Chart": {
+          "title": "Sign-ups, last 30 days",
+          "totalTitle": "Total on the waitlist, last 30 days",
+          "signups": "{count, plural, one {# sign-up} other {# sign-ups}}",
+          "total": "{count} on the list",
+          "date": "Date",
+          "count": "Sign-ups",
+          "runningTotal": "Total"
+        },
+        "Table": {
+          "name": "Name",
+          "contact": "Contact",
+          "signedUp": "Signed up",
+          "accountType": "Account type",
+          "city": "City",
+          "phone": "phone",
+          "email": "email"
+        }
+      },
+      "idTypesAction": "ID types",
+      "IdTypes": {
+        "heading": "ID types for {country}",
+        "empty": "This country has no ID types.",
+        "notAvailable": "Not available yet",
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "toggleLabel": "{name}: {state}",
+        "Table": {
+          "name": "ID type",
+          "key": "Key",
+          "availability": "Availability",
+          "status": "Status"
+        },
+        "available": "Available"
+      },
+      "activate": "Activate",
+      "Activate": {
+        "title": "Activate {country}?",
+        "description": "It goes Live and becomes visible to buyers and sellers.",
+        "confirm": "Activate",
+        "confirmAnyway": "Activate anyway",
+        "waitlist": "{count, plural, =0 {No one is on the waitlist.} one {# person is on the waitlist.} other {# people are on the waitlist.}}",
+        "activated": "{country} is now Live.",
+        "Checklist": {
+          "title": "Before going live",
+          "loadFailed": "Couldn't check whether the country is ready. You can still activate; the server refuses if something is missing.",
+          "missingWarning": "{count, plural, one {# item isn't ready.} other {# items aren't ready.}} Buyers and sellers will hit gaps, and the server may refuse to activate.",
+          "unknown": "Couldn't check",
+          "fix": "Set up",
+          "state": {
+            "ready": "ready",
+            "missing": "missing",
+            "unknown": "not checked"
+          },
+          "goldPrices": {
+            "label": "Gold prices",
+            "ready": "Source: {source}",
+            "assigned": "A price source is set",
+            "missing": "No gold price source. Pick one in Edit.",
+            "noPrices": "The price source hasn't sent any prices yet"
+          },
+          "cities": {
+            "label": "Cities",
+            "ready": "{count, plural, one {# active city} other {# active cities}}",
+            "missing": "No active cities"
+          },
+          "idTypes": {
+            "label": "ID types",
+            "ready": "{count, plural, one {# ID type enabled} other {# ID types enabled}}",
+            "missing": "No ID type enabled"
+          },
+          "terms": {
+            "label": "Terms",
+            "ready": "A terms page is linked",
+            "missing": "No terms page linked"
+          }
+        }
+      }
+    },
+    "countrySelect": {
+      "label": "Country"
+    },
+    "durationsLimits": {
+      "sections": {
+        "listings": {
+          "title": "Listings",
+          "description": "How long a listing stays live before the owner must act."
+        },
+        "offers": {
+          "title": "Offers and reservations",
+          "description": "How long offers last, how far buyers and sellers can counter, and how long an item can be held."
+        },
+        "sellRequests": {
+          "title": "Sell requests",
+          "description": "How long a sell request stays open and when it reaches nearby cities."
+        }
+      }
+    },
+    "form": {
+      "globalHint": "All countries: {value}",
+      "unsaved": "You have unsaved changes.",
+      "saveHint": "Changes apply to the selected country only.",
+      "discard": "Discard",
+      "noCountries": "Add a country first to set its settings.",
+      "noSettings": "No settings are available for this country.",
+      "errors": {
+        "whole": "Enter a whole number.",
+        "min": "Must be at least {min}.",
+        "max": "Must be at most {max}."
+      },
+      "other": {
+        "title": "Other",
+        "description": "More settings for this country."
+      },
+      "on": "On",
+      "off": "Off",
+      "useGlobal": "Use the all-countries value",
+      "backToGlobal": "Goes back to the all-countries value when you save."
+    },
+    "reviewRules": {
+      "sections": {
+        "newSellers": {
+          "title": "New sellers",
+          "description": "Hold the first posts of new stores and individuals until a reviewer approves them."
+        },
+        "riskyItems": {
+          "title": "Risky listings",
+          "description": "Send listings to review when the price or the item needs a closer look."
+        }
+      }
+    },
+    "plansPricing": {
+      "empty": "No plans yet",
+      "trial": "{days}-day free trial",
+      "noTrial": "No free trial",
+      "editLimits": "Edit limits",
+      "limitsTitle": "Limits",
+      "pricesTitle": "Prices",
+      "pricesHint": "In each country's currency. A price change applies to new subscriptions only.",
+      "country": "Country",
+      "notSet": "Not set",
+      "noCountries": "You have no countries to price.",
+      "editPrice": "Edit {cycle} price",
+      "unlimited": "Unlimited",
+      "yes": "Yes",
+      "no": "No",
+      "limits": {
+        "active_listings": "Active listings",
+        "photos_per_listing": "Photos per listing",
+        "videos_per_listing": "Videos per listing",
+        "offers_per_month": "Offers per month",
+        "sell_request_head_start_minutes": "Sell request head start (minutes)",
+        "branches": "Branches",
+        "featured_per_month": "Featured listings per month",
+        "boost_credits_per_month": "Boost credits per month",
+        "team_members": "Team members",
+        "analytics_export": "Analytics export",
+        "listings_api": "Listings API",
+        "countries": "Countries"
+      },
+      "priceDialog": {
+        "title": "{plan}: {cycle} price",
+        "description": "The price in {country}.",
+        "hint": "Applies to new subscriptions only. Saved to the audit log.",
+        "amount": {
+          "label": "Amount",
+          "labelWithCurrency": "Amount ({currency})",
+          "required": "Enter an amount",
+          "invalid": "Enter a whole number, 0 or more"
+        }
+      },
+      "limitsDialog": {
+        "title": "{plan} limits",
+        "description": "The same in every country. Saved to the audit log.",
+        "invalid": "Enter a whole number, 0 or more"
+      },
+      "boost": {
+        "title": "Boost prices",
+        "hint": "What a listing boost costs in each country. Applies to new boosts only.",
+        "kinds": {
+          "bump": "Bump",
+          "featured": "Featured",
+          "pinned": "Pinned"
+        },
+        "days": "{count, plural, one {# day} other {# days}}",
+        "inactive": "Off",
+        "edit": "Edit the {kind} price",
+        "dialog": {
+          "title": "{kind} price",
+          "description": "In {country}.",
+          "amount": {
+            "label": "Price",
+            "labelWithCurrency": "Price ({currency})",
+            "required": "Enter a price",
+            "invalid": "Enter a whole number, 0 or more"
+          },
+          "days": {
+            "label": "Duration (days)",
+            "required": "Enter the number of days",
+            "invalid": "Enter a whole number, 1 or more"
+          },
+          "active": "Offered to stores"
+        }
+      }
+    }
+  },
+  "Subscriptions": {
+    "switcher": {
+      "label": "Subscription pages",
+      "subscriptions": "Subscriptions",
+      "payments": "Payments",
+      "appStores": "App stores"
+    },
+    "cycles": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "filters": {
+      "search": "Search by store name",
+      "plan": "Plan",
+      "allPlans": "All plans",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "source": "Source",
+      "allSources": "All sources",
+      "sources": {
+        "web": "Website",
+        "apple": "App Store",
+        "google": "Google Play"
+      }
+    },
+    "subscriptions": {
+      "tabs": {
+        "all": "All",
+        "trialing": "Free trial",
+        "active": "Active",
+        "past_due": "Payment due",
+        "grace": "Grace period",
+        "paused": "Paused",
+        "cancelled": "Cancelled"
+      },
+      "table": {
+        "store": "Store",
+        "country": "Country",
+        "plan": "Plan",
+        "status": "Status",
+        "date": "Key date",
+        "amount": "Price"
+      },
+      "trialEnds": "Trial ends",
+      "graceEnds": "Grace ends",
+      "renewsOn": "Renews",
+      "endsOn": "Ends",
+      "nextPlan": "Then {plan}",
+      "cancelsAtPeriodEnd": "Cancels at period end",
+      "empty": "No subscriptions yet"
+    },
+    "payments": {
+      "tabs": {
+        "all": "All",
+        "refund_requests": "Refund requests"
+      },
+      "table": {
+        "store": "Store",
+        "country": "Country",
+        "plan": "Plan",
+        "amount": "Amount",
+        "status": "Status",
+        "paid": "Date",
+        "refundableUntil": "Refundable until",
+        "invoice": "Invoice",
+        "source": "Source"
+      },
+      "refundableTip": "A store can be refunded within 7 days of its first payment only.",
+      "refundByStore": "Refunded through {store}",
+      "refundRequested": "Refund requested",
+      "empty": "No payments yet",
+      "emptyQueue": "No refund requests",
+      "refund": {
+        "button": "Refund",
+        "title": "Refund this payment?",
+        "description": "{store} gets {amount} back. Its plan is cancelled and the store is paused.",
+        "success": "Payment refunded"
+      },
+      "afterStoreFee": "Net {net} after {fee} store fee",
+      "sandbox": "Test purchase"
+    },
+    "actions": {
+      "when": {
+        "label": "Takes effect",
+        "now": "Now",
+        "period_end": "At the end of the period"
+      },
+      "extendTrial": {
+        "button": "Extend trial",
+        "title": "Extend the free trial?",
+        "description": "Adds days to the free trial of {name}.",
+        "days": "Days",
+        "daysHint": "From 1 to 90 days.",
+        "success": "Trial extended"
+      },
+      "changePlan": {
+        "button": "Change plan",
+        "title": "Change the plan?",
+        "description": "Moves {name} to another plan.",
+        "plan": "Plan",
+        "choosePlan": "Choose a plan",
+        "cycle": "Billing",
+        "nowHint": "Switches at once, with no payment; the new plan's credits are topped up.",
+        "periodEndHint": "Switches at the next renewal.",
+        "success": "Plan changed"
+      },
+      "cancel": {
+        "button": "Cancel subscription",
+        "title": "Cancel this subscription?",
+        "description": "Ends the plan of {name}.",
+        "nowHint": "Cancelled at once, and the store becomes unavailable.",
+        "periodEndHint": "Runs until the end of the paid period, then ends.",
+        "success": "Subscription cancelled"
+      }
+    },
+    "appStores": {
+      "platform": {
+        "ready": "Ready",
+        "notSet": "Not set up",
+        "purchases": "Checks purchases",
+        "prices": "Sends prices",
+        "notifications": "Server notifications URL, for the store's settings",
+        "copy": "Copy URL",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy the URL",
+        "linked": "{count, plural, =0 {No products linked} one {# product linked} other {# products linked}}"
+      },
+      "products": {
+        "title": "Store products",
+        "description": "Which App Store or Google Play product sells each plan and boost. A plan or boost with no product can't be bought in the apps.",
+        "add": "Link a product",
+        "empty": "No store products linked yet"
+      },
+      "syncs": {
+        "title": "Prices in the stores",
+        "description": "The last price sent to each store, per product and country. A price change on Plans & pricing sends it again.",
+        "empty": "No prices sent yet",
+        "resend": "Send again",
+        "sent": "Sent to the store again"
+      },
+      "table": {
+        "store": "Store",
+        "sells": "Sells",
+        "productId": "Product id",
+        "status": "Status",
+        "item": "Item",
+        "country": "Country",
+        "price": "Price",
+        "updated": "Updated"
+      },
+      "form": {
+        "addTitle": "Link a store product",
+        "editTitle": "Edit store product",
+        "description": "Use the product id exactly as it is in App Store Connect or Google Play Console.",
+        "platform": "Store",
+        "platforms": {
+          "apple": "App Store",
+          "google": "Google Play"
+        },
+        "item": "Sells",
+        "items": {
+          "plan": "A plan",
+          "boost": "A boost"
+        },
+        "plan": {
+          "label": "Plan",
+          "required": "Choose the plan"
+        },
+        "cycle": "Billing cycle",
+        "boostKind": "Boost",
+        "productId": {
+          "label": "Product id",
+          "required": "Add the product id",
+          "hint": {
+            "apple": "e.g. com.dallalhoolee.gold.monthly",
+            "google": "The subscription or in-app product id, e.g. gold"
+          }
+        },
+        "basePlan": {
+          "label": "Base plan id",
+          "hint": "The base plan of this cycle in Google Play, e.g. monthly."
+        },
+        "active": "Active"
+      }
+    }
+  },
+  "Stores": {
+    "tabs": {
+      "all": "All",
+      "active": "Open",
+      "suspended": "Suspended",
+      "unavailable": "Unavailable",
+      "closed": "Closed"
+    },
+    "filters": {
+      "search": "Store name or ID",
+      "city": "City",
+      "allCities": "All cities"
+    },
+    "table": {
+      "store": "Store",
+      "country": "Country",
+      "plan": "Plan",
+      "status": "Status",
+      "pendingBranches": "New branches",
+      "followers": "Followers",
+      "joined": "Joined",
+      "city": "City",
+      "listings": "Listings",
+      "rating": "Rating",
+      "licence": "Licence expiry"
+    },
+    "noPlan": "No plan",
+    "pendingCount": "{count, plural, one {# waiting} other {# waiting}}",
+    "empty": "No stores yet",
+    "reasonLabel": "Reason (shown to the store)",
+    "reasonHint": "The store sees this. It's also written to the audit log.",
+    "suspend": {
+      "button": "Suspend",
+      "title": "Suspend this store?",
+      "description": "{name} is hidden from buyers and shows as suspended until you unsuspend it.",
+      "success": "Store suspended"
+    },
+    "unsuspend": {
+      "button": "Unsuspend",
+      "title": "Unsuspend this store?",
+      "description": "{name} opens again and buyers can see it.",
+      "success": "Store unsuspended"
+    },
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this branch?",
+      "description": "{name} goes live on the store's page. Check the storefront photo first.",
+      "success": "Branch approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this branch?",
+      "description": "{name} stays hidden. The store sees your reason.",
+      "success": "Branch rejected"
+    },
+    "unavailable": {
+      "button": "Mark unavailable",
+      "title": "Mark this store unavailable?",
+      "description": "{name} is hidden from buyers and its live listings are paused until you make it available again.",
+      "success": "Store marked unavailable"
+    },
+    "available": {
+      "button": "Make available",
+      "title": "Make this store available?",
+      "description": "{name} opens again and buyers can see it. It needs a running plan.",
+      "success": "Store is available again"
+    },
+    "details": {
+      "suspension": "Suspension",
+      "noReason": "No reason recorded.",
+      "profile": "Profile",
+      "country": "Country",
+      "city": "City",
+      "verified": "Verified",
+      "available": "Taking orders",
+      "yes": "Yes",
+      "no": "No",
+      "founded": "Founded",
+      "joined": "Joined",
+      "openPage": "Open store page",
+      "owner": "Owner",
+      "ownerName": "Name",
+      "email": "Email",
+      "openOwner": "Open in Users",
+      "noOwner": "No owner on record.",
+      "licence": "Trade licence",
+      "licenceNumber": "Number",
+      "licenceAuthority": "Issued by",
+      "licenceExpires": "Expires",
+      "expired": "Expired",
+      "subscription": "Subscription",
+      "noSubscription": "No subscription.",
+      "plan": "Plan",
+      "planStatus": "Status",
+      "trialEnds": "Trial ends",
+      "periodEnds": "Period ends",
+      "graceEnds": "Grace ends",
+      "renewal": "Renewal",
+      "cancelsAtPeriodEnd": "Cancels at the end of the period",
+      "nextPlan": "Next plan",
+      "trust": "Reputation",
+      "rating": "Rating",
+      "reviewsCount": "{count, plural, one {(# review)} other {(# reviews)}}",
+      "noReviews": "No reviews yet",
+      "followers": "Followers",
+      "sold": "Sold",
+      "responseRate": "Response rate",
+      "branches": "Branches",
+      "noBranches": "No branches.",
+      "main": "Main",
+      "map": "Map",
+      "exteriorPhoto": "Storefront photo",
+      "openPhoto": "Open the storefront photo",
+      "noPhoto": "No storefront photo",
+      "branchIn": "{city} branch",
+      "team": "Team",
+      "noTeam": "No team members.",
+      "invited": "Invited",
+      "openMember": "Open in Users",
+      "listings": "Latest listings",
+      "noListings": "No listings.",
+      "reviews": "Reviews",
+      "reply": "Store reply",
+      "hidden": "Hidden",
+      "reports": "Reports",
+      "noReports": "No reports.",
+      "reportedBy": "Reported by {name}",
+      "audit": "Activity",
+      "noAudit": "No recorded activity.",
+      "loading": "Loading",
+      "loadFailed": "Couldn’t load this.",
+      "retry": "Try again",
+      "showing": "Showing {shown} of {total}",
+      "allReviews": "View all reviews",
+      "ownerSanction": {
+        "title": "Owner's account",
+        "until": "Until {date}"
+      }
+    },
+    "edit": {
+      "button": "Edit info",
+      "title": "Edit store info",
+      "description": "Changes the public information of {name}.",
+      "nameAr": "Name (Arabic)",
+      "nameEn": "Name (English)",
+      "aboutAr": "About (Arabic)",
+      "aboutEn": "About (English)",
+      "aboutHint": "Customers read this on the store's page.",
+      "internalDescription": "Internal description",
+      "internalDescriptionHint": "Not shown on the store's page.",
+      "founded": "Founded",
+      "specialities": "Specialities",
+      "brands": "Brands",
+      "listHint": "Separate with commas.",
+      "delivers": "Delivers within the country",
+      "invalidYear": "Enter a year from 1800 to {max}.",
+      "success": "Store saved"
+    },
+    "ownerSanction": "Owner {status}"
+  },
+  "Listings": {
+    "tabs": {
+      "under_review": "Under review",
+      "active": "Active",
+      "rejected": "Rejected",
+      "reserved": "Reserved",
+      "paused": "Paused",
+      "expired": "Expired",
+      "sold": "Sold",
+      "draft": "Drafts"
+    },
+    "filters": {
+      "category": "Category",
+      "allCategories": "All categories",
+      "search": "Search titles",
+      "seller": "Seller",
+      "allSellers": "All sellers",
+      "price": "Price",
+      "priceFrom": "From {value}",
+      "priceTo": "Up to {value}",
+      "priceMin": "Min",
+      "priceMax": "Max",
+      "priceInvalid": "Min is above max.",
+      "priceApply": "Apply",
+      "priceClear": "Clear",
+      "created": "Created",
+      "certificate": "Certificate",
+      "allCertificates": "All listings",
+      "certificatePending": "Certificates to check"
+    },
+    "table": {
+      "listing": "Listing",
+      "reasons": "Why it's here",
+      "seller": "Seller",
+      "country": "Country",
+      "price": "Price",
+      "waiting": "Waiting",
+      "status": "Status",
+      "published": "Published"
+    },
+    "sellerTypes": {
+      "store": "Store",
+      "individual": "Individual"
+    },
+    "justNow": "Just now",
+    "empty": "No listings here",
+    "emptyQueue": "Nothing waiting for review",
+    "reasonLabel": "Reason (shown to the seller)",
+    "reasonHint": "The seller sees this, edits the listing and publishes it again. It's also written to the audit log.",
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this listing?",
+      "description": "“{title}” goes live and buyers can see it.",
+      "success": "Listing approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this listing?",
+      "description": "“{title}” stays hidden. The seller is notified with your reason.",
+      "success": "Listing rejected"
+    },
+    "pause": {
+      "button": "Pause",
+      "title": "Pause this listing?",
+      "description": "“{title}” is hidden from buyers. The seller can't resume it; only the team can.",
+      "success": "Listing paused"
+    },
+    "resume": {
+      "button": "Resume",
+      "title": "Resume this listing?",
+      "description": "“{title}” goes live again.",
+      "success": "Listing resumed"
+    },
+    "remove": {
+      "button": "Remove",
+      "title": "Remove this listing?",
+      "description": "“{title}” is taken down for good. It's kept with your reason for the record.",
+      "success": "Listing removed"
+    },
+    "changeCategory": {
+      "button": "Change category",
+      "title": "Change the category",
+      "description": "Move “{title}” to another category or type. Its details are kept and the price is recalculated.",
+      "category": "Category",
+      "type": "Type",
+      "chooseType": "Choose a type",
+      "loadingTypes": "Loading types…",
+      "noTypes": "No types",
+      "hint": "Store listings can only move between store categories.",
+      "success": "Category changed"
+    },
+    "material": {
+      "button": "Check material",
+      "title": "Check the material",
+      "description": "Open the certificate of “{title}” first, then record whether it confirms the material.",
+      "verdict": "Result",
+      "chooseVerdict": "Choose a result",
+      "certified": "Confirmed by the certificate",
+      "uncertified": "Not confirmed",
+      "success": "Material check saved"
+    },
+    "moreActions": "More actions",
+    "details": {
+      "reviewReasons": "Why it's in review",
+      "rejectReason": "Rejection reason",
+      "pausedReason": "Paused because",
+      "material": "Material certificate",
+      "openCertificate": "Open certificate",
+      "noCertificate": "No certificate uploaded.",
+      "media": "Photos & videos",
+      "noMedia": "No photos.",
+      "openMedia": "Open in a new tab",
+      "photo": "Photo {n}",
+      "item": "Item",
+      "category": "Category",
+      "type": "Type",
+      "yes": "Yes",
+      "no": "No",
+      "quantity": "Quantity",
+      "quantityValue": "{available} available of {total} · {sold} sold",
+      "location": "Location",
+      "price": "Price",
+      "pricingMode": "Pricing",
+      "pricingModes": {
+        "live": "Live gold price",
+        "fixed": "Fixed price"
+      },
+      "fixedPrice": "Fixed price",
+      "minPrice": "Lowest accepted",
+      "fairPrice": "Fair price",
+      "breakdown": {
+        "gold_value": "Gold value",
+        "making": "Making",
+        "stones": "Stones",
+        "vat": "VAT",
+        "total": "Total",
+        "metal_value": "Metal value",
+        "premium": "Premium"
+      },
+      "priceUpdated": "Price as of {date}",
+      "seller": "Seller",
+      "account": "Account",
+      "noSeller": "No seller on record.",
+      "openStore": "Open in Stores",
+      "openUser": "Open in Users",
+      "activity": "Activity",
+      "published": "Published",
+      "reservedUntil": "Reserved until",
+      "expires": "Expires",
+      "views": "Views",
+      "saves": "Saves",
+      "offers": "Offers",
+      "sellerHistory": {
+        "title": "Seller history",
+        "status": "Account status",
+        "accountAge": "Account age",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "confirmedReports": "Confirmed reports",
+        "rejectedListings": "Rejected listings",
+        "removedListings": "Removed listings",
+        "noSanctions": "No sanctions.",
+        "until": "Until {date}"
+      },
+      "reports": {
+        "title": "Reports on this listing",
+        "empty": "No reports."
+      }
+    }
+  },
+  "SellRequests": {
+    "tabs": {
+      "under_review": "Under review",
+      "open": "With stores",
+      "offer_chosen": "Offer chosen",
+      "completed": "Completed",
+      "expired": "Expired",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "all": "All",
+      "flagged_sellers": "Flagged sellers"
+    },
+    "filters": {
+      "city": "City",
+      "allCities": "All cities",
+      "category": "Category",
+      "allCategories": "All categories",
+      "flagged": "Flagged only",
+      "sellerChip": "Seller #{id}",
+      "clearSeller": "Show all sellers",
+      "flag": "Flag",
+      "allFlags": "All flags"
+    },
+    "table": {
+      "item": "Item",
+      "seller": "Seller",
+      "location": "Location",
+      "price": "Asking price",
+      "flags": "Flags",
+      "waiting": "Waiting",
+      "status": "Status",
+      "offers": "Offers",
+      "created": "Sent"
+    },
+    "flags": {
+      "frequent_seller": "Frequent seller",
+      "new_piece": "New piece"
+    },
+    "estimateValue": "Estimate {value}",
+    "storesReached": "{count, plural, =0 {No stores yet} one {# store} other {# stores}}",
+    "sellerRequests": "Seller's requests",
+    "empty": "No sell requests here",
+    "emptyQueue": "Nothing waiting for review",
+    "reasonLabel": "Reason (shown to the seller)",
+    "reasonHint": "The seller receives this. It's also written to the audit log.",
+    "approve": {
+      "button": "Approve",
+      "title": "Approve this sell request?",
+      "description": "{name} opens to the city's stores for 72 hours and the seller is emailed.",
+      "success": "Sell request approved"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject this sell request?",
+      "description": "{name} won't reach any store. The seller is told your reason.",
+      "success": "Sell request rejected"
+    },
+    "details": {
+      "rejectReason": "Rejection reason",
+      "flags": "Flags",
+      "flagsHint": "Signs of a merchant selling as an individual.",
+      "photos": "Photos",
+      "noPhotos": "No photos.",
+      "openPhoto": "Open in a new tab",
+      "photo": "Photo {n}",
+      "item": "Item",
+      "category": "Category",
+      "type": "Type",
+      "location": "Location",
+      "price": "Price",
+      "expectedPrice": "Seller asks",
+      "estimate": "Estimate",
+      "seller": "Seller",
+      "account": "Account",
+      "accountLevel": "Account level",
+      "openUser": "Open in Users",
+      "noSeller": "No seller on record.",
+      "activity": "Activity",
+      "created": "Sent",
+      "reviewed": "Reviewed",
+      "opened": "Opened to stores",
+      "expires": "Expires",
+      "widened": "Widened",
+      "storesReached": "Stores reached",
+      "offers": "Offers",
+      "closeReason": "Closed by an admin",
+      "deal": "Deal",
+      "dealStore": "Store",
+      "dealStatus": "Deal status",
+      "acceptedAmount": "Accepted offer",
+      "finalPrice": "Final price",
+      "priceChange": "Price change",
+      "appointment": "Appointment",
+      "cancelReason": "Cancellation reason",
+      "purchasedAt": "Purchased",
+      "completedAt": "Completed",
+      "recipients": "Stores reached",
+      "noRecipients": "Not sent to any store yet.",
+      "widenedBadge": "Widened",
+      "visibleFrom": "Visible from",
+      "notifiedAt": "Notified",
+      "offersList": "Offers",
+      "noOffers": "No offers yet.",
+      "openChat": "Open chat",
+      "history": "History"
+    },
+    "extend": {
+      "button": "Extend",
+      "title": "Extend this sell request?",
+      "description": "{name} stays open to the stores for longer. The new time starts from its current expiry.",
+      "success": "Sell request extended",
+      "hours": "Hours to add",
+      "hoursRange": "Enter a whole number from {min} to {max}.",
+      "reasonLabel": "Reason",
+      "reasonHint": "Written to the audit log."
+    },
+    "close": {
+      "button": "Close",
+      "title": "Close this sell request?",
+      "description": "{name} is closed. If a deal is running, it is cancelled. The seller and the deal's store are told your reason.",
+      "success": "Sell request closed",
+      "reasonLabel": "Reason (shown to the seller and the store)",
+      "reasonHint": "They receive this. It's also written to the audit log."
+    },
+    "flaggedSellers": {
+      "seller": "Seller",
+      "flags": "Flags",
+      "asked": "Asked to open a store",
+      "requests30": "Requests in 30 days",
+      "lastRequest": "Last request",
+      "viewRequests": "View their requests",
+      "empty": "No flagged sellers"
+    }
+  },
+  "Reviews": {
+    "tabs": {
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "all": "All"
+    },
+    "filters": {
+      "rating": "Rating",
+      "allRatings": "All ratings",
+      "maxRating": "{rating} stars or less",
+      "storeChip": "Store #{id}",
+      "sellerChip": "Seller #{id}",
+      "clearSeller": "Show all sellers",
+      "search": "Search store, reviewer or text",
+      "store": "Store",
+      "allStores": "All stores",
+      "flag": "Flag",
+      "allFlags": "All flags"
+    },
+    "table": {
+      "subject": "Store / seller",
+      "reviewer": "Reviewer",
+      "rating": "Rating",
+      "review": "Review",
+      "country": "Country",
+      "date": "Date",
+      "status": "Status"
+    },
+    "axes": {
+      "accuracy": "Accuracy",
+      "response": "Response",
+      "fair_price": "Fair price"
+    },
+    "reply": "Store reply",
+    "storeReviews": "Store's reviews",
+    "sellerReviews": "Seller's reviews",
+    "empty": "No reviews here",
+    "hide": {
+      "button": "Hide",
+      "title": "Hide this review?",
+      "description": "The review by {name} leaves the store page and its rating.",
+      "success": "Review hidden"
+    },
+    "unhide": {
+      "button": "Show again",
+      "title": "Show this review again?",
+      "description": "The review by {name} returns to the store page and its rating.",
+      "success": "Review shown again"
+    },
+    "verified": "Verified buyer",
+    "unverified": "Not a verified buyer",
+    "ratings": {
+      "title": "Store rating before and after hidden reviews",
+      "store": "Store",
+      "reviews": "Reviews",
+      "hidden": "Hidden",
+      "before": "Rating before",
+      "after": "Rating after"
+    },
+    "flags": {
+      "no_deal": "No linked deal",
+      "burst": "Review burst",
+      "profanity": "Profanity"
+    },
+    "warn": {
+      "button": "Warn reviewer",
+      "title": "Warn this reviewer?",
+      "description": "{name} is warned. Their account keeps working.",
+      "success": "Reviewer warned",
+      "reasonLabel": "Reason (shown to the reviewer)",
+      "reasonHint": "The reviewer reads this. It's also written to the audit log."
+    }
+  },
+  "Reports": {
+    "tabs": {
+      "open": "New",
+      "in_review": "In review",
+      "confirmed": "Confirmed",
+      "dismissed": "Dismissed",
+      "all": "All"
+    },
+    "filters": {
+      "targetType": "Reported item",
+      "allTargetTypes": "All types",
+      "reason": "Reason",
+      "allReasons": "All reasons",
+      "mine": "Assigned to me",
+      "accountChip": "Account #{id}",
+      "clearAccount": "Show all accounts"
+    },
+    "targets": {
+      "listing": "Listing",
+      "user": "User",
+      "message": "Message"
+    },
+    "reasons": {
+      "fake_stolen": "Fake or stolen",
+      "wrong_karat_weight": "Wrong karat or weight",
+      "prohibited_item": "Prohibited item",
+      "scam_price": "Scam or suspicious price",
+      "already_sold": "Already sold",
+      "other": "Other"
+    },
+    "violations": {
+      "stolen": "Stolen item",
+      "counterfeit": "Counterfeit",
+      "plated_as_gold": "Plated sold as gold",
+      "forged_karat_weight": "Forged karat or weight",
+      "conflict_diamonds": "Conflict diamonds",
+      "fake_watch": "Fake watch",
+      "other": "Other"
+    },
+    "table": {
+      "target": "Reported",
+      "account": "Account answerable",
+      "reason": "Reason",
+      "country": "Country",
+      "reporter": "Reporter",
+      "status": "Status",
+      "assigned": "Assigned to",
+      "waiting": "Waiting",
+      "received": "Received",
+      "resolved": "Resolved"
+    },
+    "confirmedCount": "{count, plural, =0 {No confirmed reports} one {# confirmed report} other {# confirmed reports}}",
+    "removed": "Removed",
+    "unassigned": "Unassigned",
+    "accountReports": "Reports on this account",
+    "empty": "No reports here",
+    "emptyQueue": "No reports waiting",
+    "assign": {
+      "button": "Assign",
+      "buttonMine": "Assign to me",
+      "title": "Assign this report",
+      "description": "The report moves to In review.",
+      "admin": "Admin",
+      "me": "Me",
+      "success": "Report assigned"
+    },
+    "resolve": {
+      "button": "Resolve",
+      "title": "Resolve this report",
+      "description": "About the account of {name}. The reporter and the account are emailed. This can't be undone.",
+      "outcome": "Outcome",
+      "confirmed": "Confirm",
+      "dismissed": "Dismiss",
+      "violation": "Violation",
+      "noViolation": "No specific violation",
+      "removeListing": "Remove the listing",
+      "noteLabel": "Note (the sanctioned account reads it)",
+      "noteLabelDismiss": "Note",
+      "notePlaceholder": "What did you find?",
+      "noteHint": "Sent to the account and written to the audit log.",
+      "noteHintDismiss": "Written to the audit log.",
+      "preview": {
+        "ban": "Confirming bans the account at once.",
+        "warning": "This is the 3rd confirmed report: the account gets a warning.",
+        "suspension": "5 or more confirmed reports: the account is suspended for 30 days.",
+        "none": "The report counts against the account. No sanction yet.",
+        "alreadyBanned": "The account is already banned."
+      },
+      "success": "Report resolved"
+    },
+    "details": {
+      "target": "Reported",
+      "sender": "Sender",
+      "store": "Store",
+      "listingRemoved": "The listing was removed.",
+      "report": "Report",
+      "reporter": "Reporter",
+      "received": "Received",
+      "country": "Country",
+      "photos": "Photos",
+      "noPhotos": "No photos.",
+      "openPhoto": "Open in a new tab",
+      "photo": "Photo {n}",
+      "account": "Account answerable",
+      "openUser": "Open in Users",
+      "noAccount": "No account on record.",
+      "handling": "Handling",
+      "assignedTo": "Assigned to",
+      "assignedAt": "Assigned",
+      "resolvedBy": "Resolved by",
+      "resolvedAt": "Resolved",
+      "violation": "Violation",
+      "sanction": "Sanction",
+      "note": "Note",
+      "openChat": "Open chat"
+    }
+  },
+  "Conversations": {
+    "tabs": {
+      "all": "All",
+      "flagged": "With warnings",
+      "reported": "Reported"
+    },
+    "filters": {
+      "search": "Search by name, store or listing",
+      "storeChip": "Store #{id}",
+      "clearStore": "Show all stores"
+    },
+    "table": {
+      "subject": "About",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "country": "Country",
+      "deal": "Latest deal",
+      "messages": "Messages",
+      "flagged": "Warnings",
+      "reports": "Reports",
+      "last": "Last message"
+    },
+    "subjects": {
+      "listing": "Listing",
+      "sell_request": "Sell request"
+    },
+    "types": {
+      "person": "Individual",
+      "store": "Store"
+    },
+    "open": "Open conversation",
+    "storeConversations": "This store's conversations",
+    "empty": "No conversations",
+    "details": {
+      "title": "Conversation",
+      "about": "About",
+      "price": "Price",
+      "deal": "Latest deal",
+      "dealStatus": "Status",
+      "dealAmount": "Amount",
+      "participants": "Participants",
+      "openUser": "Open user",
+      "noMembers": "No one has written from the store yet",
+      "reports": "Reports",
+      "messages": "Messages",
+      "readOnly": "Read only. Every time a conversation is opened, it is written to the audit log.",
+      "noMessages": "No messages yet",
+      "loadMore": "Load more ({count} left)",
+      "openPhoto": "Open photo",
+      "photo": "Photo {n}",
+      "location": "Location",
+      "reported": "Reported"
+    }
+  },
+  "Support": {
+    "tabs": {
+      "open": "Waiting",
+      "answered": "Answered",
+      "closed": "Closed",
+      "all": "All"
+    },
+    "filters": {
+      "priority": "Priority",
+      "allPriorities": "All priorities",
+      "category": "Category",
+      "allCategories": "All categories",
+      "assigned": "Assignment",
+      "anyAssignee": "Anyone",
+      "overdue": "Overdue"
+    },
+    "priorities": {
+      "vip": "Diamond VIP",
+      "high": "Gold",
+      "appeal": "Appeal",
+      "normal": "Standard"
+    },
+    "categories": {
+      "account": "Account",
+      "verification": "Verification",
+      "payments": "Payments and plans",
+      "listing": "Listing",
+      "report_follow_up": "Report follow-up",
+      "appeal": "Appeal",
+      "other": "Other"
+    },
+    "assignments": {
+      "me": "Assigned to me",
+      "none": "Unassigned"
+    },
+    "table": {
+      "ticket": "Ticket",
+      "user": "User",
+      "category": "Category",
+      "priority": "Priority",
+      "country": "Country",
+      "status": "Status",
+      "assigned": "Assigned to",
+      "lastMessage": "Last message",
+      "replyDue": "Reply due"
+    },
+    "overdue": "Overdue",
+    "unassigned": "Unassigned",
+    "empty": "No tickets here",
+    "emptyQueue": "No tickets waiting",
+    "assign": {
+      "button": "Assign",
+      "buttonMine": "Assign to me",
+      "title": "Assign this ticket",
+      "description": "The ticket goes to the admin you pick.",
+      "admin": "Admin",
+      "me": "Me",
+      "success": "Ticket assigned"
+    },
+    "close": {
+      "button": "Close",
+      "title": "Close this ticket",
+      "description": "The ticket closes without a reply. To answer and close together, reply with “Close after replying”.",
+      "success": "Ticket closed"
+    },
+    "reply": {
+      "label": "Your reply",
+      "placeholder": "Write your reply",
+      "hint": "The user is notified in the app, by push and by email.",
+      "closeAfter": "Close after replying",
+      "assign": "Assign",
+      "close": "Close",
+      "send": "Send reply",
+      "success": "Reply sent",
+      "mode": "Message type",
+      "modeReply": "Reply to user",
+      "modeNote": "Internal note",
+      "noteLabel": "Your note",
+      "notePlaceholder": "Write a note for the support team",
+      "noteHint": "Only the support team sees it. The user doesn’t get it and isn’t notified.",
+      "addNote": "Add note",
+      "noteSuccess": "Note added",
+      "liftSanction": "Lift the sanction ({status})"
+    },
+    "details": {
+      "internalNote": "Internal note",
+      "conversation": "Conversation",
+      "userMessage": "User",
+      "support": "Support",
+      "user": "User",
+      "name": "Name",
+      "email": "Email",
+      "store": "Store",
+      "country": "Country",
+      "openUser": "Open in Users",
+      "noUser": "No account on record.",
+      "handling": "Handling",
+      "assignedTo": "Assigned to",
+      "replyDue": "Reply due",
+      "opened": "Opened",
+      "firstReply": "First reply",
+      "lastMessage": "Last message",
+      "closedAt": "Closed",
+      "related": "About",
+      "sanction": {
+        "title": "Decision under appeal",
+        "inForce": "In force",
+        "lifted": "No longer in force",
+        "decided": "Decided {date}",
+        "until": "Until {date}",
+        "openReport": "Reports on this user (report #{id})"
+      }
+    }
+  },
+  "Site": {
+    "noCountries": "No countries to manage yet",
+    "switcher": {
+      "label": "Site and marketing pages",
+      "homeBlocks": "Home page",
+      "banners": "Banners",
+      "featuredCategories": "Featured categories",
+      "campaigns": "Campaigns",
+      "seo": "SEO"
+    },
+    "homeBlocks": {
+      "title": "Home page sections",
+      "usingDefault": "Using the default order",
+      "custom": "Custom order for this country",
+      "shown": "{count} of {total} shown",
+      "discard": "Discard changes",
+      "dragHandle": "Move {name}",
+      "toggle": "Show {name}",
+      "unsaved": "You have unsaved changes. Visitors see them once you save."
+    },
+    "banners": {
+      "title": "Home page banners",
+      "description": "Shown in the slider in this order. Only banners within their dates are shown.",
+      "add": "Add banner",
+      "empty": "No banners for this country yet",
+      "dragHandle": "Move the banner for {link}",
+      "arabicOnly": "Arabic image for both languages",
+      "always": "No end date",
+      "from": "From {date}",
+      "until": "Until {date}",
+      "form": {
+        "addTitle": "Add a banner",
+        "editTitle": "Edit banner",
+        "description": "Visitors see the image in their language and open the link when they tap it.",
+        "imageAr": {
+          "label": "Arabic image",
+          "required": "Add the Arabic image"
+        },
+        "imageEn": {
+          "label": "English image",
+          "hint": "Optional. Without it, English visitors see the Arabic image. PNG, JPG or WebP, up to 2 MB"
+        },
+        "image": {
+          "hint": "PNG, JPG or WebP, up to 2 MB",
+          "tooLarge": "The image is larger than 2 MB"
+        },
+        "titleAr": {
+          "label": "Arabic title"
+        },
+        "titleEn": {
+          "label": "English title"
+        },
+        "title": {
+          "hint": "Optional. Read aloud to visitors who can't see the image, up to 150 characters.",
+          "tooLong": "Use at most 150 characters"
+        },
+        "link": {
+          "label": "Link",
+          "required": "Add the link",
+          "hint": "A full URL, a site path like /market, or an app link like dallal://market"
+        },
+        "startsAt": {
+          "label": "Starts"
+        },
+        "endsAt": {
+          "label": "Ends",
+          "beforeStart": "The end must be after the start"
+        },
+        "datesHint": "Both are optional and in your local time. Without a start it shows now; without an end it stays."
+      }
+    },
+    "featuredCategories": {
+      "title": "Featured categories",
+      "description": "Shown on the home page in this order, up to {max}.",
+      "discard": "Discard changes",
+      "empty": "No featured categories for this country yet",
+      "dragHandle": "Move {name}",
+      "remove": "Remove {name}",
+      "add": "Add a category",
+      "full": "The list is full ({max}). Remove one to add another.",
+      "unsaved": "You have unsaved changes. Visitors see them once you save."
+    },
+    "campaigns": {
+      "title": "Campaigns",
+      "description": "Add the query to an ad or post link. Sign-ups that arrive through it are counted.",
+      "add": "Add campaign",
+      "empty": "No campaigns yet",
+      "allCountries": "Every country",
+      "truncated": "Showing the newest {shown} of {total} campaigns.",
+      "copy": "Copy the query",
+      "copied": "Copied",
+      "copyFailed": "Couldn’t copy. Select the text and copy it instead.",
+      "table": {
+        "campaign": "Campaign",
+        "sourceMedium": "Source / medium",
+        "country": "Country",
+        "signups": "Sign-ups",
+        "created": "Created",
+        "query": "Link query"
+      },
+      "form": {
+        "title": "Add a campaign",
+        "description": "The code becomes utm_campaign in the link. It can’t be changed later.",
+        "name": {
+          "label": "Name",
+          "placeholder": "Ramadan on Instagram",
+          "required": "Add a name"
+        },
+        "code": {
+          "label": "Code",
+          "hint": "Lowercase letters, numbers, - and _. Must be unique.",
+          "required": "Add a code",
+          "invalid": "Use lowercase letters, numbers, - and _ only"
+        },
+        "source": {
+          "label": "Source (utm_source)",
+          "required": "Add the source"
+        },
+        "medium": {
+          "label": "Medium (utm_medium)",
+          "required": "Add the medium"
+        },
+        "country": {
+          "label": "Country",
+          "all": "Every country",
+          "required": "Choose a country"
+        }
+      }
+    },
+    "seo": {
+      "everyCountry": "Every country",
+      "title": "Share titles and descriptions",
+      "descriptionAll": "What search engines and shared links show for each page, in every country unless a country has its own.",
+      "descriptionCountry": "What search engines and shared links show for each page in this country.",
+      "source": {
+        "own": "This country's own",
+        "everyCountry": "From every country",
+        "none": "Not written"
+      },
+      "notWritten": "Nothing written yet: the page uses the site's default.",
+      "missingLanguage": "No title in this language",
+      "noDescription": "No description",
+      "reset": {
+        "title": "Use the every-country values on {page}?",
+        "description": "{country}'s own title, description and image are deleted, and the values for every country show there again.",
+        "confirm": "Use every-country values"
+      },
+      "form": {
+        "heading": "SEO of {page}",
+        "forCountry": "For {country} only.",
+        "forEveryCountry": "For every country without its own.",
+        "title": {
+          "ar": "Arabic title",
+          "en": "English title",
+          "hint": "Up to {max} characters each. A language left empty is removed.",
+          "tooLong": "Use at most 70 characters"
+        },
+        "description": {
+          "ar": "Arabic description",
+          "en": "English description",
+          "hint": "Up to {max} characters each.",
+          "tooLong": "Use at most 300 characters"
+        },
+        "image": {
+          "label": "Share image",
+          "hint": "Optional. Shown when the link is shared. PNG, JPG or WebP, up to 2 MB",
+          "tooLarge": "The image is larger than 2 MB"
+        },
+        "empty": "Write a title or description, or add an image",
+        "fallbackHint": "Empty fields show the every-country values, grayed out."
+      }
+    }
+  },
+  "Help": {
+    "tabs": {
+      "start": "Start here",
+      "pages": "Page guides",
+      "workflows": "Workflows",
+      "glossary": "Glossary"
+    },
+    "search": "Search pages, steps, rules and terms",
+    "startHint": "The pages this role can open, in the order to learn them",
+    "you": "Your role",
+    "noResults": "Nothing matches your search",
+    "openPage": "Open the page"
+  },
+  "Deals": {
+    "tabs": {
+      "all": "All",
+      "offers": "Offers",
+      "deals": "Deals",
+      "auto": "Ended on their own"
+    },
+    "filters": {
+      "search": "Search by listing, store or person",
+      "source": "Source",
+      "allSources": "All sources",
+      "sources": {
+        "store_listing": "Store listing",
+        "individual_listing": "Individual listing",
+        "sell_request": "Sell request"
+      },
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "dates": "Date",
+      "storeChip": "Store #{id}",
+      "clearStore": "Show all stores"
+    },
+    "table": {
+      "subject": "Item",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "country": "Country",
+      "amount": "Amount",
+      "loweredFrom": "Lowered from {amount}",
+      "status": "Status",
+      "auto": "Ended on its own",
+      "updated": "Last update"
+    },
+    "parties": {
+      "person": "Individual",
+      "store": "Store"
+    },
+    "types": {
+      "offer": "Offer",
+      "deal": "Deal"
+    },
+    "open": "View details",
+    "openChat": "Open conversation",
+    "storeDeals": "This store's offers and deals",
+    "empty": "No offers or deals yet",
+    "details": {
+      "title": "Details",
+      "about": "About",
+      "source": "Source",
+      "listing": "Listing",
+      "sellRequest": "Sell request",
+      "location": "Location",
+      "quantity": "Quantity",
+      "offerAmount": "Offered",
+      "finalAmount": "Final price",
+      "priceReason": "Why the price changed",
+      "counters": "Counter-offers",
+      "countersValue": "Buyer {buyer} · Seller {seller}",
+      "note": "Note",
+      "offerExpires": "Offer expires",
+      "reservedUntil": "Reserved until",
+      "confirmBy": "Confirm by",
+      "appointment": "Appointment",
+      "appointmentAt": "Time",
+      "branch": "Branch",
+      "end": "How it ended",
+      "endReason": "What happened",
+      "endBy": "By",
+      "endAt": "When",
+      "parties": "Buyer and seller",
+      "view": "View",
+      "timeline": "History"
+    }
+  },
+  "Boosts": {
+    "tabs": {
+      "boosts": "Boosts",
+      "credits": "Store credits"
+    },
+    "filters": {
+      "search": "Search",
+      "type": "Type",
+      "allTypes": "All types",
+      "types": {
+        "bump": "Bump",
+        "featured": "Featured",
+        "pinned": "Pinned"
+      },
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "pay": "Paid with",
+      "allPayments": "All payments",
+      "payments": {
+        "credits": "Plan credits",
+        "free_featured": "Free Featured",
+        "card": "Card",
+        "apple": "App Store",
+        "google": "Google Play",
+        "grant": "Given by the team"
+      },
+      "dates": "Date"
+    },
+    "table": {
+      "listing": "Listing",
+      "owner": "Owner",
+      "store": "Store",
+      "person": "Individual",
+      "country": "Country",
+      "type": "Type",
+      "pay": "Paid with",
+      "creditsUsed": "{count} credits",
+      "status": "Status",
+      "starts": "Starts",
+      "ends": "Ends",
+      "plan": "Plan"
+    },
+    "summary": {
+      "running": "Running now",
+      "revenue": "Revenue before VAT",
+      "credits": "Credits used",
+      "granted": "Given by the team",
+      "freeFeatured": "Free Featured used: {count}",
+      "period": "{from} – {to}"
+    },
+    "credits": {
+      "boost": "Boost credits",
+      "featured": "Free Featured",
+      "left": "{count} left",
+      "breakdown": "Plan {monthly} · Added {added} · Used {used}",
+      "empty": "No store has a plan yet"
+    },
+    "give": {
+      "button": "Give a boost",
+      "title": "Give a boost",
+      "description": "Free and starts at once. On a running boost it adds days.",
+      "listing": "Listing number",
+      "type": "Type",
+      "success": "The boost was given"
+    },
+    "grant": {
+      "button": "Give credits",
+      "title": "Give credits",
+      "description": "Added to {name}. They end with the month, like the plan's.",
+      "kind": "Kind",
+      "amount": "Amount (1–100)",
+      "success": "The credits were added"
+    },
+    "stop": {
+      "button": "Stop boost",
+      "title": "Stop this boost",
+      "description": "“{name}” stops now, with no refund or credit. The owner is told.",
+      "success": "The boost was stopped"
+    },
+    "openListing": "Open listing",
+    "empty": "No boosts yet"
+  },
+  "Notifications": {
+    "tabs": {
+      "messages": "Messages",
+      "templates": "Automatic messages"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "category": "Category",
+      "allCategories": "All categories",
+      "categories": {
+        "messages": "Messages",
+        "offers": "Offers and deals",
+        "reviews": "Reviews",
+        "verification": "Verification",
+        "listings": "Listings",
+        "billing": "Billing",
+        "saved": "Saved items",
+        "sell_requests": "Sell requests",
+        "account": "Account"
+      }
+    },
+    "table": {
+      "message": "Message",
+      "country": "Country",
+      "audience": "Audience",
+      "channels": "Channels",
+      "status": "Status",
+      "when": "Time",
+      "reach": "Recipients",
+      "category": "Category",
+      "emailed": "Email",
+      "changed": "Text",
+      "body": "Body"
+    },
+    "segments": {
+      "all": "Everyone",
+      "level": "By verification level",
+      "merchants": "Merchants",
+      "waitlist": "Waitlist"
+    },
+    "levels": {
+      "phone_verified": "Phone verified",
+      "individual_verified": "Verified individuals",
+      "merchant_verified": "Verified merchants"
+    },
+    "channels": {
+      "push": "Push",
+      "in_app": "In the app",
+      "email": "Email"
+    },
+    "screens": {
+      "listing": "A listing",
+      "store": "A store",
+      "home": "Home",
+      "search_alerts": "Search alerts",
+      "billing": "Billing",
+      "verification": "Verification",
+      "open_store": "Open a store"
+    },
+    "compose": {
+      "button": "New message",
+      "title": "New message",
+      "description": "Goes to one country. Leave the time empty to send it now.",
+      "country": "Country",
+      "segment": "Audience",
+      "level": "Level",
+      "plan": "Plan",
+      "allPlans": "All plans",
+      "counting": "Counting recipients…",
+      "reach": "Recipients: {recipients} · With the app: {device} · With email: {email}",
+      "titleAr": "Title (Arabic)",
+      "titleEn": "Title (English)",
+      "bodyAr": "Text (Arabic)",
+      "bodyEn": "Text (English)",
+      "channels": "Channels",
+      "emailOnly": "The waitlist has no accounts, so it gets email only.",
+      "link": "Opens",
+      "noLink": "Nothing",
+      "linkId": "Its number",
+      "when": "Send at",
+      "whenHint": "On the clock of the country",
+      "send": "Send now",
+      "schedule": "Schedule",
+      "success": "The message was saved"
+    },
+    "cancel": {
+      "button": "Cancel message",
+      "title": "Cancel this message",
+      "description": "“{name}” will not be sent.",
+      "success": "The message was cancelled"
+    },
+    "details": {
+      "title": "Message",
+      "open": "View details",
+      "audience": "Audience",
+      "ar": "Arabic",
+      "en": "English",
+      "link": "Opens",
+      "scheduled": "Scheduled for",
+      "results": "Results",
+      "notStarted": "Results show once sending starts.",
+      "processed": "Processed",
+      "sent": "Sent",
+      "failed": "Failed",
+      "turnedOff": "Turned off",
+      "noDevice": "No device",
+      "noEmail": "No email",
+      "read": "Opened in the app"
+    },
+    "templates": {
+      "edit": "Edit text",
+      "view": "View text",
+      "title": "Automatic message",
+      "placeholders": "Words the system fills in",
+      "titleOnly": "Only the title can be changed here.",
+      "everyCountry": "The text is the same in every country.",
+      "changed": "Changed",
+      "original": "Original",
+      "emailed": "Also by email",
+      "save": "Save",
+      "reset": "Back to original",
+      "resetDescription": "The original text comes back.",
+      "saved": "The text was saved",
+      "empty": "No messages"
+    },
+    "empty": "No messages sent yet"
   }
 }

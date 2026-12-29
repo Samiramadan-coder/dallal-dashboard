@@ -1,8 +1,9 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useCallback, useMemo, useState } from "react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { useQueryState } from "nuqs";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
 import { CopyIcon, PencilIcon, Trash2Icon, UsersIcon } from "lucide-react";
@@ -12,6 +13,7 @@ import { deleteAdmin } from "@/lib/actions/admins";
 import type { Country } from "@/types/countries";
 import type { AdminRow, Can, Role } from "@/types/roles";
 import type { Locale, Pagination } from "@/types/shared";
+import CountryFlag from "@/components/reusable/country-flag";
 import { Button } from "@/components/ui/button";
 import DataTable from "@/components/common/data-table/data-table";
 import type { DataTableRowAction } from "@/components/common/data-table/types";
@@ -19,11 +21,10 @@ import ConfirmDialog from "@/components/reusable/confirm-dialog";
 import EmptyState from "@/components/reusable/empty-state";
 import StatusBadge from "@/components/reusable/status-badge";
 import { AdminsSearch, AdminsStatusTabs } from "./admins-filters";
+import { adminsSearchParams } from "./search-params";
 import { EditAdminDialog } from "./edit-admin-dialog";
-
-// Params the export keeps: the filters and sort, not the page, so the file
-// has every matching admin
-const EXPORT_SKIPS = new Set(["page", "per_page"]);
+import { useResultToast } from "@/components/reusable/use-result-toast";
+import { MOMENT } from "@/lib/date-formats";
 
 export default function AdminsTable({
   admins,
@@ -32,6 +33,8 @@ export default function AdminsTable({
   roles,
   countries,
   can,
+  focused,
+  actions,
 }: {
   admins: AdminRow[];
   meta: Pagination;
@@ -42,18 +45,29 @@ export default function AdminsTable({
   countries: Country[];
   // Hides actions the admin may not use; the API rejects them anyway
   can: Can<"admins">;
+  // The admin in ?id= (an audit log link): their edit dialog starts open
+  focused?: AdminRow;
+  // "Add admin", in the table's top row
+  actions?: ReactNode;
 }) {
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const t = useTranslations("Roles.admins");
   const tCommon = useTranslations("Common");
+  const showResult = useResultToast();
   const searchParams = useSearchParams();
 
   // The row whose dialog is open. `opening` bumps on every open, so each
   // one mounts a fresh form (no leftovers from a cancelled edit), while
   // closing keeps it mounted for the close animation
-  const [editing, setEditing] = useState<{ admin: AdminRow; opening: number }>();
-  const [editOpen, setEditOpen] = useState(false);
+  const openFirst =
+    focused && can.edit && focused.id !== currentAdminId ? focused : undefined;
+  const [editing, setEditing] = useState<
+    { admin: AdminRow; opening: number } | undefined
+  >(openFirst && { admin: openFirst, opening: 1 });
+  const [editOpen, setEditOpen] = useState(openFirst !== undefined);
+  // Cleared when the dialog closes, so a refresh doesn't reopen it
+  const [focusedId, setFocusedId] = useQueryState("id", adminsSearchParams.id);
   const [deleting, setDeleting] = useState<AdminRow>();
 
   const openEdit = useCallback((admin: AdminRow) => {
@@ -66,7 +80,6 @@ export default function AdminsTable({
       {
         accessorKey: "name",
         header: t("table.admin"),
-        enableSorting: true,
         enableHiding: false,
         meta: { className: "min-w-44" },
         cell: ({ row }) => (
@@ -85,7 +98,6 @@ export default function AdminsTable({
       {
         accessorKey: "email",
         header: t("table.email"),
-        enableSorting: true,
         meta: { className: "min-w-48" },
       },
       {
@@ -106,13 +118,7 @@ export default function AdminsTable({
                   title={country.name[locale]}
                   className="flex items-center gap-1.5"
                 >
-                  <Image
-                    src={country.flag}
-                    alt=""
-                    width={20}
-                    height={14}
-                    className="h-3.5 w-5 rounded-xs object-cover"
-                  />
+                  <CountryFlag src={country.flag} />
                   {country.code}
                 </span>
               ))}
@@ -124,26 +130,20 @@ export default function AdminsTable({
       {
         accessorKey: "is_active",
         header: t("table.status"),
-        enableSorting: true,
         cell: ({ row }) => (
-          <StatusBadge status={row.original.is_active ? "active" : "inactive"} />
+          <StatusBadge
+            status={row.original.is_active ? "active" : "inactive"}
+          />
         ),
       },
       {
         accessorKey: "last_login_at",
         header: t("table.lastLogin"),
-        enableSorting: true,
         meta: { className: "min-w-36" },
         cell: ({ row }) =>
           row.original.last_login_at ? (
             <span className="tabular-nums">
-              {format.dateTime(new Date(row.original.last_login_at), {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              {format.dateTime(new Date(row.original.last_login_at), MOMENT)}
             </span>
           ) : (
             <span className="text-muted-foreground">{t("never")}</span>
@@ -153,7 +153,9 @@ export default function AdminsTable({
         accessorKey: "two_factor_enabled",
         header: t("table.twoFactor"),
         cell: ({ row }) =>
-          row.original.two_factor_enabled ? t("twoFactorOn") : t("twoFactorOff"),
+          row.original.two_factor_enabled
+            ? t("twoFactorOn")
+            : t("twoFactorOff"),
       },
     ],
     [t, locale, format, currentAdminId],
@@ -185,10 +187,6 @@ export default function AdminsTable({
     return actions;
   }, [can.edit, can.delete, currentAdminId, tCommon, openEdit]);
 
-  const exportQuery = new URLSearchParams(
-    [...searchParams.entries()].filter(([key]) => !EXPORT_SKIPS.has(key)),
-  ).toString();
-
   const filtered =
     searchParams.has("status") || Boolean(searchParams.get("search"));
 
@@ -196,12 +194,7 @@ export default function AdminsTable({
     if (!deleting) return false;
     const result = await deleteAdmin(deleting.id, reason);
 
-    if (!result.ok) {
-      toast.error(result.message || tCommon("ErrorOccurred"));
-      return false;
-    }
-
-    toast.success(result.data.message || t("deleted"));
+    if (!showResult(result, t("deleted"))) return false;
   }
 
   async function copyEmails(selected: AdminRow[], clear: () => void) {
@@ -223,9 +216,9 @@ export default function AdminsTable({
         meta={meta}
         columns={columns}
         getRowId={(admin) => String(admin.id)}
-        header={<AdminsStatusTabs />}
-        toolbar={<AdminsSearch />}
-        exportUrl={`/api/admins/export${exportQuery ? `?${exportQuery}` : ""}`}
+        tabs={<AdminsStatusTabs />}
+        search={<AdminsSearch />}
+        buttons={actions}
         rowActions={rowActions}
         selectable
         bulkActions={(selected, clear) => (
@@ -265,7 +258,10 @@ export default function AdminsTable({
           roles={roles}
           countries={countries}
           open={editOpen}
-          onOpenChange={setEditOpen}
+          onOpenChange={(open) => {
+            setEditOpen(open);
+            if (!open && focusedId !== null) void setFocusedId(null);
+          }}
         />
       )}
 

@@ -7,21 +7,7 @@ import { runAction, type ActionResult } from "@/lib/api/errors";
 import type { City, CityFormValues } from "@/types/countries";
 import type { ApiResponse } from "@/types/shared";
 
-// Every city of a country; the API doesn't paginate them. A Server Action
-// so the open row can load it on demand without the token leaving the server
-export async function getCountryCities(
-  countryId: number,
-): Promise<ActionResult<City[]>> {
-  return runAction(async () => {
-    const response = await api.get<ApiResponse<City[]>>(
-      `/api/v1/admin/countries/${countryId}/cities`,
-    );
-    return response.data;
-  });
-}
-
-// Adds a city to a country. Returns the new city when the API sends it back,
-// so the open cities table can show it without another request
+// Adds a city to a country
 export async function createCity(
   countryId: number,
   payload: CityFormValues,
@@ -34,6 +20,7 @@ export async function createCity(
 
     // The countries table shows each country's city count
     updateTag("countries");
+    updateTag("cities");
 
     return {
       city: response.data?.id ? response.data : undefined,
@@ -53,6 +40,8 @@ export async function updateCity(
       `/api/v1/admin/cities/${id}`,
       payload,
     );
+
+    updateTag("cities");
 
     return {
       city: response.data?.id ? response.data : undefined,

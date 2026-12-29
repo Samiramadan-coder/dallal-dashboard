@@ -27,3 +27,34 @@ export function toKey(text: string): string {
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^[^a-z]+|_+$/g, "");
 }
+
+// "sent_to_stores" → "Sent to stores", for a slug the messages don't know
+export function humanize(slug: string): string {
+  const text = slug.replace(/[._-]+/g, " ").trim();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// "verification_officer" → "Verification Officer", for a role with no label
+// from the API or messages
+export function humanizeRole(slug: string): string {
+  return slug
+    .split(/[_-]/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+/**
+ * A country's name from its ISO code ("AE" → "الإمارات العربية المتحدة"),
+ * for when the country list can't be read. Falls back to the code.
+ */
+export function regionName(code: string, locale: string): string {
+  try {
+    return (
+      new Intl.DisplayNames([locale], { type: "region" }).of(
+        code.toUpperCase(),
+      ) ?? code
+    );
+  } catch {
+    return code;
+  }
+}

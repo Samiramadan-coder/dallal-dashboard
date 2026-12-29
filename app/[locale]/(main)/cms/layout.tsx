@@ -9,11 +9,13 @@ export default async function Layout({
 }) {
   await requirePage("cms");
 
+  // The header and tabs stay on screen while loading.tsx / error.tsx replace
+  // the page
   return (
     <div>
       <PageHeader page="cms" />
 
-      <div className="container max-w-7xl flex flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <PageSwitcher />
 
         {children}

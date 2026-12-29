@@ -17,6 +17,7 @@ import {
 } from "react-hook-form";
 import {
   FIELD_TYPES,
+  hasOptions,
   newFieldSchema,
   type CreateFieldPayload,
   type FieldType,
@@ -40,6 +41,7 @@ import Header from "@/components/form/header";
 import Footer from "@/components/form/footer";
 import ErrorInput from "./error-input";
 import { useAutoKey } from "./use-auto-key";
+import { setServerErrors } from "@/components/form/server-errors";
 
 const FLAGS = ["required", "filterable", "hidden_from_public"] as const;
 
@@ -77,7 +79,7 @@ function toPayload(
     required: field.required,
     filterable: field.filterable,
     hidden_from_public: field.hidden_from_public,
-    ...(field.type === "select" && { options: withValues(field.options) }),
+    ...(hasOptions(field.type) && { options: withValues(field.options) }),
     ...(field.type === "unit_number" && { units: withValues(field.units) }),
   };
 }
@@ -121,10 +123,7 @@ export default function CreateField({
     const result = await createCategoryField(toPayload(categoryId, data));
 
     if (!result.ok) {
-      // Laravel keys like "label.en" or "options.0.label.en" map onto the form
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof NewFieldValues, { type: "server", message });
-      });
+      setServerErrors(setError, result);
       toast.error(result.message || tCommon("CreationFailed"));
       return;
     }
@@ -233,7 +232,7 @@ export default function CreateField({
                         const next = value as FieldType;
                         field.onChange(next);
                         // Hidden choice lists would still be validated on save
-                        if (next !== "select") setValue("options", []);
+                        if (!hasOptions(next)) setValue("options", []);
                         if (next !== "unit_number") setValue("units", []);
                       }}
                     >
@@ -264,7 +263,7 @@ export default function CreateField({
               </LabeledField>
             </div>
 
-            {type === "select" && <OptionsList />}
+            {hasOptions(type) && <OptionsList />}
             {type === "unit_number" && <UnitsList />}
 
             <fieldset className="flex flex-col gap-3">

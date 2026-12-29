@@ -1,14 +1,11 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-import { BASE_PATH } from "./lib/base-path";
-
 const nextConfig: NextConfig = {
-  // The dashboard lives under /admin on the main domain. Links from
-  // next/link, next-intl and next/navigation add it automatically; absolute
-  // URLs built by hand (redirects in proxy.ts and route handlers) must add
-  // `request.nextUrl.basePath` themselves
-  basePath: BASE_PATH,
+  // Dev only: the website (localhost:3000) and this dashboard both keep their
+  // session in a "token" cookie, and cookies ignore the port. Running the
+  // dashboard at 127.0.0.1:3001 keeps the two sessions apart
+  allowedDevOrigins: ["127.0.0.1"],
   experimental: {
     // Enables forbidden() for pages the admin has no permission for
     authInterrupts: true,

@@ -4,6 +4,7 @@ import { dynamicMessages } from "@/lib/dynamic-messages";
 
 import { Link } from "@/i18n/navigation";
 import { getCurrentAdmin } from "@/lib/admin";
+import { humanizeRole } from "@/lib/utils";
 import ForbiddenSection from "@/components/reusable/forbidden-section";
 
 // Shown when a page calls forbidden() (see lib/permissions), with a 403
@@ -15,10 +16,15 @@ export default async function Forbidden() {
     getCurrentAdmin(),
   ]);
 
-  // Role names come from the API
+  // The API's label from auth/me (custom roles too, and without roles.view),
+  // else our own, else the slug humanized. Role names come from the API
+  const labels = admin.role_labels ?? {};
   const tRoles = dynamicMessages(rolesT);
   const roles = format.list(
-    admin.roles.map((role) => (tRoles.has(role) ? tRoles(role) : role)),
+    admin.roles.map(
+      (role) =>
+        labels[role] ?? (tRoles.has(role) ? tRoles(role) : humanizeRole(role)),
+    ),
   );
 
   return (

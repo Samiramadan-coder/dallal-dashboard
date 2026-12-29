@@ -49,7 +49,8 @@ export function LoginForm({ defaultValues, onSuccess }: LoginFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    // POST: a submit before hydration must never put the password in the URL
+    <form method="post" onSubmit={handleSubmit(onSubmit)}>
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-foreground">{t("Title")}</h2>
         <p className="text-sm mt-2 text-muted-foreground">{t("Description")}</p>

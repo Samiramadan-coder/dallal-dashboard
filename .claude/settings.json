@@ -1,0 +1,13 @@
+{
+  "model": "opusplan",
+  "permissions": {
+    "deny": [
+      "Read(./package-lock.json)",
+      "Read(./pnpm-lock.yaml)",
+      "Read(./yarn.lock)",
+      "Read(./.env*)",
+      "Read(./.next/**)",
+      "Read(./node_modules/**)"
+    ]
+  }
+}

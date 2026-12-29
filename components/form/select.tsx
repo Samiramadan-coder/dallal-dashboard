@@ -113,7 +113,7 @@ export default function NormalFormSelect<T extends FieldValues>({
                         value={String(option.value)}
                         dir={dir}
                         className={cn({
-                          "font-cairo!": dir === "rtl",
+                          "font-arabic!": dir === "rtl",
                           "font-inter!": dir !== "ltr",
                         })}
                       >

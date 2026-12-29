@@ -37,6 +37,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { dynamicMessages } from "@/lib/dynamic-messages";
 import CompactImageUploader from "@/components/form/compact-image-uploader";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { setServerErrors } from "@/components/form/server-errors";
 
 function toValues(category: CategoryDetail): CategoryDetailsValues {
   return {
@@ -85,13 +86,7 @@ export default function DetailsSection({
     );
 
     if (!result.ok) {
-      // Laravel keys like "name.en" are what setError expects
-      Object.entries(result.fieldErrors ?? {}).forEach(([field, message]) => {
-        setError(field as keyof CategoryDetailsValues, {
-          type: "server",
-          message,
-        });
-      });
+      setServerErrors(setError, result);
       toast.error(result.message || tCommon("UpdateFailed"));
       return;
     }

@@ -4,6 +4,7 @@ import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 
 import { AUTH_COOKIE_NAME } from "./auth-cookie";
+import { api } from "./client";
 import { ApiError, NetworkError, ValidationError } from "./errors";
 import type { FieldErrors } from "./errors";
 import { getGenericErrorMessage } from "./messages";
@@ -40,4 +41,53 @@ export async function toErrorResponse(
   if (error.status === 401) response.cookies.delete(AUTH_COOKIE_NAME);
 
   return response;
+}
+
+// A download's Content-Disposition, in both forms so every browser keeps
+// non-ASCII (Arabic) names: filename="…" for old ones,
+// filename*=UTF-8''… (RFC 6266) for the rest. "inline" opens it in the tab
+// (an image, a PDF) instead of saving it
+export function contentDisposition(
+  filename: string,
+  type: "attachment" | "inline" = "attachment",
+): string {
+  const ascii = filename.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
+  return `${type}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
+}
+
+// Relays a file the backend serves only with the admin's token (ID and
+// licence scans), so the browser can open it from a plain link. Nothing is
+// cached on the way: the backend sends private, no-store too
+export async function relayPrivateFile(backendPath: string): Promise<Response> {
+  try {
+    const file = await api.get(backendPath, {
+      responseType: "stream",
+      // A 401 becomes a JSON error, not a redirect to the sign-in page
+      skipAuthRedirect: true,
+      cache: "no-store",
+    });
+
+    return new Response(file.data, {
+      headers: {
+        "Content-Type": file.contentType ?? "application/octet-stream",
+        "Content-Disposition": contentDisposition(
+          file.filename ?? "file",
+          "inline",
+        ),
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch (error) {
+    return toErrorResponse(error);
+  }
+}
+
+// A route's [id] / [index] segment as a number, or null when malformed
+export function segmentNumber(
+  value: string,
+  { min = 0 }: { min?: number } = {},
+): number | null {
+  const number = Number(value);
+  return Number.isInteger(number) && number >= min ? number : null;
 }

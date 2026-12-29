@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { LabeledField, fieldA11yProps } from "@/components/form/labeled-field";
+import { useDialogOpen } from "./use-dialog-open";
 
 // Same limit as the other audit-log reasons (types/roles, types/metal-prices)
 const REASON_MAX = 500;
@@ -40,9 +41,13 @@ export default function ConfirmDialog({
   icon: Icon,
   tone = "default",
   requireReason = true,
+  reasonMin,
+  reasonText,
   onConfirm,
   open: controlledOpen,
   onOpenChange,
+  confirmDisabled = false,
+  children,
 }: {
   // Omit when the dialog is opened through `open` (e.g. from a row menu)
   trigger?: React.ReactNode;
@@ -55,20 +60,24 @@ export default function ConfirmDialog({
   tone?: "default" | "destructive";
   // Off only for actions the audit log doesn't need a reason for
   requireReason?: boolean;
+  // The fewest characters the API takes (e.g. 3 for a note to the user)
+  reasonMin?: number;
+  // Relabels the reason field, e.g. for a note the user will read
+  reasonText?: { label?: string; placeholder?: string; hint?: string };
   onConfirm: (reason: string) => Promise<boolean | void>;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  // e.g. while something the admin should see first is still loading
+  confirmDisabled?: boolean;
+  // Shown between the description and the reason field (e.g. a checklist)
+  children?: React.ReactNode;
 }) {
   const t = useTranslations("Common");
   const id = useId();
   const reasonId = `${id}-reason`;
+  const reasonRef = useRef<HTMLTextAreaElement>(null);
 
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const open = controlledOpen ?? uncontrolledOpen;
-  const setOpen = (next: boolean) => {
-    if (controlledOpen === undefined) setUncontrolledOpen(next);
-    onOpenChange?.(next);
-  };
+  const [open, setOpen] = useDialogOpen(controlledOpen, onOpenChange);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -93,6 +102,10 @@ export default function ConfirmDialog({
       setError(t("reason.required"));
       return;
     }
+    if (requireReason && reasonMin && trimmed.length < reasonMin) {
+      setError(t("reason.tooShort", { min: reasonMin }));
+      return;
+    }
 
     setPending(true);
     try {
@@ -112,9 +125,12 @@ export default function ConfirmDialog({
 
       <DialogContent
         showCloseButton={false}
-        // Focus goes to the reason field (autoFocus) instead of the first button
+        // Focus goes to the reason field, or to the dialog itself without one,
+        // instead of the first field or button. Not autoFocus: a drawer open
+        // behind the dialog would take that back
         onOpenAutoFocus={(event) => {
-          if (!requireReason) event.preventDefault();
+          event.preventDefault();
+          (reasonRef.current ?? (event.currentTarget as HTMLElement)).focus();
         }}
         className="gap-5 p-6 ring-0 sm:max-w-md"
       >
@@ -143,10 +159,12 @@ export default function ConfirmDialog({
             )}
           </DialogHeader>
 
+          {children}
+
           {requireReason && (
             <LabeledField
               id={reasonId}
-              label={t("reason.label")}
+              label={reasonText?.label ?? t("reason.label")}
               required
               error={error ? { type: "required", message: error } : undefined}
             >
@@ -155,7 +173,7 @@ export default function ConfirmDialog({
                   reasonId,
                   error ? { type: "required", message: error } : undefined,
                 )}
-                autoFocus
+                ref={reasonRef}
                 value={reason}
                 onChange={(event) => {
                   setReason(event.target.value);
@@ -164,11 +182,11 @@ export default function ConfirmDialog({
                 rows={3}
                 maxLength={REASON_MAX}
                 disabled={pending}
-                placeholder={t("reason.placeholder")}
+                placeholder={reasonText?.placeholder ?? t("reason.placeholder")}
                 className="min-h-20 bg-background"
               />
               <p className="flex justify-between gap-3 text-xs text-muted-foreground">
-                <span>{t("reason.hint")}</span>
+                <span>{reasonText?.hint ?? t("reason.hint")}</span>
                 <span className="tabular-nums" aria-hidden>
                   {reason.length}/{REASON_MAX}
                 </span>
@@ -190,7 +208,7 @@ export default function ConfirmDialog({
             <Button
               type="submit"
               size="lg"
-              disabled={pending}
+              disabled={pending || confirmDisabled}
               className={
                 destructive
                   ? "bg-destructive text-background hover:bg-destructive/90 focus-visible:ring-destructive/30"

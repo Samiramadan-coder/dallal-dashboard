@@ -11,8 +11,9 @@ export type AuditLog = {
   } | null;
   // "<subject>.<verb>", e.g. "admin.created", "role.updated"
   action: string;
-  // "admin" | "role" | …
-  subject_type: string;
+  // "admin" | "role" | …; null when the change isn't tied to one record
+  // (settings.updated, the global settings)
+  subject_type: string | null;
   subject_id: number | null;
   // Snapshots of the record around the change; null when it didn't exist
   before: Record<string, unknown> | null;
@@ -39,7 +40,7 @@ export type AuditLogRow = AuditLog & {
 // them from the URL (?admin_id=1&action=role.updated&from=2026-11-01)
 export type AuditLogFilters = {
   admin_id?: number;
-  // A full action ("role.updated"); the API matches it partially
+  // A full action ("role.updated") or its start ("role" for every role action)
   action?: string;
   subject_type?: string;
   subject_id?: number;

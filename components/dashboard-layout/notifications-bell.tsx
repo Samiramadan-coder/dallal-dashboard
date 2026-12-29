@@ -15,13 +15,14 @@ export default function NotificationsBell({ count = 0 }: { count?: number }) {
   return (
     <Link
       href="/notifications"
+      prefetch={false}
       aria-label={label}
       title={label}
       className="relative flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-secondary/40"
     >
       <Bell className="size-4" aria-hidden />
       {count > 0 && (
-        <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold leading-none text-card">
+        <span className="absolute -top-0.5 -inset-e-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold leading-none text-card">
           {count > 99 ? "99+" : count}
         </span>
       )}

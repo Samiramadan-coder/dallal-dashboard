@@ -1,0 +1,83 @@
+"use server";
+
+import { updateTag } from "next/cache";
+
+import { runRead, runWrite, type WriteResult } from "@/lib/api/action";
+import { api } from "@/lib/api/client";
+import { runAction, type ActionResult } from "@/lib/api/errors";
+import type { ApiResponse } from "@/types/shared";
+import type { UserDetail, ViewAsSession } from "@/types/users";
+
+// One user with phones, sanctions and admin activity. A Server Action so the
+// drawer can load it on open without the token leaving the server
+export async function getUser(id: number): Promise<ActionResult<UserDetail>> {
+  return runRead<UserDetail>(`/api/v1/admin/users/${id}`);
+}
+
+async function sanction(
+  id: number,
+  path: "warn" | "suspend" | "ban" | "unban",
+  body: { reason: string; days?: number },
+): Promise<WriteResult> {
+  // Report rows show the account's status
+  return runWrite(["users", "reports", "conversations", "audit-logs"], () =>
+    api.post(`/api/v1/admin/users/${id}/${path}`, body),
+  );
+}
+
+// The account keeps working; the reason is shown to the user
+export async function warnUser(id: number, reason: string) {
+  return sanction(id, "warn", { reason });
+}
+
+// 1–365 days. Signed out everywhere until then
+export async function suspendUser(id: number, days: number, reason: string) {
+  return sanction(id, "suspend", { days, reason });
+}
+
+// Signed out everywhere, for good. 422 already_sanctioned when banned
+export async function banUser(id: number, reason: string) {
+  return sanction(id, "ban", { reason });
+}
+
+// Back to active from a warning, a suspension or a ban. 422 not_sanctioned
+// when there is nothing to lift
+export async function liftUserSanction(id: number, reason: string) {
+  return sanction(id, "unban", { reason });
+}
+
+// A 30-minute token for the user's account that can only read: the API
+// answers every write with 403 read_only. Audited as user.viewed_as.
+// The token goes to the browser on purpose: it opens the website's view-as
+// page, which is another site. users.view, 10 a minute
+export async function viewAsUser(
+  id: number,
+  reason: string,
+): Promise<ActionResult<ViewAsSession>> {
+  return runAction(async () => {
+    const response = await api.post<ApiResponse<ViewAsSession>>(
+      `/api/v1/admin/users/${id}/view-as`,
+      { reason },
+    );
+
+    updateTag("audit-logs");
+
+    if (!response.data?.token) {
+      throw new Error("The API answered view-as without a token");
+    }
+    return response.data;
+  });
+}
+
+// DH-136: asks a user who sells like a merchant to open a store. The reason
+// (3–500) is emailed to them; new sell requests are refused until they
+// apply. 422 already_asked / already_merchant. users.edit
+export async function convertToMerchant(
+  id: number,
+  reason: string,
+): Promise<WriteResult> {
+  // The flagged sellers list shows who was already asked
+  return runWrite(["users", "sell-requests", "audit-logs"], () =>
+    api.post(`/api/v1/admin/users/${id}/convert-to-merchant`, { reason }),
+  );
+}

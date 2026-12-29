@@ -50,13 +50,6 @@ function forwardRequestHeader(
   response.headers.set(`${REQUEST_HEADER_PREFIX}${name}`, value);
 }
 
-// `nextUrl.pathname` and every app path (callbackUrl included) leave out the
-// basePath ("/admin", see next.config.ts); only a redirect's absolute URL
-// needs it, which `new URL(path, request.url)` would drop
-function appUrl(request: NextRequest, path: string): URL {
-  return new URL(`${request.nextUrl.basePath}${path}`, request.url);
-}
-
 // next-intl picks the locale from the URL, then the admin_lang cookie, then
 // Accept-Language. Hiding the header from it makes Arabic the default for
 // everyone who hasn't chosen a language, whatever their browser says.
@@ -67,10 +60,7 @@ function withoutAcceptLanguage(request: NextRequest): NextRequest {
   const headers = new Headers(request.headers);
   headers.delete("accept-language");
 
-  return new NextRequest(request.url, {
-    headers,
-    nextConfig: { basePath: request.nextUrl.basePath || undefined },
-  });
+  return new NextRequest(request.url, { headers });
 }
 
 export default function proxy(request: NextRequest) {
@@ -94,7 +84,7 @@ export default function proxy(request: NextRequest) {
       callbackSearch.delete(SESSION_PARAM);
       const query = callbackSearch.toString();
 
-      const url = appUrl(request, localizePath(SIGN_IN_PATH, locale));
+      const url = new URL(localizePath(SIGN_IN_PATH, locale), request.url);
       url.searchParams.set(
         CALLBACK_URL_PARAM,
         `${nextUrl.pathname}${query ? `?${query}` : ""}`,
@@ -105,7 +95,7 @@ export default function proxy(request: NextRequest) {
         nextUrl.searchParams.get(CALLBACK_URL_PARAM),
         localizePath(HOME_PATH, locale),
       );
-      response = NextResponse.redirect(appUrl(request, target));
+      response = NextResponse.redirect(new URL(target, request.url));
     } else {
       // Always overwritten, so clients can't spoof it
       forwardRequestHeader(
@@ -126,7 +116,5 @@ export const config = {
   // Match all pathnames except for
   // - … if they start with `/api`, `/trpc`, `/_next` or `/_vercel`
   // - … the ones containing a dot (e.g. `favicon.ico`)
-  // - "/" on its own: with basePath the pattern below becomes "/admin/(...)",
-  //   which needs a trailing slash, so the bare "/admin" would skip the proxy
-  matcher: ["/", "/((?!api|trpc|_next|_vercel|.*\\..*).*)"],
+  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
 };
